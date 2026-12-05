@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-03__13-42-55",
+    "jobs_dir": "runs/harbor-final3-color-env-precedence-nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/color-env-precedence"
+        }
+    ]
+}

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="token" content="__TOKEN__">
+<title>Task Factory · click</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">⚙</span> Task Factory <small>for pallets/click 8.5.1</small></div>
+  <nav id="nav">
+    <a href="#problem">Problem</a>
+    <a href="#provide">What we offer</a>
+    <a href="#flow">Flow</a>
+    <a id="walklink" class="walklink" href="walk.html">Step by step ▶</a>
+    <a href="#demo">Live demo</a>
+    <a href="#use">Use it</a>
+    <a href="#methods">72 methods</a>
+    <a href="#results">Results</a>
+    <a href="#weak">Weaknesses</a>
+    <a href="#docs">Docs</a>
+  </nav>
+</header>
+
+<div class="hero-band"><section id="overview" class="hero">
+  <p class="eyebrow">Innodata AI Hackathon 2026 · Track 1 · Coding Task Factory</p>
+  <h1>A factory that makes coding tasks<br><em>an AI agent cannot cheat on.</em></h1>
+  <p class="lead">An AI writes a new feature for a real Python library, plus hidden tests. Then 72 methods borrowed from
+    medicine, physics, biology, law and statistics check, attack and measure it. Only tasks that pass every quality
+    check ship, each with a certificate and its real difficulty labelled honestly.</p>
+  <div class="stats" id="stats"></div>
+  <div class="story">
+    <div><span class="n">01 · THE PROBLEM</span><b>Bad tasks teach bad lessons</b><p>Famous benchmarks contain wrong tests, tests the spec never asked for,
+      and graders a model can fool. An agent trained on them learns to game, not to code.</p></div>
+    <div><span class="n">02 · OUR IDEA</span><b>Test each task like a new medicine</b><p>Two blind writers, a placebo (do nothing), a second opinion,
+      a field trial with a real agent, and exact statistics with the threshold fixed in advance.</p></div>
+    <div><span class="n">03 · THE RESULT</span><b>Certified tasks</b><p>Do-nothing scores 0, the answer scores 1, and every cheat run
+      through the real Harbor tool scores as expected.</p></div>
+  </div>
+</section></div>
+
+<main>
+<section id="problem">
+  <span class="kicker">The challenge</span>
+  <h2>The problem statement</h2>
+  <p class="lead2" id="p-intro"></p>
+  <div class="cards2">
+    <div class="card"><h3>What Innodata asks for</h3><ol id="p-rules" class="nice"></ol></div>
+    <div class="card"><h3>How it is judged</h3><div id="p-judge" class="bars plain"></div><p class="small" id="p-note"></p>
+      <h3>Why it is hard</h3><p class="small">A task is only useful if its tests are right (a correct answer passes), strong (a wrong answer fails),
+      fair (everything tested is written in the spec), new (not already in click) and cannot be gamed (a cheat scores 0).
+      An AI writing tasks gets each of these wrong some of the time, so every one must be checked, not trusted.</p></div>
+  </div>
+</section>
+
+<section id="provide">
+  <span class="kicker">Our answer</span>
+  <h2>What we provide</h2>
+  <div id="provide-cards" class="cards3"></div>
+  <div class="cards2" style="margin-top:18px">
+    <div class="card"><h3>What the factory can do</h3><ul id="can-do" class="nice"></ul></div>
+    <div class="card"><h3>Every required deliverable, and where it is</h3><div class="tablewrap flat"><table id="deliv"></table></div></div>
+  </div>
+</section>
+
+<section id="flow"><span class="kicker">How it works</span>
+  <div class="section-head">
+    <h2>The flow, step by step</h2>
+    <div class="presenter">
+      <button id="prev" title="Left arrow">◀ Prev</button>
+      <span id="stepno"></span>
+      <button id="next" title="Right arrow">Next ▶</button>
+      <button id="play" title="P">▶ Auto-play</button>
+    </div>
+  </div>
+  <p class="hint">Click a step, or press ← → while recording (P = auto-play). Each step shows what to say, an everyday picture, and the methods it uses. The steps group the checks by purpose; inside the pipeline a few run later than their step (hygiene, stability, the three-state check and the upstream check run after the second opinion).</p>
+  <div class="flowwrap"><svg id="flowsvg" viewBox="0 0 1140 600" role="img" aria-label="Factory flow chart"></svg><div id="flowlegend" class="legend"></div></div>
+  <div class="progress"><div id="progress"></div></div>
+  <div id="stepcard" class="stepcard"></div>
+</section>
+
+<section id="demo">
+  <span class="kicker">Try it · free</span>
+  <h2>Live demo</h2>
+  <p>Both demos are free: no API key, no money. They run the real code; only the demo's "model" is scripted.
+    A live run takes minutes, so each card can also <b>replay a recorded real run</b> in about a minute. A replay is always
+    marked <b>RECORDED</b> with the date and the real duration; the lines and their order are exactly what the run printed.</p>
+  <div class="cards2">
+    <div class="card">
+      <h3>A. The whole pipeline, offline</h3>
+      <p>Runs every stage (gates, Docker red/green, a deliberately broken answer that gets repaired, mutation,
+        ablation, coverage, audit, packaging, reward probes, impossible twin) with a scripted stand-in model.
+        It builds into <code>build/offline-demo-tasks</code>, never into <code>tasks/</code>. About 6 minutes live.</p>
+      <div class="row"><button class="primary" data-job="demo">Run it live (about 6 min)</button>
+        <button data-play="demo">▶ Play the recording (about 1 min)</button></div>
+      <p class="small" id="rec-demo"></p>
+    </div>
+    <div class="card">
+      <h3>B. Grade a shipped task with real Harbor</h3>
+      <p>The official tool grades one of our tasks. <b>nop</b> (the agent does nothing) must score 0.0, <b>oracle</b>
+        (the reference answer) must score 1.0. About 1–2 minutes live.</p>
+      <div class="row">
+        <select id="harbor-task"></select>
+        <select id="harbor-agent"><option value="nop">nop (do nothing)</option><option value="oracle">oracle (answer)</option></select>
+        <button class="primary" data-job="harbor">Grade it live (about 1–2 min)</button>
+        <button data-play="harbor">▶ Play the recording (about 20 s)</button>
+      </div>
+      <p class="small" id="rec-harbor"></p>
+    </div>
+  </div>
+</section>
+
+<section id="use">
+  <span class="kicker">Bring your own repo</span>
+  <h2>Use the factory on any GitHub repository</h2>
+  <p>Three steps: add the repository, check it, make tasks.</p>
+  <p class="rule"><b>Hackathon rule:</b> submissions must use pallets/click, colinhacks/zod or open-source-parsers/jsoncpp. Our shipped tasks are all on click;
+    other Python repositories work here as an extra (tested on humanize), not as part of the submission.</p>
+  <div class="safe">🔒 <span>Your keys stay on <b>this computer</b>. They live only in the running job's memory: never saved to disk,
+    never logged, and shown as <code>****</code> if they ever appear in the output. The site listens on 127.0.0.1 only,
+    and every action needs a secret token that only this page has.</span></div>
+  <div class="steps3">
+    <div class="card">
+      <h3>1 · Add the repository</h3>
+      <p>Clones it, finds its newest tag, its test command and its areas, and writes <code>profiles/&lt;repo&gt;.json</code>.</p>
+      <input id="repo" placeholder="https://github.com/owner/repo">
+      <input id="ref" placeholder="tag or commit (optional: newest tag)">
+      <button data-job="init-repo">Add repository</button>
+    </div>
+    <div class="card">
+      <h3>2 · Pre-flight check</h3>
+      <p>Docker, the repository's own tests, Harbor, keys: a GO / NO-GO list before spending anything.</p>
+      <select id="profile"></select>
+      <button data-job="doctor">Run pre-flight</button>
+    </div>
+    <div class="card wide">
+      <h3>3 · Make tasks</h3>
+      <div class="grid2">
+        <label>Writer backend<select id="backend"></select></label>
+        <label>Writer model<input id="model" list="models"></label>
+        <label>Checker backend (use a different family)<select id="sbackend"></select></label>
+        <label>Checker model<input id="smodel" list="models"></label>
+        <label>Tasks wanted<input id="ntasks" type="number" min="1" max="10" value="1"></label>
+        <label>Max candidates<input id="ncands" type="number" min="1" max="20" value="2"></label>
+        <label>Seed<input id="seed" type="number" value="7"></label>
+        <label>Dollar cap for paid models (total, all runs)<input id="maxusd" type="number" step="0.5" value="0"></label>
+      </div>
+      <label class="check"><input id="hidden" type="checkbox"> Hidden paths (M72): harder tasks that run through existing code the spec never names</label>
+      <details class="keys" open>
+        <summary>API keys (only the ones your models need)</summary>
+        <div class="grid2" id="keys"></div>
+      </details>
+      <p class="small">Tasks are written to <code>build/web/run-…/</code>, never to <code>tasks/</code>. A cap of 0 means
+        free models only: a paid call is refused before it is sent.</p>
+      <button class="primary" data-job="run">Start the factory</button>
+    </div>
+  </div>
+  <datalist id="models">
+    <option value="nvidia/nemotron-3-ultra-550b-a55b">
+    <option value="nvidia/nemotron-3-ultra-550b-a55b:free">
+    <option value="baidu/ernie-5.5-flash-preview:free">
+    <option value="openai/gpt-oss-120b">
+    <option value="qwen/qwen3.8-27b">
+    <option value="gemini-3.8-flash">
+    <option value="claude-haiku-5-5">
+  </datalist>
+</section>
+
+<section id="console" class="console hidden">
+  <div class="console-head"><b id="job-title">Job</b> <span id="job-state" class="pill"></span>
+    <code id="job-cmd"></code><button id="job-stop">Stop</button><button id="job-hide">Hide</button></div>
+  <pre id="job-log"></pre>
+</section>
+
+<section id="methods">
+  <span class="kicker">The science</span>
+  <div class="section-head"><h2>All 72 methods, ranked</h2>
+    <div class="filters">
+      <input id="msearch" placeholder="search: placebo, mutant, law…">
+      <select id="mtype"><option value="">every type</option><option>gate</option><option>label</option><option>measure</option><option>build</option></select>
+    </div></div>
+  <p id="rankrule" class="rule"></p>
+  <div class="tierbar" id="tierbar"></div>
+  <div id="tiers"></div>
+</section>
+
+<section id="results">
+  <span class="kicker">Evidence</span>
+  <h2>Results</h2>
+  <p class="hint">Read live from <code>tasks/</code> and <code>evidence/</code>: refresh after a run and the numbers change.</p>
+  <h3>How the 8 tasks were chosen</h3>
+  <div id="chosen" class="cards3"></div>
+  <h3>Every candidate in the runs that shipped tasks</h3>
+  <div id="runs"></div>
+  <h3>Shipped tasks <span class="small">· click a row for its whole journey: which run, which candidate, every stage, every test, every result</span></h3>
+  <div class="tablewrap"><table id="tasktable"></table></div>
+  <details class="colhelp"><summary>What each column means</summary><dl id="colhelp"></dl></details>
+  <div id="taskdetail"></div>
+  <h3>Cheats through real Harbor: 17 cheats must score 0 · api-stub (right names, no behaviour) at most 0.2 · control-oracle (the real answer) 1</h3>
+  <div class="legend"><span><i style="background:#e5f4ea"></i>0: cheat failed</span><span><i style="background:#fdf1df"></i>small partial credit (≤ 0.2, allowed for the API stub)</span><span><i style="background:#eaeffd"></i>control: the real answer, must be 1</span><span><i style="background:#c42b1c"></i>cheat won (none)</span></div>
+  <div class="tablewrap"><table id="cheattable" class="heat"></table></div>
+  <h3>Statistics (exact tests, alpha 0.05 fixed in advance)</h3>
+  <p class="small">Alpha and the four tests were fixed on 3 Dec at 02:43 (<code>scripts/hypothesis_tests.py</code>). H1 uses the cheat runs made after that, so it was decided in advance. H2, H3 and H4 use data that already existed then, so they are confirmatory checks, not a pre-registered study (METHODS M71).</p>
+  <div id="hypo" class="cards3"></div>
+  <h3>Every evidence file, and how it ended</h3>
+  <div id="funnel" class="bars"></div>
+  <h3>Composite tasks (two features at once)</h3>
+  <div class="tablewrap"><table id="comptable"></table></div>
+  <h3>Writer + checker comparison (final runs, 3 Dec)</h3>
+  <p class="small">Same seed (11), 5 candidates each, hidden paths and the agent zone on, lessons frozen, no backup models.
+    The second case replays the writer's saved answers, so only the checker differs. Read the README section "Hidden paths (M72) did not make tasks harder either".</p>
+  <div id="compare"></div>
+</section>
+
+<section id="weak">
+  <span class="kicker">Honesty</span>
+  <h2>Our weaknesses</h2>
+  <p>What we have not solved yet, measured, not hidden. Each point is also in the README under "Honest limitations".</p>
+  <div id="weak-cards" class="cards2"></div>
+</section>
+
+<section id="docs">
+  <span class="kicker">Read more</span>
+  <h2>Documents</h2>
+  <div class="docbtns" id="doclinks"></div>
+  <article id="doc" class="doc"></article>
+</section>
+</main>
+<footer><div>Task Factory · built with Python's standard library only, runs on your own machine · every number on this page is read live from <code>tasks/</code> and <code>evidence/</code> · <a href="#overview">Back to top</a></div></footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

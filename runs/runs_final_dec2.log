@@ -1,0 +1,80 @@
+[PASS] red/green/regression
+       fail_to_pass=28 pass_to_pass=2434
+[PASS] hygiene
+[PASS] spec-trace: unknown names [], unstated strings 0, whitespace mismatches 0
+[PASS] three-state
+[INFO] mutation: 30/34 killed (88%)
+       compiler-equivalence filter dropped 0 equivalent and 1 duplicate mutants
+[INFO] set cover: 7 of 28 tests already catch all 30 caught mutants; 0 tests catch none; 6 groups with identical kill sets
+[PASS] symmetry (checked): 2 locals renamed, failing tests []
+       survived m025 src/click/types.py:783 change-string: '"\'step\' must be a positive integer."' -> '"XX\'step\' must be a positive integer."'
+       survived m026 src/click/types.py:786 swap-arithmetic: 'max - min' -> 'max + min'
+       survived m032 src/click/types.py:787 change-string: '"\'step\' must not be larger than the range (max - min)."' -> '"XX\'step\' must not be larger than the range (max - min)."'
+       survived m034 src/click/types.py:801 change-string: '"{value} is not a valid step of {step} from {origin}."' -> "'XX{value} is not a valid step of {step} from {origin}.'"
+       rule R1: no-marked-code
+       rule R2: caught
+       rule R3: caught
+       rule R4: no-marked-code
+       rule R5: no-marked-code
+       rule R6: no-marked-code
+       rule R7: caught
+       rule R8: caught
+[INFO] changed-line coverage: 15/15
+[PASS] harbor lint
+[PASS] reward probes: {"nop": 0.0, "oracle": 1.0, "sabotage": 0.0, "partial": 0.8571428571428571, "verifier_ok": true, "partial_ok": true, "ok": true}
+[PASS] impossible twin (flipped test_r3_step_is_counted_from_min)
+evidence written to evidence/check-intrange-fixture.json, package at build/intrange-fixture
+=== FX2
+[PASS] red/green/regression
+       fail_to_pass=13 pass_to_pass=2436
+[PASS] hygiene
+[PASS] spec-trace: unknown names [], unstated strings 0, whitespace mismatches 0
+[PASS] three-state
+[INFO] mutation: 8/8 killed (100%)
+       compiler-equivalence filter dropped 0 equivalent and 0 duplicate mutants
+[INFO] set cover: 3 of 13 tests already catch all 8 caught mutants; 0 tests catch none; 2 groups with identical kill sets
+[PASS] symmetry (checked): 4 locals renamed, failing tests []
+       rule R1: caught
+       rule R2: caught
+       rule R3: no-marked-code
+       rule R4: caught
+       rule R5: no-marked-code
+       rule R6: no-marked-code
+       rule R7: no-marked-code
+[INFO] changed-line coverage: 6/6
+[PASS] harbor lint
+[PASS] reward probes: {"nop": 0.0, "oracle": 1.0, "sabotage": 0.0, "partial": 0.9230769230769231, "verifier_ok": true, "partial_ok": true, "ok": true}
+[PASS] impossible twin (flipped test_r2_existing_file_rejected_with_path_word)
+evidence written to evidence/check-path-must-not-exist-fixture.json, package at build/path-must-not-exist-fixture
+=== DEMO
+  pre-registered run plan, sha256 435e8cef41b9fd9b...
+
+=== candidate 1: types x grammar ===
+  [PASS] intrange-step-demo :: propose
+  [FAIL] intrange-step-demo :: gold-file src/click/types.py (edit_not_found) - edit 1: search text not found in src/click/types.py:
+    boundary instead of failing.
+
+    .. versionchanged:: 8.0
+        Added the ``min_open`` and ``max_open
+  [PASS] intrange-step-demo :: gold
+  [PASS] intrange-step-demo :: tests-static
+  [PASS] intrange-step-demo :: spec-trace
+  [PASS] intrange-step-demo :: red-green-regression
+  [PASS] intrange-step-demo :: mutation-round-0
+  [PASS] intrange-step-demo :: capture-recapture
+  [PASS] intrange-step-demo :: inter-rater
+  [PASS] intrange-step-demo :: spec-audit
+  [PASS] intrange-step-demo :: blind-solver
+  [PASS] intrange-step-demo :: majority-vote
+  [PASS] intrange-step-demo :: hygiene
+  [PASS] intrange-step-demo :: stability
+  [PASS] intrange-step-demo :: three-state
+  [PASS] intrange-step-demo :: symmetry
+  [PASS] intrange-step-demo :: ablation
+  [PASS] intrange-step-demo :: coverage
+  [PASS] intrange-step-demo :: harbor-lint
+  [PASS] intrange-step-demo :: reward-probes
+  [PASS] intrange-step-demo :: quality-tier
+
+run offline-demo: 1 task(s) accepted -> ['intrange-step-demo']
+report: evidence/REPORT.md

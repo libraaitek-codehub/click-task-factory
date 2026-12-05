@@ -1,0 +1,372 @@
+diff --git a/fix_core.py b/fix_core.py
+new file mode 100644
+index 0000000..91f2a20
+--- /dev/null
++++ b/fix_core.py
+@@ -0,0 +1,62 @@
++import re
++
++with open('src/click/core.py', 'r') as f:
++    core = f.read()
++
++# 1. Add help_vars parameter to Context.__init__ signature
++# Find the line with 'show_default: bool | None = None,' in Context.__init__
++# We'll do a more precise replacement: locate the __init__ of Context (first occurrence).
++# We'll split lines and find the function definition.
++lines = core.splitlines(keepends=True)
++new_lines = []
++i = 0
++while i < len(lines):
++    line = lines[i]
++    new_lines.append(line)
++    # Look for the show_default parameter line in Context.__init__
++    if 'show_default: bool | None = None,' in line:
++        # Check if we are in Context.__init__ by looking back for 'def __init__' and 'class Context'
++        context = ''.join(lines[max(0,i-30):i+1])
++        if 'class Context:' in context and 'def __init__' in context:
++            # Insert after this line
++            new_lines.append('        help_vars: cabc.Mapping[str, str] | None = None,\n')
++    i += 1
++core = ''.join(new_lines)
++
++# 2. Remove the duplicate help_vars initialization in Parameter.__init__
++# Find the block:
++#        # Help variables initialization
++#        if help_vars is None and parent is not None and getattr(parent, "_help_vars", None) is not None:
++#            self._help_vars = dict(parent._help_vars)
++#        else:
++#            self._help_vars = help_vars
++# We'll remove those 5 lines (including comment).
++lines = core.splitlines(keepends=True)
++new_lines = []
++i = 0
++while i < len(lines):
++    line = lines[i]
++    if line.strip() == '# Help variables initialization':
++        # Check if we are in Parameter.__init__ (look for 'class Parameter' earlier)
++        # We'll skip the next 5 lines (including this one).
++        # But ensure we don't skip the one in Context.
++        # Let's see the context: if the previous non-empty line contains 'self.show_default = show_default' and before that 'class Parameter'?
++        # Simpler: we can remove the block only if it's after 'self.show_default = show_default' and before 'self.show_choices = show_choices'
++        # We'll just skip the next 5 lines.
++        i += 1  # skip comment
++        # skip the if block (4 lines)
++        for _ in range(4):
++            if i < len(lines):
++                i += 1
++        continue
++    new_lines.append(line)
++    i += 1
++core = ''.join(new_lines)
++
++# 3. Ensure there is no duplicate block in Context (should be only one).
++# We'll keep the one in Context (already there).
++
++# Write back
++with open('src/click/core.py', 'w') as f:
++    f.write(core)
++print('core.py fixed')
+diff --git a/modify_click.py b/modify_click.py
+new file mode 100644
+index 0000000..d46e8b1
+--- /dev/null
++++ b/modify_click.py
+@@ -0,0 +1,195 @@
++import re
++import sys
++
++# Modify formatting.py
++with open('src/click/formatting.py', 'r') as f:
++    fmt = f.read()
++
++# Find the end of wrap_text function. We'll insert after the function.
++# Use regex to find the function definition and its end (by indentation).
++# Simpler: insert before 'def join_options'.
++# We'll add the substitute_help_vars function right before join_options.
++substitute_func = '''
++def substitute_help_vars(
++    text: str,
++    command_path: str,
++    variables: cabc.Mapping[str, str] | None,
++) -> str:
++    """Replace {command_path} and {name} tokens in text.
++    If variables is None, return text unchanged.
++    """
++    if variables is None:
++        return text
++    # We'll do a single left-to-right pass using a regex that matches {command_path} or {name}
++    # where name is a key in variables.
++    # Build a pattern that matches {command_path} or {name} for each name.
++    # Since names are validated to be [a-z_][a-z0-9_]*, we can match them safely.
++    # We'll replace each occurrence exactly once, not recursively.
++    # Use a function to replace.
++    import re
++    # Escape variable names for regex
++    var_names = sorted(variables.keys(), key=len, reverse=True)  # longer first to avoid partial matches
++    # Pattern: \{ (command_path|name1|name2 ...) \}
++    # But we need to match exact tokens, not nested. Since tokens are not nested, simple regex works.
++    pattern = re.compile(r'\{(' + '|'.join(re.escape(n) for n in ['command_path'] + var_names) + r')\}')
++    def repl(match):
++        key = match.group(1)
++        if key == 'command_path':
++            return command_path
++        else:
++            return variables[key]
++    return pattern.sub(repl, text)
++'''
++# Insert before 'def join_options'
++if 'def join_options' in fmt:
++    fmt = fmt.replace('def join_options', substitute_func + '\ndef join_options')
++else:
++    # fallback: append at end
++    fmt += substitute_func
++
++with open('src/click/formatting.py', 'w') as f:
++    f.write(fmt)
++print('formatting.py modified')
++
++# Modify core.py
++with open('src/click/core.py', 'r') as f:
++    core = f.read()
++
++# 1. Add import for substitute_help_vars
++# Find the line: from .formatting import HelpFormatter, join_options
++# Replace with: from .formatting import HelpFormatter, join_options, substitute_help_vars
++if 'from .formatting import HelpFormatter, join_options' in core:
++    core = core.replace(
++        'from .formatting import HelpFormatter, join_options',
++        'from .formatting import HelpFormatter, join_options, substitute_help_vars'
++    )
++else:
++    # maybe separate lines
++    pass
++
++# 2. Add help_vars parameter to Context.__init__
++# Find the __init__ signature. We'll insert after show_default parameter.
++# Use regex to find the parameter list.
++# We'll do a more robust replacement: locate the line with 'show_default: bool | None = None,'
++# and add a line after it.
++lines = core.splitlines(keepends=True)
++new_lines = []
++i = 0
++while i < len(lines):
++    line = lines[i]
++    new_lines.append(line)
++    if 'show_default: bool | None = None,' in line and 'def __init__' in ''.join(lines[max(0,i-10):i+1]):
++        # Insert help_vars parameter
++        new_lines.append('        help_vars: cabc.Mapping[str, str] | None = None,\n')
++    i += 1
++core = ''.join(new_lines)
++
++# 3. In Context.__init__ body, initialize self._help_vars
++# Find the line where self.show_default is set (near the end of __init__).
++# We'll insert after the block that sets self.show_default.
++# Look for 'self.show_default = show_default'
++lines = core.splitlines(keepends=True)
++new_lines = []
++i = 0
++while i < len(lines):
++    line = lines[i]
++    new_lines.append(line)
++    if 'self.show_default = show_default' in line:
++        # Insert after this line
++        new_lines.append('\n')
++        new_lines.append('        # Help variables initialization\n')
++        new_lines.append('        if help_vars is None and parent is not None and getattr(parent, "_help_vars", None) is not None:\n')
++        new_lines.append('            self._help_vars = dict(parent._help_vars)\n')
++        new_lines.append('        else:\n')
++        new_lines.append('            self._help_vars = help_vars\n')
++    i += 1
++core = ''.join(new_lines)
++
++# 4. Add set_help_var and reset_help_vars methods in Context class.
++# Find the end of Context class (before 'class Command').
++# We'll insert after the command_path property (or before the next method).
++# Let's find the line with 'def command_path' and then find the next method after that.
++# Simpler: insert before the line 'class Command:'
++# But we need to be inside Context class. We'll find the line 'class Command:' and go back to the previous line that is not empty.
++# We'll insert our methods just before the closing of Context class (i.e., before the line that is at same indentation as 'class Context:' but not inside).
++# Since we have the whole file as string, we can locate the Context class block.
++# We'll do a more straightforward approach: find the line 'class Command:' and insert before it, but ensure we are at class level.
++# We'll write the methods as a string and insert.
++methods = '''
++    def set_help_var(self, name: str, value: str) -> None:
++        """Set a user-defined help variable.
++        Enables help variables on this context if needed.
++        """
++        import re
++        if not re.match(r'^[a-z_][a-z0-9_]*$', name) or name == 'command_path':
++            raise ValueError(f"invalid help variable name '{name}'")
++        if self._help_vars is None:
++            self._help_vars = {}
++        elif len(self._help_vars) >= 16 and name not in self._help_vars:
++            raise RuntimeError('too many help variables (limit is 16)')
++        self._help_vars[name] = value
++
++    def reset_help_vars(self) -> None:
++        """Disable help variable substitution for this context."""
++        self._help_vars = None
++'''
++# Insert before 'class Command:'
++if 'class Command:' in core:
++    core = core.replace('class Command:', methods + '\nclass Command:')
++else:
++    print('ERROR: class Command not found')
++    sys.exit(1)
++
++# 5. Modify Command.format_help_text to substitute help variables.
++# Find the method and replace the part where text is written.
++# We'll locate the method and do a regex substitution.
++# Since the method is not too long, we can replace the whole method with a modified version.
++# But better to do a targeted replacement: after the deprecated label addition, before formatter.write_text.
++# We'll search for the pattern:
++#         if text:
++#             formatter.write_paragraph()
++#             with formatter.indentation():
++#                 formatter.write_text(text)
++# And insert substitution before formatter.write_text.
++# We'll do a regex with multiline.
++import re
++pattern = re.compile(r'(        if text:\n            formatter\.write_paragraph\(\)\n            with formatter\.indentation\(\):\n                formatter\.write_text\()text(\))', re.MULTILINE)
++# We'll replace with substitution.
++# Since regex may be tricky, we'll do a line-by-line approach again.
++lines = core.splitlines(keepends=True)
++new_lines = []
++i = 0
++while i < len(lines):
++    line = lines[i]
++    new_lines.append(line)
++    # Look for the exact line 'formatter.write_text(text)' inside format_help_text
++    if 'formatter.write_text(text)' in line and 'format_help_text' in ''.join(lines[max(0,i-30):i]):
++        # Insert substitution before this line.
++        # We need to replace the line with substituted text.
++        # We'll change the line to:
++        #                 text = substitute_help_vars(text, ctx.command_path, ctx._help_vars)
++        #                 formatter.write_text(text)
++        # But we must keep indentation.
++        indent = len(line) - len(line.lstrip())
++        new_lines[-1] = ' ' * indent + 'text = substitute_help_vars(text, ctx.command_path, ctx._help_vars)\n'
++        new_lines.append(line)  # keep the original write_text line
++    i += 1
++core = ''.join(new_lines)
++
++# 6. Modify Command.format_epilog similarly.
++lines = core.splitlines(keepends=True)
++new_lines = []
++i = 0
++while i < len(lines):
++    line = lines[i]
++    new_lines.append(line)
++    if 'formatter.write_text(epilog)' in line and 'format_epilog' in ''.join(lines[max(0,i-30):i]):
++        indent = len(line) - len(line.lstrip())
++        new_lines[-1] = ' ' * indent + 'epilog = substitute_help_vars(epilog, ctx.command_path, ctx._help_vars)\n'
++        new_lines.append(line)
++    i += 1
++core = ''.join(new_lines)
++
++with open('src/click/core.py', 'w') as f:
++    f.write(core)
++print('core.py modified')
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..2cf39f0 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -507,6 +507,7 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+@@ -957,6 +958,24 @@ class Context:
+         return self._parameter_source.get(name)
+ 
+ 
++
++    def set_help_var(self, name: str, value: str) -> None:
++        """Set a user-defined help variable.
++        Enables help variables on this context if needed.
++        """
++        import re
++        if not re.match(r'^[a-z_][a-z0-9_]*$', name) or name == 'command_path':
++            raise ValueError(f"invalid help variable name '{name}'")
++        if self._help_vars is None:
++            self._help_vars = {}
++        elif len(self._help_vars) >= 16 and name not in self._help_vars:
++            raise RuntimeError('too many help variables (limit is 16)')
++        self._help_vars[name] = value
++
++    def reset_help_vars(self) -> None:
++        """Disable help variable substitution for this context."""
++        self._help_vars = None
++
+ class Command:
+     """Commands are the basic building block of command line interfaces in
+     Click.  A basic command handles command line parsing and might dispatch
+@@ -1291,6 +1310,7 @@ class Command:
+             formatter.write_paragraph()
+ 
+             with formatter.indentation():
++                text = substitute_help_vars(text, ctx.command_path, ctx._help_vars)
+                 formatter.write_text(text)
+ 
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+@@ -1325,6 +1345,7 @@ class Command:
+             formatter.write_paragraph()
+ 
+             with formatter.indentation():
++                epilog = substitute_help_vars(epilog, ctx.command_path, ctx._help_vars)
+                 formatter.write_text(epilog)
+ 
+     def make_context(
+@@ -3051,6 +3072,7 @@ class Option(Parameter):
+ 
+         self.allow_from_autoenv = allow_from_autoenv
+         self.show_default = show_default
++
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
+ 
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..0bfcc14 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -299,6 +299,37 @@ class HelpFormatter:
+         return "".join(self.buffer)
+ 
+ 
++
++def substitute_help_vars(
++    text: str,
++    command_path: str,
++    variables: cabc.Mapping[str, str] | None,
++) -> str:
++    """Replace {command_path} and {name} tokens in text.
++    If variables is None, return text unchanged.
++    """
++    if variables is None:
++        return text
++    # We'll do a single left-to-right pass using a regex that matches {command_path} or {name}
++    # where name is a key in variables.
++    # Build a pattern that matches {command_path} or {name} for each name.
++    # Since names are validated to be [a-z_][a-z0-9_]*, we can match them safely.
++    # We'll replace each occurrence exactly once, not recursively.
++    # Use a function to replace.
++    import re
++    # Escape variable names for regex
++    var_names = sorted(variables.keys(), key=len, reverse=True)  # longer first to avoid partial matches
++    # Pattern: \{ (command_path|name1|name2 ...) \}
++    # But we need to match exact tokens, not nested. Since tokens are not nested, simple regex works.
++    pattern = re.compile(r'\{(' + '|'.join(re.escape(n) for n in ['command_path'] + var_names) + r')\}')
++    def repl(match):
++        key = match.group(1)
++        if key == 'command_path':
++            return command_path
++        else:
++            return variables[key]
++    return pattern.sub(repl, text)
++
+ def join_options(options: cabc.Iterable[str]) -> tuple[str, bool]:
+     """Given a list of option strings this joins them in the most appropriate
+     way and returns them in the form ``(formatted_string,

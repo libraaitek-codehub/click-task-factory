@@ -1,0 +1,120 @@
+{
+    "id": "17afe006-3473-43ce-806c-aa31989b006d",
+    "task_name": "click-task-factory/color-env-precedence",
+    "trial_name": "color-env-precedence__VLTmveN",
+    "trial_uri": "file://runs/harbor-final3-color-env-precedence-nop/2026-12-03__13-42-55/color-env-precedence__VLTmveN",
+    "task_id": {
+        "path": "tasks/color-env-precedence"
+    },
+    "source": null,
+    "task_checksum": "730e6dad5584fb2d6c79e0bc36b3f315eca084df4decfd64c9557f5800722a6d",
+    "config": {
+        "task": {
+            "path": "tasks/color-env-precedence",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "color-env-precedence__VLTmveN",
+        "trials_dir": "runs/harbor-final3-color-env-precedence-nop/2026-12-03__13-42-55",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "nop",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": false,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "a4ece136-3894-48c8-828f-9db36239594e",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "nop",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-03T08:12:57.139608Z",
+    "finished_at": "2026-12-03T08:14:02.714027Z",
+    "environment_setup": {
+        "started_at": "2026-12-03T08:12:57.321913Z",
+        "finished_at": "2026-12-03T08:13:04.080445Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-03T08:13:04.080621Z",
+        "finished_at": "2026-12-03T08:13:04.080968Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-03T08:13:04.081360Z",
+        "finished_at": "2026-12-03T08:13:04.126437Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-03T08:13:16.810855Z",
+        "finished_at": "2026-12-03T08:14:02.713993Z"
+    },
+    "step_results": null
+}

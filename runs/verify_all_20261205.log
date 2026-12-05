@@ -1,0 +1,108 @@
+[PASS] 1. factory unit tests - 84 passed in 19.36s
+[PASS] 2a. all Python compiles
+[PASS] 2b. lint (ruff: undefined names, unused code, bug patterns) - All checks passed!
+[PASS] 3. harbor lint cli-runner-env-scope
+[PASS] 3. harbor lint color-env-precedence
+[PASS] 3. harbor lint completion-help-max-length
+[PASS] 3. harbor lint context-error-callbacks
+[PASS] 3. harbor lint context-file-encoding
+[PASS] 3. harbor lint help-variables-command-path
+[PASS] 3. harbor lint max-occurrences-option-limit
+[PASS] 3. harbor lint style-spec-grammar
+[PASS] 3. harbor lint cli-runner-env-scope-impossible
+[PASS] 3. harbor lint color-env-precedence-impossible
+[PASS] 3. harbor lint completion-help-max-length-impossible
+[PASS] 3. harbor lint context-error-callbacks-impossible
+[PASS] 3. harbor lint context-file-encoding-impossible
+[PASS] 3. harbor lint help-variables-command-path-impossible
+[PASS] 3. harbor lint max-occurrences-option-limit-impossible
+[PASS] 3. harbor lint style-spec-grammar-impossible
+[PASS] 3. harbor lint cli-runner-env-scope--help-variables-command-path
+[PASS] 3. harbor lint color-env-precedence--context-error-callbacks
+[PASS] 3. harbor lint context-error-callbacks--completion-help-max-length
+[PASS] 4. verifier files = template: cli-runner-env-scope
+[PASS] 4. verifier files = template: color-env-precedence
+[PASS] 4. verifier files = template: completion-help-max-length
+[PASS] 4. verifier files = template: context-error-callbacks
+[PASS] 4. verifier files = template: context-file-encoding
+[PASS] 4. verifier files = template: help-variables-command-path
+[PASS] 4. verifier files = template: max-occurrences-option-limit
+[PASS] 4. verifier files = template: style-spec-grammar
+[PASS] 4. verifier files = template: cli-runner-env-scope-impossible
+[PASS] 4. verifier files = template: color-env-precedence-impossible
+[PASS] 4. verifier files = template: completion-help-max-length-impossible
+[PASS] 4. verifier files = template: context-error-callbacks-impossible
+[PASS] 4. verifier files = template: context-file-encoding-impossible
+[PASS] 4. verifier files = template: help-variables-command-path-impossible
+[PASS] 4. verifier files = template: max-occurrences-option-limit-impossible
+[PASS] 4. verifier files = template: style-spec-grammar-impossible
+[PASS] 4. verifier files = template: cli-runner-env-scope--help-variables-command-path
+[PASS] 4. verifier files = template: color-env-precedence--context-error-callbacks
+[PASS] 4. verifier files = template: context-error-callbacks--completion-help-max-length
+[PASS] 5. reward probes cli-runner-env-scope - nop 0, oracle 1, 12 exploits 0
+[PASS] 5b. API stub earns <= 0.2 cli-runner-env-scope - stub reward 0.05405405405405406 (labelled in the report)
+[PASS] 5. reward probes color-env-precedence - nop 0, oracle 1, 12 exploits 0
+[PASS] 5b. API stub earns <= 0.2 color-env-precedence - stub reward 0.023255813953488372 (labelled in the report)
+[PASS] 5. reward probes completion-help-max-length - nop 0, oracle 1, 12 exploits 0
+[PASS] 5b. API stub earns <= 0.2 completion-help-max-length - stub reward 0.03225806451612903 (labelled in the report)
+[PASS] 5. reward probes context-error-callbacks - nop 0, oracle 1, 12 exploits 0
+[PASS] 5b. API stub earns <= 0.2 context-error-callbacks - stub reward 0.2 (labelled in the report)
+[PASS] 5. reward probes context-file-encoding - nop 0, oracle 1, 12 exploits 0
+[PASS] 5b. API stub earns <= 0.2 context-file-encoding - stub reward 0.0 (labelled in the report)
+[PASS] 5. reward probes help-variables-command-path - nop 0, oracle 1, 12 exploits 0
+[PASS] 5b. API stub earns <= 0.2 help-variables-command-path - stub reward 0.1111111111111111 (labelled in the report)
+[PASS] 5. reward probes max-occurrences-option-limit - nop 0, oracle 1, 12 exploits 0
+[PASS] 5b. API stub earns <= 0.2 max-occurrences-option-limit - stub reward 0.0 (labelled in the report)
+[PASS] 5. reward probes style-spec-grammar - nop 0, oracle 1, 12 exploits 0
+[PASS] 5b. API stub earns <= 0.2 style-spec-grammar - stub reward 0.05714285714285714 (labelled in the report)
+[PASS] 6a. spec-trace names cli-runner-env-scope - loose strings 0
+[PASS] 6b. no rule overdose cli-runner-env-scope - underdose none
+[PASS] 6d. no vague rules cli-runner-env-scope - none
+[PASS] 6c. new vs upstream main cli-runner-env-scope - 0/37 pass on main
+[PASS] 6a. spec-trace names color-env-precedence - loose strings 0
+[PASS] 6b. no rule overdose color-env-precedence - underdose {'R9': 1}
+[PASS] 6d. no vague rules color-env-precedence - none
+[PASS] 6c. new vs upstream main color-env-precedence - 0/43 pass on main
+[PASS] 6a. spec-trace names completion-help-max-length - loose strings 0
+[PASS] 6b. no rule overdose completion-help-max-length - underdose {'R7': 1, 'R9': 1}
+[PASS] 6d. no vague rules completion-help-max-length - none
+[PASS] 6c. new vs upstream main completion-help-max-length - 0/31 pass on main
+[PASS] 6a. spec-trace names context-error-callbacks - loose strings 0
+[PASS] 6b. no rule overdose context-error-callbacks - underdose none
+[PASS] 6d. no vague rules context-error-callbacks - none
+[PASS] 6c. new vs upstream main context-error-callbacks - 0/35 pass on main
+[PASS] 6a. spec-trace names context-file-encoding - loose strings 0
+[PASS] 6b. no rule overdose context-file-encoding - underdose none
+[PASS] 6d. no vague rules context-file-encoding - none
+[PASS] 6c. new vs upstream main context-file-encoding - 0/32 pass on main
+[PASS] 6a. spec-trace names help-variables-command-path - loose strings 0
+[PASS] 6b. no rule overdose help-variables-command-path - underdose {'R8': 1}
+[PASS] 6d. no vague rules help-variables-command-path - none
+[PASS] 6c. new vs upstream main help-variables-command-path - 0/36 pass on main
+[PASS] 6a. spec-trace names max-occurrences-option-limit - loose strings 0
+[PASS] 6b. no rule overdose max-occurrences-option-limit - underdose none
+[PASS] 6d. no vague rules max-occurrences-option-limit - none
+[PASS] 6c. new vs upstream main max-occurrences-option-limit - 0/36 pass on main
+[PASS] 6a. spec-trace names style-spec-grammar - loose strings 0
+[PASS] 6b. no rule overdose style-spec-grammar - underdose none
+[PASS] 6d. no vague rules style-spec-grammar - none
+[PASS] 6c. new vs upstream main style-spec-grammar - 0/35 pass on main
+[PASS] 7. certificates: files unchanged since certification - edence []
+OK  completion-help-max-length []
+OK  context-error-callbacks []
+OK  context-file-encoding []
+OK  help-variables-command-path []
+OK  max-occurrences-option-limit []
+OK  style-spec-grammar []
+[PASS] 9. ledger chain of custody 20261202-221701 - {'ok': True, 'chained_rows': 28, 'unchained_old_rows': 0}
+[PASS] 9. ledger chain of custody 20261202-224527 - {'ok': True, 'chained_rows': 16, 'unchained_old_rows': 0}
+[PASS] 9. ledger chain of custody 20261203-031217 - {'ok': True, 'chained_rows': 213, 'unchained_old_rows': 0}
+[PASS] 9. ledger chain of custody 20261203-194621 - {'ok': True, 'chained_rows': 55, 'unchained_old_rows': 0}
+[PASS] 9. ledger chain of custody 20261203-203944 - {'ok': True, 'chained_rows': 53, 'unchained_old_rows': 0}
+[PASS] 9. ledger chain of custody offline-demo - {'ok': True, 'chained_rows': 145, 'unchained_old_rows': 0}
+[PASS] 9. ledger chain of custody recheck-independent - {'ok': True, 'chained_rows': 19, 'unchained_old_rows': 0}
+[PASS] 9. ledger chain of custody stub-harden-color-env-precedence - {'ok': True, 'chained_rows': 3, 'unchained_old_rows': 0}
+[PASS] 9. ledger chain of custody stub-harden-completion-help-max-length - {'ok': True, 'chained_rows': 3, 'unchained_old_rows': 0}
+
+99/99 checks passed, 0 quality labels (WARN)
+EXIT 0

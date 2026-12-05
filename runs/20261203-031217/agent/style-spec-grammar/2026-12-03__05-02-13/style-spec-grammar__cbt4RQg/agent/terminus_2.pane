@@ -1,0 +1,458 @@
+[?2004h[01;32magent@6d65a8e3bc36[00m:[01;34m/app[00m$ asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004h[01;32magent@6d65a8e3bc36[00m:[01;34m/app[00m$ clear
+[?2004l[H[J[3J[?2004h[01;32magent@6d65a8e3bc36[00m:[01;34m/app[00m$ cd /app && git status | head -5 && ls && grep -n 'def secho' -A 45 src/click/termui.py | head -80
+[?2004lHEAD detached at cf19179
+nothing to commit, working tree clean
+CHANGES.md  LICENSE.txt  README.md  [0m[01;34mdocs[0m  [01;34mexamples[0m  pyproject.toml  [01;34msrc[0m  [01;34mtests[0m  uv.lock
+780:def secho(
+781-    message: t.Any | None = None,
+782-    file: t.IO[t.AnyStr] | None = None,
+783-    nl: bool = True,
+784-    err: bool = False,
+785-    color: bool | None = None,
+786-    **styles: t.Any,
+787-) -> None:
+788-    """This function combines :func:`echo` and :func:`style` into one
+789-    call.  As such the following two calls are the same::
+790-
+791-        click.secho('Hello World!', fg='green')
+792-        click.echo(click.style('Hello World!', fg='green'))
+793-
+794-    All keyword arguments are forwarded to the underlying functions
+795-    depending on which one they go with.
+796-
+797-    Non-string types will be converted to :class:`str`. However,
+798-    :class:`bytes` are passed directly to :meth:`echo` without applying
+799-    style. If you want to style bytes that represent text, call
+800-    :meth:`bytes.decode` first.
+801-
+802-    .. versionchanged:: 8.0
+803-        A non-string ``message`` is converted to a string. Bytes are
+804-        passed through without style applied.
+805-
+806-    .. versionadded:: 2.0
+807-    """
+808-    if message is not None and not isinstance(message, (bytes, bytearray)):
+809-        message = style(message, **styles)
+810-
+811-    return echo(message, file=file, nl=nl, err=err, color=color)
+812-
+813-
+814-@t.overload
+815-def edit(
+816-    text: bytes | bytearray,
+817-    editor: str | None = None,
+818-    env: cabc.Mapping[str, str] | None = None,
+819-    require_save: bool = False,
+820-    extension: str = ".txt",
+821-) -> bytes | None: ...
+822-
+823-
+824-@t.overload
+825-def edit(
+[?2004h[01;32magent@6d65a8e3bc36[00m:[01;34m/app[00m$ grep -n '^class \|^__all__\|^from\|^import' src/click/types.py src/click/termui.py | head -60
+[?2004lsrc/click/types.py:1:from __future__ import annotations
+src/click/types.py:3:import abc
+src/click/types.py:4:import collections.abc as cabc
+src/click/types.py:5:import enum
+src/click/types.py:6:import os
+src/click/types.py:7:import stat
+src/click/types.py:8:import sys
+src/click/types.py:9:import typing as t
+src/click/types.py:10:import uuid
+src/click/types.py:11:from datetime import datetime
+src/click/types.py:12:from gettext import gettext as _
+src/click/types.py:13:from gettext import ngettext
+src/click/types.py:15:from ._compat import _get_argv_encoding
+src/click/types.py:16:from ._compat import open_stream
+src/click/types.py:17:from .exceptions import BadParameter
+src/click/types.py:18:from .utils import _LazyFile
+src/click/types.py:19:from .utils import _safecall
+src/click/types.py:20:from .utils import format_filename
+src/click/types.py:60:class ParamTypeInfoDict(t.TypedDict):
+src/click/types.py:65:class ParamType(t.Generic[_ValueT_co, _InputT_contra], abc.ABC):
+src/click/types.py:242:class CompositeParamType(ParamType[_ValueT_co]):
+src/click/types.py:264:class FuncParamType(ParamType[_ValueT_co], t.Generic[_ValueT_contra, _ValueT_co]):
+src/click/types.py:292:class UnprocessedParamType(ParamType[t.Any]):
+src/click/types.py:304:class StringParamType(ParamType[str]):
+src/click/types.py:342:class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+src/click/types.py:518:class DateTimeInfoDict(ParamTypeInfoDict):
+src/click/types.py:522:class DateTime(ParamType[datetime]):
+src/click/types.py:593:class _NumberParamTypeBase(
+src/click/types.py:632:class _NumberRangeBase(
+src/click/types.py:736:class IntParamType(_NumberParamTypeBase[t.SupportsInt | t.SupportsIndex, int]):
+src/click/types.py:744:class IntRange(_NumberRangeBase[int, int], IntParamType):
+src/click/types.py:768:class FloatParamType(_NumberParamTypeBase[t.SupportsFloat | t.SupportsIndex, float]):
+src/click/types.py:776:class FloatRange(_NumberRangeBase[float, float], FloatParamType):
+src/click/types.py:819:class BoolParamType(ParamType[bool]):
+src/click/types.py:888:class UUIDParameterType(ParamType[uuid.UUID]):
+src/click/types.py:910:class FileInfoDict(ParamTypeInfoDict):
+src/click/types.py:915:class File(ParamType[t.IO[t.Any]]):
+src/click/types.py:1050:class PathInfoDict(ParamTypeInfoDict):
+src/click/types.py:1059:class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+src/click/types.py:1254:class TupleInfoDict(ParamTypeInfoDict):
+src/click/types.py:1258:class Tuple(CompositeParamType[tuple[t.Any, ...]]):
+src/click/types.py:1433:class OptionHelpExtra(t.TypedDict, total=False):
+src/click/termui.py:1:from __future__ import annotations
+src/click/termui.py:3:import collections.abc as cabc
+src/click/termui.py:4:import inspect
+src/click/termui.py:5:import io
+src/click/termui.py:6:import itertools
+src/click/termui.py:7:import os
+src/click/termui.py:8:import re
+src/click/termui.py:9:import sys
+src/click/termui.py:10:import typing as t
+src/click/termui.py:11:from contextlib import AbstractContextManager
+src/click/termui.py:12:from contextlib import redirect_stdout
+src/click/termui.py:13:from gettext import gettext as _
+src/click/termui.py:15:from . import _compat
+src/click/termui.py:16:from ._compat import isatty
+src/click/termui.py:17:from ._compat import strip_ansi
+src/click/termui.py:18:from .exceptions import Abort
+src/click/termui.py:19:from .exceptions import UsageError
+src/click/termui.py:20:from .globals import resolve_color_default
+[?2004h[01;32magent@6d65a8e3bc36[00m:[01;34m/app[00m$ cat > /tmp/patch.py << 'PYEOF'
+[?2004l[?2004h> import re
+[?2004l[?2004h> 
+[?2004l[?2004h> TERMUI = 'src/click/termui.py'
+[?2004l[?2004h> TYPES = 'src/click/types.py'
+[?2004l[?2004h> 
+[?2004l[?2004h> new_parser = '''_STYLE_ATTRS = ("bold", "dim", "italic", "underline", "overline", "blink", "reverse", "strikethrough")
+[?2004l[?2004h> _STYLE_COLOR_NAMES = (
+[?2004l[?2004h>     "black", "red", "green", "yellow", "blue", "magenta", "cyan", "white",
+[?2004l[?2004h>     "bright_black", "bright_red", "bright_green", "bright_yellow",
+[?2004l[?2004h>     "bright_blue", "bright_magenta", "bright_cyan", "bright_white",
+[?2004l[?2004h> )
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def _parse_style_color(value: str, key: str, pos: int) -> str | int:
+[?2004l[?2004h>     if value in _STYLE_COLOR_NAMES:
+[?2004l[?2004h>         return value
+[?2004l[?2004h>     if (
+[?2004l[?2004h>         value
+[?2004l[?2004h>         and all(c in "0123456789" for c in value)
+[?2004l[?2004h>         and (value == "0" or value[0] != "0")
+[?2004l[?2004h>         and int(value) <= 255
+[?2004l[?2004h>     ):
+[?2004l[?2004h>         return int(value)
+[?2004l[?2004h>     raise ValueError(f"invalid color '{value}' for {key} at position {pos}")
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def parse_style_spec(spec: str) -> dict[str, t.Any]:
+[?2004l[?2004h>     """Parse a comma-separated style string into keyword arguments for
+[?2004l[?2004h>     :func:`style`. Raises ``ValueError`` on the first error found.
+[?2004l[?2004h>     """
+[?2004l[?2004h>     if spec.strip(" ") == "":
+[?2004l[?2004h>         raise ValueError("empty style spec")
+[?2004l[?2004h> 
+[?2004l[?2004h>     result: dict[str, t.Any] = {}
+[?2004l[?2004h> 
+[?2004l[?2004h>     for pos, raw in enumerate(spec.split(","), 1):
+[?2004l[?2004h>         item = raw.strip(" ")
+[?2004l[?2004h> 
+[?2004l[?2004h>         if not item:
+[?2004l[?2004h>             raise ValueError(f"empty item at position {pos}")
+[?2004l[?2004h> 
+[?2004l[?2004h>         if "=" in item:
+[?2004l[?2004h>             key, _, value = item.partition("=")
+[?2004l[?2004h> 
+[?2004l[?2004h>             if key not in ("fg", "bg"):
+[?2004l[?2004h>                 raise ValueError(f"unknown style item '{item}' at position {pos}")
+[?2004l[?2004h> 
+[?2004l[?2004h>             if key in result:
+[?2004l[?2004h>                 raise ValueError(f"duplicate item '{key}' at position {pos}")
+[?2004l[?2004h> 
+[?2004l[?2004h>             result[key] = _parse_style_color(value, key, pos)
+[?2004l[?2004h>         elif item in _STYLE_ATTRS:
+[?2004l[?2004h>             if item in result:
+[?2004l[?2004h>                 raise ValueError(f"duplicate item '{item}' at position {pos}")
+[?2004l[?2004h> 
+[?2004l[?2004h>             result[item] = True
+[?2004l[?2004h>         else:
+[?2004l[?2004h>             raise ValueError(f"unknown style item '{item}' at position {pos}")
+[?2004l[?2004h> 
+[?2004l[?2004h>     return result
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> '''
+[?2004l[?2004h> 
+[?2004l[?2004h> style_class = '''
+[?2004l[?2004h> 
+[?2004l[?2004h> class StyleSpec(ParamType[dict[str, t.Any]]):
+[?2004l[?2004h>     """A parameter type that converts a style spec string such as
+[?2004l[?2004h>     ``'bold,fg=red'`` into keyword arguments for :func:`click.style`.
+[?2004l[?2004h>     """
+[?2004l[?2004h> 
+[?2004l[?2004h>     name = "style spec"
+[?2004l[?2004h> 
+[?2004l[?2004h>     def convert(self, value: t.Any, param: t.Any, ctx: t.Any) -> dict[str, t.Any]:
+[?2004l[?2004h>         if not isinstance(value, str):
+[?2004l[?2004h>             self.fail("expected a style spec string", param, ctx)
+[?2004l[?2004h> 
+[?2004l[?2004h>         from .termui import parse_style_spec
+[?2004l[?2004h> 
+[?2004l[?2004h>         try:
+[?2004l[?2004h>             return parse_style_spec(value)
+[?2004l[?2004h>         except ValueError as exc:
+[?2004l[?2004h>             self.fail(str(exc), param, ctx)
+[?2004l[?2004h> '''
+[?2004l[?2004h> 
+[?2004l[?2004h> s = open(TERMUI).read()
+[?2004l[?2004h> assert s.count('\ndef secho(\n') == 1
+[?2004l[?2004h> s = s.replace('\ndef secho(\n', '\n' + new_parser + 'def secho(\n', 1)
+[?2004l[?2004h> 
+[?2004l[?2004h> old_sig = '    color: bool | None = None,\n    **styles: t.Any,\n) -> None:\n    """This function combines'
+[?2004l[?2004h> assert s.count(old_sig) == 1
+[?2004l[?2004h> s = s.replace(old_sig, '    color: bool | None = None,\n    style_spec: str | None = None,\n    **styles: t.Any,\n) -> None:\n    """This function combines', 1)
+[?2004l[?2004h> 
+[?2004l[?2004h> old_body = '    if message is not None and not isinstance(message, (bytes, bytearray)):\n        message = style(message, **styles)'
+[?2004l[?2004h> assert s.count(old_body) == 1
+[?2004l[?2004h> new_body = '    if style_spec is not None:\n        styles = {**parse_style_spec(style_spec), **styles}\n\n' + old_body
+[?2004l[?2004h> s = s.replace(old_body, new_body, 1)
+[?2004l[?2004h> open(TERMUI, 'w').write(s)
+[?2004l[?2004h> 
+[?2004l[?2004h> t_src = open(TYPES).read()
+[?2004l[?2004h> if not t_src.endswith('\n'):
+[?2004l[?2004h>     t_src += '\n'
+[?2004l[?2004h> open(TYPES, 'w').write(t_src + style_class)
+[?2004l[?2004h> print('patched')
+[?2004l[?2004h> PYEOF
+[?2004l[?2004h[01;32magent@6d65a8e3bc36[00m:[01;34m/app[00m$ python3 /tmp/patch.py && git diff --stat
+[?2004lpatched
+[?1h= src/click/termui.py | 61 [32m+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++[m[m
+ src/click/types.py  | 19 [32m+++++++++++++++++++[m[m
+ 2 files changed, 80 insertions(+)[m
+[K[?1l>[?2004h[01;32magent@6d65a8e3bc36[00m:[01;34m/app[00m$ python3 -c "import click; from click.termui import parse_style_spec as p; from click.types import StyleSpec; print(p(' bold , fg=red ')); print(p('fg=red,bg=200')); print(StyleSpec().name); import click.testing as ct; print(click.style('x', bold=True, fg='green') == click.style('x', fg='green', bold=True))"
+[?2004l{'bold': True, 'fg': 'red'}
+{'fg': 'red', 'bg': 200}
+style spec
+True
+[?2004h[01;32magent@6d65a8e3bc36[00m:[01;34m/app[00m$ python3 -c "import click; from click.termui import parse_style_spec as p
+[?2004l[?2004h> for s in ['', 'bold,', 'bogus,bold,,fg=zz', 'fg=red,fg=nope', 'fg=007', 'size=3', 'bold=yes', 'fg=256']:
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         print(repr(s), p(s))
+[?2004l[?2004h>     except ValueError as e:
+[?2004l[?2004h>         print(repr(s), 'ERR', e)"
+[?2004l'' ERR empty style spec
+'bold,' ERR empty item at position 2
+'bogus,bold,,fg=zz' ERR unknown style item 'bogus' at position 1
+'fg=red,fg=nope' ERR duplicate item 'fg' at position 2
+'fg=007' ERR invalid color '007' for fg at position 1
+'size=3' ERR unknown style item 'size=3' at position 1
+'bold=yes' ERR unknown style item 'bold=yes' at position 1
+'fg=256' ERR invalid color '256' for fg at position 1
+[?2004h[01;32magent@6d65a8e3bc36[00m:[01;34m/app[00m$ python3 -m pytest -q tests 2>&1 | tail -5
+[?2004l........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 26.61s
+[?2004h[01;32magent@6d65a8e3bc36[00m:[01;34m/app[00m$ python3 -c "import click
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> from click.types import StyleSpec
+[?2004l[?2004h> r = CliRunner()
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> def a():
+[?2004l[?2004h>     click.secho('x', style_spec='bold,fg=red', fg='green', color=True)
+[?2004l[?2004h>     click.secho('x', bold=True, fg='green', color=True)
+[?2004l[?2004h>     click.secho('y', style_spec='fg=red', color=True)
+[?2004l[?2004h>     click.secho('y', fg='red', color=True)
+[?2004l[?2004h>     click.secho('z', fg='red', color=False)
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         click.secho('q', style_spec='fg=zz')
+[?2004l[?2004h>     except ValueError as e:
+[?2004l[?2004h>         click.echo('ERR ' + str(e))
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         click.secho('q', style_spec='')
+[?2004l[?2004h>     except ValueError as e:
+[?2004l[?2004h>         click.echo('ERR ' + str(e))
+[?2004l[?2004h> res = r.invoke(a)
+[?2004l[?2004h> print(repr(res.output))
+[?2004l[?2004h> print(res.output.split(chr(10))[0] == res.output.split(chr(10))[1])
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.option('--style', type=StyleSpec(), default='bold,bogus')
+[?2004l[?2004h> def b(style):
+[?2004l[?2004h>     print(style)
+[?2004l[?2004h> print(r.invoke(b).output)
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.option('--style', type=StyleSpec(), default=None)
+[?2004l[?2004h> def c(style):
+[?2004l[?2004h>     print(style)
+[?2004l[?2004h> print(r.invoke(c).output)
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.option('--style', type=StyleSpec())
+[?2004l[?2004h> def d(style):
+[?2004l[?2004h>     print(style)
+[?2004l[?2004h> print(r.invoke(d, ['--style', 'fg=nope']).output)
+[?2004l[?2004h> "
+[?2004l"\x1b[32m\x1b[1mx\x1b[0m\n\x1b[32m\x1b[1mx\x1b[0m\n\x1b[31my\x1b[0m\n\x1b[31my\x1b[0m\nz\nERR invalid color 'zz' for fg at position 1\nERR empty style spec\n"
+True
+Usage: b [OPTIONS]
+Try 'b --help' for help.
+
+Error: Invalid value for '--style': unknown style item 'bogus' at position 2
+
+None
+
+Usage: d [OPTIONS]
+Try 'd --help' for help.
+
+Error: Invalid value for '--style': invalid color 'nope' for fg at position 1
+
+[?2004h[01;32magent@6d65a8e3bc36[00m:[01;34m/app[00m$ git diff | head -150
+[?2004ldiff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..f6ffae2 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -777,12 +777,70 @@ def unstyle(text: str) -> str:
+     return strip_ansi(text)
+ 
+ 
++_STYLE_ATTRS = ("bold", "dim", "italic", "underline", "overline", "blink", "reverse", "strikethrough")
++_STYLE_COLOR_NAMES = (
++    "black", "red", "green", "yellow", "blue", "magenta", "cyan", "white",
++    "bright_black", "bright_red", "bright_green", "bright_yellow",
++    "bright_blue", "bright_magenta", "bright_cyan", "bright_white",
++)
++
++
++def _parse_style_color(value: str, key: str, pos: int) -> str | int:
++    if value in _STYLE_COLOR_NAMES:
++        return value
++    if (
++        value
++        and all(c in "0123456789" for c in value)
++        and (value == "0" or value[0] != "0")
++        and int(value) <= 255
++    ):
++        return int(value)
++    raise ValueError(f"invalid color '{value}' for {key} at position {pos}")
++
++
++def parse_style_spec(spec: str) -> dict[str, t.Any]:
++    """Parse a comma-separated style string into keyword arguments for
++    :func:`style`. Raises ``ValueError`` on the first error found.
++    """
++    if spec.strip(" ") == "":
++        raise ValueError("empty style spec")
++
++    result: dict[str, t.Any] = {}
++
++    for pos, raw in enumerate(spec.split(","), 1):
++        item = raw.strip(" ")
++
++        if not item:
++            raise ValueError(f"empty item at position {pos}")
++
++        if "=" in item:
++            key, _, value = item.partition("=")
++
++            if key not in ("fg", "bg"):
++                raise ValueError(f"unknown style item '{item}' at position {pos}")
++
++            if key in result:
++                raise ValueError(f"duplicate item '{key}' at position {pos}")
++
++            result[key] = _parse_style_color(value, key, pos)
++        elif item in _STYLE_ATTRS:
++            if item in result:
++                raise ValueError(f"duplicate item '{item}' at position {pos}")
++
++            result[item] = True
++        else:
++            raise ValueError(f"unknown style item '{item}' at position {pos}")
++
++    return result
++
++
+ def secho(
+     message: t.Any | None = None,
+     file: t.IO[t.AnyStr] | None = None,
+     nl: bool = True,
+     err: bool = False,
+     color: bool | None = None,
++    style_spec: str | None = None,
+     **styles: t.Any,
+ ) -> None:
+     """This function combines :func:`echo` and :func:`style` into one
+@@ -805,6 +863,9 @@ def secho(
+ 
+     .. versionadded:: 2.0
+     """
++    if style_spec is not None:
++        styles = {**parse_style_spec(style_spec), **styles}
++
+     if message is not None and not isinstance(message, (bytes, bytearray)):
+         message = style(message, **styles)
+ 
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..a9db2ca 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1435,3 +1435,22 @@ class OptionHelpExtra(t.TypedDict, total=False):
+     default: str
+     range: str
+     required: str
++
++
++class StyleSpec(ParamType[dict[str, t.Any]]):
++    """A parameter type that converts a style spec string such as
++    ``'bold,fg=red'`` into keyword arguments for :func:`click.style`.
++    """
++
++    name = "style spec"
++
++    def convert(self, value: t.Any, param: t.Any, ctx: t.Any) -> dict[str, t.Any]:
++        if not isinstance(value, str):
++            self.fail("expected a style spec string", param, ctx)
++
++        from .termui import parse_style_spec
++
++        try:
++            return parse_style_spec(value)
++        except ValueError as exc:
++            self.fail(str(exc), param, ctx)
+[?2004h[01;32magent@6d65a8e3bc36[00m:[01;34m/app[00m$ python3 - << 'PYEOF'
+[?2004l[?2004h> p = 'src/click/termui.py'
+[?2004l[?2004h> s = open(p).read()
+[?2004l[?2004h> old = '_STYLE_ATTRS = ("bold", "dim", "italic", "underline", "overline", "blink", "reverse", "strikethrough")\n'
+[?2004l[?2004h> assert s.count(old) == 1
+[?2004l[?2004h> new = '_STYLE_ATTRS = (\n    "bold",\n    "dim",\n    "italic",\n    "underline",\n    "overline",\n    "blink",\n    "reverse",\n    "strikethrough",\n)\n'
+[?2004l[?2004h> open(p, 'w').write(s.replace(old, new, 1))
+[?2004l[?2004h> print('ok')
+[?2004l[?2004h> PYEOF
+[?2004lok
+[?2004h[01;32magent@6d65a8e3bc36[00m:[01;34m/app[00m$ (ruff format src/click/termui.py src/click/types.py && ruff check src/click/termui.py src/click/types.py) 2>&1 | tail -15
+[?2004lbash: ruff: command not found
+[?2004h[01;32magent@6d65a8e3bc36[00m:[01;34m/app[00m$ head -12 CHANGES.md
+[?2004l## Version 8.5.1
+
+Released 2026-11-09
+
+- Fix `copy.deepcopy()` and `pickle` on a `Parameter`, `Option` or `Command`. {pr}`3805`
+- A `KeyboardInterrupt` arriving while `Command.main()` reports an abort or an error,
+  or while it exits, no longer escapes as an unhandled traceback. The command still
+  exits with the intended code; only the message may be lost. {issue}`3802`
+- Add {meth}`Option.get_help_spec`, which returns the option's left help
+  column even when the option is hidden. {meth}`Option.get_help_record` still
+  returns `None` for hidden options, so help screens are unchanged. {pr}`3821`
+- The `Positional arguments` help section lists every argument of the command,
+[?2004h[01;32magent@6d65a8e3bc36[00m:[01;34m/app[00m$ python3 - << 'PYEOF'
+[?2004l[?2004h> p = 'CHANGES.md'
+[?2004l[?2004h> s = open(p).read()
+[?2004l[?2004h> head = '## Version 8.5.1'
+[?2004l[?2004h> assert s.count(head) == 1
+[?2004l[?2004h> entry = '## Version 8.6.0\n\nUnreleased\n\n- Add `click.termui.parse_style_spec()`, which parses a comma-separated style string such as `bold,fg=red` into keyword arguments for `style()`. Add a `style_spec` keyword to `secho()`, and a `StyleSpec` parameter type for options and arguments.\n\n'
+[?2004l[?2004h> open(p, 'w').write(s.replace(head, entry + head, 1))
+[?2004l[?2004h> print('changelog ok')
+[?2004l[?2004h> PYEOF
+[?2004lchangelog ok
+[?2004h[01;32magent@6d65a8e3bc36[00m:[01;34m/app[00m$ python3 -m py_compile src/click/termui.py src/click/types.py && echo compiled
+[?2004lcompiled
+[?2004h[01;32magent@6d65a8e3bc36[00m:[01;34m/app[00m$ python3 -m pytest -q tests 2>&1 | tail -3
+[?2004l........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 21.82s
+[?2004h[01;32magent@6d65a8e3bc36[00m:[01;34m/app[00m$ 

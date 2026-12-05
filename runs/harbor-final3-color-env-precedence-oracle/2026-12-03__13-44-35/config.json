@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-03__13-44-35",
+    "jobs_dir": "runs/harbor-final3-color-env-precedence-oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/color-env-precedence"
+        }
+    ]
+}

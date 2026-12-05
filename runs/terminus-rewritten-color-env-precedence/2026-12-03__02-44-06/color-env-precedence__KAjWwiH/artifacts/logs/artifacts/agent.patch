@@ -1,0 +1,97 @@
+diff --git a/src/click/globals.py b/src/click/globals.py
+index a2f9172..0787cb5 100644
+--- a/src/click/globals.py
++++ b/src/click/globals.py
+@@ -1,9 +1,12 @@
+ from __future__ import annotations
+ 
++import os
+ import typing as t
+ from threading import local
+ 
+ if t.TYPE_CHECKING:
++    import collections.abc as cabc
++
+     from .core import Context
+ 
+ _local = local()
+@@ -51,17 +54,50 @@ def pop_context() -> None:
+     _local.stack.pop()
+ 
+ 
++def color_from_environment(
++    environ: cabc.Mapping[str, str] | None = None,
++) -> bool | None:
++    """Read the NO_COLOR and FORCE_COLOR environment variables.
++
++    Returns ``False`` if ``NO_COLOR`` is set to a non-empty string, ``True``
++    if ``FORCE_COLOR`` is a non-empty string other than ``"0"``, and ``None``
++    otherwise. If *environ* is ``None``, ``os.environ`` is read at call time.
++
++    :raises TypeError: if either variable is present but not a ``str``.
++    """
++    if environ is None:
++        environ = os.environ
++
++    for key in ('NO_COLOR', 'FORCE_COLOR'):
++        if key in environ and not isinstance(environ[key], str):
++            raise TypeError(
++                f"color_from_environment: environment value for '{key}' "
++                f'must be str, not {type(environ[key]).__name__}'
++            )
++
++    if environ.get('NO_COLOR'):
++        return False
++
++    force = environ.get('FORCE_COLOR')
++    if force and force != '0':
++        return True
++
++    return None
++
++
+ def resolve_color_default(color: bool | None = None) -> bool | None:
+-    """Internal helper to get the default value of the color flag.  If a
+-    value is passed it's returned unchanged, otherwise it's looked up from
+-    the current context.
++    """Internal helper to get the default value of the color flag.
++
++    An explicit bool is returned unchanged. Otherwise the current context's
++    color is used if it is set. Otherwise the environment decides via
++    :func:`color_from_environment`.
+     """
+     if color is not None:
+         return color
+ 
+     ctx = get_current_context(silent=True)
+ 
+-    if ctx is not None:
++    if ctx is not None and ctx.color is not None:
+         return ctx.color
+ 
+-    return None
++    return color_from_environment()
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..70791d9 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -509,6 +509,11 @@ class CliRunner:
+                 return not default_color
+             return not color
+ 
++        from . import globals as _click_globals
++
++        old_color_from_environment = _click_globals.color_from_environment
++        _click_globals.color_from_environment = lambda environ=None: None
++
+         old_visible_prompt_func = termui.visible_prompt_func
+         old_hidden_prompt_func = termui.hidden_prompt_func
+         old__getchar_func = termui._getchar
+@@ -587,6 +592,7 @@ class CliRunner:
+             termui.visible_prompt_func = old_visible_prompt_func
+             termui.hidden_prompt_func = old_hidden_prompt_func
+             termui._getchar = old__getchar_func
++            _click_globals.color_from_environment = old_color_from_environment
+             utils.should_strip_ansi = old_should_strip_ansi  # type: ignore
+             _compat.should_strip_ansi = old__compat_should_strip_ansi
+             formatting.FORCED_WIDTH = old_forced_width

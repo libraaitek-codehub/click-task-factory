@@ -1,0 +1,12 @@
+applied agent patch (220 lines)
+FAILED tests/test_feature_context_error_callbacks__completion_help_max_length_a.py::test_r8_on_error_creates_and_appends_list
+FAILED tests/test_feature_context_error_callbacks__completion_help_max_length_a.py::test_r8_stacked_handlers_registered_in_list_order_fail_lifo
+6 failed, 2495 passed, 24 skipped, 31000 deselected, 1 xfailed in 46.74s
+{
+  "reward": 0.9090909090909091,
+  "feature_tests_passed": 60,
+  "feature_tests_total": 66,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2435,
+  "broken_examples": []
+}

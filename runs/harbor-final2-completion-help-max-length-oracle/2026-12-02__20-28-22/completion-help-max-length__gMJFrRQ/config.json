@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/completion-help-max-length"
+    },
+    "trial_name": "completion-help-max-length__gMJFrRQ",
+    "trials_dir": "runs/harbor-final2-completion-help-max-length-oracle/2026-12-02__20-28-22",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "a20b6afa-76ce-4be7-9792-85465bbbcb6a"
+}

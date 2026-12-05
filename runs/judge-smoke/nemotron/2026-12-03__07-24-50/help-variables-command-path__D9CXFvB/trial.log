@@ -1,0 +1,60 @@
+max_turns (f.k.a. max_episodes) artificially limited to 50. Consider removing this limit for better task completion.
+Skipping image OS validation for hb__2080d09e1183413cd7ad8f0f01b02628: docker inspect returned 1
+Agent 'terminus-2' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Unknown Error in LLM interaction: litellm.RateLimitError: RateLimitError: OpenrouterException - {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1796342400000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null}},"user_id":"user_3MuAxwYDoSD7LX2mzQrDm2ceQnV"}
+Unknown Error in LLM interaction: litellm.RateLimitError: RateLimitError: OpenrouterException - {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1796342400000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null}},"user_id":"user_3MuAxwYDoSD7LX2mzQrDm2ceQnV"}
+Unknown Error in LLM interaction: litellm.RateLimitError: RateLimitError: OpenrouterException - {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1796342400000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null}},"user_id":"user_3MuAxwYDoSD7LX2mzQrDm2ceQnV"}
+Trajectory dumped to runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB/agent/trajectory.json
+Trial help-variables-command-path__D9CXFvB failed: litellm.RateLimitError: RateLimitError: OpenrouterException - {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1796342400000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null}},"user_id":"user_3MuAxwYDoSD7LX2mzQrDm2ceQnV"}
+Collecting main service artifacts
+Running collect hook in service 'main': "mkdir -p /logs/artifacts && cd /app && git add -A && git diff --cached --binary $BASE_COMMIT -- . ':(exclude)tests' > /logs/artifacts/agent.patch"
+Collect hook in service 'main' completed

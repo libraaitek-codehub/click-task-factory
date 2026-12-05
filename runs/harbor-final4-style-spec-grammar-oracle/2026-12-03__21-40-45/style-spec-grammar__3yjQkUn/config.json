@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/style-spec-grammar"
+    },
+    "trial_name": "style-spec-grammar__3yjQkUn",
+    "trials_dir": "runs/harbor-final4-style-spec-grammar-oracle/2026-12-03__21-40-45",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "3d8e636c-923d-4955-a631-d9449de9f28b"
+}

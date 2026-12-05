@@ -1,0 +1,5 @@
+{"time": "2026-12-02 15:11:16", "candidate": "respect-color-env-context-setting", "stage": "propose", "ok": false, "kind": "not_novel", "attempt": 1, "detail": "proposal lists no new public names"}
+{"time": "2026-12-02 15:11:44", "candidate": "color-env-context-option", "stage": "propose", "ok": false, "kind": "not_novel", "attempt": 2, "detail": "proposal lists no new public names"}
+{"time": "2026-12-02 15:11:44", "candidate": "color-env-context-option", "stage": "propose", "ok": false, "kind": "not_novel", "attempt": 3, "detail": "proposal lists no new public names"}
+{"time": "2026-12-02 15:11:44", "candidate": "color-env-context-option", "stage": "REJECTED", "ok": false, "kind": "proposal", "attempt": 0, "detail": "no acceptable proposal"}
+{"time": "2026-12-02 15:12:21", "candidate": "show-exception-notes-in-click-errors", "stage": "propose", "ok": false, "kind": "not_novel", "attempt": 1, "detail": "proposal lists no new public names"}

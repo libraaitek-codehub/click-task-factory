@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/harbor-final2-completion-help-max-length-oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/completion-help-max-length"
+        }
+    ]
+}

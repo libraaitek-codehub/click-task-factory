@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/cli-runner-env-scope"
+    },
+    "trial_name": "cli-runner-env-scope__dhhWauX",
+    "trials_dir": "runs/harbor-final2-cli-runner-env-scope-nop/2026-12-02__20-11-20",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "de8aecc3-a099-4925-ba1f-d3bee50570e0"
+}

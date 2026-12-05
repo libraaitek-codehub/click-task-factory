@@ -1,0 +1,4 @@
+{"time": "2026-12-02 14:12:40", "candidate": "color-standard-support", "stage": "propose", "ok": false, "kind": "not_novel", "attempt": 1, "detail": "proposal lists no new public names"}
+{"time": "2026-12-02 14:12:40", "candidate": "color-system-env-vars", "stage": "propose", "ok": true, "kind": "", "attempt": 2, "detail": ""}
+{"time": "2026-12-02 14:14:04", "candidate": "color-system-env-vars", "stage": "gold", "ok": false, "kind": "too_small", "attempt": 1, "detail": "gold adds 41 lines in 3 files (need 60 lines, 2 files)"}
+{"time": "2026-12-02 14:21:40", "candidate": "color-system-env-vars", "stage": "gold", "ok": false, "kind": "too_small", "attempt": 2, "detail": "gold adds 42 lines in 3 files (need 60 lines, 2 files)"}

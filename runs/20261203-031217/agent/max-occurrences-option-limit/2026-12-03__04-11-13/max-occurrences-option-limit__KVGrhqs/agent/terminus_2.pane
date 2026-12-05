@@ -1,0 +1,1069 @@
+[?2004h[01;32magent@48a46d6b5c7e[00m:[01;34m/app[00m$ asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004h[01;32magent@48a46d6b5c7e[00m:[01;34m/app[00m$ clear
+[?2004l[H[J[3J[?2004h[01;32magent@48a46d6b5c7e[00m:[01;34m/app[00m$ cd /app && ls -la && git status | head -5 && ls src/click && wc -l src/click/parser.py src/click/core.py
+[?2004ltotal 396
+drwxr-xr-x 1 agent agent   4096 Dec  1 11:10 [0m[01;34m.[0m
+drwxr-xr-x 1 root  root    4096 Dec  2 22:42 [01;34m..[0m
+drwxr-xr-x 1 agent agent   4096 Dec  1 11:10 [01;34m.devcontainer[0m
+-rw-r--r-- 1 agent agent    233 Dec  1 11:10 .editorconfig
+drwxr-xr-x 1 agent agent   4096 Dec  1 11:10 [01;34m.git[0m
+drwxr-xr-x 1 agent agent   4096 Dec  1 11:10 [01;34m.github[0m
+-rw-r--r-- 1 agent agent     81 Dec  1 11:10 .gitignore
+-rw-r--r-- 1 agent agent    925 Dec  1 11:10 .pre-commit-config.yaml
+-rw-r--r-- 1 agent agent    504 Dec  1 11:10 .readthedocs.yaml
+-rw-r--r-- 1 agent agent  72227 Dec  1 11:10 CHANGES.md
+-rw-r--r-- 1 agent agent   1475 Dec  1 11:10 LICENSE.txt
+-rw-r--r-- 1 agent agent   1778 Dec  1 11:10 README.md
+drwxr-xr-x 1 agent agent   4096 Dec  1 11:10 [01;34mdocs[0m
+drwxr-xr-x 1 agent agent   4096 Dec  1 11:10 [01;34mexamples[0m
+-rw-r--r-- 1 agent agent   5320 Dec  1 11:10 pyproject.toml
+drwxr-xr-x 1 agent agent   4096 Dec  1 11:10 [01;34msrc[0m
+drwxr-xr-x 1 agent agent   4096 Dec  1 11:10 [01;34mtests[0m
+-rw-r--r-- 1 agent agent 258435 Dec  1 11:10 uv.lock
+HEAD detached at cf19179
+nothing to commit, working tree clean
+__init__.py  _termui_impl.py  _utils.py       core.py        exceptions.py  globals.py  py.typed             termui.py   types.py
+_compat.py   _textwrap.py     _winconsole.py  decorators.py  formatting.py  parser.py   shell_completion.py  testing.py  utils.py
+   533 src/click/parser.py
+  3825 src/click/core.py
+  4358 total
+[?2004h[01;32magent@48a46d6b5c7e[00m:[01;34m/app[00m$ grep -n 'class _ParsingState' -A 25 src/click/parser.py
+[?2004l216:class _ParsingState:
+217-    def __init__(self, rargs: list[str]) -> None:
+218-        self.opts: dict[str, t.Any] = {}
+219-        self.largs: list[str] = []
+220-        self.rargs = rargs
+221-        self.order: list[CoreParameter] = []
+222-
+223-
+224-class _OptionParser:
+225-    """The option parser is an internal class that is ultimately used to
+226-    parse options and arguments.  It's modelled after optparse and brings
+227-    a similar but vastly simplified API.  It should generally not be used
+228-    directly as the high level Click classes wrap it for you.
+229-
+230-    It's not nearly as extensible as optparse or argparse as it does not
+231-    implement features that are implemented on a higher level (such as
+232-    types or defaults).
+233-
+234-    :param ctx: optionally the :class:`~click.Context` where this parser
+235-                should go with.
+236-
+237-    .. deprecated:: 8.2
+238-        Will be removed in Click 9.0.
+239-    """
+240-
+241-    def __init__(self, ctx: Context | None = None) -> None:
+[?2004h[01;32magent@48a46d6b5c7e[00m:[01;34m/app[00m$ grep -n 'def _match_long_opt\|def _match_short_opt\|def _process_opts\|def _process_args_for_options\|def parse_args\|class _Option\|def add_option\|def __init__' src/click/parser.py
+[?2004l127:class _Option:
+128:    def __init__(
+186:    def __init__(self, obj: CoreArgument, dest: str | None, nargs: int = 1):
+217:    def __init__(self, rargs: list[str]) -> None:
+224:class _OptionParser:
+241:    def __init__(self, ctx: Context | None = None) -> None:
+265:    def add_option(
+298:    def parse_args(
+327:    def _process_args_for_options(self, state: _ParsingState) -> None:
+363:    def _match_long_opt(
+390:    def _match_short_opt(self, arg: str, state: _ParsingState) -> None:
+470:    def _process_opts(self, arg: str, state: _ParsingState) -> None:
+[?2004h[01;32magent@48a46d6b5c7e[00m:[01;34m/app[00m$ sed -n 120,215p src/click/parser.py
+[?2004ldef _normalize_opt(opt: str, ctx: Context | None) -> str:
+    if ctx is None or ctx.token_normalize_func is None:
+        return opt
+    prefix, opt = _split_opt(opt)
+    return f"{prefix}{ctx.token_normalize_func(opt)}"
+
+
+class _Option:
+    def __init__(
+        self,
+        obj: CoreOption,
+        opts: cabc.Sequence[str],
+        dest: str | None,
+        action: str | None = None,
+        nargs: int = 1,
+        const: t.Any | None = None,
+    ):
+        self._short_opts = []
+        self._long_opts = []
+        self.prefixes: set[str] = set()
+
+        for opt in opts:
+            prefix, value = _split_opt(opt)
+            if not prefix:
+                raise ValueError(
+                    _("Invalid start character for option ({option})").format(
+                        option=opt
+                    )
+                )
+            self.prefixes.add(prefix[0])
+            if len(prefix) == 1 and len(value) == 1:
+                self._short_opts.append(opt)
+            else:
+                self._long_opts.append(opt)
+                self.prefixes.add(prefix)
+
+        if action is None:
+            action = "store"
+
+        self.dest = dest
+        self.action = action
+        self.nargs = nargs
+        self.const = const
+        self.obj = obj
+
+    @property
+    def takes_value(self) -> bool:
+        return self.action in ("store", "append")
+
+    def process(self, value: t.Any, state: _ParsingState) -> None:
+        if self.action == "store":
+            state.opts[self.dest] = value  # type: ignore
+        elif self.action == "store_const":
+            state.opts[self.dest] = self.const  # type: ignore
+        elif self.action == "append":
+            state.opts.setdefault(self.dest, []).append(value)  # type: ignore
+        elif self.action == "append_const":
+            state.opts.setdefault(self.dest, []).append(self.const)  # type: ignore
+        elif self.action == "count":
+            state.opts[self.dest] = state.opts.get(self.dest, 0) + 1  # type: ignore
+        else:
+            raise ValueError(f"unknown action '{self.action}'")
+        state.order.append(self.obj)
+
+
+class _Argument:
+    def __init__(self, obj: CoreArgument, dest: str | None, nargs: int = 1):
+        self.dest = dest
+        self.nargs = nargs
+        self.obj = obj
+
+    def process(
+        self,
+        value: str | cabc.Sequence[str | T_UNSET] | T_UNSET,
+        state: _ParsingState,
+    ) -> None:
+        if self.nargs > 1:
+            assert isinstance(value, cabc.Sequence)
+            holes = sum(x is UNSET for x in value)
+            if holes == len(value):
+                value = UNSET
+            elif holes != 0:
+                raise BadArgumentUsage(
+                    _("Argument {name!r} takes {nargs} values.").format(
+                        name=self.dest, nargs=self.nargs
+                    )
+                )
+
+        # We failed to collect any argument value so we consider the argument as unset.
+        if value == ():
+            value = UNSET
+
+        state.opts[self.dest] = value  # type: ignore
+        state.order.append(self.obj)
+
+
+[?2004h[01;32magent@48a46d6b5c7e[00m:[01;34m/app[00m$ sed -n 241,400p src/click/parser.py
+[?2004l    def __init__(self, ctx: Context | None = None) -> None:
+        #: The :class:`~click.Context` for this parser.  This might be
+        #: `None` for some advanced use cases.
+        self.ctx = ctx
+        #: This controls how the parser deals with interspersed arguments.
+        #: If this is set to `False`, the parser will stop on the first
+        #: non-option.  Click uses this to implement nested subcommands
+        #: safely.
+        self.allow_interspersed_args: bool = True
+        #: This tells the parser how to deal with unknown options.  By
+        #: default it will error out (which is sensible), but there is a
+        #: second mode where it will ignore it and continue processing
+        #: after shifting all the unknown options into the resulting args.
+        self.ignore_unknown_options: bool = False
+
+        if ctx is not None:
+            self.allow_interspersed_args = ctx.allow_interspersed_args
+            self.ignore_unknown_options = ctx.ignore_unknown_options
+
+        self._short_opt: dict[str, _Option] = {}
+        self._long_opt: dict[str, _Option] = {}
+        self._opt_prefixes = {"-", "--"}
+        self._args: list[_Argument] = []
+
+    def add_option(
+        self,
+        obj: CoreOption,
+        opts: cabc.Sequence[str],
+        dest: str | None,
+        action: str | None = None,
+        nargs: int = 1,
+        const: t.Any | None = None,
+    ) -> None:
+        """Adds a new option named `dest` to the parser.  The destination
+        is not inferred (unlike with optparse) and needs to be explicitly
+        provided.  Action can be any of ``store``, ``store_const``,
+        ``append``, ``append_const`` or ``count``.
+
+        The `obj` can be used to identify the option in the order list
+        that is returned from the parser.
+        """
+        opts = [_normalize_opt(opt, self.ctx) for opt in opts]
+        option = _Option(obj, opts, dest, action=action, nargs=nargs, const=const)
+        self._opt_prefixes.update(option.prefixes)
+        for opt in option._short_opts:
+            self._short_opt[opt] = option
+        for opt in option._long_opts:
+            self._long_opt[opt] = option
+
+    def add_argument(self, obj: CoreArgument, dest: str | None, nargs: int = 1) -> None:
+        """Adds a positional argument named `dest` to the parser.
+
+        The `obj` can be used to identify the option in the order list
+        that is returned from the parser.
+        """
+        self._args.append(_Argument(obj, dest=dest, nargs=nargs))
+
+    def parse_args(
+        self, args: list[str]
+    ) -> tuple[dict[str, t.Any], list[str], list[CoreParameter]]:
+        """Parses positional arguments and returns ``(values, args, order)``
+        for the parsed options and arguments as well as the leftover
+        arguments if there are any.  The order is a list of objects as they
+        appear on the command line.  If arguments appear multiple times they
+        will be memorized multiple times as well.
+        """
+        state = _ParsingState(args)
+        try:
+            self._process_args_for_options(state)
+            self._process_args_for_args(state)
+        except UsageError:
+            if self.ctx is None or not self.ctx.resilient_parsing:
+                raise
+        return state.opts, state.largs, state.order
+
+    def _process_args_for_args(self, state: _ParsingState) -> None:
+        pargs, args = _unpack_args(
+            state.largs + state.rargs, [x.nargs for x in self._args]
+        )
+
+        for idx, arg in enumerate(self._args):
+            arg.process(pargs[idx], state)
+
+        state.largs = args
+        state.rargs = []
+
+    def _process_args_for_options(self, state: _ParsingState) -> None:
+        while state.rargs:
+            arg = state.rargs.pop(0)
+            arglen = len(arg)
+            # Double dashes always handled explicitly regardless of what
+            # prefixes are valid.
+            if arg == "--":
+                return
+            elif arg[:1] in self._opt_prefixes and arglen > 1:
+                self._process_opts(arg, state)
+            elif self.allow_interspersed_args:
+                state.largs.append(arg)
+            else:
+                state.rargs.insert(0, arg)
+                return
+
+        # Say this is the original argument list:
+        # [arg0, arg1, ..., arg(i-1), arg(i), arg(i+1), ..., arg(N-1)]
+        #                            ^
+        # (we are about to process arg(i)).
+        #
+        # Then rargs is [arg(i), ..., arg(N-1)] and largs is a *subset* of
+        # [arg0, ..., arg(i-1)] (any options and their arguments will have
+        # been removed from largs).
+        #
+        # The while loop will usually consume 1 or more arguments per pass.
+        # If it consumes 1 (eg. arg is an option that takes no arguments),
+        # then after _process_arg() is done the situation is:
+        #
+        #   largs = subset of [arg0, ..., arg(i)]
+        #   rargs = [arg(i+1), ..., arg(N-1)]
+        #
+        # If allow_interspersed_args is false, largs will always be
+        # *empty* -- still a subset of [arg0, ..., arg(i-1)], but
+        # not a very interesting subset!
+
+    def _match_long_opt(
+        self, opt: str, explicit_value: str | None, state: _ParsingState
+    ) -> None:
+        if opt not in self._long_opt:
+            raise NoSuchOption(opt, possibilities=self._long_opt, ctx=self.ctx)
+
+        option = self._long_opt[opt]
+        if option.takes_value:
+            # At this point it's safe to modify rargs by injecting the
+            # explicit value, because no exception is raised in this
+            # branch.  This means that the inserted value will be fully
+            # consumed.
+            if explicit_value is not None:
+                state.rargs.insert(0, explicit_value)
+
+            value = self._get_value_from_state(opt, option, state)
+
+        elif explicit_value is not None:
+            raise BadOptionUsage(
+                opt, _("Option {name!r} does not take a value.").format(name=opt)
+            )
+
+        else:
+            value = UNSET
+
+        option.process(value, state)
+
+    def _match_short_opt(self, arg: str, state: _ParsingState) -> None:
+        stop = False
+        i = 1
+        prefix = arg[0]
+        unknown_options = []
+
+        for ch in arg[1:]:
+            opt = _normalize_opt(f"{prefix}{ch}", self.ctx)
+            option = self._short_opt.get(opt)
+            i += 1
+
+[?2004h[01;32magent@48a46d6b5c7e[00m:[01;34m/app[00m$ sed -n 400,533p src/click/parser.py
+[?2004l
+            if not option:
+                if self.ignore_unknown_options:
+                    unknown_options.append(ch)
+                    continue
+                raise NoSuchOption(opt, ctx=self.ctx)
+            if option.takes_value:
+                # Any characters left in arg?  Pretend they're the
+                # next arg, and stop consuming characters of arg.
+                if i < len(arg):
+                    state.rargs.insert(0, arg[i:])
+                    stop = True
+
+                value = self._get_value_from_state(opt, option, state)
+
+            else:
+                value = UNSET
+
+            option.process(value, state)
+
+            if stop:
+                break
+
+        # If we got any unknown options we recombine the string of the
+        # remaining options and re-attach the prefix, then report that
+        # to the state as new large.  This way there is basic combinatorics
+        # that can be achieved while still ignoring unknown arguments.
+        if self.ignore_unknown_options and unknown_options:
+            state.largs.append(f"{prefix}{''.join(unknown_options)}")
+
+    def _get_value_from_state(
+        self, option_name: str, option: _Option, state: _ParsingState
+    ) -> str | cabc.Sequence[str] | T_UNSET | T_FLAG_NEEDS_VALUE:
+        nargs = option.nargs
+
+        value: str | cabc.Sequence[str] | T_UNSET | T_FLAG_NEEDS_VALUE
+
+        if len(state.rargs) < nargs:
+            if option.obj._flag_needs_value:
+                # Option allows omitting the value.
+                value = FLAG_NEEDS_VALUE
+            else:
+                raise BadOptionUsage(
+                    option_name,
+                    ngettext(
+                        "Option {name!r} requires an argument.",
+                        "Option {name!r} requires {nargs} arguments.",
+                        nargs,
+                    ).format(name=option_name, nargs=nargs),
+                )
+        elif nargs == 1:
+            next_rarg = state.rargs[0]
+
+            if (
+                option.obj._flag_needs_value
+                and isinstance(next_rarg, str)
+                and next_rarg[:1] in self._opt_prefixes
+                and len(next_rarg) > 1
+            ):
+                # The next arg looks like the start of an option, don't
+                # use it as the value if omitting the value is allowed.
+                value = FLAG_NEEDS_VALUE
+            else:
+                value = state.rargs.pop(0)
+        else:
+            value = tuple(state.rargs[:nargs])
+            del state.rargs[:nargs]
+
+        return value
+
+    def _process_opts(self, arg: str, state: _ParsingState) -> None:
+        explicit_value = None
+        # Long option handling happens in two parts.  The first part is
+        # supporting explicitly attached values.  In any case, we will try
+        # to long match the option first.
+        if "=" in arg:
+            long_opt, explicit_value = arg.split("=", 1)
+        else:
+            long_opt = arg
+        norm_long_opt = _normalize_opt(long_opt, self.ctx)
+
+        # At this point we will match the (assumed) long option through
+        # the long option matching code.  Note that this allows options
+        # like "-foo" to be matched as long options.
+        try:
+            self._match_long_opt(norm_long_opt, explicit_value, state)
+        except NoSuchOption:
+            # At this point the long option matching failed, and we need
+            # to try with short options.  However there is a special rule
+            # which says, that if we have a two character options prefix
+            # (applies to "--foo" for instance), we do not dispatch to the
+            # short option code and will instead raise the no option
+            # error.
+            if arg[:2] not in self._opt_prefixes:
+                self._match_short_opt(arg, state)
+                return
+
+            if not self.ignore_unknown_options:
+                raise
+
+            state.largs.append(arg)
+
+
+def __getattr__(name: str) -> object:
+    import warnings
+
+    if name in {
+        "OptionParser",
+        "Argument",
+        "Option",
+        "split_opt",
+        "normalize_opt",
+        "ParsingState",
+    }:
+        warnings.warn(
+            f"'parser.{name}' is deprecated and will be removed in Click 9.0."
+            " The old parser is available in 'optparse'.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        return globals()[f"_{name}"]
+
+    if name == "split_arg_string":
+        from .shell_completion import split_arg_string
+
+        warnings.warn(
+            "Importing 'parser.split_arg_string' is deprecated, it will only be"
+            " available in 'shell_completion' in Click 9.0.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        return split_arg_string
+
+    raise AttributeError(name)
+[?2004h[01;32magent@48a46d6b5c7e[00m:[01;34m/app[00m$ sed -n 298,390p src/click/parser.py
+[?2004l    def parse_args(
+        self, args: list[str]
+    ) -> tuple[dict[str, t.Any], list[str], list[CoreParameter]]:
+        """Parses positional arguments and returns ``(values, args, order)``
+        for the parsed options and arguments as well as the leftover
+        arguments if there are any.  The order is a list of objects as they
+        appear on the command line.  If arguments appear multiple times they
+        will be memorized multiple times as well.
+        """
+        state = _ParsingState(args)
+        try:
+            self._process_args_for_options(state)
+            self._process_args_for_args(state)
+        except UsageError:
+            if self.ctx is None or not self.ctx.resilient_parsing:
+                raise
+        return state.opts, state.largs, state.order
+
+    def _process_args_for_args(self, state: _ParsingState) -> None:
+        pargs, args = _unpack_args(
+            state.largs + state.rargs, [x.nargs for x in self._args]
+        )
+
+        for idx, arg in enumerate(self._args):
+            arg.process(pargs[idx], state)
+
+        state.largs = args
+        state.rargs = []
+
+    def _process_args_for_options(self, state: _ParsingState) -> None:
+        while state.rargs:
+            arg = state.rargs.pop(0)
+            arglen = len(arg)
+            # Double dashes always handled explicitly regardless of what
+            # prefixes are valid.
+            if arg == "--":
+                return
+            elif arg[:1] in self._opt_prefixes and arglen > 1:
+                self._process_opts(arg, state)
+            elif self.allow_interspersed_args:
+                state.largs.append(arg)
+            else:
+                state.rargs.insert(0, arg)
+                return
+
+        # Say this is the original argument list:
+        # [arg0, arg1, ..., arg(i-1), arg(i), arg(i+1), ..., arg(N-1)]
+        #                            ^
+        # (we are about to process arg(i)).
+        #
+        # Then rargs is [arg(i), ..., arg(N-1)] and largs is a *subset* of
+        # [arg0, ..., arg(i-1)] (any options and their arguments will have
+        # been removed from largs).
+        #
+        # The while loop will usually consume 1 or more arguments per pass.
+        # If it consumes 1 (eg. arg is an option that takes no arguments),
+        # then after _process_arg() is done the situation is:
+        #
+        #   largs = subset of [arg0, ..., arg(i)]
+        #   rargs = [arg(i+1), ..., arg(N-1)]
+        #
+        # If allow_interspersed_args is false, largs will always be
+        # *empty* -- still a subset of [arg0, ..., arg(i-1)], but
+        # not a very interesting subset!
+
+    def _match_long_opt(
+        self, opt: str, explicit_value: str | None, state: _ParsingState
+    ) -> None:
+        if opt not in self._long_opt:
+            raise NoSuchOption(opt, possibilities=self._long_opt, ctx=self.ctx)
+
+        option = self._long_opt[opt]
+        if option.takes_value:
+            # At this point it's safe to modify rargs by injecting the
+            # explicit value, because no exception is raised in this
+            # branch.  This means that the inserted value will be fully
+            # consumed.
+            if explicit_value is not None:
+                state.rargs.insert(0, explicit_value)
+
+            value = self._get_value_from_state(opt, option, state)
+
+        elif explicit_value is not None:
+            raise BadOptionUsage(
+                opt, _("Option {name!r} does not take a value.").format(name=opt)
+            )
+
+        else:
+            value = UNSET
+
+        option.process(value, state)
+
+    def _match_short_opt(self, arg: str, state: _ParsingState) -> None:
+[?2004h[01;32magent@48a46d6b5c7e[00m:[01;34m/app[00m$ grep -n 'def add_to_parser\|class Option\|class Argument\|class Context\|def parse_args\|_OptionParser(\|def make_context\|self._flag_needs_value\|def __init__\|self._parameter_source\|_opt_prefixes' src/click/core.py
+[?2004l213:class Context:
+323:    _opt_prefixes: set[str]
+345:    def __init__(
+381:        self._opt_prefixes = set(parent._opt_prefixes) if parent else set()
+512:        self._parameter_source = {}
+939:        self._parameter_source[name] = source
+957:        return self._parameter_source.get(name)
+1036:    def __init__(
+1229:        parser = _OptionParser(ctx)
+1330:    def make_context(
+1367:    def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+1397:        ctx._opt_prefixes.update(parser._opt_prefixes)
+1730:    def __init__(
+2006:    def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+2159:    def __init__(
+2328:    def __init__(
+2516:    def add_to_parser(self, parser: _OptionParser, ctx: Context) -> None: ...
+2891:class Option(Parameter):
+2983:    def __init__(
+3032:        self.is_flag, self._flag_needs_value = self._infer_flag_kind(
+3325:    def add_to_parser(self, parser: _OptionParser, ctx: Context) -> None:
+3698:class Argument(Parameter):
+3713:    def __init__(
+3800:    def add_to_parser(self, parser: _OptionParser, ctx: Context) -> None:
+[?2004h[01;32magent@48a46d6b5c7e[00m:[01;34m/app[00m$ sed -n 2983,3060p src/click/core.py
+[?2004l    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+
+        # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``
+        # and ``self.prompt_required`` so this must run first.
+        if prompt is True:
+            if not self.name:
+                raise TypeError("'name' is required with 'prompt=True'.")
+
+            prompt_text = self.name.replace("_", " ").capitalize()
+        elif prompt is False:
+            prompt_text = None
+        else:
+            prompt_text = prompt
+
+        self.prompt = prompt_text
+        self.confirmation_prompt = confirmation_prompt
+        self.prompt_required = prompt_required
+        self.hide_input = hide_input
+        self.hidden = hidden
+
+        # Phase 2: flag-kind inference.
+        self.is_flag, self._flag_needs_value = self._infer_flag_kind(
+            is_flag, flag_value
+        )
+
+        # Phase 3: type inference. Override the type set by :meth:`Parameter.__init__`
+        # when this option is a flag or a count.
+        self.type = self._pick_type(type, flag_value, count, self.is_flag)
+
+        # Phase 4: store the raw ``flag_value`` and ``count`` settings.
+        # ``self.flag_value`` and ``self.default`` deliberately keep the :data:`UNSET`
+        # sentinel when the user didn't pass them. Auto-derived values are resolved
+        # lazily in :meth:`_resolve_lazy_default` and :attr:`flag_activation_value`.
+        # Keeping the raw values means ``is UNSET`` reliably answers "did the user pass
+        # this?", and any future feature needing the same distinction can reuse it
+        # without reintroducing parallel "was it explicit?" tracking.
+        self.flag_value = flag_value
+        self.count = count
+        if count and self.default is UNSET:
+            self.default = 0
+
+        self.allow_from_autoenv = allow_from_autoenv
+        self.show_default = show_default
+        self.show_choices = show_choices
+        self.show_envvar = show_envvar
+
+        # Phase 5: validate. Raises on illegal kwarg combinations.
+        self._validate(prompt, deprecated)
+
+    @property
+[?2004h[01;32magent@48a46d6b5c7e[00m:[01;34m/app[00m$ sed -n 3325,3345p src/click/core.py
+[?2004l    def add_to_parser(self, parser: _OptionParser, ctx: Context) -> None:
+        if self.multiple:
+            action = "append"
+        elif self.count:
+            action = "count"
+        else:
+            action = "store"
+
+        if self.is_flag:
+            action = f"{action}_const"
+
+            if self.is_bool_flag and self.secondary_opts:
+                parser.add_option(
+                    obj=self, opts=self.opts, dest=self.name, action=action, const=True
+                )
+                parser.add_option(
+                    obj=self,
+                    opts=self.secondary_opts,
+                    dest=self.name,
+                    action=action,
+                    const=False,
+[?2004h[01;32magent@48a46d6b5c7e[00m:[01;34m/app[00m$ sed -n 1220,1245p src/click/core.py && sed -n 1367,1400p src/click/core.py
+[?2004l            # storage name, keeping it clear of user parameters (like an
+            # argument named "help") that would otherwise clobber its value.
+            help_option(*help_option_names, _HELP_OPTION_STORAGE_NAME)(self)
+            self._help_option = self.params.pop()  # type: ignore[assignment]
+
+        return self._help_option
+
+    def make_parser(self, ctx: Context) -> _OptionParser:
+        """Creates the underlying option parser for this command."""
+        parser = _OptionParser(ctx)
+        for param in self.get_params(ctx):
+            param.add_to_parser(parser, ctx)
+        return parser
+
+    def get_help(self, ctx: Context) -> str:
+        """Formats the help into a string and returns it.
+
+        Calls :meth:`format_help` internally.
+        """
+        formatter = ctx.make_formatter()
+        self.format_help(ctx, formatter)
+        return formatter.getvalue().rstrip("\n")
+
+    def get_short_help_str(self, limit: int = 45) -> str:
+        """Gets short help for the command or makes it by shortening the
+        long help string.
+    def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+        if not args and self.no_args_is_help and not ctx.resilient_parsing:
+            raise NoArgsIsHelpError(ctx)
+
+        parser = self.make_parser(ctx)
+        opts, args, param_order = parser.parse_args(args=args)
+
+        for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+            _, args = param.handle_parse_result(ctx, opts, args)
+
+        # We now have all parameters' values into `ctx.params`, but the data may contain
+        # the `UNSET` sentinel.
+        # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+        #
+        # Waiting until after the initial parse to convert allows us to treat `UNSET`
+        # more like a missing value when multiple params use the same name.
+        for name, value in ctx.params.items():
+            if value is UNSET:
+                ctx.params[name] = None
+
+        if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+            ctx.fail(
+                ngettext(
+                    "Got unexpected extra argument ({args})",
+                    "Got unexpected extra arguments ({args})",
+                    len(args),
+                ).format(args=" ".join(map(str, args)))
+            )
+
+        ctx.args = args
+        ctx._opt_prefixes.update(parser._opt_prefixes)
+        return args
+
+    def invoke(self, ctx: Context) -> t.Any:
+[?2004h[01;32magent@48a46d6b5c7e[00m:[01;34m/app[00m$ sed -n 505,515p src/click/core.py && echo ---- && sed -n 950,960p src/click/core.py && echo ---- && sed -n 3713,3730p src/click/core.py && echo ---- && sed -n 265,297p src/click/parser.py
+[?2004l            show_default = parent.show_default
+
+        #: Show option default values when formatting help text.
+        self.show_default = show_default
+
+        self._close_callbacks = []
+        self._depth = 0
+        self._parameter_source = {}
+        # Tracks whether the option that currently owns each parameter slot in
+        # :attr:`params` had its ``default`` set explicitly by the user. Used to
+        # tie-break feature-switch groups where multiple options share a parameter name
+----
+        :param name: The name of the parameter.
+        :rtype: ParameterSource
+
+        .. versionchanged:: 8.0
+            Returns ``None`` if the parameter was not provided from any
+            source.
+        """
+        return self._parameter_source.get(name)
+
+
+class Command:
+----
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+
+        if "multiple" in attrs:
+----
+    def add_option(
+        self,
+        obj: CoreOption,
+        opts: cabc.Sequence[str],
+        dest: str | None,
+        action: str | None = None,
+        nargs: int = 1,
+        const: t.Any | None = None,
+    ) -> None:
+        """Adds a new option named `dest` to the parser.  The destination
+        is not inferred (unlike with optparse) and needs to be explicitly
+        provided.  Action can be any of ``store``, ``store_const``,
+        ``append``, ``append_const`` or ``count``.
+
+        The `obj` can be used to identify the option in the order list
+        that is returned from the parser.
+        """
+        opts = [_normalize_opt(opt, self.ctx) for opt in opts]
+        option = _Option(obj, opts, dest, action=action, nargs=nargs, const=const)
+        self._opt_prefixes.update(option.prefixes)
+        for opt in option._short_opts:
+            self._short_opt[opt] = option
+        for opt in option._long_opts:
+            self._long_opt[opt] = option
+
+    def add_argument(self, obj: CoreArgument, dest: str | None, nargs: int = 1) -> None:
+        """Adds a positional argument named `dest` to the parser.
+
+        The `obj` can be used to identify the option in the order list
+        that is returned from the parser.
+        """
+        self._args.append(_Argument(obj, dest=dest, nargs=nargs))
+
+[?2004h[01;32magent@48a46d6b5c7e[00m:[01;34m/app[00m$ cat > /tmp/patch.py << 'EOF'
+[?2004l[?2004h> def rep(path, old, new):
+[?2004l[?2004h>     s = open(path).read()
+[?2004l[?2004h>     n = s.count(old)
+[?2004l[?2004h>     assert n == 1, (path, n, old[:80])
+[?2004l[?2004h>     open(path, 'w').write(s.replace(old, new))
+[?2004l[?2004h> 
+[?2004l[?2004h> P = 'src/click/parser.py'
+[?2004l[?2004h> C = 'src/click/core.py'
+[?2004l[?2004h> 
+[?2004l[?2004h> rep(P, '''        self.order: list[CoreParameter] = []
+[?2004l[?2004h> ''', '''        self.order: list[CoreParameter] = []
+[?2004l[?2004h>         self.occurrences: dict[str, int] = {}
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> rep(P, '''        self._args: list[_Argument] = []
+[?2004l[?2004h> ''', '''        self._args: list[_Argument] = []
+[?2004l[?2004h>         self._last_occurrences: dict[str, int] = {}
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> rep(P, '''        state = _ParsingState(args)
+[?2004l[?2004h> ''', '''        state = _ParsingState(args)
+[?2004l[?2004h>         self._last_occurrences = state.occurrences
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> rep(P, '''    def _match_long_opt(
+[?2004l[?2004h> ''', '''    def _count_occurrence(self, option: _Option, state: _ParsingState) -> None:
+[?2004l[?2004h>         limit = getattr(option.obj, 'max_occurrences', None)
+[?2004l[?2004h>         if limit is None:
+[?2004l[?2004h>             return
+[?2004l[?2004h>         key = option.obj.name
+[?2004l[?2004h>         count = state.occurrences.get(key, 0) + 1
+[?2004l[?2004h>         state.occurrences[key] = count
+[?2004l[?2004h>         if count > limit:
+[?2004l[?2004h>             display = option.obj.opts[0]
+[?2004l[?2004h>             raise BadOptionUsage(
+[?2004l[?2004h>                 display,
+[?2004l[?2004h>                 'Option ' + repr(display) + ' may be given at most ' + str(limit) + ' times.',
+[?2004l[?2004h>                 ctx=self.ctx,
+[?2004l[?2004h>             )
+[?2004l[?2004h> 
+[?2004l[?2004h>     def _match_long_opt(
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> rep(P, '''        option = self._long_opt[opt]
+[?2004l[?2004h>         if option.takes_value:
+[?2004l[?2004h> ''', '''        option = self._long_opt[opt]
+[?2004l[?2004h>         self._count_occurrence(option, state)
+[?2004l[?2004h>         if option.takes_value:
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> rep(P, '''            if option.takes_value:
+[?2004l[?2004h>                 # Any characters left''', '''            self._count_occurrence(option, state)
+[?2004l[?2004h>             if option.takes_value:
+[?2004l[?2004h>                 # Any characters left''')
+[?2004l[?2004h> 
+[?2004l[?2004h> rep(C, '''        self._parameter_source = {}
+[?2004l[?2004h> ''', '''        self._parameter_source = {}
+[?2004l[?2004h>         self._option_occurrences: dict[str, int] = {}
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> rep(C, '''        return self._parameter_source.get(name)
+[?2004l[?2004h> ''', '''        return self._parameter_source.get(name)
+[?2004l[?2004h> 
+[?2004l[?2004h>     def get_option_occurrences(self, name: str) -> int:
+[?2004l[?2004h>         """Return how many times the parameter ``name`` appeared on the command line in the most recent parse, or 0."""
+[?2004l[?2004h>         return self._option_occurrences.get(name, 0)
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> rep(C, '''        parser = self.make_parser(ctx)
+[?2004l[?2004h>         opts, args, param_order = parser.parse_args(args=args)
+[?2004l[?2004h> ''', '''        ctx._option_occurrences = {}
+[?2004l[?2004h>         parser = self.make_parser(ctx)
+[?2004l[?2004h>         opts, args, param_order = parser.parse_args(args=args)
+[?2004l[?2004h>         ctx._option_occurrences = parser._last_occurrences
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> rep(C, '''        # Auto-detect the requirement status of the argument if not explicitly set.
+[?2004l[?2004h> ''', '''        if 'max_occurrences' in attrs:
+[?2004l[?2004h>             raise TypeError('Argument does not support max_occurrences.')
+[?2004l[?2004h>         # Auto-detect the requirement status of the argument if not explicitly set.
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> rep(C, '''        deprecated: bool | str = False,
+[?2004l[?2004h>         **attrs: t.Any,
+[?2004l[?2004h>     ) -> None:
+[?2004l[?2004h>         super().__init__(
+[?2004l[?2004h>             param_decls,
+[?2004l[?2004h>             type=type,
+[?2004l[?2004h>             multiple=multiple,
+[?2004l[?2004h> ''', '''        deprecated: bool | str = False,
+[?2004l[?2004h>         max_occurrences: int | None = None,
+[?2004l[?2004h>         **attrs: t.Any,
+[?2004l[?2004h>     ) -> None:
+[?2004l[?2004h>         if max_occurrences is not None:
+[?2004l[?2004h>             if isinstance(max_occurrences, bool) or not isinstance(max_occurrences, int):
+[?2004l[?2004h>                 raise TypeError('max_occurrences must be an integer.')
+[?2004l[?2004h>             if max_occurrences < 1:
+[?2004l[?2004h>                 raise ValueError('max_occurrences must be at least 1.')
+[?2004l[?2004h>         self.max_occurrences = max_occurrences
+[?2004l[?2004h>         super().__init__(
+[?2004l[?2004h>             param_decls,
+[?2004l[?2004h>             type=type,
+[?2004l[?2004h>             multiple=multiple,
+[?2004l[?2004h> ''')
+[?2004l[?2004h> print('patched')
+[?2004l[?2004h> EOF
+[?2004l[?2004h[01;32magent@48a46d6b5c7e[00m:[01;34m/app[00m$ python3 /tmp/patch.py && git diff --stat
+[?2004lpatched
+[?1h= src/click/core.py   | 16 [32m++++++++++++++++[m[m
+ src/click/parser.py | 20 [32m++++++++++++++++++++[m[m
+ 2 files changed, 36 insertions(+)[m
+[K[?1l>[?2004h[01;32magent@48a46d6b5c7e[00m:[01;34m/app[00m$ cat > /tmp/smoke.py << 'EOF'
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.option('-v', '--verbose', count=True, max_occurrences=2)
+[?2004l[?2004h> @click.pass_context
+[?2004l[?2004h> def cli(ctx, verbose):
+[?2004l[?2004h>     click.echo(str(verbose) + ' ' + str(ctx.get_option_occurrences('verbose')))
+[?2004l[?2004h> 
+[?2004l[?2004h> r = CliRunner()
+[?2004l[?2004h> res = r.invoke(cli, ['-vv'])
+[?2004l[?2004h> print(res.exit_code, res.output.strip())
+[?2004l[?2004h> res = r.invoke(cli, ['-vvv'])
+[?2004l[?2004h> print(res.exit_code, res.output.strip())
+[?2004l[?2004h> res = r.invoke(cli, ['-v', '--verbose'])
+[?2004l[?2004h> print(res.exit_code, res.output.strip())
+[?2004l[?2004h> EOF
+[?2004l[?2004h[01;32magent@48a46d6b5c7e[00m:[01;34m/app[00m$ python3 /tmp/smoke.py
+[?2004l0 2 2
+2 Usage: cli [OPTIONS]
+Try 'cli --help' for help.
+
+Error: Option '-v' may be given at most 2 times.
+0 2 2
+[?2004h[01;32magent@48a46d6b5c7e[00m:[01;34m/app[00m$ python3 -m pytest -q tests 2>&1 | tail -5
+[?2004l........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 15.82s
+[?2004h[01;32magent@48a46d6b5c7e[00m:[01;34m/app[00m$ cat > /tmp/edge.py << 'EOF'
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> from click.core import Option
+[?2004l[?2004h> r = CliRunner()
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.option('-v', '--verbose', count=True, max_occurrences=5)
+[?2004l[?2004h> @click.pass_context
+[?2004l[?2004h> def c1(ctx, verbose):
+[?2004l[?2004h>     click.echo(f'{verbose} {ctx.get_option_occurrences("verbose")}')
+[?2004l[?2004h> 
+[?2004l[?2004h> print(r.invoke(c1, ['-vvv', '--', '-v']).output.strip())
+[?2004l[?2004h> print(r.invoke(c1, ['-vvv', '--verbose', '-v']).output.strip())
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.option('-x', max_occurrences=1, required=True)
+[?2004l[?2004h> @click.option('--help-me', is_flag=True)
+[?2004l[?2004h> def c2(x, help_me):
+[?2004l[?2004h>     pass
+[?2004l[?2004h> res = r.invoke(c2, ['--help', '-x', '-x'])
+[?2004l[?2004h> print(res.exit_code, res.output.strip().splitlines()[-1])
+[?2004l[?2004h> res = r.invoke(c2, ['--bogus', '-x', '-x'])
+[?2004l[?2004h> print(res.exit_code, res.output.strip().splitlines()[-1])
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.group()
+[?2004l[?2004h> @click.option('-v', count=True, max_occurrences=2)
+[?2004l[?2004h> @click.pass_context
+[?2004l[?2004h> def g(ctx, v):
+[?2004l[?2004h>     click.echo(f'g {v} {ctx.get_option_occurrences("v")}')
+[?2004l[?2004h> 
+[?2004l[?2004h> @g.command()
+[?2004l[?2004h> @click.option('-v', count=True, max_occurrences=2)
+[?2004l[?2004h> @click.pass_context
+[?2004l[?2004h> def run(ctx, v):
+[?2004l[?2004h>     click.echo(f'run {v} {ctx.get_option_occurrences("v")}')
+[?2004l[?2004h> 
+[?2004l[?2004h> res = r.invoke(g, ['-v', '-v', 'run', '-v', '-v'])
+[?2004l[?2004h> print(res.exit_code, res.output.strip())
+[?2004l[?2004h> 
+[?2004l[?2004h> for args in [dict(max_occurrences=True), dict(max_occurrences=0), dict(max_occurrences='2')]:
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         Option(['-v'], count=True, **args)
+[?2004l[?2004h>         print('accepted', args)
+[?2004l[?2004h>     except Exception as e:
+[?2004l[?2004h>         print(type(e).__name__, e)
+[?2004l[?2004h> 
+[?2004l[?2004h> try:
+[?2004l[?2004h>     click.Argument(['files'], nargs=-1, max_occurrences=2)
+[?2004l[?2004h> except Exception as e:
+[?2004l[?2004h>     print(type(e).__name__, e)
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.option('-i', '--include', multiple=True, max_occurrences=2)
+[?2004l[?2004h> def c3(include):
+[?2004l[?2004h>     click.echo(repr(include))
+[?2004l[?2004h> print(r.invoke(c3, ['-i', 'a', '-i', 'b']).output.strip())
+[?2004l[?2004h> res = r.invoke(c3, ['-i', 'a', '-i', 'b', '-i', 'c'])
+[?2004l[?2004h> print(res.exit_code, res.output.strip().splitlines()[-1])
+[?2004l[?2004h> EOF
+[?2004l[?2004h[01;32magent@48a46d6b5c7e[00m:[01;34m/app[00m$ python3 /tmp/edge.py
+[?2004lUsage: c1 [OPTIONS]
+Try 'c1 --help' for help.
+
+Error: Got unexpected extra argument (-v)
+5 5
+0   --help     Show this message and exit.
+2 Error: No such option '--bogus'.
+0 g 2 2
+run 2 2
+TypeError max_occurrences must be an integer.
+ValueError max_occurrences must be at least 1.
+TypeError max_occurrences must be an integer.
+TypeError Argument does not support max_occurrences.
+('a', 'b')
+2 Error: Option '-i' may be given at most 2 times.
+[?2004h[01;32magent@48a46d6b5c7e[00m:[01;34m/app[00m$ cat > /tmp/edge2.py << 'EOF'
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> r = CliRunner()
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command(context_settings=dict(allow_extra_args=True, ignore_unknown_options=False))
+[?2004l[?2004h> @click.option('-v', '--verbose', count=True, max_occurrences=5)
+[?2004l[?2004h> @click.argument('rest', nargs=-1)
+[?2004l[?2004h> @click.pass_context
+[?2004l[?2004h> def c1(ctx, verbose, rest):
+[?2004l[?2004h>     click.echo(f'{verbose} {ctx.get_option_occurrences("verbose")} {rest}')
+[?2004l[?2004h> 
+[?2004l[?2004h> print(r.invoke(c1, ['-vvv', '--', '-v']).output.strip())
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.option('-x', is_flag=True, max_occurrences=1, required=True)
+[?2004l[?2004h> def c2(x):
+[?2004l[?2004h>     pass
+[?2004l[?2004h> res = r.invoke(c2, ['--help', '-x', '-x'])
+[?2004l[?2004h> print(res.exit_code, res.output.strip().splitlines()[-1])
+[?2004l[?2004h> res = r.invoke(c2, ['--bogus', '-x', '-x'])
+[?2004l[?2004h> print(res.exit_code, res.output.strip().splitlines()[-1])
+[?2004l[?2004h> EOF
+[?2004l[?2004h[01;32magent@48a46d6b5c7e[00m:[01;34m/app[00m$ python3 /tmp/edge2.py
+[?2004l3 3 ('-v',)
+2 Error: Option '-x' may be given at most 1 times.
+2 Error: No such option '--bogus'.
+[?2004h[01;32magent@48a46d6b5c7e[00m:[01;34m/app[00m$ 

@@ -1,0 +1,12 @@
+no agent changes found
+FAILED tests/test_feature_scoped_separators_context.py::test_r7_spec_example_thousands_dot_decimal_comma
+FAILED tests/test_feature_scoped_separators_context.py::test_r7_decimal_only_override_applies_to_ndigits
+29 failed, 747 passed, 146 skipped in 9.39s
+{
+  "reward": 0.0,
+  "feature_tests_passed": 0,
+  "feature_tests_total": 29,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 747,
+  "broken_examples": []
+}

@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "runs/harbor-final4-color-env-precedence-nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/color-env-precedence"
+        }
+    ]
+}

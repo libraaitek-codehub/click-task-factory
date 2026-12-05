@@ -1,0 +1,12 @@
+no agent changes found
+FAILED tests/test_feature_cli_runner_env_scope.py::test_r10_inputs_not_mutated_and_result_is_new_dict
+FAILED tests/test_feature_cli_runner_env_scope.py::test_r10_single_layer_returns_equal_copy
+37 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 27.47s
+{
+  "reward": 0.0,
+  "feature_tests_passed": 0,
+  "feature_tests_total": 37,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2434,
+  "broken_examples": []
+}

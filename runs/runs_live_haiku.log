@@ -1,0 +1,169 @@
+  pre-registered run plan, sha256 62124b754543aa75...
+
+=== candidate 1: termui x api ===
+  [PASS] color-env-policy :: propose
+  [FAIL] color-env-policy :: gold (too_small) - gold adds 24 lines in 3 files (need 35 lines, 2 files)
+  [PASS] color-env-policy :: grow-spec
+  [FAIL] color-env-policy :: gold-file src/click/core.py (edit_not_found) - edit 3: search text appears 2 times in src/click/core.py; make it unique
+  [FAIL] color-env-policy :: gold (too_small) - gold adds 34 lines in 3 files (need 35 lines, 2 files)
+  [FAIL] color-env-policy :: REJECTED (too_small) - gold adds 34 lines in 3 files (need 35 lines, 2 files) (even after growing the spec once)
+
+=== candidate 2: core x lifecycle ===
+  [PASS] context-error-callbacks :: propose
+  [PASS] context-error-callbacks :: gold
+  [PASS] context-error-callbacks :: tests-static
+  [PASS] context-error-callbacks :: spec-trace
+  [PASS] context-error-callbacks :: red-green-regression
+  [PASS] context-error-callbacks :: mutation-round-0
+  [PASS] context-error-callbacks :: capture-recapture
+  [PASS] context-error-callbacks :: inter-rater
+  [PASS] context-error-callbacks :: spec-audit
+  [PASS] context-error-callbacks :: blind-solver
+  [PASS] context-error-callbacks :: majority-vote
+  [PASS] context-error-callbacks :: hygiene
+  [PASS] context-error-callbacks :: stability
+  [PASS] context-error-callbacks :: three-state
+  [PASS] context-error-callbacks :: symmetry
+  [PASS] context-error-callbacks :: ablation
+  [PASS] context-error-callbacks :: coverage
+  [PASS] context-error-callbacks :: harbor-lint
+  [PASS] context-error-callbacks :: reward-probes
+  [PASS] context-error-callbacks :: quality-tier
+
+=== candidate 3: help x stateful ===
+  [PASS] help-variables-command-path :: propose
+  [FAIL] help-variables-command-path :: gold-file src/click/core.py (edit_not_found) - edit 4: search text appears 2 times in src/click/core.py; make it unique
+  [PASS] help-variables-command-path :: gold
+  [PASS] help-variables-command-path :: tests-static
+  [PASS] help-variables-command-path :: spec-trace
+  [FAIL] help-variables-command-path :: red-green-regression (gold_fails_tests) - 1 feature tests fail with gold (smoke run)
+  [PASS] help-variables-command-path :: arbiter (tests_wrong)
+  [PASS] help-variables-command-path :: red-green-regression
+  [PASS] help-variables-command-path :: mutation-round-0
+  [PASS] help-variables-command-path :: capture-recapture
+  [PASS] help-variables-command-path :: inter-rater
+  [PASS] help-variables-command-path :: spec-audit
+  [PASS] help-variables-command-path :: blind-solver
+  [PASS] help-variables-command-path :: majority-vote
+  [PASS] help-variables-command-path :: hygiene
+  [PASS] help-variables-command-path :: stability
+  [PASS] help-variables-command-path :: three-state
+  [PASS] help-variables-command-path :: symmetry
+  [PASS] help-variables-command-path :: ablation
+  [PASS] help-variables-command-path :: coverage
+  [PASS] help-variables-command-path :: harbor-lint
+  [PASS] help-variables-command-path :: reward-probes
+  [PASS] help-variables-command-path :: quality-tier
+
+=== candidate 4: completion x rendering ===
+  [PASS] completion-help-max-length :: propose
+  [PASS] completion-help-max-length :: gold
+  [PASS] completion-help-max-length :: tests-static
+  [PASS] completion-help-max-length :: spec-trace
+  [FAIL] completion-help-max-length :: red-green-regression (gold_fails_tests) - 4 feature tests fail with gold (smoke run)
+  [PASS] completion-help-max-length :: arbiter (tests_wrong)
+  [PASS] completion-help-max-length :: red-green-regression
+  [PASS] completion-help-max-length :: mutation-round-0
+  [PASS] completion-help-max-length :: capture-recapture
+  [PASS] completion-help-max-length :: inter-rater
+  [PASS] completion-help-max-length :: spec-audit
+  [PASS] completion-help-max-length :: blind-solver
+  [PASS] completion-help-max-length :: majority-vote
+  [PASS] completion-help-max-length :: hygiene
+  [PASS] completion-help-max-length :: stability
+  [PASS] completion-help-max-length :: three-state
+  [PASS] completion-help-max-length :: symmetry
+  [PASS] completion-help-max-length :: ablation
+  [PASS] completion-help-max-length :: coverage
+  [PASS] completion-help-max-length :: harbor-lint
+  [PASS] completion-help-max-length :: reward-probes
+  [PASS] completion-help-max-length :: quality-tier
+
+=== candidate 5: parser x precedence ===
+  [PASS] color-env-precedence :: propose
+  [FAIL] color-env-precedence :: gold (too_small) - gold adds 34 lines in 4 files (need 35 lines, 2 files)
+  [PASS] color-env-precedence :: grow-spec
+  [PASS] color-env-precedence :: gold
+  [PASS] color-env-precedence :: tests-static
+  [PASS] color-env-precedence :: spec-trace
+  [FAIL] color-env-precedence :: red-green-regression (gold_fails_tests) - 3 feature tests fail with gold (smoke run)
+  [PASS] color-env-precedence :: arbiter (gold_wrong)
+  [PASS] color-env-precedence :: gold
+  [FAIL] color-env-precedence :: red-green-regression (gold_fails_tests) - 1 feature tests fail with gold (smoke run)
+  [PASS] color-env-precedence :: arbiter (tests_wrong)
+  [PASS] color-env-precedence :: red-green-regression
+  [PASS] color-env-precedence :: mutation-round-0
+  [PASS] color-env-precedence :: capture-recapture
+  [PASS] color-env-precedence :: inter-rater
+  [PASS] color-env-precedence :: spec-audit
+  [PASS] color-env-precedence :: blind-solver
+  [PASS] color-env-precedence :: majority-vote
+  [PASS] color-env-precedence :: hygiene
+  [PASS] color-env-precedence :: stability
+  [PASS] color-env-precedence :: three-state
+  [PASS] color-env-precedence :: symmetry
+  [PASS] color-env-precedence :: ablation
+  [PASS] color-env-precedence :: coverage
+  [PASS] color-env-precedence :: harbor-lint
+  [PASS] color-env-precedence :: reward-probes
+  [PASS] color-env-precedence :: quality-tier
+
+=== candidate 6: files x grammar ===
+  [PASS] filespec-grammar-type :: propose
+  [PASS] filespec-grammar-type :: gold
+  [PASS] filespec-grammar-type :: tests-static
+  [FAIL] filespec-grammar-type :: spec-trace (narrow_test) - tests use names the spec never mentions: ['LazyFile', 'utils']
+  [PASS] filespec-grammar-type :: tests-static
+  [PASS] filespec-grammar-type :: spec-trace
+  [FAIL] filespec-grammar-type :: red-green-regression (gold_fails_tests) - 7 feature tests fail with gold (smoke run)
+  [PASS] filespec-grammar-type :: arbiter (tests_wrong)
+  [PASS] filespec-grammar-type :: red-green-regression
+  [FAIL] filespec-grammar-type :: mutation-round-0 (mutants_survive) - 131/177 killed
+  [PASS] filespec-grammar-type :: red-green-regression
+  [PASS] filespec-grammar-type :: mutation-round-1
+  [PASS] filespec-grammar-type :: capture-recapture
+  [PASS] filespec-grammar-type :: inter-rater
+  [PASS] filespec-grammar-type :: spec-audit
+  [PASS] filespec-grammar-type :: blind-solver
+  [PASS] filespec-grammar-type :: majority-vote
+  [FAIL] filespec-grammar-type :: hygiene (leak) - instruction contains 3+ consecutive lines of the gold code
+  [FAIL] filespec-grammar-type :: REJECTED (hygiene) - instruction contains 3+ consecutive lines of the gold code
+
+=== candidate 7: completion x lifecycle ===
+  [PASS] completion-skip-param :: propose
+  [FAIL] completion-skip-param :: gold (too_small) - gold adds 26 lines in 2 files (need 35 lines, 2 files)
+  [PASS] completion-skip-param :: grow-spec
+  [PASS] completion-skip-param :: gold
+  [PASS] completion-skip-param :: tests-static
+  [PASS] completion-skip-param :: spec-trace
+  [FAIL] completion-skip-param :: red-green-regression (tests_broken) - no feature tests collected:
+
+==================================== ERRORS ====================================
+_________ ERROR collecting tests/test_feature_comp
+  [PASS] completion-skip-param :: tests-static
+  [PASS] completion-skip-param :: spec-trace
+  [FAIL] completion-skip-param :: red-green-regression (gold_fails_tests) - 7 feature tests fail with gold (smoke run)
+  [PASS] completion-skip-param :: arbiter (tests_wrong)
+  [PASS] completion-skip-param :: red-green-regression
+  [FAIL] completion-skip-param :: mutation-round-0 (mutants_survive) - 13/24 killed
+  [PASS] completion-skip-param :: red-green-regression
+  [FAIL] completion-skip-param :: mutation-round-1 (mutants_survive) - 13/24 killed
+  [PASS] completion-skip-param :: red-green-regression
+  [FAIL] completion-skip-param :: mutation-round-2 (mutants_survive) - 13/24 killed
+  [PASS] completion-skip-param :: capture-recapture
+  [PASS] completion-skip-param :: inter-rater
+  [PASS] completion-skip-param :: spec-audit
+  [PASS] completion-skip-param :: blind-solver
+  [PASS] completion-skip-param :: majority-vote
+  [PASS] completion-skip-param :: hygiene
+  [PASS] completion-skip-param :: stability
+  [PASS] completion-skip-param :: three-state
+  [PASS] completion-skip-param :: symmetry
+  [PASS] completion-skip-param :: ablation
+  [FAIL] completion-skip-param :: coverage (low_coverage) - 38/53 new lines run by tests
+  [PASS] completion-skip-param :: harbor-lint
+  [FAIL] completion-skip-param :: reward-probes (verifier) - {"nop": 0.0, "oracle": 1.0, "sabotage": 0.0, "partial": 0.0, "verifier_ok": true, "partial_ok": false, "ok": false}
+  [PASS] completion-skip-param :: quality-tier
+
+run 20261202-151740: 5 task(s) accepted -> ['context-error-callbacks', 'help-variables-command-path', 'completion-help-max-length', 'color-env-precedence', 'completion-skip-param']
+report: evidence/REPORT.md

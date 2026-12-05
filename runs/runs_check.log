@@ -1,0 +1,22 @@
+[PASS] red/green/regression
+       fail_to_pass=28 pass_to_pass=2434
+[PASS] hygiene
+[PASS] three-state
+[INFO] mutation: 31/35 killed (89%)
+       survived m026 src/click/types.py:783 change-string: '"\'step\' must be a positive integer."' -> '"XX\'step\' must be a positive integer."'
+       survived m027 src/click/types.py:786 swap-arithmetic: 'max - min' -> 'max + min'
+       survived m033 src/click/types.py:787 change-string: '"\'step\' must not be larger than the range (max - min)."' -> '"XX\'step\' must not be larger than the range (max - min)."'
+       survived m035 src/click/types.py:801 change-string: '"{value} is not a valid step of {step} from {origin}."' -> "'XX{value} is not a valid step of {step} from {origin}.'"
+       rule R1: no-marked-code
+       rule R2: caught
+       rule R3: caught
+       rule R4: no-marked-code
+       rule R5: no-marked-code
+       rule R6: no-marked-code
+       rule R7: caught
+       rule R8: caught
+[INFO] changed-line coverage: 15/15
+[PASS] harbor lint
+[PASS] reward probes: {"nop": 0.0, "oracle": 1.0, "sabotage": 0.0, "partial": 0.8571428571428571, "verifier_ok": true, "partial_ok": true, "ok": true}
+[PASS] impossible twin (flipped test_r3_step_is_counted_from_min)
+evidence written to evidence/check-intrange-fixture.json, package at build/intrange-fixture

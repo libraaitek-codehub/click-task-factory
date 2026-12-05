@@ -1,0 +1,125 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..8829724 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -510,6 +510,7 @@ class Context:
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
++        self._option_occurrences: dict[str, int] = {}
+         # Tracks whether the option that currently owns each parameter slot in
+         # :attr:`params` had its ``default`` set explicitly by the user. Used to
+         # tie-break feature-switch groups where multiple options share a parameter name
+@@ -956,6 +957,10 @@ class Context:
+         """
+         return self._parameter_source.get(name)
+ 
++    def get_option_occurrences(self, name: str) -> int:
++        """Return how many times the parameter ``name`` appeared on the command line in the most recent parse, or 0."""
++        return self._option_occurrences.get(name, 0)
++
+ 
+ class Command:
+     """Commands are the basic building block of command line interfaces in
+@@ -1368,8 +1373,10 @@ class Command:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+             raise NoArgsIsHelpError(ctx)
+ 
++        ctx._option_occurrences = {}
+         parser = self.make_parser(ctx)
+         opts, args, param_order = parser.parse_args(args=args)
++        ctx._option_occurrences = parser._last_occurrences
+ 
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
+@@ -2999,8 +3006,15 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        max_occurrences: int | None = None,
+         **attrs: t.Any,
+     ) -> None:
++        if max_occurrences is not None:
++            if isinstance(max_occurrences, bool) or not isinstance(max_occurrences, int):
++                raise TypeError('max_occurrences must be an integer.')
++            if max_occurrences < 1:
++                raise ValueError('max_occurrences must be at least 1.')
++        self.max_occurrences = max_occurrences
+         super().__init__(
+             param_decls,
+             type=type,
+@@ -3717,6 +3731,8 @@ class Argument(Parameter):
+         help: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
++        if 'max_occurrences' in attrs:
++            raise TypeError('Argument does not support max_occurrences.')
+         # Auto-detect the requirement status of the argument if not explicitly set.
+         if required is None:
+             # The argument gets automatically required if it has no explicit default
+diff --git a/src/click/parser.py b/src/click/parser.py
+index 4fcbf7c..1252217 100644
+--- a/src/click/parser.py
++++ b/src/click/parser.py
+@@ -219,6 +219,7 @@ class _ParsingState:
+         self.largs: list[str] = []
+         self.rargs = rargs
+         self.order: list[CoreParameter] = []
++        self.occurrences: dict[str, int] = {}
+ 
+ 
+ class _OptionParser:
+@@ -261,6 +262,7 @@ class _OptionParser:
+         self._long_opt: dict[str, _Option] = {}
+         self._opt_prefixes = {"-", "--"}
+         self._args: list[_Argument] = []
++        self._last_occurrences: dict[str, int] = {}
+ 
+     def add_option(
+         self,
+@@ -305,6 +307,7 @@ class _OptionParser:
+         will be memorized multiple times as well.
+         """
+         state = _ParsingState(args)
++        self._last_occurrences = state.occurrences
+         try:
+             self._process_args_for_options(state)
+             self._process_args_for_args(state)
+@@ -360,6 +363,21 @@ class _OptionParser:
+         # *empty* -- still a subset of [arg0, ..., arg(i-1)], but
+         # not a very interesting subset!
+ 
++    def _count_occurrence(self, option: _Option, state: _ParsingState) -> None:
++        limit = getattr(option.obj, 'max_occurrences', None)
++        if limit is None:
++            return
++        key = option.obj.name
++        count = state.occurrences.get(key, 0) + 1
++        state.occurrences[key] = count
++        if count > limit:
++            display = option.obj.opts[0]
++            raise BadOptionUsage(
++                display,
++                'Option ' + repr(display) + ' may be given at most ' + str(limit) + ' times.',
++                ctx=self.ctx,
++            )
++
+     def _match_long_opt(
+         self, opt: str, explicit_value: str | None, state: _ParsingState
+     ) -> None:
+@@ -367,6 +385,7 @@ class _OptionParser:
+             raise NoSuchOption(opt, possibilities=self._long_opt, ctx=self.ctx)
+ 
+         option = self._long_opt[opt]
++        self._count_occurrence(option, state)
+         if option.takes_value:
+             # At this point it's safe to modify rargs by injecting the
+             # explicit value, because no exception is raised in this
+@@ -403,6 +422,7 @@ class _OptionParser:
+                     unknown_options.append(ch)
+                     continue
+                 raise NoSuchOption(opt, ctx=self.ctx)
++            self._count_occurrence(option, state)
+             if option.takes_value:
+                 # Any characters left in arg?  Pretend they're the
+                 # next arg, and stop consuming characters of arg.

@@ -1,0 +1,12 @@
+no agent changes found
+FAILED tests/test_feature_help_variables_command_path.py::test_r9_subcommand_help_page_is_substituted
+FAILED tests/test_feature_help_variables_command_path.py::test_r9_option_help_not_substituted
+36 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 26.54s
+{
+  "reward": 0.0,
+  "feature_tests_passed": 0,
+  "feature_tests_total": 36,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2434,
+  "broken_examples": []
+}

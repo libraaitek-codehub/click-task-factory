@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/max-occurrences-option-limit"
+    },
+    "trial_name": "max-occurrences-option-limit__cZu4wRd",
+    "trials_dir": "runs/harbor-guide-check-20261205/max-occurrences-option-limit-nop/2026-12-05__15-51-15",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "047e97ff-580f-4de1-a07f-8446f287a5cc"
+}

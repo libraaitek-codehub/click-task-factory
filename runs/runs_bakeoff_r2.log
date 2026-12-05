@@ -1,0 +1,7 @@
+gemini:gemini-3.6-flash                                 reward=0.000 new tests 28/28, old tests broken 1 ['tests/test_info_dict.py::test_parameter[IntRange ParamType]']
+openrouter:nvidia/nemotron-3-ultra-550b-a55b:free       reward=0.000 new tests 28/28, old tests broken 1 ['tests/test_info_dict.py::test_parameter[IntRange ParamType]']
+gemini:gemini-3.8-flash                                 reward=0.000 HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currentl
+gemini:gemini-3.7-flash                                 reward=0.000 UNAVAILABLE (server busy / rate limit, not a coding score)

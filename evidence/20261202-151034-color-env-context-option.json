@@ -1,0 +1,139 @@
+{
+ "cell": "termui x api",
+ "stages": [
+  {
+   "stage": "propose",
+   "ok": false,
+   "kind": "not_novel"
+  },
+  {
+   "stage": "propose",
+   "ok": false,
+   "kind": "not_novel"
+  },
+  {
+   "stage": "propose",
+   "ok": false,
+   "kind": "not_novel"
+  },
+  {
+   "stage": "REJECTED",
+   "ok": false,
+   "kind": "proposal"
+  }
+ ],
+ "accepted": false,
+ "rejected_at": "proposal",
+ "reason": "no acceptable proposal",
+ "proposal": {
+  "slug": "color-env-context-option",
+  "title": "Add color_env context option honouring NO_COLOR and FORCE_COLOR to click",
+  "source_issue": "https://github.com/pallets/click/issues/3022",
+  "user_story": "Operators and CI pipelines set NO_COLOR or FORCE_COLOR to control ANSI output of every CLI on a machine, following the no-color.org convention. Today click ignores both variables, so each tool needs its own wrapper or flag. Authors need an opt-in switch that lets a whole command tree follow these variables while still letting explicit color settings win.",
+  "summary": "Add a public function click.termui.color_from_environment(environ) that maps the NO_COLOR and FORCE_COLOR environment variables to a color preference (False, True, or None). Add a keyword color_env to Context.__init__, default None, which a command can enable through context_settings. When enabled and no explicit color value is given, the context's color attribute is taken from the environment, falling back to the parent context's color. Because color is already consulted by echo, secho, style-aware output and resolve_color_default, the feature changes ANSI output without touching those call sites. When color_env is not enabled, behaviour is identical to click 8.5.1.",
+  "target_files": [
+   "src/click/termui.py",
+   "src/click/core.py"
+  ],
+  "new_public_names": [
+   "click.termui.color_from_environment",
+   "Context keyword argument color_env",
+   "Context.color_env attribute"
+  ],
+  "contract": [
+   {
+    "where": "click.termui.color_from_environment",
+    "signature": "def color_from_environment(environ: cabc.Mapping[str, str] | None = None) -> bool | None",
+    "meaning": "Returns False if NO_COLOR is set to a non-empty value, else True if FORCE_COLOR is set to a non-empty value other than '0', else None; environ defaults to os.environ."
+   },
+   {
+    "where": "click.core.Context.__init__ keyword",
+    "signature": "color_env: bool | None = None",
+    "meaning": "When True, a context whose color argument is None takes its color from color_from_environment(os.environ), falling back to the parent's color if that is None; when None it inherits the parent's color_env value (False at the root); when False the environment is never consulted."
+   },
+   {
+    "where": "click.core.Context.color_env",
+    "signature": "color_env: bool",
+    "meaning": "Stores the resolved color_env setting of this context, inherited by child contexts when not given."
+   },
+   {
+    "where": "Command context_settings",
+    "signature": "context_settings={'color_env': True}",
+    "meaning": "Passes color_env through Command.make_context to Context so a command or group can opt in without code changes to its children."
+   }
+  ],
+  "rules": [
+   {
+    "id": "R1",
+    "text": "color_from_environment returns False when environ contains NO_COLOR with a non-empty value, regardless of FORCE_COLOR.",
+    "example": "color_from_environment({'NO_COLOR': '1', 'FORCE_COLOR': '1'}) -> False; color_from_environment({'NO_COLOR': ''}) -> None",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R2",
+    "text": "If NO_COLOR is absent or empty and FORCE_COLOR is set to a non-empty value other than the string '0', color_from_environment returns True. FORCE_COLOR='0' yields None.",
+    "example": "color_from_environment({'FORCE_COLOR': 'yes'}) -> True; color_from_environment({'FORCE_COLOR': '0'}) -> None; color_from_environment({}) -> None",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R3",
+    "text": "color_from_environment(None) reads os.environ at call time, and the function never raises for any mapping of str to str.",
+    "example": "With os.environ containing NO_COLOR='x', color_from_environment() -> False",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R4",
+    "text": "Context(color_env=True) with color=None sets ctx.color to color_from_environment(os.environ) when that result is not None; when the result is None it sets ctx.color to the parent's color, or None without a parent.",
+    "example": "With NO_COLOR=1 in the environment, Context(command, color_env=True).color -> False; with no variables set and parent.color True, the child's color -> True",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R5",
+    "text": "An explicit color argument always wins: Context(command, color=True, color_env=True) keeps color True even if NO_COLOR=1 is set, and color=False keeps False even if FORCE_COLOR=1 is set. The environment is read only when color is None.",
+    "example": "NO_COLOR=1, Context(cmd, color=True, color_env=True).color -> True",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R6",
+    "text": "When color_env is None, the child context inherits the parent's color_env value; a child that sets color_env explicitly does not change the parent's value.",
+    "example": "root = Context(group, color_env=True); Context(sub, parent=root).color_env -> True; Context(sub, parent=root, color_env=False).color_env -> False and root.color_env stays True",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R7",
+    "text": "The environment is read once per Context construction. Changing os.environ after the context exists does not change ctx.color, and each new invocation creates a new Context and therefore re-reads the environment.",
+    "example": "ctx = Context(cmd, color_env=True) with FORCE_COLOR unset gives color None; setting FORCE_COLOR=1 afterwards leaves ctx.color None; a new Context created then gives True",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R8",
+    "text": "click.testing.CliRunner.invoke with an explicit color argument (True or False) overrides the environment for output stripping; with its default color=False, ANSI output is stripped even when FORCE_COLOR=1 is set in env.",
+    "example": "CliRunner().invoke(cmd, env={'FORCE_COLOR': '1'}) where cmd calls click.secho('x', fg='red') -> output 'x\\n'; CliRunner(color=True) with the same env -> output contains '\\x1b[31m'",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R9",
+    "text": "Setting color_env without an environment variable present has no effect on output: click.secho('x', fg='red') when stdout is not a TTY and no variables are set still produces 'x\\n' with no escape sequences, exactly as in click 8.5.1.",
+    "example": "Context(cmd, color_env=True) with no NO_COLOR or FORCE_COLOR -> secho output 'x\\n' when stdout is a pipe",
+    "interacts_with_existing": false
+   }
+  ],
+  "out_of_scope": [
+   "Adding a --color or --no-color command line option",
+   "Reading CLICOLOR, CLICOLOR_FORCE, or TERM variables",
+   "Changing the default value of color_env from None/False for any existing command",
+   "Modifying style(), unstyle(), or the ANSI escape sequences produced by style()",
+   "Caching the environment result across invocations",
+   "Emitting a warning when both NO_COLOR and FORCE_COLOR are set",
+   "Adding color_env to Context.to_info_dict() output"
+  ],
+  "difficulty": "hard",
+  "difficulty_levers": [
+   "existing-interaction",
+   "ordering",
+   "state",
+   "backward-compat",
+   "cross-module"
+  ]
+ }
+}

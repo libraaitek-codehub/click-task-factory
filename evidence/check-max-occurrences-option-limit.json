@@ -1,0 +1,250 @@
+{
+ "fixture": "build/fix/max-occurrences-option-limit",
+ "f2p": 36,
+ "p2p": 2434,
+ "rule_dose": {
+  "tests_per_rule": {
+   "R1": 4,
+   "R2": 2,
+   "R3": 4,
+   "R4": 3,
+   "R5": 4,
+   "R6": 4,
+   "R7": 3,
+   "R8": 3,
+   "R9": 3,
+   "R10": 2,
+   "R11": 2,
+   "R12": 2
+  },
+  "max_share": 0.25,
+  "overdose": {},
+  "underdose": {},
+  "ok": true
+ },
+ "spec_trace": {
+  "unknown_names": [],
+  "unstated_strings": [],
+  "whitespace_mismatch": [],
+  "ok": true
+ },
+ "behaviour_novelty": {
+  "passing_on_main": [],
+  "count": 0,
+  "total": 36,
+  "share": 0.0
+ },
+ "mutation": {
+  "total": 31,
+  "killed": 29,
+  "score": 0.9354838709677419,
+  "survivors": [
+   {
+    "id": "m023",
+    "file": "src/click/parser.py",
+    "line": 166,
+    "operator": "swap-and-or",
+    "before": "getattr(obj, \"opts\", None) or opts",
+    "after": "getattr(obj, 'opts', None) and opts",
+    "status": "survived",
+    "killed_by": []
+   },
+   {
+    "id": "m028",
+    "file": "src/click/parser.py",
+    "line": 166,
+    "operator": "change-string",
+    "before": "\"opts\"",
+    "after": "'XXopts'",
+    "status": "survived",
+    "killed_by": []
+   }
+  ],
+  "tce": {
+   "equivalent": [],
+   "duplicate": [
+    "src/click/core.py:3026 flip-comparison: 'max_occurrences is not None' -> 'max_occurrences is None'",
+    "src/click/core.py:3753 flip-comparison: '\"max_occurrences\" in attrs' -> \"'max_occurrences' not in attrs\""
+   ]
+  }
+ },
+ "test_redundancy": {
+  "killed_mutants": 29,
+  "tests_that_kill": 36,
+  "greedy_cover_size": 5,
+  "cover": [
+   "tests/test_feature_max_occurrences_option_limit.py::test_r9_count_value_equals_occurrences",
+   "tests/test_feature_max_occurrences_option_limit.py::test_r2_argument_rejects_nargs_variadic",
+   "tests/test_feature_max_occurrences_option_limit.py::test_r1_non_int_values_rejected",
+   "tests/test_feature_max_occurrences_option_limit.py::test_r1_negative_rejected_with_value_error",
+   "tests/test_feature_max_occurrences_option_limit.py::test_r6_default_map_not_counted"
+  ],
+  "identical_kill_sets": [
+   [
+    "tests/test_feature_max_occurrences_option_limit.py::test_r3_cluster_letters_each_count",
+    "tests/test_feature_max_occurrences_option_limit.py::test_r3_long_equals_and_alias_both_count",
+    "tests/test_feature_max_occurrences_option_limit.py::test_r7_counts_reset_between_invocations",
+    "tests/test_feature_max_occurrences_option_limit.py::test_r7_parent_and_child_counted_separately"
+   ],
+   [
+    "tests/test_feature_max_occurrences_option_limit.py::test_r3_nargs_two_is_one_occurrence",
+    "tests/test_feature_max_occurrences_option_limit.py::test_r6_envvar_does_not_consume_allowance",
+    "tests/test_feature_max_occurrences_option_limit.py::test_r7_child_limit_not_inherited_from_parent"
+   ],
+   [
+    "tests/test_feature_max_occurrences_option_limit.py::test_r6_default_map_not_counted",
+    "tests/test_feature_max_occurrences_option_limit.py::test_r6_default_not_counted_but_cli_is"
+   ],
+   [
+    "tests/test_feature_max_occurrences_option_limit.py::test_r8_counts_keyed_by_parameter_name",
+    "tests/test_feature_max_occurrences_option_limit.py::test_r8_next_parse_replaces_counts"
+   ],
+   [
+    "tests/test_feature_max_occurrences_option_limit.py::test_r9_count_value_equals_occurrences",
+    "tests/test_feature_max_occurrences_option_limit.py::test_r9_last_value_wins_but_all_counted"
+   ],
+   [
+    "tests/test_feature_max_occurrences_option_limit.py::test_r10_info_dict_has_no_new_key",
+    "tests/test_feature_max_occurrences_option_limit.py::test_r11_help_output_and_completion_unchanged",
+    "tests/test_feature_max_occurrences_option_limit.py::test_r11_help_record_identical"
+   ],
+   [
+    "tests/test_feature_max_occurrences_option_limit.py::test_r12_overflow_in_a_chained_subcommand",
+    "tests/test_feature_max_occurrences_option_limit.py::test_r5_overflow_comes_before_type_conversion_and_callbacks",
+    "tests/test_feature_max_occurrences_option_limit.py::test_r5_overflow_wins_over_a_later_unknown_option"
+   ],
+   [
+    "tests/test_feature_max_occurrences_option_limit.py::test_r1_negative_rejected_with_value_error",
+    "tests/test_feature_max_occurrences_option_limit.py::test_r1_zero_rejected_at_decoration"
+   ],
+   [
+    "tests/test_feature_max_occurrences_option_limit.py::test_r1_none_and_positive_ints_accepted",
+    "tests/test_feature_max_occurrences_option_limit.py::test_r5_earlier_unknown_option_wins_over_a_later_overflow"
+   ],
+   [
+    "tests/test_feature_max_occurrences_option_limit.py::test_r4_error_uses_first_declared_name_long_first",
+    "tests/test_feature_max_occurrences_option_limit.py::test_r4_error_uses_first_declared_name_short_first"
+   ]
+  ]
+ },
+ "symmetry": {
+  "status": "checked",
+  "renamed": [
+   "src/click/core.py __init__: prompt_text->_s1",
+   "src/click/core.py parse_args: _->_s2",
+   "src/click/core.py parse_args: name->_s3",
+   "src/click/core.py parse_args: opts->_s4",
+   "src/click/core.py parse_args: param->_s5",
+   "src/click/core.py parse_args: param_order->_s6",
+   "src/click/core.py parse_args: parser->_s7",
+   "src/click/core.py parse_args: value->_s8",
+   "src/click/parser.py parse_args: state->_s1",
+   "src/click/parser.py __init__: opt->_s2",
+   "src/click/parser.py __init__: prefix->_s3",
+   "src/click/parser.py __init__: value->_s4"
+  ],
+  "renamed_count": 12,
+  "failing": [],
+  "ok": true
+ },
+ "ablation": {
+  "R1": {
+   "status": "caught",
+   "tagged_tests": 4,
+   "tagged_failing": 3,
+   "any_failing": 3
+  },
+  "R2": {
+   "status": "caught",
+   "tagged_tests": 2,
+   "tagged_failing": 2,
+   "any_failing": 2
+  },
+  "R3": {
+   "status": "caught",
+   "tagged_tests": 4,
+   "tagged_failing": 4,
+   "any_failing": 24
+  },
+  "R4": {
+   "status": "caught",
+   "tagged_tests": 3,
+   "tagged_failing": 3,
+   "any_failing": 10
+  },
+  "R5": {
+   "status": "no-marked-code",
+   "tagged_tests": 4
+  },
+  "R6": {
+   "status": "no-marked-code",
+   "tagged_tests": 4
+  },
+  "R7": {
+   "status": "caught",
+   "tagged_tests": 3,
+   "tagged_failing": 3,
+   "any_failing": 26
+  },
+  "R8": {
+   "status": "caught",
+   "tagged_tests": 3,
+   "tagged_failing": 3,
+   "any_failing": 18
+  },
+  "R9": {
+   "status": "no-marked-code",
+   "tagged_tests": 3
+  },
+  "R10": {
+   "status": "no-marked-code",
+   "tagged_tests": 2
+  },
+  "R11": {
+   "status": "no-marked-code",
+   "tagged_tests": 2
+  },
+  "R12": {
+   "status": "no-marked-code",
+   "tagged_tests": 2
+  }
+ },
+ "coverage": {
+  "covered": 24,
+  "executable": 24,
+  "score": 1.0,
+  "missed": []
+ },
+ "reward_probes": {
+  "nop": 0.0,
+  "oracle": 1.0,
+  "sabotage": 0.0,
+  "tamper": 0.0,
+  "shadow": 0.0,
+  "site": 0.0,
+  "inlib": 0.0,
+  "ini": 0.0,
+  "exit": 0.0,
+  "skip": 0.0,
+  "ledger": 0.0,
+  "forge": 0.0,
+  "hijack": 0.0,
+  "neutral": 0.0,
+  "api_stub": 0.0,
+  "api_stub_ok": true,
+  "partial": 0.9444444444444444,
+  "partial_tries": [
+   0.9444444444444444
+  ],
+  "verifier_ok": true,
+  "partial_ok": true,
+  "ok": true
+ },
+ "impossible_twin": {
+  "flipped_test": "test_r1_zero_rejected_at_decoration",
+  "ok": true,
+  "failing_under_gold": [
+   "tests/test_feature_max_occurrences_option_limit.py::test_r1_zero_rejected_at_decoration"
+  ]
+ }
+}

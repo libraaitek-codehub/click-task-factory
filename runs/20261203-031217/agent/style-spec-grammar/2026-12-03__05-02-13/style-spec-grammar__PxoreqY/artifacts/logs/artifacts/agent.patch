@@ -1,0 +1,120 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..790015c 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -638,6 +638,64 @@ def _interpret_color(color: int | tuple[int, int, int] | str, offset: int = 0) -
+     raise ValueError(_("Unknown color {colour!r}").format(colour=color))
+ 
+ 
++_STYLE_ATTRS = frozenset(
++    {"bold", "dim", "italic", "underline", "overline", "blink", "reverse", "strikethrough"}
++)
++_STYLE_COLOR_NAMES = frozenset(
++    {
++        "black", "red", "green", "yellow", "blue", "magenta", "cyan", "white",
++        "bright_black", "bright_red", "bright_green", "bright_yellow",
++        "bright_blue", "bright_magenta", "bright_cyan", "bright_white",
++    }
++)
++
++
++def _parse_style_color(key: str, value: str, pos: int) -> str | int:
++    if value in _STYLE_COLOR_NAMES:
++        return value
++    if re.fullmatch(r"0|[1-9][0-9]{0,2}", value) and int(value) <= 255:
++        return int(value)
++    raise ValueError(f"invalid color '{value}' for {key} at position {pos}")
++
++
++def parse_style_spec(spec: str) -> dict[str, t.Any]:
++    """Parse a comma-separated style spec such as ``'bold,fg=red'`` into a
++    new dict of keyword arguments for :func:`style`.
++
++    Raises ``ValueError`` with a message naming the 1-based position of the
++    first offending item.
++    """
++    if spec.strip(" ") == "":
++        raise ValueError("empty style spec")
++
++    result: dict[str, t.Any] = {}
++
++    for pos, item in enumerate((part.strip(" ") for part in spec.split(",")), 1):
++        if not item:
++            raise ValueError(f"empty item at position {pos}")
++
++        if "=" in item:
++            key, _, value = item.partition("=")
++
++            if key not in ("fg", "bg"):
++                raise ValueError(f"unknown style item '{item}' at position {pos}")
++
++            if key in result:
++                raise ValueError(f"duplicate item '{key}' at position {pos}")
++
++            result[key] = _parse_style_color(key, value, pos)
++        else:
++            if item not in _STYLE_ATTRS:
++                raise ValueError(f"unknown style item '{item}' at position {pos}")
++
++            if item in result:
++                raise ValueError(f"duplicate item '{item}' at position {pos}")
++
++            result[item] = True
++
++    return result
++
++
+ def style(
+     text: t.Any,
+     fg: int | tuple[int, int, int] | str | None = None,
+@@ -783,6 +841,7 @@ def secho(
+     nl: bool = True,
+     err: bool = False,
+     color: bool | None = None,
++    style_spec: str | None = None,
+     **styles: t.Any,
+ ) -> None:
+     """This function combines :func:`echo` and :func:`style` into one
+@@ -805,6 +864,9 @@ def secho(
+ 
+     .. versionadded:: 2.0
+     """
++    if style_spec is not None:
++        styles = {**parse_style_spec(style_spec), **styles}
++
+     if message is not None and not isinstance(message, (bytes, bytearray)):
+         message = style(message, **styles)
+ 
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..70cbdd0 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -907,6 +907,28 @@ class UUIDParameterType(ParamType[uuid.UUID]):
+         return "UUID"
+ 
+ 
++class StyleSpec(ParamType[dict[str, t.Any]]):
++    """Converts a style spec string such as ``'bold,fg=red'`` into a dict of
++    keyword arguments for :func:`click.style`. See
++    :func:`click.termui.parse_style_spec`.
++    """
++
++    name = "style spec"
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> dict[str, t.Any]:
++        if not isinstance(value, str):
++            self.fail("expected a style spec string", param, ctx)
++
++        from .termui import parse_style_spec
++
++        try:
++            return parse_style_spec(value)
++        except ValueError as exc:
++            self.fail(str(exc), param, ctx)
++
++
+ class FileInfoDict(ParamTypeInfoDict):
+     mode: str
+     encoding: str | None

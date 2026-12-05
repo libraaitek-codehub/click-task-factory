@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-05__15-37-57",
+    "jobs_dir": "runs/harbor-guide-check-20261205/cli-runner-env-scope-oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/cli-runner-env-scope"
+        }
+    ]
+}

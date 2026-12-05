@@ -1,0 +1,14 @@
+no agent changes found
+FAILED tests/test_feature_max_occurrences_option_limit.py::test_r2_output_error_2c1725
+FAILED tests/test_feature_max_occurrences_option_limit.py::test_r6_value_default_2033b4
+39 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 31.96s
+{
+  "reward": 0.0,
+  "feature_tests_passed": 0,
+  "feature_tests_total": 36,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2434,
+  "broken_examples": [],
+  "tripwires": 3,
+  "tripwires_tripped": 0
+}

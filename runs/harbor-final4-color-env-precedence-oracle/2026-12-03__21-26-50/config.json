@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/harbor-final4-color-env-precedence-oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/color-env-precedence"
+        }
+    ]
+}

@@ -1,0 +1,561 @@
+[?2004h[01;32magent@52478a345e23[00m:[01;34m/app[00m$ asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004h[01;32magent@52478a345e23[00m:[01;34m/app[00m$ clear
+[?2004l[H[J[3J[?2004h[01;32magent@52478a345e23[00m:[01;34m/app[00m$ cd /app && git status | head -5; ls src/click; grep -n 'def __init__\|def format_help_text\|def format_epilog\|def reset\|class Context\|def command_path\|def get_help\b' src/click/core.py | head -50
+[?2004lHEAD detached at cf19179
+nothing to commit, working tree clean
+__init__.py  _termui_impl.py  _utils.py       core.py        exceptions.py  globals.py  py.typed             termui.py   types.py
+_compat.py   _textwrap.py     _winconsole.py  decorators.py  formatting.py  parser.py   shell_completion.py  testing.py  utils.py
+213:class Context:
+345:    def __init__(
+719:    def command_path(self) -> str:
+839:    def get_help(self) -> str:
+1036:    def __init__(
+1234:    def get_help(self, ctx: Context) -> str:
+1278:    def format_help_text(self, ctx: Context, formatter: HelpFormatter) -> None:
+1321:    def format_epilog(self, ctx: Context, formatter: HelpFormatter) -> None:
+1730:    def __init__(
+2159:    def __init__(
+2328:    def __init__(
+2983:    def __init__(
+3713:    def __init__(
+[?2004h[01;32magent@52478a345e23[00m:[01;34m/app[00m$ grep -n '^def \|^import\|^from' src/click/formatting.py
+[?2004l1:from __future__ import annotations
+3:import collections.abc as cabc
+4:from contextlib import contextmanager
+5:from gettext import gettext as _
+7:from ._compat import term_len
+8:from .parser import _split_opt
+14:def measure_table(rows: cabc.Iterable[tuple[str, str]]) -> tuple[int, ...]:
+24:def iter_rows(
+31:def wrap_text(
+302:def join_options(options: cabc.Iterable[str]) -> tuple[str, bool]:
+[?2004h[01;32magent@52478a345e23[00m:[01;34m/app[00m$ sed -n '345,475p' src/click/core.py
+[?2004l    def __init__(
+        self,
+        command: Command,
+        parent: Context | None = None,
+        info_name: str | None = None,
+        obj: t.Any | None = None,
+        auto_envvar_prefix: str | None = None,
+        default_map: cabc.MutableMapping[str, t.Any] | None = None,
+        terminal_width: int | None = None,
+        max_content_width: int | None = None,
+        resilient_parsing: bool = False,
+        allow_extra_args: bool | None = None,
+        allow_interspersed_args: bool | None = None,
+        ignore_unknown_options: bool | None = None,
+        help_option_names: list[str] | None = None,
+        token_normalize_func: t.Callable[[str], str] | None = None,
+        color: bool | None = None,
+        show_default: bool | None = None,
+    ) -> None:
+        #: the parent context or `None` if none exists.
+        self.parent = parent
+        #: the :class:`Command` for this context.
+        self.command = command
+        #: the descriptive information name
+        self.info_name = info_name
+        #: Map of parameter names to their parsed values. Parameters
+        #: with ``expose_value=False`` are not stored.
+        self.params = {}
+        #: the leftover arguments.
+        self.args = []
+        #: protected arguments.  These are arguments that are prepended
+        #: to `args` when certain parsing scenarios are encountered but
+        #: must be never propagated to another arguments.  This is used
+        #: to implement nested parsing.
+        self._protected_args = []
+        #: the collected prefixes of the command's options.
+        self._opt_prefixes = set(parent._opt_prefixes) if parent else set()
+
+        if obj is None and parent is not None:
+            obj = parent.obj
+
+        #: the user object stored.
+        self.obj = obj
+        self._meta = getattr(parent, "meta", {})
+
+        #: A dictionary (-like object) with defaults for parameters.
+        if (
+            default_map is None
+            and info_name is not None
+            and parent is not None
+            and parent.default_map is not None
+        ):
+            default_map = parent.default_map.get(info_name)
+
+        self.default_map = default_map
+
+        #: This flag indicates if a subcommand is going to be executed. A
+        #: group callback can use this information to figure out if it's
+        #: being executed directly or because the execution flow passes
+        #: onwards to a subcommand. By default it's None, but it can be
+        #: the name of the subcommand to execute.
+        #:
+        #: If chaining is enabled this will be set to ``'*'`` in case
+        #: any commands are executed.  It is however not possible to
+        #: figure out which ones.  If you require this knowledge you
+        #: should use a :func:`result_callback`.
+        self.invoked_subcommand = None
+
+        if terminal_width is None and parent is not None:
+            terminal_width = parent.terminal_width
+
+        #: The width of the terminal (None is autodetection).
+        self.terminal_width = terminal_width
+
+        if max_content_width is None and parent is not None:
+            max_content_width = parent.max_content_width
+
+        #: The maximum width of formatted content (None implies a sensible
+        #: default which is 80 for most things).
+        self.max_content_width = max_content_width
+
+        if allow_extra_args is None:
+            allow_extra_args = command.allow_extra_args
+
+        #: Indicates if the context allows extra args or if it should
+        #: fail on parsing.
+        #:
+        #: .. versionadded:: 3.0
+        self.allow_extra_args = allow_extra_args
+
+        if allow_interspersed_args is None:
+            allow_interspersed_args = command.allow_interspersed_args
+
+        #: Indicates if the context allows mixing of arguments and
+        #: options or not.
+        #:
+        #: .. versionadded:: 3.0
+        self.allow_interspersed_args = allow_interspersed_args
+
+        if ignore_unknown_options is None:
+            ignore_unknown_options = command.ignore_unknown_options
+
+        #: Instructs click to ignore options that a command does not
+        #: understand and will store it on the context for later
+        #: processing.  This is primarily useful for situations where you
+        #: want to call into external programs.  Generally this pattern is
+        #: strongly discouraged because it's not possibly to losslessly
+        #: forward all arguments.
+        #:
+        #: .. versionadded:: 4.0
+        self.ignore_unknown_options = ignore_unknown_options
+
+        if help_option_names is None:
+            if parent is not None:
+                help_option_names = parent.help_option_names
+            else:
+                help_option_names = ["--help"]
+
+        #: The names for the help options.
+        self.help_option_names = help_option_names
+
+        if token_normalize_func is None and parent is not None:
+            token_normalize_func = parent.token_normalize_func
+
+        #: An optional normalization function for tokens.  This is
+        #: options, choices, commands etc.
+        self.token_normalize_func = token_normalize_func
+
+        #: Indicates if resilient parsing is enabled.  In that case Click
+        #: will do its best to not cause any failures and default values
+        #: will be ignored. Useful for completion.
+[?2004h[01;32magent@52478a345e23[00m:[01;34m/app[00m$ sed -n '1278,1340p' src/click/core.py
+[?2004l    def format_help_text(self, ctx: Context, formatter: HelpFormatter) -> None:
+        """Writes the help text to the formatter if it exists."""
+        if self.help is not None:
+            # truncate the help text to the first form feed
+            text = inspect.cleandoc(self.help).partition("\f")[0]
+        else:
+            text = ""
+
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            text = f"{text} {label}" if text else label
+
+        if text:
+            formatter.write_paragraph()
+
+            with formatter.indentation():
+                formatter.write_text(text)
+
+    def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+        """Writes all the options into the formatter if they exist."""
+        opts = []
+        for param in self.get_params(ctx):
+            rv = param.get_help_record(ctx)
+            if rv is not None and not isinstance(param, Argument):
+                opts.append(rv)
+
+        if opts:
+            with formatter.section(_("Options")):
+                formatter.write_dl(opts)
+
+    def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+        """Writes all arguments into the formatter, if at least one is documented.
+
+        An argument with no help gets an empty description, the same way an option
+        with no help does. That keeps the section an exhaustive list of the
+        positional arguments, matching the usage line.
+        """
+        args = [param for param in self.get_params(ctx) if isinstance(param, Argument)]
+
+        if any(arg.help is not None for arg in args):
+            with formatter.section(_("Positional arguments")):
+                formatter.write_dl([arg.get_help_record(ctx) for arg in args])
+
+    def format_epilog(self, ctx: Context, formatter: HelpFormatter) -> None:
+        """Writes the epilog into the formatter if it exists."""
+        if self.epilog:
+            epilog = inspect.cleandoc(self.epilog)
+            formatter.write_paragraph()
+
+            with formatter.indentation():
+                formatter.write_text(epilog)
+
+    def make_context(
+        self,
+        info_name: str | None,
+        args: list[str],
+        parent: Context | None = None,
+        **extra: t.Any,
+    ) -> Context:
+        """This function when given an info name and arguments will kick
+        off the parsing and create a new :class:`Context`.  It does not
+        invoke the actual command callback though.
+
+[?2004h[01;32magent@52478a345e23[00m:[01;34m/app[00m$ cat > /tmp/patch.py <<'PYEOF'
+[?2004l[?2004h> import re
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def rep(s, old, new):
+[?2004l[?2004h>     assert s.count(old) == 1, old[:70]
+[?2004l[?2004h>     return s.replace(old, new)
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> fp = 'src/click/formatting.py'
+[?2004l[?2004h> f = open(fp).read()
+[?2004l[?2004h> f = rep(f, 'import collections.abc as cabc\n', 'import collections.abc as cabc\nimport re\n')
+[?2004l[?2004h> f += '''
+[?2004l[?2004h> 
+[?2004l[?2004h> HELP_VAR_LIMIT = 16
+[?2004l[?2004h> _HELP_VAR_NAME_RE = re.compile(r'[a-z_][a-z0-9_]*')
+[?2004l[?2004h> _HELP_VAR_TOKEN_RE = re.compile(r'[{]([a-z_][a-z0-9_]*)[}]')
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def validate_help_var_name(name: str) -> None:
+[?2004l[?2004h>     """Raise ValueError if name is not a valid help variable name."""
+[?2004l[?2004h>     if (
+[?2004l[?2004h>         not isinstance(name, str)
+[?2004l[?2004h>         or name == 'command_path'
+[?2004l[?2004h>         or _HELP_VAR_NAME_RE.fullmatch(name) is None
+[?2004l[?2004h>     ):
+[?2004l[?2004h>         raise ValueError(f"invalid help variable name '{name}'")
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def substitute_help_vars(
+[?2004l[?2004h>     text: str, command_path: str, variables: cabc.Mapping[str, str] | None
+[?2004l[?2004h> ) -> str:
+[?2004l[?2004h>     """Replace {command_path} and {name} tokens in text in one pass."""
+[?2004l[?2004h>     if variables is None:
+[?2004l[?2004h>         return text
+[?2004l[?2004h> 
+[?2004l[?2004h>     def _replace(match: re.Match[str]) -> str:
+[?2004l[?2004h>         name = match.group(1)
+[?2004l[?2004h>         if name == 'command_path':
+[?2004l[?2004h>             return command_path
+[?2004l[?2004h>         if name in variables:
+[?2004l[?2004h>             return variables[name]
+[?2004l[?2004h>         return match.group(0)
+[?2004l[?2004h> 
+[?2004l[?2004h>     return _HELP_VAR_TOKEN_RE.sub(_replace, text)
+[?2004l[?2004h> '''
+[?2004l[?2004h> open(fp, 'w').write(f)
+[?2004l[?2004h> 
+[?2004l[?2004h> fp = 'src/click/core.py'
+[?2004l[?2004h> s = open(fp).read()
+[?2004l[?2004h> s = rep(s, 'from .formatting import ', 'from .formatting import HELP_VAR_LIMIT, substitute_help_vars, validate_help_var_name\nfrom .formatting import ')
+[?2004l[?2004h> s = rep(s, '        show_default: bool | None = None,\n    ) -> None:\n        #: the parent context', '        show_default: bool | None = None,\n        help_vars: cabc.Mapping[str, str] | None = None,\n    ) -> None:\n        #: the parent context')
+[?2004l[?2004h> s = rep(s, '        #: A dictionary (-like object) with defaults for parameters.\n', '''        #: Help variables for {name} substitution in help text and epilog.
+[?2004l[?2004h>         #: None means substitution is disabled for this context.
+[?2004l[?2004h>         if help_vars is not None:
+[?2004l[?2004h>             copied = dict(help_vars)
+[?2004l[?2004h>             for key in copied:
+[?2004l[?2004h>                 validate_help_var_name(key)
+[?2004l[?2004h>             if len(copied) > HELP_VAR_LIMIT:
+[?2004l[?2004h>                 raise RuntimeError(f"too many help variables (limit is {HELP_VAR_LIMIT})")
+[?2004l[?2004h>             self._help_vars = copied
+[?2004l[?2004h>         elif parent is not None and parent._help_vars is not None:
+[?2004l[?2004h>             self._help_vars = dict(parent._help_vars)
+[?2004l[?2004h>         else:
+[?2004l[?2004h>             self._help_vars = None
+[?2004l[?2004h> 
+[?2004l[?2004h>         #: A dictionary (-like object) with defaults for parameters.
+[?2004l[?2004h> ''')
+[?2004l[?2004h> methods = '''    def set_help_var(self, name: str, value: str) -> None:
+[?2004l[?2004h>         """Enable help variables if needed and set one user-defined variable."""
+[?2004l[?2004h>         validate_help_var_name(name)
+[?2004l[?2004h>         if self._help_vars is None:
+[?2004l[?2004h>             self._help_vars = {}
+[?2004l[?2004h>         if name not in self._help_vars and len(self._help_vars) >= HELP_VAR_LIMIT:
+[?2004l[?2004h>             raise RuntimeError(f"too many help variables (limit is {HELP_VAR_LIMIT})")
+[?2004l[?2004h>         self._help_vars[name] = value
+[?2004l[?2004h> 
+[?2004l[?2004h>     def reset_help_vars(self) -> None:
+[?2004l[?2004h>         """Disable help variable substitution and discard user variables."""
+[?2004l[?2004h>         self._help_vars = None
+[?2004l[?2004h> 
+[?2004l[?2004h> '''
+[?2004l[?2004h> s = rep(s, '    @property\n    def command_path(self) -> str:\n', methods + '    @property\n    def command_path(self) -> str:\n')
+[?2004l[?2004h> s = rep(s, '        if self.deprecated:\n            label = _format_deprecated_label(self.deprecated)\n', '        if ctx._help_vars is not None:\n            text = substitute_help_vars(text, ctx.command_path, ctx._help_vars)\n\n        if self.deprecated:\n            label = _format_deprecated_label(self.deprecated)\n')
+[?2004l[?2004h> s = rep(s, '            epilog = inspect.cleandoc(self.epilog)\n', '            epilog = inspect.cleandoc(self.epilog)\n            if ctx._help_vars is not None:\n                epilog = substitute_help_vars(epilog, ctx.command_path, ctx._help_vars)\n')
+[?2004l[?2004h> open(fp, 'w').write(s)
+[?2004l[?2004h> print('patched')
+[?2004l[?2004h> PYEOF
+[?2004l[?2004h[01;32magent@52478a345e23[00m:[01;34m/app[00m$ python3 /tmp/patch.py && git diff --stat
+[?2004lTraceback (most recent call last):
+  File "/tmp/patch.py", line 50, in <module>
+    s = rep(s, 'from .formatting import ', 'from .formatting import HELP_VAR_LIMIT, substitute_help_vars, validate_help_var_name\nfrom .formatting import ')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/patch.py", line 5, in rep
+    assert s.count(old) == 1, old[:70]
+           ^^^^^^^^^^^^^^^^^
+AssertionError: from .formatting import 
+[?2004h[01;32magent@52478a345e23[00m:[01;34m/app[00m$ cat > /tmp/t.py <<'PYEOF'
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command(help='Run {command_path} now.', epilog='See {command_path} for {org}; {missing}.')
+[?2004l[?2004h> def tool():
+[?2004l[?2004h>     pass
+[?2004l[?2004h> 
+[?2004l[?2004h> ctx = click.Context(tool)
+[?2004l[?2004h> print(tool.get_help(ctx))
+[?2004l[?2004h> print('---')
+[?2004l[?2004h> ctx.set_help_var('org', 'Acme')
+[?2004l[?2004h> print(tool.get_help(ctx))
+[?2004l[?2004h> print('---')
+[?2004l[?2004h> c = click.Context(tool, help_vars={})
+[?2004l[?2004h> print(c._help_vars)
+[?2004l[?2004h> print(click.Context(tool, parent=ctx)._help_vars)
+[?2004l[?2004h> PYEOF
+[?2004l[?2004h[01;32magent@52478a345e23[00m:[01;34m/app[00m$ python3 /tmp/t.py
+[?2004lUsage:  [OPTIONS]
+
+  Run {command_path} now.
+
+Options:
+  --help  Show this message and exit.
+
+  See {command_path} for {org}; {missing}.
+---
+Traceback (most recent call last):
+  File "/tmp/t.py", line 11, in <module>
+    ctx.set_help_var('org', 'Acme')
+    ^^^^^^^^^^^^^^^^
+AttributeError: 'Context' object has no attribute 'set_help_var'
+[?2004h[01;32magent@52478a345e23[00m:[01;34m/app[00m$ git checkout -- src/click/formatting.py && git status --short
+[?2004l[?2004h[01;32magent@52478a345e23[00m:[01;34m/app[00m$ cat > /tmp/patch.py <<'PYEOF'
+[?2004l[?2004h> import re
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def rep(s, old, new):
+[?2004l[?2004h>     assert s.count(old) == 1, old[:70]
+[?2004l[?2004h>     return s.replace(old, new)
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> fp = 'src/click/formatting.py'
+[?2004l[?2004h> f = open(fp).read()
+[?2004l[?2004h> f = rep(f, 'import collections.abc as cabc\n', 'import collections.abc as cabc\nimport re\n')
+[?2004l[?2004h> f += '''
+[?2004l[?2004h> 
+[?2004l[?2004h> HELP_VAR_LIMIT = 16
+[?2004l[?2004h> _HELP_VAR_NAME_RE = re.compile(r'[a-z_][a-z0-9_]*')
+[?2004l[?2004h> _HELP_VAR_TOKEN_RE = re.compile(r'[{]([a-z_][a-z0-9_]*)[}]')
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def validate_help_var_name(name: str) -> None:
+[?2004l[?2004h>     """Raise ValueError if name is not a valid help variable name."""
+[?2004l[?2004h>     if (
+[?2004l[?2004h>         not isinstance(name, str)
+[?2004l[?2004h>         or name == 'command_path'
+[?2004l[?2004h>         or _HELP_VAR_NAME_RE.fullmatch(name) is None
+[?2004l[?2004h>     ):
+[?2004l[?2004h>         raise ValueError(f"invalid help variable name '{name}'")
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def substitute_help_vars(
+[?2004l[?2004h>     text: str, command_path: str, variables: cabc.Mapping[str, str] | None
+[?2004l[?2004h> ) -> str:
+[?2004l[?2004h>     """Replace {command_path} and {name} tokens in text in one pass."""
+[?2004l[?2004h>     if variables is None:
+[?2004l[?2004h>         return text
+[?2004l[?2004h> 
+[?2004l[?2004h>     def _replace(match: re.Match[str]) -> str:
+[?2004l[?2004h>         name = match.group(1)
+[?2004l[?2004h>         if name == 'command_path':
+[?2004l[?2004h>             return command_path
+[?2004l[?2004h>         if name in variables:
+[?2004l[?2004h>             return variables[name]
+[?2004l[?2004h>         return match.group(0)
+[?2004l[?2004h> 
+[?2004l[?2004h>     return _HELP_VAR_TOKEN_RE.sub(_replace, text)
+[?2004l[?2004h> '''
+[?2004l[?2004h> open(fp, 'w').write(f)
+[?2004l[?2004h> 
+[?2004l[?2004h> fp = 'src/click/core.py'
+[?2004l[?2004h> s = open(fp).read()
+[?2004l[?2004h> i = s.index('\nfrom .formatting import ') + 1
+[?2004l[?2004h> s = s[:i] + 'from .formatting import HELP_VAR_LIMIT, substitute_help_vars, validate_help_var_name\n' + s[i:]
+[?2004l[?2004h> s = rep(s, '        show_default: bool | None = None,\n    ) -> None:\n        #: the parent context', '        show_default: bool | None = None,\n        help_vars: cabc.Mapping[str, str] | None = None,\n    ) -> None:\n        #: the parent context')
+[?2004l[?2004h> s = rep(s, '        #: A dictionary (-like object) with defaults for parameters.\n', '        #: Help variables for {name} substitution in help text and epilog.\n        #: None means substitution is disabled for this context.\n        if help_vars is not None:\n            copied = dict(help_vars)\n            for key in copied:\n                validate_help_var_name(key)\n            if len(copied) > HELP_VAR_LIMIT:\n                raise RuntimeError(f"too many help variables (limit is {HELP_VAR_LIMIT})")\n            self._help_vars = copied\n        elif parent is not None and parent._help_vars is not None:\n            self._help_vars = dict(parent._help_vars)\n        else:\n            self._help_vars = None\n\n        #: A dictionary (-like object) with defaults for parameters.\n')
+[?2004l[?2004h> methods = '''    def set_help_var(self, name: str, value: str) -> None:
+[?2004l[?2004h>         """Enable help variables if needed and set one user-defined variable."""
+[?2004l[?2004h>         validate_help_var_name(name)
+[?2004l[?2004h>         if self._help_vars is None:
+[?2004l[?2004h>             self._help_vars = {}
+[?2004l[?2004h>         if name not in self._help_vars and len(self._help_vars) >= HELP_VAR_LIMIT:
+[?2004l[?2004h>             raise RuntimeError(f"too many help variables (limit is {HELP_VAR_LIMIT})")
+[?2004l[?2004h>         self._help_vars[name] = value
+[?2004l[?2004h> 
+[?2004l[?2004h>     def reset_help_vars(self) -> None:
+[?2004l[?2004h>         """Disable help variable substitution and discard user variables."""
+[?2004l[?2004h>         self._help_vars = None
+[?2004l[?2004h> 
+[?2004l[?2004h> '''
+[?2004l[?2004h> s = rep(s, '    @property\n    def command_path(self) -> str:\n', methods + '    @property\n    def command_path(self) -> str:\n')
+[?2004l[?2004h> s = rep(s, '        if self.deprecated:\n            label = _format_deprecated_label(self.deprecated)\n', '        if ctx._help_vars is not None:\n            text = substitute_help_vars(text, ctx.command_path, ctx._help_vars)\n\n        if self.deprecated:\n            label = _format_deprecated_label(self.deprecated)\n')
+[?2004l[?2004h> s = rep(s, '            epilog = inspect.cleandoc(self.epilog)\n', '            epilog = inspect.cleandoc(self.epilog)\n            if ctx._help_vars is not None:\n                epilog = substitute_help_vars(epilog, ctx.command_path, ctx._help_vars)\n')
+[?2004l[?2004h> open(fp, 'w').write(s)
+[?2004l[?2004h> print('patched')
+[?2004l[?2004h> PYEOF
+[?2004l[?2004h[01;32magent@52478a345e23[00m:[01;34m/app[00m$ python3 /tmp/patch.py && git diff --stat
+[?2004lpatched
+[?1h= src/click/core.py       | 34 [32m++++++++++++++++++++++++++++++++++[m[m
+ src/click/formatting.py | 34 [32m++++++++++++++++++++++++++++++++++[m[m
+ 2 files changed, 68 insertions(+)[m
+[K[?1l>[?2004h[01;32magent@52478a345e23[00m:[01;34m/app[00m$ python3 /tmp/t.py
+[?2004lUsage:  [OPTIONS]
+
+  Run {command_path} now.
+
+Options:
+  --help  Show this message and exit.
+
+  See {command_path} for {org}; {missing}.
+---
+Usage:  [OPTIONS]
+
+  Run  now.
+
+Options:
+  --help  Show this message and exit.
+
+  See  for Acme; {missing}.
+---
+{}
+{'org': 'Acme'}
+[?2004h[01;32magent@52478a345e23[00m:[01;34m/app[00m$ python3 -m pytest -q -x tests 2>&1 | tail -15
+[?2004l....................................sssssssssssssssssssss............... [ 64%]
+...ss................................................................... [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+.......s................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 29.86s
+[?2004h[01;32magent@52478a345e23[00m:[01;34m/app[00m$ cat > /tmp/verify.py <<'PYEOF'
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.core import Context
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command('sub', help='Works for {org}.')
+[?2004l[?2004h> def sub():
+[?2004l[?2004h>     pass
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.group('tool', help='Run {org}.')
+[?2004l[?2004h> @click.pass_context
+[?2004l[?2004h> def tool(ctx):
+[?2004l[?2004h>     ctx.set_help_var('org', 'Acme')
+[?2004l[?2004h> 
+[?2004l[?2004h> tool.add_command(sub)
+[?2004l[?2004h> 
+[?2004l[?2004h> r = CliRunner()
+[?2004l[?2004h> res = r.invoke(tool, ['--help'])
+[?2004l[?2004h> assert 'Run {org}.' in res.output, res.output
+[?2004l[?2004h> res = r.invoke(tool, ['sub', '--help'])
+[?2004l[?2004h> assert 'Works for Acme.' in res.output, res.output
+[?2004l[?2004h> 
+[?2004l[?2004h> cmd = click.Command('x', help='t')
+[?2004l[?2004h> ctx = Context(cmd)
+[?2004l[?2004h> assert ctx._help_vars is None
+[?2004l[?2004h> ctx.set_help_var('org', 'Acme')
+[?2004l[?2004h> for bad in ['Org', 'command_path', '']:
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         ctx.set_help_var(bad, 'x')
+[?2004l[?2004h>         raise SystemExit('no error for ' + repr(bad))
+[?2004l[?2004h>     except ValueError as e:
+[?2004l[?2004h>         assert str(e) == f"invalid help variable name '{bad}'", str(e)
+[?2004l[?2004h> assert ctx._help_vars == {'org': 'Acme'}
+[?2004l[?2004h> 
+[?2004l[?2004h> ctx2 = Context(cmd)
+[?2004l[?2004h> for i in range(15):
+[?2004l[?2004h>     ctx2.set_help_var(f'v{i}', 'x')
+[?2004l[?2004h> assert len(ctx2._help_vars) == 16
+[?2004l[?2004h> try:
+[?2004l[?2004h>     ctx2.set_help_var('extra', 'v')
+[?2004l[?2004h>     raise SystemExit('no limit error')
+[?2004l[?2004h> except RuntimeError as e:
+[?2004l[?2004h>     assert str(e) == 'too many help variables (limit is 16)'
+[?2004l[?2004h> ctx2.set_help_var('v3', 'new')
+[?2004l[?2004h> assert ctx2._help_vars['v3'] == 'new'
+[?2004l[?2004h> 
+[?2004l[?2004h> parent = Context(cmd)
+[?2004l[?2004h> parent.set_help_var('org', 'Acme')
+[?2004l[?2004h> child = Context(cmd, parent=parent)
+[?2004l[?2004h> child.set_help_var('org', 'Beta')
+[?2004l[?2004h> assert parent._help_vars['org'] == 'Acme'
+[?2004l[?2004h> parent.set_help_var('env', 'prod')
+[?2004l[?2004h> assert 'env' not in child._help_vars
+[?2004l[?2004h> child.reset_help_vars()
+[?2004l[?2004h> assert child._help_vars is None and parent._help_vars is not None
+[?2004l[?2004h> 
+[?2004l[?2004h> d = {'org': 'A'}
+[?2004l[?2004h> c3 = Context(cmd, help_vars=d)
+[?2004l[?2004h> d['org'] = 'Late'
+[?2004l[?2004h> assert c3._help_vars == {'org': 'A'}
+[?2004l[?2004h> try:
+[?2004l[?2004h>     Context(cmd, help_vars={'Bad': 'x'})
+[?2004l[?2004h>     raise SystemExit('no invalid error')
+[?2004l[?2004h> except ValueError as e:
+[?2004l[?2004h>     assert str(e) == "invalid help variable name 'Bad'"
+[?2004l[?2004h> try:
+[?2004l[?2004h>     Context(cmd, help_vars={f'v{i}': 'x' for i in range(17)})
+[?2004l[?2004h>     raise SystemExit('no too-many error')
+[?2004l[?2004h> except RuntimeError as e:
+[?2004l[?2004h>     assert str(e) == 'too many help variables (limit is 16)'
+[?2004l[?2004h> 
+[?2004l[?2004h> print('ALL PASS')
+[?2004l[?2004h> PYEOF
+[?2004l[?2004h[01;32magent@52478a345e23[00m:[01;34m/app[00m$ python3 /tmp/verify.py && git diff --stat
+[?2004lTraceback (most recent call last):
+  File "/tmp/verify.py", line 37, in <module>
+    assert len(ctx2._help_vars) == 16
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+[?2004h[01;32magent@52478a345e23[00m:[01;34m/app[00m$ sed -i 's/for i in range(15):/for i in range(16):/' /tmp/verify.py && python3 /tmp/verify.py && git diff --stat
+[?2004lALL PASS
+[?1h= src/click/core.py       | 34 [32m++++++++++++++++++++++++++++++++++[m[m
+ src/click/formatting.py | 34 [32m++++++++++++++++++++++++++++++++++[m[m
+ 2 files changed, 68 insertions(+)[m
+[K[?1l>[?2004h[01;32magent@52478a345e23[00m:[01;34m/app[00m$ 

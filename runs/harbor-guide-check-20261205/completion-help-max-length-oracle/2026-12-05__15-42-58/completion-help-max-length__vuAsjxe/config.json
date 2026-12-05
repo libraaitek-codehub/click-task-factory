@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/completion-help-max-length"
+    },
+    "trial_name": "completion-help-max-length__vuAsjxe",
+    "trials_dir": "runs/harbor-guide-check-20261205/completion-help-max-length-oracle/2026-12-05__15-42-58",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "8939bc3a-b24e-4629-87be-0fa776597d34"
+}

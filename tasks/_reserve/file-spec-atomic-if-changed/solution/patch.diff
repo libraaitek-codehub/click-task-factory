@@ -1,0 +1,402 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..3fca0e6 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -57,6 +57,7 @@ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
+ from .types import File as File
++from .types import FileSpec as FileSpec
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+ from .types import INT as INT
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..2d9a4ac 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -950,6 +950,7 @@ class File(ParamType[t.IO[t.Any]]):
+     errors: str | None
+     lazy: bool | None
+     atomic: bool
++    if_changed: bool
+ 
+     def __init__(
+         self,
+@@ -958,12 +959,16 @@ class File(ParamType[t.IO[t.Any]]):
+         errors: str | None = "strict",
+         lazy: bool | None = None,
+         atomic: bool = False,
++        if_changed: bool = False,
+     ) -> None:
++        if if_changed and not atomic:  # [rule R1]
++            raise ValueError("if_changed requires atomic=True")
+         self.mode = mode
+         self.encoding = encoding
+         self.errors = errors
+         self.lazy = lazy
+         self.atomic = atomic
++        self.if_changed = if_changed  # [rule R1]
+ 
+     def to_info_dict(self) -> FileInfoDict:
+         return {
+@@ -994,8 +999,16 @@ class File(ParamType[t.IO[t.Any]]):
+             lazy = self.resolve_lazy_flag(value)
+ 
+             if lazy:
++                extra: dict[str, t.Any] = {}  # [rule R1]
++                if self.if_changed:
++                    extra["if_changed"] = True
+                 lf = _LazyFile(
+-                    value, self.mode, self.encoding, self.errors, atomic=self.atomic
++                    value,
++                    self.mode,
++                    self.encoding,
++                    self.errors,
++                    atomic=self.atomic,
++                    **extra,
+                 )
+ 
+                 if ctx is not None:
+@@ -1003,8 +1016,16 @@ class File(ParamType[t.IO[t.Any]]):
+ 
+                 return t.cast("t.IO[t.Any]", lf)
+ 
++            extra_eager: dict[str, t.Any] = {}  # [rule R1]
++            if self.if_changed:
++                extra_eager["if_changed"] = True
+             f, should_close = open_stream(
+-                value, self.mode, self.encoding, self.errors, atomic=self.atomic
++                value,
++                self.mode,
++                self.encoding,
++                self.errors,
++                atomic=self.atomic,
++                **extra_eager,
+             )
+ 
+             # If a context is provided, we automatically close the file
+@@ -1043,6 +1064,90 @@ class File(ParamType[t.IO[t.Any]]):
+         return [CompletionItem(incomplete, type="file")]
+ 
+ 
++class FileSpec(ParamType[t.IO[t.Any]]):
++    """Parse a ``[flags:]path`` string and open it with :class:`File`.
++
++    Recognised flags are ``atomic``, ``if-changed`` and ``lazy``, separated
++    by commas. A prefix is only treated as flags when every item is a known
++    flag name.
++    """
++
++    name = "filespec"
++
++    _flag_names: t.ClassVar[tuple[str, ...]] = ("atomic", "if-changed", "lazy")
++
++    mode: str
++    encoding: str | None
++    errors: str | None
++
++    def __init__(
++        self,
++        mode: str = "r",
++        encoding: str | None = None,
++        errors: str | None = "strict",
++    ) -> None:
++        self.mode = mode
++        self.encoding = encoding
++        self.errors = errors
++
++    def convert(
++        self,
++        value: str | os.PathLike[str] | t.IO[t.Any],
++        param: Parameter | None,
++        ctx: Context | None,
++    ) -> t.IO[t.Any]:
++        # [rule R9] File objects (defaults) and other values pass straight through.
++        if not isinstance(value, (str, os.PathLike)):
++            return File(self.mode, self.encoding, self.errors).convert(
++                value, param, ctx
++            )
++
++        text = os.fsdecode(value)
++        flags: list[str] = []
++        path = text
++
++        # [rule R5] The prefix is flags only if every comma-separated item is known.
++        prefix, sep, rest = text.partition(":")
++        if sep:
++            items = prefix.split(",")
++            if all(item in self._flag_names for item in items):
++                flags = items
++                path = rest
++
++        # [rule R6] Checks run in a fixed order; the first failure wins.
++        seen: set[str] = set()
++        for name in flags:
++            if name in seen:
++                self.fail(f"duplicate flag '{name}'", param, ctx)
++            seen.add(name)
++
++        if flags and not path:
++            self.fail("missing path after flags", param, ctx)
++
++        if flags and path == "-":
++            self.fail("flags cannot be used with '-'", param, ctx)
++
++        if "if-changed" in flags and "atomic" not in flags:
++            self.fail("flag 'if-changed' requires 'atomic'", param, ctx)
++
++        if "atomic" in flags and not any(c in self.mode for c in "wax"):
++            self.fail("flag 'atomic' requires a write mode", param, ctx)
++
++        # [rule R8] Without flags, the result is exactly what File returns.
++        if not flags:
++            return File(self.mode, self.encoding, self.errors).convert(
++                value, param, ctx
++            )
++
++        return File(
++            self.mode,
++            self.encoding,
++            self.errors,
++            lazy=True if "lazy" in flags else None,
++            atomic="atomic" in flags,
++            if_changed="if-changed" in flags,
++        ).convert(path, param, ctx)
++
+ def _is_file_like(value: t.Any) -> te.TypeIs[t.IO[t.Any]]:
+     return hasattr(value, "read") or hasattr(value, "write")
+ 
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..4cb49f8 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -1,10 +1,12 @@
+ from __future__ import annotations
+ 
+ import collections.abc as cabc
++import contextlib
+ import os
+ import re
+ import sys
+ import typing as t
++import uuid
+ from functools import update_wrapper
+ from gettext import gettext as _
+ from types import ModuleType
+@@ -100,6 +102,127 @@ def _make_default_short_help(help: str, max_length: int = 45) -> str:
+     return textwrap.shorten(text, max_length, placeholder="...", break_on_hyphens=False)
+ 
+ 
++def _is_write_mode(mode: str) -> bool:
++    """Return True if the mode opens a file for writing, creating, or appending.
++
++    :meta private:
++    """
++    return any(c in mode for c in "wax")
++
++
++def _read_bytes_or_none(path: str) -> bytes | None:
++    """Return the bytes of ``path``, or ``None`` if it cannot be read.
++
++    :meta private:
++    """
++    try:
++        with open(path, "rb") as f:
++            return f.read()
++    except OSError:
++        return None
++
++
++class _IfChangedAtomicFile:
++    """An atomic write wrapper that replaces the target on close only when
++    the written bytes differ from the current bytes of the target. A missing
++    or unreadable target counts as different. The temporary file is always
++    removed or renamed on close.
++
++    :meta private:
++    """
++
++    def __init__(
++        self,
++        filename: str | os.PathLike[str],
++        mode: str,
++        encoding: str | None,
++        errors: str | None,
++    ) -> None:
++        self._real_filename = os.fspath(filename)  # [rule R2]
++        self.closed = False
++        directory = os.path.dirname(os.path.abspath(self._real_filename))
++        base = os.path.basename(self._real_filename)
++        self._tmp_filename = os.path.join(
++            directory, f".{base}.{uuid.uuid4().hex}.tmp"
++        )
++        tmp_mode = mode.replace("x", "w")
++        if "b" in tmp_mode:
++            self._f = open(self._tmp_filename, tmp_mode)
++        else:
++            self._f = open(
++                self._tmp_filename, tmp_mode, encoding=encoding, errors=errors
++            )
++
++    @property
++    def name(self) -> str:
++        return self._real_filename
++
++    def __getattr__(self, name: str) -> t.Any:
++        return getattr(self._f, name)
++
++    def __iter__(self) -> cabc.Iterator[t.Any]:
++        return iter(self._f)
++
++    def __enter__(self) -> _IfChangedAtomicFile:
++        return self
++
++    def __exit__(
++        self,
++        exc_type: type[BaseException] | None,
++        exc_value: BaseException | None,
++        tb: TracebackType | None,
++    ) -> None:
++        self.close()
++
++    def close(self) -> None:
++        """Close the temporary file, then replace the target unless the bytes
++        are identical to the existing target. [rule R2] [rule R3] [rule R10]
++        """
++        if self.closed:
++            return
++        self.closed = True
++        try:
++            self._f.close()
++            with open(self._tmp_filename, "rb") as f:
++                new_bytes = f.read()
++            old_bytes = _read_bytes_or_none(self._real_filename)
++            if old_bytes is not None and old_bytes == new_bytes:
++                os.unlink(self._tmp_filename)
++            else:
++                os.replace(self._tmp_filename, self._real_filename)
++        finally:
++            with contextlib.suppress(OSError):
++                os.unlink(self._tmp_filename)
++
++
++def _open_stream_if_changed(
++    filename: str | os.PathLike[str],
++    mode: str,
++    encoding: str | None,
++    errors: str | None,
++    atomic: bool,
++    if_changed: bool,
++) -> tuple[t.IO[t.Any], bool]:
++    """Open a stream, using the if_changed atomic writer when requested.
++
++    :meta private:
++    """
++    if (  # [rule R1]
++        atomic
++        and if_changed
++        and _is_write_mode(mode)
++        and os.fspath(filename) != "-"
++    ):
++        return (
++            t.cast(
++                "t.IO[t.Any]",
++                _IfChangedAtomicFile(filename, mode, encoding, errors),
++            ),
++            True,
++        )
++    return open_stream(filename, mode, encoding, errors, atomic=atomic)
++
++
+ class _LazyFile:
+     """A lazy file works like a regular file but it does not fully open
+     the file but it does perform some basic checks early to see if the
+@@ -114,6 +237,7 @@ class _LazyFile:
+     encoding: str | None
+     errors: str | None
+     atomic: bool
++    if_changed: bool
+     _f: t.IO[t.Any] | None
+     should_close: bool
+ 
+@@ -124,12 +248,14 @@ class _LazyFile:
+         encoding: str | None = None,
+         errors: str | None = "strict",
+         atomic: bool = False,
++        if_changed: bool = False,
+     ) -> None:
+         self.name = os.fspath(filename)
+         self.mode = mode
+         self.encoding = encoding
+         self.errors = errors
+         self.atomic = atomic
++        self.if_changed = if_changed  # [rule R1]
+ 
+         if self.name == "-":
+             self._f, self.should_close = open_stream(filename, mode, encoding, errors)
+@@ -158,8 +284,13 @@ class _LazyFile:
+         if self._f is not None:
+             return self._f
+         try:
+-            rv, self.should_close = open_stream(
+-                self.name, self.mode, self.encoding, self.errors, atomic=self.atomic
++            rv, self.should_close = _open_stream_if_changed(  # [rule R1]
++                self.name,
++                self.mode,
++                self.encoding,
++                self.errors,
++                self.atomic,
++                self.if_changed,
+             )
+         except OSError as e:
+             from .exceptions import FileError
+@@ -170,6 +301,16 @@ class _LazyFile:
+ 
+     def close(self) -> None:
+         """Closes the underlying file, no matter what."""
++        if (  # [rule R4]
++            self._f is None
++            and self.atomic
++            and self.if_changed
++            and self.name != "-"
++            and _is_write_mode(self.mode)
++        ):
++            # Never opened: open the atomic writer so the comparison still runs.
++            self.open().close()
++            return
+         if self._f is not None:
+             self._f.close()
+ 
+@@ -385,6 +526,7 @@ def open_file(
+     errors: str | None = "strict",
+     lazy: bool = False,
+     atomic: bool = False,
++    if_changed: bool = False,
+ ) -> t.IO[t.Any]:
+     """Open a file, with extra behavior to handle ``'-'`` to indicate
+     a standard stream, lazy open on write, and atomic write. Similar to
+@@ -411,15 +553,22 @@ def open_file(
+         early, then closed until it is read again.
+     :param atomic: Write to a temporary file and replace the given file
+         on close.
++    :param if_changed: With ``atomic``, on close replace the given file only
++        if the written bytes differ from its current bytes.
+ 
+     .. versionadded:: 3.0
+     """
+     if lazy:
+         return t.cast(
+-            "t.IO[t.Any]", _LazyFile(filename, mode, encoding, errors, atomic=atomic)
++            "t.IO[t.Any]",
++            _LazyFile(
++                filename, mode, encoding, errors, atomic=atomic, if_changed=if_changed
++            ),
+         )
+ 
+-    f, should_close = open_stream(filename, mode, encoding, errors, atomic=atomic)
++    f, should_close = _open_stream_if_changed(  # [rule R1]
++        filename, mode, encoding, errors, atomic, if_changed
++    )
+ 
+     if not should_close:
+         f = t.cast("t.IO[t.Any]", _KeepOpenFile(f))

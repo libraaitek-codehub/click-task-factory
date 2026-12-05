@@ -1,0 +1,219 @@
+{
+ "cell": "types x api",
+ "stages": [
+  {
+   "stage": "propose",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "gold",
+   "ok": false,
+   "kind": "too_small"
+  },
+  {
+   "stage": "grow-spec",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "tests-static",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-trace",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "gold_fails_tests"
+  },
+  {
+   "stage": "arbiter",
+   "ok": true,
+   "kind": "tests_wrong"
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "regression_broken"
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "gold_fails_tests"
+  },
+  {
+   "stage": "arbiter",
+   "ok": true,
+   "kind": "gold_wrong"
+  },
+  {
+   "stage": "gold",
+   "ok": false,
+   "kind": "too_small"
+  },
+  {
+   "stage": "REJECTED",
+   "ok": false,
+   "kind": "too_small"
+  }
+ ],
+ "plan_steps": 13,
+ "grown": {
+  "rules_before": 9,
+  "rules_after": 12,
+  "gold_lines_before": 23
+ },
+ "spec_trace": {
+  "unknown_names": [],
+  "unstated_strings": [
+   "File 'missing.txt' does not exist.",
+   "[default: o.txt]"
+  ],
+  "whitespace_mismatch": [],
+  "ok": true
+ },
+ "accepted": false,
+ "rejected_at": "too_small",
+ "reason": "gold adds 2 lines in 1 files (need 35 lines, 2 files) (even after growing the spec once)",
+ "proposal": {
+  "slug": "path-must-not-exist",
+  "title": "Add must_not_exist to click.Path",
+  "source_issue": "https://github.com/pallets/click/issues/1428",
+  "user_story": "A CLI that writes a new output file, creates a project directory, or initialises a database needs to refuse to overwrite anything that already exists, and to say so clearly. Today click.Path can only require existence (exists=True) or ignore it, so developers hand-roll a callback that repeats Path's messages and error layout. A keyword on Path lets them reject existing paths with the same usage error format as every other type failure, whichever source the value came from.",
+  "summary": "Add a keyword argument must_not_exist to click.types.Path. When it is True, a value that resolves to an existing filesystem entry (file, directory, or anything else that os.stat can find) fails conversion with a BadParameter-style usage error. A nonexistent path is accepted and returned as usual, and the existing file_okay, dir_okay, readable, writable and executable checks are skipped for such paths because they cannot be evaluated. must_not_exist cannot be combined with exists=True. The flag is reported in the type's info dict and appended as the marker '[must not exist]' to the help text of options whose type is such a Path, so the constraint is visible in --help.",
+  "target_files": [
+   "src/click/types.py",
+   "src/click/core.py"
+  ],
+  "new_public_names": [
+   "must_not_exist"
+  ],
+  "contract": [
+   {
+    "where": "click.types.Path.__init__",
+    "signature": "Path(exists: bool=False, file_okay: bool=True, dir_okay: bool=True, writable: bool=False, readable: bool=True, resolve_path: bool=False, allow_dash: bool=False, path_type: type[_PathT_co] | None=None, executable: bool=False, must_not_exist: bool=False)",
+    "meaning": "When must_not_exist is True, the converted path must not exist on the filesystem; passing True together with exists=True raises ValueError at construction."
+   },
+   {
+    "where": "click.types.Path.to_info_dict",
+    "signature": "to_info_dict(self) -> PathInfoDict",
+    "meaning": "The returned dict gains the key 'must_not_exist' whose value is the bool passed to the constructor."
+   },
+   {
+    "where": "click.core.Option.get_help_record (type=Path(must_not_exist=True))",
+    "signature": "get_help_record(self, ctx: Context) -> tuple[str, str] | None",
+    "meaning": "The help text of such an option ends with the marker '[must not exist]', appended after the help text and any bracketed extras that would otherwise be shown."
+   }
+  ],
+  "rules": [
+   {
+    "id": "R1",
+    "text": "Path(must_not_exist=False) is the default and leaves convert() behaviour byte-for-byte unchanged. Path() with no arguments and existing exists/file_okay/dir_okay/readable/writable semantics must produce the same results and error messages as click 8.5.1, including when the value is a nonexistent path.",
+    "example": "click.Path().convert('README.md', None, None) returns 'README.md' whether or not the file exists.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R2",
+    "text": "Passing must_not_exist=True together with exists=True raises ValueError with the exact message \"'exists' and 'must_not_exist' cannot both be True.\" at construction time. The two flags are checked after all other constructor work, and no Path object is returned. Passing exists=False explicitly together with must_not_exist=True is valid.",
+    "example": "click.Path(exists=True, must_not_exist=True) -> ValueError: 'exists' and 'must_not_exist' cannot both be True.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R3",
+    "text": "With must_not_exist=True, existence is tested with os.stat on the value after resolve_path is applied (if resolve_path is True). If os.stat succeeds, the value fails with the message \"Path {filename!r} already exists.\" where filename is format_filename(value) of the original value as typed (not the resolved one). A broken symbolic link raises OSError on os.stat and therefore counts as not existing.",
+    "example": "Path(must_not_exist=True).convert('out.txt', None, None) where out.txt exists -> fails with: Path 'out.txt' already exists.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R4",
+    "text": "When the path does not exist and must_not_exist=True, convert returns the value through coerce_path_result exactly as the existing non-existent branch does, and file_okay, dir_okay, readable, writable and executable are NOT checked. The returned object has type path_type if given, else str or bytes according to the input type.",
+    "example": "Path(must_not_exist=True, file_okay=False, path_type=pathlib.Path).convert('new/out.txt', None, None) -> PosixPath('new/out.txt') with no error.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R5",
+    "text": "Order of checks for must_not_exist=True inside convert: (1) if allow_dash is True and the value is exactly '-', return it unchanged with no existence check, consistent with existing dash handling; (2) os.stat existence test (R3); (3) return via coerce_path_result (R4). The existence check runs before any file_okay, dir_okay, readable, writable or executable check, so those checks never produce an error for a value that is rejected by R3.",
+    "example": "Path(allow_dash=True, must_not_exist=True).convert('-', None, None) -> '-' with no error, even though a file named '-' may exist.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R6",
+    "text": "The info dict from to_info_dict() contains 'must_not_exist': True or False, alongside all existing keys. Existing keys and their values are unchanged.",
+    "example": "Path(must_not_exist=True).to_info_dict()['must_not_exist'] -> True; Path().to_info_dict()['must_not_exist'] -> False.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R7",
+    "text": "In option help (Option.get_help_record), when the option's type is a Path with must_not_exist=True, the final help string gets the marker '[must not exist]' appended. If the existing help string is non-empty, the marker follows it after one space. If it is empty, the help string is exactly '[must not exist]'. The marker is added after any bracketed extras such as '[default: x]' that click already appends, and it is not added when must_not_exist is False.",
+    "example": "@click.option('--out', type=click.Path(must_not_exist=True), help='Output file.') renders the help line: '  --out PATH  Output file. [must not exist]'",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R8",
+    "text": "The failure message from R3 is raised via self.fail, so it becomes a BadParameter with the same param and ctx. On the command line it renders as: 'Error: Invalid value for \\'--out\\': Path \\'out.txt\\' already exists.' When the option is declared with prompt=True, the failure triggers click's usual re-prompt rather than aborting.",
+    "example": "Running 'cli --out out.txt' with out.txt present prints exactly: Error: Invalid value for '--out': Path 'out.txt' already exists. and exits with code 2.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R9",
+    "text": "With multiple=True (or nargs>1 via a Tuple of Path types), each value is checked independently in input order. The first value that already exists produces the error; later values are not checked. Existence is tested at conversion time, so a file created by an earlier value in the same invocation is not visible to the check unless it existed before the command started.",
+    "example": "cli --out a.txt --out b.txt where b.txt exists and a.txt does not -> error for 'b.txt' only: Path 'b.txt' already exists.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R10",
+    "text": "Every value source passes through the same conversion, so the R3 check applies equally to values from the command line, from an envvar, from default=, and from a prompt. A default that names an existing path fails on every invocation that does not supply the option, with the same message and exit code 2. The error for a default or envvar value is reported against the option name exactly as on the command line, and the message does not mention the source.",
+    "example": "@click.option('--out', type=click.Path(must_not_exist=True), default='out.txt') with out.txt present: running 'cli' with no arguments prints Error: Invalid value for '--out': Path 'out.txt' already exists. and exits with code 2.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R11",
+    "text": "Type conversion, including the R3 check, runs before the option's callback. A callback receives only values that passed conversion. If conversion fails, the callback is not called for that parameter. A callback that returns a different value does not re-run the existence check.",
+    "example": "@click.option('--out', type=click.Path(must_not_exist=True), callback=f) with out.txt present: f is never called and the output is Error: Invalid value for '--out': Path 'out.txt' already exists.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R12",
+    "text": "For an option whose type is a Tuple containing one or more Path types, the marker '[must not exist]' is appended once, not once per member, when at least one member Path has must_not_exist=True. Members that do not set the flag are unaffected. The R3 check applies only to the members that set must_not_exist=True.",
+    "example": "@click.option('--pair', type=(click.Path(), click.Path(must_not_exist=True))) renders its help with one '[must not exist]' marker and checks only the second value.",
+    "interacts_with_existing": true
+   }
+  ],
+  "out_of_scope": [
+   "Changing the behaviour of exists=True, exists=False, or any existing Path error messages.",
+   "Adding must_not_exist to click.File, or changing File's atomic or lazy behaviour.",
+   "Shell completion filtering: Path.shell_complete output is unchanged by must_not_exist.",
+   "Checking for races or locking between the existence check and the later write.",
+   "Adding a new type class, a new decorator, or any change to Choice, IntRange or FloatRange.",
+   "Changing the metavar produced by Path.get_metavar or the Option usage line.",
+   "Checking existence of a path's parent directories or creating them."
+  ],
+  "difficulty": "hard",
+  "difficulty_levers": [
+   "existing-interaction",
+   "ordering",
+   "error-paths",
+   "exact-output",
+   "backward-compat",
+   "cross-module",
+   "defaults-and-envvars",
+   "callback-ordering",
+   "tuple-help-markers"
+  ]
+ }
+}

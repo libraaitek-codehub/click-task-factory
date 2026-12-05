@@ -1,0 +1,132 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..c2ba22d 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -23,6 +23,7 @@ from .decorators import group as group
+ from .decorators import help_option as help_option
+ from .decorators import make_pass_decorator as make_pass_decorator
+ from .decorators import option as option
++from .decorators import on_error as on_error
+ from .decorators import pass_context as pass_context
+ from .decorators import pass_obj as pass_obj
+ from .decorators import password_option as password_option
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..8c3faa7 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -508,6 +508,7 @@ class Context:
+         self.show_default = show_default
+ 
+         self._close_callbacks = []
++        self._error_handlers: list[t.Callable[[BaseException], t.Any]] = []
+         self._depth = 0
+         self._parameter_source = {}
+         # Tracks whether the option that currently owns each parameter slot in
+@@ -563,10 +564,18 @@ class Context:
+     ) -> bool | None:
+         self._depth -= 1
+         exit_result: bool | None = None
++        error: BaseException | None = None
+         if self._depth == 0:
++            if exc_value is not None and not isinstance(exc_value, Exit):
++                error = self._run_error_handlers(exc_value)
++            if error is not None:
++                exc_type, exc_value, tb = type(error), error, error.__traceback__
+             exit_result = self._close_with_exception_info(exc_type, exc_value, tb)
+         pop_context()
+ 
++        if error is not None:
++            raise error
++
+         return exit_result
+ 
+     @contextmanager
+@@ -678,6 +687,26 @@ class Context:
+         """
+         return self._exit_stack.enter_context(context_manager)
+ 
++    def call_on_error(
++        self, f: t.Callable[[BaseException], t.Any]
++    ) -> t.Callable[[BaseException], t.Any]:
++        """Register a handler called with the propagating exception when an
++        invocation of this context fails. Handlers run LIFO before close.
++        """
++        self._error_handlers.append(f)
++        return f
++
++    def _run_error_handlers(self, exc: BaseException) -> BaseException | None:
++        final: BaseException | None = None
++        for handler in reversed(list(self._error_handlers)):
++            try:
++                handler(exc)
++            except BaseException as e:
++                if e is not exc and e.__context__ is None:
++                    e.__context__ = exc
++                final = e
++        return final
++
+     def call_on_close(self, f: t.Callable[..., t.Any]) -> t.Callable[..., t.Any]:
+         """Register a function to be called when the context tears down.
+ 
+@@ -712,6 +741,7 @@ class Context:
+         exit_result = self._exit_stack.__exit__(exc_type, exc_value, tb)
+         # In case the context is reused, create a new exit stack.
+         self._exit_stack = ExitStack()
++        self._error_handlers = []
+ 
+         return exit_result
+ 
+@@ -1359,9 +1389,23 @@ class Command:
+                 extra[key] = value
+ 
+         ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
++        for handler in list(getattr(self.callback, '__click_on_error__', None) or []):
++            ctx.call_on_error(handler)
++        ctx._click_on_error_registered = True  # type: ignore[attr-defined]
+ 
+-        with ctx.scope(cleanup=False):
+-            self.parse_args(ctx, args)
++        try:
++            with ctx.scope(cleanup=False):
++                self.parse_args(ctx, args)
++        except BaseException as e:
++            if not isinstance(e, Exit):
++                push_context(ctx)
++                try:
++                    final = ctx._run_error_handlers(e)
++                finally:
++                    pop_context()
++                if final is not None:
++                    raise final
++            raise
+         return ctx
+ 
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+@@ -1411,6 +1455,9 @@ class Command:
+             echo(style(message, fg="red"), err=True)
+ 
+         if self.callback is not None:
++            if not getattr(ctx, '_click_on_error_registered', False):
++                for handler in list(getattr(self.callback, '__click_on_error__', None) or []):
++                    ctx.call_on_error(handler)
+             return ctx.invoke(self.callback, **ctx.params)
+ 
+     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..64dac0d 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -623,3 +623,13 @@ def help_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]:
+     kwargs.setdefault("callback", show_help)
+ 
+     return option(*param_decls, **kwargs)
++
++
++def on_error(handler: t.Callable[[BaseException], t.Any]) -> t.Callable[[FC], FC]:
++    def decorator(f: FC) -> FC:
++        if getattr(f, '__click_on_error__', None) is None:
++            f.__click_on_error__ = []  # type: ignore[attr-defined]
++        f.__click_on_error__.append(handler)  # type: ignore[attr-defined]
++        return f
++
++    return decorator

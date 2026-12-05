@@ -1,0 +1,19 @@
+[PASS] red/green/regression
+       fail_to_pass=13 pass_to_pass=2436
+[PASS] hygiene
+[PASS] three-state
+[PASS] stability
+[INFO] mutation: 7/8 killed (88%)
+       survived m008 src/click/types.py:1202 change-string: '"{name} {filename!r} already exists."' -> "'XX{name} {filename!r} already exists.'"
+       rule R1: caught
+       rule R2: caught
+       rule R3: no-marked-code
+       rule R4: caught
+       rule R5: no-marked-code
+       rule R6: no-marked-code
+       rule R7: no-marked-code
+[INFO] changed-line coverage: 6/6
+[PASS] harbor lint
+[PASS] reward probes: {"nop": 0.0, "oracle": 1.0, "sabotage": 0.0, "partial": 0.9230769230769231, "verifier_ok": true, "partial_ok": true, "ok": true}
+[PASS] impossible twin (flipped test_r1_default_allows_existing_file)
+evidence written to evidence/check-path-must-not-exist-fixture.json, package at build/path-must-not-exist-fixture

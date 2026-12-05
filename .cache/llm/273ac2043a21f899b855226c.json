@@ -1,0 +1,1 @@
+{"backend": "gemini", "model": "gemini-3.6-flash", "purpose": "gold-file:color-system-env-vars:src/click/utils.py:1:fallback", "text": "{\"edits\": []}"}

@@ -1,0 +1,12 @@
+applied agent patch (136 lines)
+........................................................................ [ 98%]
+............................................                             [100%]
+2467 passed, 24 skipped, 31000 deselected, 1 xfailed in 26.33s
+{
+  "reward": 1.0,
+  "feature_tests_passed": 32,
+  "feature_tests_total": 32,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2435,
+  "broken_examples": []
+}

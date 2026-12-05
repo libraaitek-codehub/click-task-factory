@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/cli-runner-env-scope"
+    },
+    "trial_name": "cli-runner-env-scope__eECyFJS",
+    "trials_dir": "runs/nonroot-check-oracle/2026-12-02__21-58-54",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "16f29a7b-ea23-4d44-aaae-7233a9ca324b"
+}

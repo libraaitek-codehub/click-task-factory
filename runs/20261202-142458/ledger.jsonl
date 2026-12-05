@@ -1,0 +1,18 @@
+{"time": "2026-12-02 14:24:58", "candidate": "color-standard-support", "stage": "propose", "ok": false, "kind": "not_novel", "attempt": 1, "detail": "proposal lists no new public names"}
+{"time": "2026-12-02 14:24:58", "candidate": "color-system-env-vars", "stage": "propose", "ok": true, "kind": "", "attempt": 2, "detail": ""}
+{"time": "2026-12-02 14:24:58", "candidate": "color-system-env-vars", "stage": "gold", "ok": false, "kind": "too_small", "attempt": 1, "detail": "gold adds 41 lines in 3 files (need 60 lines, 2 files)"}
+{"time": "2026-12-02 14:25:21", "candidate": "color-system-env-vars", "stage": "grow-spec", "ok": true, "kind": "", "attempt": 0, "detail": "rules 9 -> 12 (solution was 41 lines)"}
+{"time": "2026-12-02 14:39:34", "candidate": "color-system-env-vars", "stage": "gold", "ok": true, "kind": "", "attempt": 2, "detail": ""}
+{"time": "2026-12-02 14:48:11", "candidate": "color-system-env-vars", "stage": "tests-static", "ok": false, "kind": "rule_not_covered", "attempt": 1, "detail": "rules with < 2 tests named test_r<N>_: ['R8']"}
+{"time": "2026-12-02 14:51:39", "candidate": "color-system-env-vars", "stage": "tests-static", "ok": false, "kind": "syntax_error", "attempt": 2, "detail": "tests line 1: invalid syntax"}
+{"time": "2026-12-02 14:53:10", "candidate": "color-system-env-vars", "stage": "tests-static", "ok": true, "kind": "", "attempt": 3, "detail": ""}
+{"time": "2026-12-02 14:53:11", "candidate": "color-system-env-vars", "stage": "spec-trace", "ok": true, "kind": "", "attempt": 3, "detail": "0 asserted strings not in spec, 0 whitespace mismatches"}
+{"time": "2026-12-02 14:53:34", "candidate": "color-system-env-vars", "stage": "red-green-regression", "ok": false, "kind": "regression_broken", "attempt": 1, "detail": "gold breaks 1 existing tests: ['tests/test_info_dict.py::test_context']"}
+{"time": "2026-12-02 14:59:53", "candidate": "color-system-env-vars", "stage": "gold", "ok": true, "kind": "", "attempt": 1, "detail": ""}
+{"time": "2026-12-02 15:00:41", "candidate": "color-system-env-vars", "stage": "red-green-regression", "ok": false, "kind": "too_few_tests", "attempt": 2, "detail": "22 fail_to_pass tests, need 25"}
+{"time": "2026-12-02 15:03:38", "candidate": "color-system-env-vars", "stage": "tests-static", "ok": true, "kind": "", "attempt": 1, "detail": ""}
+{"time": "2026-12-02 15:03:38", "candidate": "color-system-env-vars", "stage": "spec-trace", "ok": true, "kind": "", "attempt": 1, "detail": "0 asserted strings not in spec, 0 whitespace mismatches"}
+{"time": "2026-12-02 15:04:02", "candidate": "color-system-env-vars", "stage": "red-green-regression", "ok": true, "kind": "", "attempt": 3, "detail": ""}
+{"time": "2026-12-02 15:05:43", "candidate": "color-system-env-vars", "stage": "mutation-round-0", "ok": false, "kind": "mutants_survive", "attempt": 0, "detail": "49/65 killed"}
+{"time": "2026-12-02 15:08:01", "candidate": "color-system-env-vars", "stage": "red-green-regression", "ok": true, "kind": "", "attempt": 1, "detail": ""}
+{"time": "2026-12-02 15:10:02", "candidate": "color-system-env-vars", "stage": "mutation-round-1", "ok": true, "kind": "", "attempt": 0, "detail": "59/65 killed"}

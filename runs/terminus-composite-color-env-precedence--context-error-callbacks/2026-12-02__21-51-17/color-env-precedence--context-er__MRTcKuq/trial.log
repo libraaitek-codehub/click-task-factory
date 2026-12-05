@@ -1,0 +1,26 @@
+max_turns (f.k.a. max_episodes) artificially limited to 50. Consider removing this limit for better task completion.
+Skipping image OS validation for hb__2080d09e1183413cd7ad8f0f01b02628: docker inspect returned 1
+Agent 'terminus-2' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Parser warnings: - Extra text detected before JSON object
+Trajectory dumped to runs/terminus-composite-color-env-precedence--context-error-callbacks/2026-12-02__21-51-17/color-env-precedence--context-er__MRTcKuq/agent/trajectory.json
+Parser warnings: - Extra text detected before JSON object
+Trajectory dumped to runs/terminus-composite-color-env-precedence--context-error-callbacks/2026-12-02__21-51-17/color-env-precedence--context-er__MRTcKuq/agent/trajectory.json
+Trajectory dumped to runs/terminus-composite-color-env-precedence--context-error-callbacks/2026-12-02__21-51-17/color-env-precedence--context-er__MRTcKuq/agent/trajectory.json
+Trajectory dumped to runs/terminus-composite-color-env-precedence--context-error-callbacks/2026-12-02__21-51-17/color-env-precedence--context-er__MRTcKuq/agent/trajectory.json
+Trajectory dumped to runs/terminus-composite-color-env-precedence--context-error-callbacks/2026-12-02__21-51-17/color-env-precedence--context-er__MRTcKuq/agent/trajectory.json
+Trajectory dumped to runs/terminus-composite-color-env-precedence--context-error-callbacks/2026-12-02__21-51-17/color-env-precedence--context-er__MRTcKuq/agent/trajectory.json
+Parser warnings: - Extra text detected before JSON object
+Trajectory dumped to runs/terminus-composite-color-env-precedence--context-error-callbacks/2026-12-02__21-51-17/color-env-precedence--context-er__MRTcKuq/agent/trajectory.json
+Trajectory dumped to runs/terminus-composite-color-env-precedence--context-error-callbacks/2026-12-02__21-51-17/color-env-precedence--context-er__MRTcKuq/agent/trajectory.json
+Parser warnings: - Extra text detected before JSON object
+Trajectory dumped to runs/terminus-composite-color-env-precedence--context-error-callbacks/2026-12-02__21-51-17/color-env-precedence--context-er__MRTcKuq/agent/trajectory.json
+Trajectory dumped to runs/terminus-composite-color-env-precedence--context-error-callbacks/2026-12-02__21-51-17/color-env-precedence--context-er__MRTcKuq/agent/trajectory.json
+Parser warnings: - Extra text detected before JSON object
+Trajectory dumped to runs/terminus-composite-color-env-precedence--context-error-callbacks/2026-12-02__21-51-17/color-env-precedence--context-er__MRTcKuq/agent/trajectory.json
+Trajectory dumped to runs/terminus-composite-color-env-precedence--context-error-callbacks/2026-12-02__21-51-17/color-env-precedence--context-er__MRTcKuq/agent/trajectory.json
+Trajectory dumped to runs/terminus-composite-color-env-precedence--context-error-callbacks/2026-12-02__21-51-17/color-env-precedence--context-er__MRTcKuq/agent/trajectory.json
+Trajectory dumped to runs/terminus-composite-color-env-precedence--context-error-callbacks/2026-12-02__21-51-17/color-env-precedence--context-er__MRTcKuq/agent/trajectory.json
+Collecting main service artifacts
+Running collect hook in service 'main': "mkdir -p /logs/artifacts && cd /app && git add -A && git diff --cached --binary $BASE_COMMIT -- . ':(exclude)tests' > /logs/artifacts/agent.patch"
+Collect hook in service 'main' completed
+Skipping image OS validation for hb__2080d09e1183413cd7ad8f0f01b02628: docker inspect returned 1

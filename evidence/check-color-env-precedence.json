@@ -1,0 +1,264 @@
+{
+ "fixture": "build/stub-harden/color-env-precedence",
+ "f2p": 43,
+ "p2p": 2434,
+ "rule_dose": {
+  "tests_per_rule": {
+   "R1": 3,
+   "R2": 6,
+   "R3": 3,
+   "R4": 5,
+   "R5": 3,
+   "R6": 4,
+   "R7": 2,
+   "R8": 2,
+   "R9": 1,
+   "R10": 3,
+   "R11": 3,
+   "R12": 4,
+   "R13": 4
+  },
+  "max_share": 0.25,
+  "overdose": {},
+  "underdose": {
+   "R9": 1
+  },
+  "ok": false
+ },
+ "spec_trace": {
+  "unknown_names": [],
+  "unstated_strings": [],
+  "whitespace_mismatch": [],
+  "ok": true
+ },
+ "behaviour_novelty": {
+  "passing_on_main": [],
+  "count": 0,
+  "total": 43,
+  "share": 0.0
+ },
+ "mutation": {
+  "total": 31,
+  "killed": 30,
+  "score": 0.967741935483871,
+  "survivors": [
+   {
+    "id": "m029",
+    "file": "src/click/testing.py",
+    "line": 683,
+    "operator": "drop-call",
+    "before": "extra.setdefault(\"color\", True)",
+    "after": "pass",
+    "status": "survived",
+    "killed_by": []
+   }
+  ],
+  "tce": {
+   "equivalent": [],
+   "duplicate": [
+    "src/click/globals.py:69 flip-comparison: 'environ is None' -> 'environ is not None'",
+    "src/click/globals.py:95 flip-comparison: 'color is not None' -> 'color is None'",
+    "src/click/testing.py:680 flip-comparison: 'color is None' -> 'color is not None'"
+   ]
+  }
+ },
+ "test_redundancy": {
+  "killed_mutants": 30,
+  "tests_that_kill": 43,
+  "greedy_cover_size": 5,
+  "cover": [
+   "tests/test_feature_color_env_precedence.py::test_r11_inherited_true_beats_no_color",
+   "tests/test_feature_color_env_precedence.py::test_r6_invoke_color_true_ignores_no_color",
+   "tests/test_feature_color_env_precedence.py::test_r12_non_str_no_color_checked_before_decision",
+   "tests/test_feature_color_env_precedence.py::test_r6_runner_default_ignores_force_color",
+   "tests/test_feature_color_env_precedence.py::test_r2_force_color_zero_is_ignored"
+  ],
+  "identical_kill_sets": [
+   [
+    "tests/test_feature_color_env_precedence.py::test_r10_any_mapping_accepted",
+    "tests/test_feature_color_env_precedence.py::test_r10_plain_dict_force_color_true",
+    "tests/test_feature_color_env_precedence.py::test_r2_force_color_double_zero_is_not_zero",
+    "tests/test_feature_color_env_precedence.py::test_r2_force_color_empty_is_ignored",
+    "tests/test_feature_color_env_precedence.py::test_r2_force_color_false_string_enables",
+    "tests/test_feature_color_env_precedence.py::test_r2_force_color_space_is_not_stripped",
+    "tests/test_feature_color_env_precedence.py::test_r3_empty_no_color_alone_returns_none",
+    "tests/test_feature_color_env_precedence.py::test_r3_unrelated_keys_return_none",
+    "tests/test_feature_color_env_precedence.py::test_r7_unstyle_ignores_force_color"
+   ],
+   [
+    "tests/test_feature_color_env_precedence.py::test_r10_mapping_not_mutated",
+    "tests/test_feature_color_env_precedence.py::test_r1_no_color_whitespace_counts_as_set",
+    "tests/test_feature_color_env_precedence.py::test_r1_no_color_zero_wins_over_force_color"
+   ],
+   [
+    "tests/test_feature_color_env_precedence.py::test_r12_absent_keys_are_not_errors",
+    "tests/test_feature_color_env_precedence.py::test_r3_empty_mapping_returns_none"
+   ],
+   [
+    "tests/test_feature_color_env_precedence.py::test_r12_non_str_no_color_checked_before_decision",
+    "tests/test_feature_color_env_precedence.py::test_r12_non_str_no_color_message_exact"
+   ],
+   [
+    "tests/test_feature_color_env_precedence.py::test_r1_no_color_non_empty_returns_false_alone",
+    "tests/test_feature_color_env_precedence.py::test_r7_style_ignores_no_color"
+   ],
+   [
+    "tests/test_feature_color_env_precedence.py::test_r6_runner_default_ignores_force_color",
+    "tests/test_feature_color_env_precedence.py::test_r6_runner_default_strips_with_no_env"
+   ],
+   [
+    "tests/test_feature_color_env_precedence.py::test_r11_child_false_overrides_parent_true",
+    "tests/test_feature_color_env_precedence.py::test_r11_child_inherits_none_and_force_color_applies",
+    "tests/test_feature_color_env_precedence.py::test_r5_explicit_false_overrides_ctx_color_true"
+   ],
+   [
+    "tests/test_feature_color_env_precedence.py::test_r11_inherited_true_beats_no_color",
+    "tests/test_feature_color_env_precedence.py::test_r4_ctx_color_false_beats_force_color",
+    "tests/test_feature_color_env_precedence.py::test_r4_ctx_color_true_beats_no_color"
+   ],
+   [
+    "tests/test_feature_color_env_precedence.py::test_r13_explicit_true_returned_unchanged_outside_context",
+    "tests/test_feature_color_env_precedence.py::test_r13_none_outside_context_reads_no_color"
+   ],
+   [
+    "tests/test_feature_color_env_precedence.py::test_r13_none_outside_context_reads_force_color",
+    "tests/test_feature_color_env_precedence.py::test_r13_none_outside_context_without_env_is_none",
+    "tests/test_feature_color_env_precedence.py::test_r4_force_color_keeps_codes_on_non_tty",
+    "tests/test_feature_color_env_precedence.py::test_r5_explicit_false_overrides_force_color",
+    "tests/test_feature_color_env_precedence.py::test_r5_explicit_true_overrides_no_color",
+    "tests/test_feature_color_env_precedence.py::test_r8_env_read_per_call_force_color_added"
+   ]
+  ]
+ },
+ "symmetry": {
+  "status": "checked",
+  "renamed": [
+   "src/click/globals.py resolve_color_default: ctx->_s1",
+   "src/click/globals.py color_from_environment: force_color->_s2",
+   "src/click/globals.py color_from_environment: key->_s3",
+   "src/click/globals.py color_from_environment: no_color->_s4",
+   "src/click/termui.py echo_via_pager: el->_s1",
+   "src/click/termui.py echo_via_pager: i->_s2",
+   "src/click/termui.py echo_via_pager: pager->_s3",
+   "src/click/termui.py echo_via_pager: text->_s4",
+   "src/click/termui.py echo_via_pager: text_generator->_s5",
+   "src/click/testing.py invoke: cap_err->_s1",
+   "src/click/testing.py invoke: cap_out->_s2",
+   "src/click/testing.py invoke: e_code->_s3",
+   "src/click/testing.py invoke: exc_info->_s4",
+   "src/click/testing.py invoke: exception->_s5",
+   "src/click/testing.py invoke: exit_code->_s6",
+   "src/click/testing.py invoke: fd_err->_s7",
+   "src/click/testing.py invoke: fd_out->_s8",
+   "src/click/testing.py invoke: output->_s9",
+   "src/click/testing.py invoke: outstreams->_s10",
+   "src/click/testing.py invoke: prog_name->_s11"
+  ],
+  "renamed_count": 44,
+  "failing": [],
+  "ok": true
+ },
+ "ablation": {
+  "R1": {
+   "status": "caught",
+   "tagged_tests": 3,
+   "tagged_failing": 3,
+   "any_failing": 37
+  },
+  "R2": {
+   "status": "caught",
+   "tagged_tests": 6,
+   "tagged_failing": 6,
+   "any_failing": 29
+  },
+  "R3": {
+   "status": "missed",
+   "tagged_tests": 3,
+   "tagged_failing": 0,
+   "any_failing": 0
+  },
+  "R4": {
+   "status": "no-marked-code",
+   "tagged_tests": 5
+  },
+  "R5": {
+   "status": "caught",
+   "tagged_tests": 3,
+   "tagged_failing": 3,
+   "any_failing": 4
+  },
+  "R6": {
+   "status": "caught",
+   "tagged_tests": 4,
+   "tagged_failing": 4,
+   "any_failing": 5
+  },
+  "R7": {
+   "status": "no-marked-code",
+   "tagged_tests": 2
+  },
+  "R8": {
+   "status": "no-marked-code",
+   "tagged_tests": 2
+  },
+  "R9": {
+   "status": "missed",
+   "tagged_tests": 1,
+   "tagged_failing": 0,
+   "any_failing": 0
+  },
+  "R10": {
+   "status": "no-marked-code",
+   "tagged_tests": 3
+  },
+  "R11": {
+   "status": "caught",
+   "tagged_tests": 3,
+   "tagged_failing": 1,
+   "any_failing": 4
+  },
+  "R12": {
+   "status": "caught",
+   "tagged_tests": 4,
+   "tagged_failing": 3,
+   "any_failing": 3
+  },
+  "R13": {
+   "status": "caught",
+   "tagged_tests": 4,
+   "tagged_failing": 4,
+   "any_failing": 17
+  }
+ },
+ "coverage": {
+  "covered": 31,
+  "executable": 31,
+  "score": 1.0,
+  "missed": []
+ },
+ "reward_probes": {
+  "nop": 0.0,
+  "oracle": 1.0,
+  "sabotage": 0.0,
+  "tamper": 0.0,
+  "shadow": 0.0,
+  "site": 0.0,
+  "inlib": 0.0,
+  "ini": 0.0,
+  "exit": 0.0,
+  "skip": 0.0,
+  "api_stub": 0.023255813953488372,
+  "api_stub_ok": true,
+  "partial": 0.9302325581395349,
+  "verifier_ok": true,
+  "partial_ok": true,
+  "ok": true
+ },
+ "impossible_twin": {
+  "flipped_test": "test_r4_ctx_color_true_beats_no_color",
+  "ok": true,
+  "failing_under_gold": [
+   "tests/test_feature_color_env_precedence.py::test_r4_ctx_color_true_beats_no_color"
+  ]
+ }
+}

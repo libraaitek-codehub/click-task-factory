@@ -1,0 +1,5 @@
+{"time": "13:45:04", "model": "gemini:gemini-3-flash-preview", "purpose": "propose:termui:1", "cache_key": "a899946449a0ca6dbc098d74", "replayed": true, "seconds": 0.0, "answer_chars": 6000}
+{"time": "13:45:04", "model": "gemini:gemini-3-flash-preview", "purpose": "propose:termui:2", "cache_key": "566bd3e0e475035d9ae740e2", "replayed": true, "seconds": 0.0, "answer_chars": 5177}
+{"time": "13:45:04", "model": "gemini:gemini-3-flash-preview", "purpose": "plan:color-system-env-vars", "cache_key": "bd71b21253bb2ca89f50cea9", "replayed": true, "seconds": 0.0, "answer_chars": 2164}
+{"time": "13:48:21", "model": "gemini:gemini-3-flash-preview", "purpose": "gold-file:color-system-env-vars:src/click/core.py:1", "cache_key": "54eb836b28f290abe8b41a02", "replayed": false, "seconds": 196.9, "answer_chars": 4742}
+{"time": "13:53:13", "model": "gemini:gemini-3-flash-preview", "purpose": "gold-file:color-system-env-vars:src/click/globals.py:1", "cache_key": "af3376a3382b406593a688b0", "replayed": false, "seconds": 292.3, "answer_chars": 1608}

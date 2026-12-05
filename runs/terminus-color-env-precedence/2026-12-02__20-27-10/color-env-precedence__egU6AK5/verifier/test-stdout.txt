@@ -1,0 +1,12 @@
+applied agent patch (135 lines)
+=========================== short test summary info ============================
+FAILED tests/test_feature_color_env_precedence.py::test_r6_runner_color_true_ignores_no_color
+1 failed, 2476 passed, 24 skipped, 31000 deselected, 1 xfailed in 29.42s
+{
+  "reward": 0.9767441860465116,
+  "feature_tests_passed": 42,
+  "feature_tests_total": 43,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2434,
+  "broken_examples": []
+}

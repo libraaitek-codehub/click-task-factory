@@ -1,0 +1,14 @@
+applied agent patch (100 lines)
+FAILED tests/test_feature_completion_help_max_length.py::test_r4_option_limit_18558c
+FAILED tests/test_feature_completion_help_max_length.py::test_r2_option_group_784979
+2 failed, 2466 passed, 24 skipped, 31000 deselected, 1 xfailed in 21.49s
+{
+  "reward": 1.0,
+  "feature_tests_passed": 31,
+  "feature_tests_total": 31,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2435,
+  "broken_examples": [],
+  "tripwires": 2,
+  "tripwires_tripped": 0
+}

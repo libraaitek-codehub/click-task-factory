@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/context-file-encoding"
+    },
+    "trial_name": "context-file-encoding__42c7wHC",
+    "trials_dir": "runs/harbor-final3-context-file-encoding-oracle/2026-12-03__13-52-46",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "072e0728-26cd-4068-9080-7a1996fee725"
+}

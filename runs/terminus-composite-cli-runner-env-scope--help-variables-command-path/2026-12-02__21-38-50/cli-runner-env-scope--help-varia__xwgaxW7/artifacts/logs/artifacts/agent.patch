@@ -1,0 +1,194 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..f5e3c9d 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1,5 +1,9 @@
+ from __future__ import annotations
+ 
++import re
++
++from .formatting import substitute_help_vars
++
+ import collections.abc as cabc
+ import enum
+ import errno
+@@ -360,9 +364,17 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        help_vars: cabc.Mapping[str, str] | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
++        #: user-defined help variables for ``{name}`` substitution, or
++        #: `None` when substitution is disabled for this context.
++        if help_vars is None and parent is not None and parent._help_vars is not None:
++            help_vars = parent._help_vars
++        self._help_vars: dict[str, str] | None = (
++            dict(help_vars) if help_vars is not None else None
++        )
+         #: the :class:`Command` for this context.
+         self.command = command
+         #: the descriptive information name
+@@ -830,6 +842,19 @@ class Context:
+         self.close()
+         raise Exit(code)
+ 
++    def set_help_var(self, name: str, value: str) -> None:
++        if name == "command_path" or not re.fullmatch("[a-z_][a-z0-9_]*", name):
++            raise ValueError(f"invalid help variable name '{name}'")
++        if self._help_vars is not None and name not in self._help_vars:
++            if len(self._help_vars) >= 16:
++                raise RuntimeError("too many help variables (limit is 16)")
++        if self._help_vars is None:
++            self._help_vars = {}
++        self._help_vars[name] = value
++
++    def reset_help_vars(self) -> None:
++        self._help_vars = None
++
+     def get_usage(self) -> str:
+         """Helper method to get formatted usage string for the current
+         context and command.
+@@ -1283,6 +1308,8 @@ class Command:
+         else:
+             text = ""
+ 
++        text = substitute_help_vars(text, ctx.command_path, ctx._help_vars)
++
+         if self.deprecated:
+             label = _format_deprecated_label(self.deprecated)
+             text = f"{text} {label}" if text else label
+@@ -1322,6 +1349,7 @@ class Command:
+         """Writes the epilog into the formatter if it exists."""
+         if self.epilog:
+             epilog = inspect.cleandoc(self.epilog)
++            epilog = substitute_help_vars(epilog, ctx.command_path, ctx._help_vars)
+             formatter.write_paragraph()
+ 
+             with formatter.indentation():
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..f2c242a 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import collections.abc as cabc
++import re
+ from contextlib import contextmanager
+ from gettext import gettext as _
+ 
+@@ -299,6 +300,22 @@ class HelpFormatter:
+         return "".join(self.buffer)
+ 
+ 
++def substitute_help_vars(
++    text: str, command_path: str, variables: cabc.Mapping[str, str] | None
++) -> str:
++    """Replace each exact ``{command_path}`` and ``{name}`` token (for every
++    name in ``variables``) with its value, in a single left-to-right pass.
++    Other braces are left untouched. Returns ``text`` unchanged when
++    ``variables`` is None.
++    """
++    if variables is None:
++        return text
++    values = {"command_path": command_path, **variables}
++    tokens = ["{" + name + "}" for name in values]
++    pattern = re.compile("|".join(re.escape(token) for token in tokens))
++    return pattern.sub(lambda m: values[m.group(0)[1:-1]], text)
++
++
+ def join_options(options: cabc.Iterable[str]) -> tuple[str, bool]:
+     """Given a list of option strings this joins them in the most appropriate
+     way and returns them in the form ``(formatted_string,
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..20ddf80 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -374,6 +374,7 @@ class CliRunner:
+             )
+         self.charset = charset
+         self.env = env or {}
++        self._env_scopes: list[dict[str, str | None]] = []
+         self.echo_stdin = echo_stdin
+         self.catch_exceptions = catch_exceptions
+         self.capture = capture
+@@ -388,11 +389,48 @@ class CliRunner:
+     def make_env(
+         self, overrides: cabc.Mapping[str, str | None] | None = None
+     ) -> cabc.Mapping[str, str | None]:
+-        """Returns the environment overrides for invoking a script."""
+-        rv = dict(self.env)
++        """Returns the environment overrides for invoking a script.
++
++        The environment is resolved from the constructor ``env``, the active
++        :meth:`env_scope` layers (outermost first), and then ``overrides``.
++        """
++        if not self._env_scopes:
++            rv = dict(self.env)
++            if overrides:
++                rv.update(overrides)
++            return rv
++        layers: list[cabc.Mapping[str, str | None]] = [self.env, *self._env_scopes]
+         if overrides:
+-            rv.update(overrides)
+-        return rv
++            layers.append(overrides)
++        return utils._merge_env_layers(layers)
++
++    @contextlib.contextmanager
++    def env_scope(
++        self, env: cabc.Mapping[str, str | None]
++    ) -> cabc.Generator[None]:
++        """Push ``env`` as a layer of environment overrides for the duration
++        of the with-block. Priority, highest first: the ``env`` argument of
++        :meth:`invoke` or :meth:`isolation`, the innermost active scope, outer
++        scopes, then the constructor ``env``. ``None`` unsets a variable.
++        """
++        for key in env:
++            if not isinstance(key, str) or not key or "=" in key:
++                raise TypeError(
++                    f"env_scope keys must be non-empty strings without '='; got {key!r}"
++                )
++        for key, value in env.items():
++            if value is not None and not isinstance(value, str):
++                raise TypeError(
++                    f"env_scope value for {key!r} must be str or None, got {type(value).__name__}"
++                )
++        layer: dict[str, str | None] = dict(env)
++        self._env_scopes.append(layer)
++        try:
++            yield
++        finally:
++            if not self._env_scopes or self._env_scopes[-1] is not layer:
++                raise RuntimeError("env_scope exited out of order")
++            self._env_scopes.pop()
+ 
+     @contextlib.contextmanager
+     def isolation(
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..7eb47b1 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -654,6 +654,20 @@ def _expand_args(
+     return out
+ 
+ 
++def _merge_env_layers(
++    layers: cabc.Sequence[cabc.Mapping[str, str | None]],
++) -> dict[str, str | None]:
++    """Merge environment layers ordered lowest to highest priority.
++
++    Later layers override earlier ones per key. None is kept as an
++    explicit unset marker. The input mappings are never mutated.
++    """
++    merged: dict[str, str | None] = {}
++    for layer in layers:
++        merged.update(layer)
++    return merged
++
++
+ def __getattr__(name: str) -> object:
+     import warnings
+ 

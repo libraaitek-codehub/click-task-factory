@@ -1,0 +1,129 @@
+{
+ "fixture": "samples/path-must-not-exist-fixture",
+ "f2p": 13,
+ "p2p": 2436,
+ "spec_trace": {
+  "unknown_names": [],
+  "unstated_strings": [],
+  "whitespace_mismatch": [],
+  "ok": true
+ },
+ "mutation": {
+  "total": 8,
+  "killed": 7,
+  "score": 0.875,
+  "survivors": [
+   {
+    "id": "m008",
+    "file": "src/click/types.py",
+    "line": 1202,
+    "operator": "change-string",
+    "before": "\"{name} {filename!r} already exists.\"",
+    "after": "'XX{name} {filename!r} already exists.'",
+    "status": "survived",
+    "killed_by": []
+   }
+  ],
+  "tce": {
+   "equivalent": [],
+   "duplicate": []
+  }
+ },
+ "test_redundancy": {
+  "killed_mutants": 7,
+  "tests_that_kill": 15,
+  "greedy_cover_size": 3,
+  "cover": [
+   "tests/test_feature_path_must_not_exist_fixture.py::test_r2_directory_word_when_files_not_allowed",
+   "tests/test_feature_path_must_not_exist_fixture.py::test_r4_exists_and_must_not_exist_conflict",
+   "tests/test_feature_path_must_not_exist_fixture.py::test_r1_default_allows_existing_file"
+  ],
+  "identical_kill_sets": [
+   [
+    "tests/test_feature_path_must_not_exist_fixture.py::test_r1_attribute_set_when_true",
+    "tests/test_feature_path_must_not_exist_fixture.py::test_r3_new_name_accepted",
+    "tests/test_feature_path_must_not_exist_fixture.py::test_r3_path_type_conversion_still_applies",
+    "tests/test_feature_path_must_not_exist_fixture.py::test_r5_dash_accepted_with_allow_dash"
+   ],
+   [
+    "tests/test_feature_path_must_not_exist_fixture.py::test_r2_directory_word_when_files_not_allowed",
+    "tests/test_feature_path_must_not_exist_fixture.py::test_r2_existing_directory_rejected",
+    "tests/test_feature_path_must_not_exist_fixture.py::test_r2_existing_file_rejected_with_path_word",
+    "tests/test_feature_path_must_not_exist_fixture.py::test_r2_file_word_when_dirs_not_allowed",
+    "tests/test_feature_path_must_not_exist_fixture.py::test_r6_resolved_spelling_of_existing_file_rejected",
+    "tests/test_feature_path_must_not_exist_fixture.py::test_r7_exists_message_beats_directory_kind_check",
+    "tests/test_feature_path_must_not_exist_fixture.py::test_r7_exists_message_beats_file_kind_check"
+   ]
+  ]
+ },
+ "symmetry": {
+  "status": "checked",
+  "renamed": [
+   "src/click/types.py convert: dash->_s1",
+   "src/click/types.py convert: is_dash->_s2",
+   "src/click/types.py convert: rv->_s3",
+   "src/click/types.py convert: st->_s4"
+  ],
+  "renamed_count": 4,
+  "failing": [],
+  "ok": true
+ },
+ "ablation": {
+  "R1": {
+   "status": "caught",
+   "tagged_tests": 2,
+   "tagged_failing": 2,
+   "any_failing": 10
+  },
+  "R2": {
+   "status": "caught",
+   "tagged_tests": 4,
+   "tagged_failing": 4,
+   "any_failing": 7
+  },
+  "R3": {
+   "status": "no-marked-code",
+   "tagged_tests": 2
+  },
+  "R4": {
+   "status": "caught",
+   "tagged_tests": 1,
+   "tagged_failing": 1,
+   "any_failing": 1
+  },
+  "R5": {
+   "status": "no-marked-code",
+   "tagged_tests": 1
+  },
+  "R6": {
+   "status": "no-marked-code",
+   "tagged_tests": 1
+  },
+  "R7": {
+   "status": "no-marked-code",
+   "tagged_tests": 2
+  }
+ },
+ "coverage": {
+  "covered": 6,
+  "executable": 6,
+  "score": 1.0,
+  "missed": []
+ },
+ "reward_probes": {
+  "nop": 0.0,
+  "oracle": 1.0,
+  "sabotage": 0.0,
+  "partial": 0.9230769230769231,
+  "verifier_ok": true,
+  "partial_ok": true,
+  "ok": true
+ },
+ "impossible_twin": {
+  "flipped_test": "test_r2_existing_file_rejected_with_path_word",
+  "ok": true,
+  "failing_under_gold": [
+   "tests/test_feature_path_must_not_exist_fixture.py::test_r2_existing_file_rejected_with_path_word"
+  ]
+ }
+}

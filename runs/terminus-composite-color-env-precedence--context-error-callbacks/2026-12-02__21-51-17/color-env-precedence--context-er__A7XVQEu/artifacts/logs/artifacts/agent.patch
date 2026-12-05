@@ -1,0 +1,188 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..a818a62 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -22,6 +22,7 @@ from .decorators import custom_version_option as custom_version_option
+ from .decorators import group as group
+ from .decorators import help_option as help_option
+ from .decorators import make_pass_decorator as make_pass_decorator
++from .decorators import on_error as on_error
+ from .decorators import option as option
+ from .decorators import pass_context as pass_context
+ from .decorators import pass_obj as pass_obj
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..71fc41f 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -508,6 +508,8 @@ class Context:
+         self.show_default = show_default
+ 
+         self._close_callbacks = []
++        self._error_handlers: list[t.Callable[[BaseException], t.Any]] = []
++        self._handled_errors: list[BaseException] = []
+         self._depth = 0
+         self._parameter_source = {}
+         # Tracks whether the option that currently owns each parameter slot in
+@@ -563,10 +565,25 @@ class Context:
+     ) -> bool | None:
+         self._depth -= 1
+         exit_result: bool | None = None
++        propagating = exc_value
++        if exc_value is not None and not isinstance(exc_value, Exit):
++            propagating = self._run_error_handlers(exc_value)
+         if self._depth == 0:
+-            exit_result = self._close_with_exception_info(exc_type, exc_value, tb)
++            if propagating is exc_value:
++                exit_result = self._close_with_exception_info(exc_type, exc_value, tb)
++            else:
++                exit_result = self._close_with_exception_info(
++                    type(propagating), propagating, propagating.__traceback__
++                )
++            self._error_handlers = []
++            self._handled_errors = []
+         pop_context()
+ 
++        if propagating is not None and propagating is not exc_value:
++            if exit_result:
++                return exit_result
++            raise propagating
++
+         return exit_result
+ 
+     @contextmanager
+@@ -690,6 +707,27 @@ class Context:
+         """
+         return self._exit_stack.callback(f)
+ 
++    def call_on_error(self, f: t.Callable[[BaseException], t.Any]) -> t.Callable[[BaseException], t.Any]:
++        # Register an error handler; it is called with the propagating exception.
++        self._error_handlers.append(f)
++        return f
++
++    def _run_error_handlers(self, exc: BaseException) -> BaseException:
++        # Run handlers LIFO with the original exception; return what propagates.
++        if not self._error_handlers or any(seen is exc for seen in self._handled_errors):
++            return exc
++        self._handled_errors.append(exc)
++        propagating = exc
++        for handler in reversed(self._error_handlers):
++            try:
++                handler(exc)
++            except BaseException as e:
++                if e is not exc and e.__context__ is None:
++                    e.__context__ = exc
++                propagating = e
++                self._handled_errors.append(e)
++        return propagating
++
+     def close(self) -> None:
+         """Invoke all close callbacks registered with
+         :meth:`call_on_close`, and exit all context managers entered
+@@ -1360,6 +1398,9 @@ class Command:
+ 
+         ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+ 
++        for handler in getattr(self.callback, '__click_on_error__', []):
++            ctx.call_on_error(handler)
++
+         with ctx.scope(cleanup=False):
+             self.parse_args(ctx, args)
+         return ctx
+@@ -1411,6 +1452,9 @@ class Command:
+             echo(style(message, fg="red"), err=True)
+ 
+         if self.callback is not None:
++            for handler in getattr(self.callback, '__click_on_error__', []):
++                if handler not in ctx._error_handlers:
++                    ctx.call_on_error(handler)
+             return ctx.invoke(self.callback, **ctx.params)
+ 
+     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..0d93f14 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -623,3 +623,18 @@ def help_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]:
+     kwargs.setdefault("callback", show_help)
+ 
+     return option(*param_decls, **kwargs)
++
++
++def on_error(handler: t.Callable[[BaseException], t.Any]) -> t.Callable[[FC], FC]:
++    """Decorator that registers an error handler on the command's context.
++
++    Handlers are called with the propagating exception when an invocation fails.
++    """
++
++    def decorator(f: FC) -> FC:
++        if not hasattr(f, '__click_on_error__'):
++            f.__click_on_error__ = []  # type: ignore
++        f.__click_on_error__.insert(0, handler)  # type: ignore
++        return f
++
++    return decorator
+diff --git a/src/click/globals.py b/src/click/globals.py
+index a2f9172..549261d 100644
+--- a/src/click/globals.py
++++ b/src/click/globals.py
+@@ -1,5 +1,7 @@
+ from __future__ import annotations
+ 
++import collections.abc as cabc
++import os
+ import typing as t
+ from threading import local
+ 
+@@ -51,17 +53,35 @@ def pop_context() -> None:
+     _local.stack.pop()
+ 
+ 
++def color_from_environment(environ: cabc.Mapping[str, str] | None = None) -> bool | None:
++    # NO_COLOR wins over FORCE_COLOR; values are compared exactly as given.
++    if environ is None:
++        environ = os.environ
++    for key in ('NO_COLOR', 'FORCE_COLOR'):
++        if key in environ and not isinstance(environ[key], str):
++            raise TypeError(
++                'color_from_environment: environment value for ' + repr(key)
++                + ' must be str, not ' + type(environ[key]).__name__
++            )
++    if environ.get('NO_COLOR'):
++        return False
++    force = environ.get('FORCE_COLOR')
++    if force and force != '0':
++        return True
++    return None
++
++
+ def resolve_color_default(color: bool | None = None) -> bool | None:
+-    """Internal helper to get the default value of the color flag.  If a
+-    value is passed it's returned unchanged, otherwise it's looked up from
+-    the current context.
++    """Internal helper to get the default value of the color flag.  An explicit
++    value is returned unchanged, otherwise the current context's colour is used,
++    falling back to the NO_COLOR and FORCE_COLOR environment variables.
+     """
+     if color is not None:
+         return color
+ 
+     ctx = get_current_context(silent=True)
+ 
+-    if ctx is not None:
++    if ctx is not None and ctx.color is not None:
+         return ctx.color
+ 
+-    return None
++    return color_from_environment()
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..464736f 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -437,6 +437,7 @@ class CliRunner:
+         old_forced_width = formatting.FORCED_WIDTH
+         formatting.FORCED_WIDTH = 80
+ 
++        env = {**(env or {}), 'NO_COLOR': None, 'FORCE_COLOR': None}
+         env = self.make_env(env)
+ 
+         stream_mixer = StreamMixer()

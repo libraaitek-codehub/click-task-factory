@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-02__20-30-18",
+    "jobs_dir": "runs/harbor-final2-completion-help-max-length-nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/completion-help-max-length"
+        }
+    ]
+}

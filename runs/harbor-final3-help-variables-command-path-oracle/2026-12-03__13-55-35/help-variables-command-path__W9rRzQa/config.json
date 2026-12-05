@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/help-variables-command-path"
+    },
+    "trial_name": "help-variables-command-path__W9rRzQa",
+    "trials_dir": "runs/harbor-final3-help-variables-command-path-oracle/2026-12-03__13-55-35",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "e870d8a9-193c-4fec-89bd-d0a2ddd4a431"
+}

@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-03__13-54-15",
+    "jobs_dir": "runs/harbor-final3-help-variables-command-path-nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/help-variables-command-path"
+        }
+    ]
+}

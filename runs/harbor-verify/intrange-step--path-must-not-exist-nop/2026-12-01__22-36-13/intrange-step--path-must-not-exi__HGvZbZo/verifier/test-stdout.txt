@@ -1,0 +1,12 @@
+no agent changes found
+FAILED tests/test_feature_intrange_step__path_must_not_exist_b.py::test_r15_exists_message_beats_directory_kind_check
+FAILED tests/test_feature_intrange_step__path_must_not_exist_b.py::test_r15_exists_message_beats_file_kind_check
+41 failed, 2436 passed, 24 skipped, 31000 deselected, 1 xfailed in 31.19s
+{
+  "reward": 0.0,
+  "feature_tests_passed": 0,
+  "feature_tests_total": 41,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2436,
+  "broken_examples": []
+}

@@ -1,0 +1,185 @@
+{
+    "id": "dcebe205-f391-4dd8-ad18-a94fe61e49f9",
+    "task_name": "click-task-factory/help-variables-command-path",
+    "trial_name": "help-variables-command-path__D9CXFvB",
+    "trial_uri": "file://runs/judge-smoke/nemotron/2026-12-03__07-24-50/help-variables-command-path__D9CXFvB",
+    "task_id": {
+        "path": "tasks/help-variables-command-path"
+    },
+    "source": null,
+    "task_checksum": "86aa2bb9c2ee4b879ffabfecf37811895a0e4f790ed75c5bccf76a477f10b4c6",
+    "config": {
+        "task": {
+            "path": "tasks/help-variables-command-path",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "help-variables-command-path__D9CXFvB",
+        "trials_dir": "runs/judge-smoke/nemotron/2026-12-03__07-24-50",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "terminus-2",
+            "import_path": null,
+            "model_name": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "max_turns": 50,
+                "disable_web_search": true
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": false,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "d6d19912-299f-49fb-a440-ab3c81f44ea6",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+            "name": "nvidia/nemotron-3-ultra-550b-a55b:free",
+            "provider": "openrouter"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 901362,
+        "n_cache_tokens": 749664,
+        "n_output_tokens": 25200,
+        "cost_usd": null,
+        "model_usage": {
+            "nvidia/nemotron-3-ultra-550b-a55b:free": {
+                "n_input_tokens": 901362,
+                "n_cache_tokens": 749664,
+                "n_output_tokens": 25200,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": [],
+        "metadata": {
+            "n_episodes": 50,
+            "api_request_times_msec": [
+                5977.0402908325195,
+                8416.397333145142,
+                8852.008581161499,
+                5859.499454498291,
+                4786.984920501709,
+                5120.255708694458,
+                4257.604598999023,
+                4205.688238143921,
+                4200.393438339233,
+                3257.474899291992,
+                3664.851188659668,
+                2982.835054397583,
+                6445.439577102661,
+                4983.994245529175,
+                7960.900545120239,
+                12828.864574432373,
+                11211.86900138855,
+                6050.16016960144,
+                8414.797306060791,
+                3645.033836364746,
+                8477.265357971191,
+                4121.843099594116,
+                4824.897766113281,
+                34609.265089035034,
+                4566.855192184448,
+                5084.7485065460205,
+                3629.8420429229736,
+                7193.473100662231,
+                25769.213676452637,
+                16298.097610473633,
+                5486.410856246948,
+                4753.196001052856,
+                3105.046272277832,
+                5171.798229217529,
+                8682.743787765503,
+                5896.657228469849,
+                2662.0914936065674,
+                70880.99527359009,
+                7960.298299789429,
+                7824.935674667358,
+                4294.03829574585,
+                4294.723749160767,
+                2812.4301433563232,
+                6811.310052871704,
+                2700.3660202026367,
+                7347.092866897583,
+                8794.454336166382,
+                26324.9831199646,
+                3221.4114665985107
+            ],
+            "summarization_count": 0
+        }
+    },
+    "verifier_result": null,
+    "verifier_environment_mode": "separate",
+    "exception_info": {
+        "exception_type": "RateLimitError",
+        "exception_message": "litellm.RateLimitError: RateLimitError: OpenrouterException - {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLimit-Remaining\":\"0\",\"X-RateLimit-Reset\":\"1796342400000\"},\"limit_source\":\"openrouter_free_tier_daily\",\"remedy_hint\":\"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.\",\"provider_name\":null}},\"user_id\":\"user_3MuAxwYDoSD7LX2mzQrDm2ceQnV\"}",
+        "exception_traceback": "Traceback (most recent call last):\n  File \".venv/lib/python3.12/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\", line 752, in _make_common_async_call\n    response = await async_httpx_client.post(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/litellm/litellm_core_utils/logging_utils.py\", line 372, in async_wrapper\n    result: Final = await func(*args, **kwargs)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/litellm/llms/custom_httpx/http_handler.py\", line 1054, in post\n    await _raise_masked_async_error(e, stream)\n  File \".venv/lib/python3.12/site-packages/litellm/llms/custom_httpx/http_handler.py\", line 665, in _raise_masked_async_error\n    raise MaskedHTTPStatusError(e, message=_text, text=_text) from None\nlitellm.llms.custom_httpx.http_handler.MaskedHTTPStatusError: Client error '429 Too Many Requests' for url 'https://openrouter.ai/api/v1/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \".venv/lib/python3.12/site-packages/litellm/main.py\", line 965, in acompletion\n    response = await _resolve_dispatched_chat_response(init_response)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/litellm/main.py\", line 1035, in _resolve_dispatched_chat_response\n    return await pending\n           ^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\", line 866, in async_completion\n    response: Final = await self._make_common_async_call(\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\", line 769, in _make_common_async_call\n    raise self._handle_error(e=e, provider_config=provider_config)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\", line 6791, in _handle_error\n    raise provider_error\nlitellm.llms.openrouter.common_utils.OpenRouterException: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLimit-Remaining\":\"0\",\"X-RateLimit-Reset\":\"1796342400000\"},\"limit_source\":\"openrouter_free_tier_daily\",\"remedy_hint\":\"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.\",\"provider_name\":null}},\"user_id\":\"user_3MuAxwYDoSD7LX2mzQrDm2ceQnV\"}\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \".venv/lib/python3.12/site-packages/harbor/trial/trial.py\", line 609, in run\n    await self._run()\n  File \".venv/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 40, in _run\n    await self._run_agent()\n  File \".venv/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 76, in _run_agent\n    await self._run_agent_phase(\n  File \".venv/lib/python3.12/site-packages/harbor/trial/trial.py\", line 769, in _run_agent_phase\n    await asyncio.wait_for(\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1833, in run\n    await self._run_agent_loop(\n  File \".venv/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1500, in _run_agent_loop\n    ) = await self._handle_llm_interaction(\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1378, in _handle_llm_interaction\n    llm_response = await self._query_llm(\n                   ^^^^^^^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 232, in async_wrapped\n    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 126, in __call__\n    do = await self.iter(retry_state=retry_state)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 171, in iter\n    result = await action(retry_state)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/tenacity/_utils.py\", line 130, in inner\n    return call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/tenacity/__init__.py\", line 482, in exc_check\n    retry_exc.reraise()\n  File \".venv/lib/python3.12/site-packages/tenacity/__init__.py\", line 216, in reraise\n    raise self.last_attempt.result()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 449, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \".venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 130, in __call__\n    result = await fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1369, in _query_llm\n    raise e\n  File \".venv/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1218, in _query_llm\n    llm_response = await chat.chat(\n                   ^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/harbor/llms/chat.py\", line 89, in chat\n    llm_response: LLMResponse = await self._model.call(\n                                ^^^^^^^^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 232, in async_wrapped\n    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 126, in __call__\n    do = await self.iter(retry_state=retry_state)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 171, in iter\n    result = await action(retry_state)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/tenacity/_utils.py\", line 130, in inner\n    return call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/tenacity/__init__.py\", line 482, in exc_check\n    retry_exc.reraise()\n  File \".venv/lib/python3.12/site-packages/tenacity/__init__.py\", line 216, in reraise\n    raise self.last_attempt.result()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 449, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \".venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 130, in __call__\n    result = await fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/harbor/llms/lite_llm.py\", line 425, in call\n    self._handle_litellm_error(e)\n  File \".venv/lib/python3.12/site-packages/harbor/llms/lite_llm.py\", line 660, in _handle_litellm_error\n    raise e\n  File \".venv/lib/python3.12/site-packages/harbor/llms/lite_llm.py\", line 389, in call\n    response = await litellm.acompletion(**completion_kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/litellm/chat_completions/dispatch.py\", line 130, in acompletion\n    return await _ADISPATCH.arun(\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/litellm/rust_bridge/dispatch.py\", line 108, in arun\n    return await python(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/litellm/utils.py\", line 2859, in wrapper_async\n    raise e\n  File \".venv/lib/python3.12/site-packages/litellm/utils.py\", line 2648, in wrapper_async\n    result = await original_function(*args, **call_kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/litellm/main.py\", line 1023, in acompletion\n    raise exception_type(\n          ^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\", line 2999, in exception_type\n    raise e  # it's already mapped\n    ^^^^^^^\n  File \".venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\", line 2917, in exception_type\n    _map_openrouter_exception(\n  File \".venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\", line 2344, in _map_openrouter_exception\n    raise RateLimitError(\nlitellm.exceptions.RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLimit-Remaining\":\"0\",\"X-RateLimit-Reset\":\"1796342400000\"},\"limit_source\":\"openrouter_free_tier_daily\",\"remedy_hint\":\"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.\",\"provider_name\":null}},\"user_id\":\"user_3MuAxwYDoSD7LX2mzQrDm2ceQnV\"}\n",
+        "occurred_at": "2026-12-03T02:05:59.302576Z"
+    },
+    "started_at": "2026-12-03T01:55:27.919217Z",
+    "finished_at": "2026-12-03T02:06:10.423287Z",
+    "environment_setup": {
+        "started_at": "2026-12-03T01:55:28.052225Z",
+        "finished_at": "2026-12-03T01:55:50.692407Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-03T01:55:50.692744Z",
+        "finished_at": "2026-12-03T01:56:43.748121Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-03T01:56:43.749255Z",
+        "finished_at": "2026-12-03T02:05:59.200286Z"
+    },
+    "verifier": null,
+    "step_results": null
+}

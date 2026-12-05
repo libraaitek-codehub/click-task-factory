@@ -1,0 +1,24 @@
+{
+ "task": "style-spec-grammar",
+ "checker": "groq:openai/gpt-oss-120b",
+ "spec_audit": {
+  "tests_reviewed": 35,
+  "unjustified": []
+ },
+ "inter_rater": {
+  "tests_compared": 35,
+  "percent_agreement": 1.0,
+  "cohen_kappa": 1.0,
+  "disagreements": [],
+  "interpretation": "almost perfect"
+ },
+ "blind_solver": {
+  "model": "groq:openai/gpt-oss-120b",
+  "score": null,
+  "reward": null,
+  "unmeasured": true,
+  "error": "HTTP 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01m8tw10p9ezttwsxmx1rfbwba` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 22514, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier tod"
+ },
+ "tests_unchanged": true,
+ "complete": false
+}

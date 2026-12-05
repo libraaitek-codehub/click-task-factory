@@ -1,0 +1,57 @@
+
+=== evolving cli-runner-env-scope (parent solver score 1.0) ===
+  [PASS] cli-runner-env-scope-evo :: evolve-propose
+  [PASS] cli-runner-env-scope-evo :: evolve-propose
+  [PASS] cli-runner-env-scope-evo :: gold
+  [PASS] cli-runner-env-scope-evo :: tests-static
+  [PASS] cli-runner-env-scope-evo :: spec-trace
+  [PASS] cli-runner-env-scope-evo :: red-green-regression
+  [PASS] cli-runner-env-scope-evo :: mutation-round-0
+  [PASS] cli-runner-env-scope-evo :: capture-recapture
+  [PASS] cli-runner-env-scope-evo :: inter-rater
+  [PASS] cli-runner-env-scope-evo :: spec-audit
+  [PASS] cli-runner-env-scope-evo :: blind-solver
+  [PASS] cli-runner-env-scope-evo :: majority-vote
+  [PASS] cli-runner-env-scope-evo :: hygiene
+  [PASS] cli-runner-env-scope-evo :: stability
+  [PASS] cli-runner-env-scope-evo :: three-state
+  [PASS] cli-runner-env-scope-evo :: symmetry
+  [PASS] cli-runner-env-scope-evo :: ablation
+  [PASS] cli-runner-env-scope-evo :: coverage
+  [PASS] cli-runner-env-scope-evo :: harbor-lint
+  [PASS] cli-runner-env-scope-evo :: reward-probes
+  [PASS] cli-runner-env-scope-evo :: quality-tier
+  [FAIL] cli-runner-env-scope-evo :: selection (not_harder) - terminus-2 reward parent 1.0 -> offspring 1.0 ([1.0, 1.0], $0.0184)
+  [FAIL] cli-runner-env-scope-evo :: REJECTED (not_harder) - not_harder: agent reward 1.0 vs parent 1.0
+offspring: None
+
+=== evolving completion-help-max-length (parent solver score 1.0) ===
+  [PASS] completion-help-max-length-evo :: evolve-propose
+  [PASS] completion-help-max-length-evo :: evolve-propose
+  [PASS] completion-help-max-length-evo :: gold
+  [PASS] completion-help-max-length-evo :: tests-static
+  [PASS] completion-help-max-length-evo :: spec-trace
+  [FAIL] completion-help-max-length-evo :: red-green-regression (gold_fails_tests) - 3 feature tests fail with gold (smoke run)
+  [PASS] completion-help-max-length-evo :: arbiter (tests_wrong)
+  [FAIL] completion-help-max-length-evo :: red-green-regression (too_few_tests) - 24 fail_to_pass tests, need 25
+  [PASS] completion-help-max-length-evo :: tests-static
+  [PASS] completion-help-max-length-evo :: spec-trace
+  [PASS] completion-help-max-length-evo :: red-green-regression
+  [PASS] completion-help-max-length-evo :: mutation-round-0
+  [PASS] completion-help-max-length-evo :: capture-recapture
+  [PASS] completion-help-max-length-evo :: inter-rater
+  [PASS] completion-help-max-length-evo :: spec-audit
+  [PASS] completion-help-max-length-evo :: blind-solver
+  [PASS] completion-help-max-length-evo :: majority-vote
+  [PASS] completion-help-max-length-evo :: hygiene
+  [PASS] completion-help-max-length-evo :: stability
+  [PASS] completion-help-max-length-evo :: three-state
+  [PASS] completion-help-max-length-evo :: symmetry
+  [PASS] completion-help-max-length-evo :: ablation
+  [PASS] completion-help-max-length-evo :: coverage
+  [PASS] completion-help-max-length-evo :: harbor-lint
+  [PASS] completion-help-max-length-evo :: reward-probes
+  [PASS] completion-help-max-length-evo :: quality-tier
+  [FAIL] completion-help-max-length-evo :: selection (not_harder) - terminus-2 reward parent 1.0 -> offspring 1.0 ([1.0, 1.0], $0.0195)
+  [FAIL] completion-help-max-length-evo :: REJECTED (not_harder) - not_harder: agent reward 1.0 vs parent 1.0
+offspring: None

@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/max-occurrences-option-limit"
+    },
+    "trial_name": "max-occurrences-option-limit__CKeBDVk",
+    "trials_dir": "runs/harbor-final4-max-occurrences-option-limit-oracle/2026-12-03__21-38-33",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "4ebe446e-c2ed-4784-a8c6-0266e961b610"
+}

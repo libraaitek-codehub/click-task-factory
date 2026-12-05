@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/style-spec-grammar"
+    },
+    "trial_name": "style-spec-grammar__7j84apo",
+    "trials_dir": "runs/harbor-final3-style-spec-grammar-nop/2026-12-03__14-00-04",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "cb58a554-8f69-42ad-a5c0-ea8a91a32688"
+}

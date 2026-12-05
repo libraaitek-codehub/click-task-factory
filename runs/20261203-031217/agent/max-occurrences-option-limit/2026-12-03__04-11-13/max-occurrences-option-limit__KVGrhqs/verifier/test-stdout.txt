@@ -1,0 +1,14 @@
+applied agent patch (125 lines)
+FAILED tests/test_feature_max_occurrences_option_limit.py::test_r4_limit_output_151aa1
+FAILED tests/test_feature_max_occurrences_option_limit.py::test_r2_output_context_e3349a
+3 failed, 2463 passed, 24 skipped, 31000 deselected, 1 xfailed in 27.32s
+{
+  "reward": 0.9666666666666667,
+  "feature_tests_passed": 29,
+  "feature_tests_total": 30,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2434,
+  "broken_examples": [],
+  "tripwires": 2,
+  "tripwires_tripped": 0
+}

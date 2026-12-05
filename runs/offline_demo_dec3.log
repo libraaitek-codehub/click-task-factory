@@ -1,0 +1,33 @@
+  pre-registered run plan, sha256 716226ca9ede9c2f...
+
+=== candidate 1: types x grammar ===
+  [PASS] intrange-step-demo :: propose
+  [FAIL] intrange-step-demo :: gold-file src/click/types.py (edit_not_found) - edit 1: search text not found in src/click/types.py:
+    boundary instead of failing.
+
+    .. versionchanged:: 8.0
+        Added the ``min_open`` and ``max_open
+  [PASS] intrange-step-demo :: gold
+  [PASS] intrange-step-demo :: tests-static
+  [PASS] intrange-step-demo :: spec-trace
+  [PASS] intrange-step-demo :: red-green-regression
+  [PASS] intrange-step-demo :: mutation-round-0
+  [PASS] intrange-step-demo :: api-stub
+  [PASS] intrange-step-demo :: capture-recapture
+  [PASS] intrange-step-demo :: inter-rater
+  [PASS] intrange-step-demo :: spec-audit
+  [PASS] intrange-step-demo :: blind-solver
+  [PASS] intrange-step-demo :: majority-vote
+  [PASS] intrange-step-demo :: hygiene
+  [PASS] intrange-step-demo :: stability
+  [PASS] intrange-step-demo :: three-state
+  [PASS] intrange-step-demo :: novelty-upstream
+  [PASS] intrange-step-demo :: symmetry
+  [PASS] intrange-step-demo :: ablation
+  [PASS] intrange-step-demo :: coverage
+  [PASS] intrange-step-demo :: harbor-lint
+  [PASS] intrange-step-demo :: reward-probes
+  [PASS] intrange-step-demo :: quality-tier
+
+run offline-demo: 1 task(s) accepted -> ['intrange-step-demo']
+report: build/offline-demo-REPORT.md

@@ -1,0 +1,12 @@
+applied agent patch (188 lines)
+FAILED tests/test_feature_color_env_precedence__context_error_callbacks_b.py::test_r21_on_error_creates_and_appends_list
+FAILED tests/test_feature_color_env_precedence__context_error_callbacks_b.py::test_r21_stacked_handlers_registered_in_list_order_fail_lifo
+7 failed, 2505 passed, 24 skipped, 31000 deselected, 1 xfailed in 44.24s
+{
+  "reward": 0.9102564102564102,
+  "feature_tests_passed": 71,
+  "feature_tests_total": 78,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2434,
+  "broken_examples": []
+}

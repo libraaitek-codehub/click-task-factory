@@ -1,0 +1,120 @@
+{
+    "id": "e6291a0f-1963-486f-8e7b-c9ce98b81ba9",
+    "task_name": "click-task-factory/cli-runner-env-scope",
+    "trial_name": "cli-runner-env-scope__iBosFfz",
+    "trial_uri": "file://runs/harbor-guide-check-20261205/cli-runner-env-scope-oracle/2026-12-05__15-37-57/cli-runner-env-scope__iBosFfz",
+    "task_id": {
+        "path": "tasks/cli-runner-env-scope"
+    },
+    "source": null,
+    "task_checksum": "bed4ca4c4ec0c255524823db054ff16c213cfaef168996a75133bf6b7e6476db",
+    "config": {
+        "task": {
+            "path": "tasks/cli-runner-env-scope",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "cli-runner-env-scope__iBosFfz",
+        "trials_dir": "runs/harbor-guide-check-20261205/cli-runner-env-scope-oracle/2026-12-05__15-37-57",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "oracle",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": false,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "4c8337fc-e72e-43cd-ae82-16acc2429340",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "oracle",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-05T10:07:59.812049Z",
+    "finished_at": "2026-12-05T10:09:26.826326Z",
+    "environment_setup": {
+        "started_at": "2026-12-05T10:08:00.252418Z",
+        "finished_at": "2026-12-05T10:08:08.276021Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-05T10:08:08.276189Z",
+        "finished_at": "2026-12-05T10:08:08.276492Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-05T10:08:08.276837Z",
+        "finished_at": "2026-12-05T10:08:11.571528Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-05T10:08:30.345006Z",
+        "finished_at": "2026-12-05T10:09:26.826300Z"
+    },
+    "step_results": null
+}

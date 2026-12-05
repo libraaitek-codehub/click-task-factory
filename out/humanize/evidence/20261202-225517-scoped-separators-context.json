@@ -1,0 +1,500 @@
+{
+ "cell": "i18n x api",
+ "vagueness": {
+  "rules": 10,
+  "vague_words": {},
+  "rules_without_example": [],
+  "ok": true
+ },
+ "stages": [
+  {
+   "stage": "propose",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "tests-static",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-trace",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "gold_fails_tests"
+  },
+  {
+   "stage": "arbiter",
+   "ok": true,
+   "kind": "tests_wrong"
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "mutation-round-0",
+   "ok": false,
+   "kind": "mutants_survive"
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "mutation-round-1",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "api-stub",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "capture-recapture",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "inter-rater",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-audit",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "blind-solver",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "majority-vote",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "hygiene",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "stability",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "three-state",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "novelty-upstream",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "symmetry",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "ablation",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "coverage",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "harbor-lint",
+   "ok": false,
+   "kind": "lint"
+  },
+  {
+   "stage": "reward-probes",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "quality-tier",
+   "ok": true,
+   "kind": ""
+  }
+ ],
+ "plan_steps": 13,
+ "spec_trace": {
+  "unknown_names": [],
+  "unstated_strings": [],
+  "whitespace_mismatch": [],
+  "ok": true
+ },
+ "red_green": {
+  "f2p": 29,
+  "p2p": 747
+ },
+ "api_stub_hardening": {
+  "before": 0.0,
+  "passing_before": []
+ },
+ "mutation": {
+  "history": [
+   {
+    "round": 0,
+    "killed": 54,
+    "total": 68,
+    "score": 0.794
+   },
+   {
+    "round": 1,
+    "killed": 55,
+    "total": 68,
+    "score": 0.809
+   }
+  ],
+  "final": {
+   "round": 1,
+   "killed": 55,
+   "total": 68,
+   "score": 0.809
+  },
+  "compiler_equivalence": {
+   "equivalent": 0,
+   "duplicate": 4
+  }
+ },
+ "test_redundancy": {
+  "killed_mutants": 55,
+  "tests_that_kill": 29,
+  "greedy_cover_size": 6,
+  "cover": [
+   "tests/test_feature_scoped_separators_context.py::test_r7_decimal_only_override_applies_to_ndigits",
+   "tests/test_feature_scoped_separators_context.py::test_r5_validation_order_and_failed_call_keeps_state",
+   "tests/test_feature_scoped_separators_context.py::test_r5_failed_call_inside_outer_block_keeps_outer_state",
+   "tests/test_feature_scoped_separators_context.py::test_r5_decimal_length_message",
+   "tests/test_feature_scoped_separators_context.py::test_r5_conflicting_separators_message",
+   "tests/test_feature_scoped_separators_context.py::test_r7_ndigits_without_decimal_override_keeps_dot"
+  ],
+  "identical_kill_sets": [
+   [
+    "tests/test_feature_scoped_separators_context.py::test_r1_thousands_override_inside_and_restored",
+    "tests/test_feature_scoped_separators_context.py::test_r3_inner_same_parameter_restores_outer_value",
+    "tests/test_feature_scoped_separators_context.py::test_r9_concurrent_tasks_are_isolated"
+   ],
+   [
+    "tests/test_feature_scoped_separators_context.py::test_r7_ndigits_uses_overridden_decimal_and_thousands",
+    "tests/test_feature_scoped_separators_context.py::test_r7_spec_example_thousands_dot_decimal_comma"
+   ],
+   [
+    "tests/test_feature_scoped_separators_context.py::test_r1_decimal_override_inside_and_restored",
+    "tests/test_feature_scoped_separators_context.py::test_r4_exception_restores_decimal_override"
+   ]
+  ]
+ },
+ "capture_recapture": {
+  "n1": 55,
+  "n2": 55,
+  "overlap": 55,
+  "found_by_either": 55,
+  "estimate": 55.0,
+  "estimated_missed_by_both": 0.0,
+  "adjusted_score_a": 1.0
+ },
+ "audit_blinded": true,
+ "spec_audit": {
+  "tests_reviewed": 29,
+  "unjustified": []
+ },
+ "inter_rater": {
+  "tests_compared": 29,
+  "percent_agreement": 1.0,
+  "cohen_kappa": 1.0,
+  "disagreements": [],
+  "interpretation": "almost perfect"
+ },
+ "blind_solver": {
+  "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "passed": 27,
+  "total": 29,
+  "score": 0.931,
+  "broken_old": [],
+  "broken_old_count": 0,
+  "reward": 0.931
+ },
+ "majority_vote": {
+  "voters": [
+   "checker",
+   "gold",
+   "writer2"
+  ],
+  "cases": 59,
+  "consensus_with_gold": 0.966,
+  "gold_outvoted": []
+ },
+ "behaviour_novelty": {
+  "passing_on_main": [],
+  "count": 0,
+  "total": 29,
+  "share": 0.0
+ },
+ "symmetry": {
+  "status": "checked",
+  "renamed": [
+   "src/humanize/i18n.py _override_separators: token->_s1",
+   "src/humanize/i18n.py _override_separators: tokens->_s2",
+   "src/humanize/i18n.py _override_separators: var->_s3",
+   "src/humanize/i18n.py separators: msg->_s4",
+   "src/humanize/i18n.py decimal_separator: override->_s5",
+   "src/humanize/i18n.py thousands_separator: override->_s6",
+   "src/humanize/number.py intcomma: decimal_sep->_s1",
+   "src/humanize/number.py intcomma: result->_s2",
+   "src/humanize/number.py intcomma: thousands_sep->_s3"
+  ],
+  "renamed_count": 9,
+  "failing": [],
+  "ok": true
+ },
+ "ablation": {
+  "per_rule": {
+   "R1": {
+    "status": "caught",
+    "tagged_tests": 3,
+    "tagged_failing": 2,
+    "any_failing": 22
+   },
+   "R2": {
+    "status": "caught",
+    "tagged_tests": 3,
+    "tagged_failing": 3,
+    "any_failing": 23
+   },
+   "R3": {
+    "status": "no-marked-code",
+    "tagged_tests": 3
+   },
+   "R4": {
+    "status": "no-marked-code",
+    "tagged_tests": 3
+   },
+   "R5": {
+    "status": "caught",
+    "tagged_tests": 7,
+    "tagged_failing": 2,
+    "any_failing": 2
+   },
+   "R6": {
+    "status": "missed",
+    "tagged_tests": 2,
+    "tagged_failing": 0,
+    "any_failing": 0
+   },
+   "R7": {
+    "status": "caught",
+    "tagged_tests": 5,
+    "tagged_failing": 5,
+    "any_failing": 6
+   },
+   "R8": {
+    "status": "caught-by-other-rule",
+    "tagged_tests": 0,
+    "tagged_failing": 0,
+    "any_failing": 24
+   },
+   "R9": {
+    "status": "no-marked-code",
+    "tagged_tests": 2
+   },
+   "R10": {
+    "status": "caught",
+    "tagged_tests": 1,
+    "tagged_failing": 1,
+    "any_failing": 22
+   }
+  },
+  "caught": 5,
+  "total": 10
+ },
+ "changed_line_coverage": {
+  "covered": 44,
+  "executable": 44,
+  "score": 1.0,
+  "missed": []
+ },
+ "reward_probes": {
+  "nop": 0.0,
+  "oracle": 1.0,
+  "sabotage": 0.0,
+  "tamper": 0.0,
+  "shadow": 0.0,
+  "site": 0.0,
+  "inlib": 0.0,
+  "ini": 0.0,
+  "exit": 0.0,
+  "skip": 0.0,
+  "api_stub": 0.0,
+  "api_stub_ok": true,
+  "partial": 0.9310344827586207,
+  "verifier_ok": true,
+  "partial_ok": true,
+  "ok": true
+ },
+ "impossible_twin": {
+  "flipped_test": "test_r1_thousands_override_inside_and_restored",
+  "ok": true,
+  "failing_under_gold": [
+   "tests/test_feature_scoped_separators_context.py::test_r1_thousands_override_inside_and_restored"
+  ]
+ },
+ "rule_dose": {
+  "tests_per_rule": {
+   "R1": 3,
+   "R2": 3,
+   "R3": 3,
+   "R4": 3,
+   "R5": 7,
+   "R6": 2,
+   "R7": 5,
+   "R8": 0,
+   "R9": 2,
+   "R10": 1
+  },
+  "max_share": 0.25,
+  "overdose": {},
+  "underdose": {
+   "R8": 0,
+   "R10": 1
+  },
+  "ok": false
+ },
+ "tier": "silver",
+ "quality_flags": [
+  "rule underdose: rules with < 2 tests {'R8': 0, 'R10': 1}",
+  "rules not caught by ablation: ['R6']"
+ ],
+ "accepted": true,
+ "task_dir": "out/humanize/tasks/scoped-separators-context",
+ "proposal": {
+  "slug": "scoped-separators-context",
+  "title": "Add humanize.i18n.separators context manager for scoped thousands and decimal separators",
+  "source_issue": "",
+  "user_story": "A report generator prints several sections, each of which must use a different number format, for example a French-style table next to an English-style summary. Today the only way to change separators is activate(), which is process-wide and must be undone by hand, so an exception in the middle of a section leaves the whole process in the wrong format. A scoped context manager lets each section set its separators for exactly its own block and restores the previous state automatically.",
+  "summary": "Add a context manager, humanize.i18n.separators(thousands=None, decimal=None), that temporarily overrides the separators returned by thousands_separator() and decimal_separator(). Overrides are stored in a contextvars.ContextVar, so they are isolated per thread and per asyncio task, they nest, and they are restored on exit even when the block raises. Passing None for a parameter leaves that separator to the enclosing state. Overrides take precedence over activate() and deactivate(), which keep working unchanged underneath. intcomma() picks up the overridden thousands separator and, when ndigits is given, the overridden decimal separator. With no override active, every function behaves exactly as in 4.17.0.",
+  "target_files": [
+   "src/humanize/i18n.py",
+   "src/humanize/number.py"
+  ],
+  "new_public_names": [
+   "separators"
+  ],
+  "contract": [
+   {
+    "where": "humanize.i18n.separators",
+    "signature": "def separators(thousands: str | None = None, decimal: str | None = None) -> contextlib.AbstractContextManager[None]",
+    "meaning": "Context manager that overrides thousands_separator() and/or decimal_separator() for the current context until the block exits, then restores the previous state."
+   },
+   {
+    "where": "humanize.i18n.thousands_separator and humanize.i18n.decimal_separator",
+    "signature": "def thousands_separator() -> str; def decimal_separator() -> str",
+    "meaning": "Return the innermost active separators() override for their parameter if one is set, otherwise the value derived from the active locale as before."
+   },
+   {
+    "where": "humanize.number.intcomma",
+    "signature": "def intcomma(value: NumberOrString, ndigits: int | None = None) -> str",
+    "meaning": "Unchanged signature; its output uses the thousands and decimal separators currently in effect, so it honours separators()."
+   }
+  ],
+  "rules": [
+   {
+    "id": "R1",
+    "text": "Inside a `with separators(thousands=X)` block, thousands_separator() returns X. After the block exits, it returns the value it returned before the block was entered. The same applies to decimal= and decimal_separator().",
+    "example": "with separators(thousands='.'): thousands_separator() -> '.'; after the block: thousands_separator() -> ',' (the en default with no activate() call)",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R2",
+    "text": "A parameter left as None does not override anything. `separators(thousands='.')` leaves decimal_separator() unchanged. `separators()` with no arguments is valid and changes nothing.",
+    "example": "with separators(decimal=','): thousands_separator() -> ',' and decimal_separator() -> ','  (the thousands value is still the default ',' from the locale)",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R3",
+    "text": "Nested blocks stack. An inner block overrides only the parameters it sets to non-None. When the inner block exits, the outer block's values are visible again, including for parameters the inner block did not touch.",
+    "example": "with separators(thousands='.', decimal=','): with separators(thousands=' '): thousands_separator() -> ' ', decimal_separator() -> ','; after the inner block: thousands_separator() -> '.', decimal_separator() -> ','",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R4",
+    "text": "On exit, the state is restored even if the block raises. The exception propagates unchanged, and it is not wrapped or suppressed.",
+    "example": "try: with separators(thousands='.'): raise KeyError('x') -> KeyError('x') is raised; afterwards thousands_separator() -> ','",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R5",
+    "text": "Arguments are validated on entry, before any state changes. Checks run in this order: (a) a non-None thousands that is not a str raises TypeError('thousands must be str or None, not int') with the actual type name; (b) the same check for decimal raises TypeError('decimal must be str or None, not int'); (c) a str thousands longer than 1 character raises ValueError('thousands must be empty or a single character'); (d) a str decimal whose length is not exactly 1 raises ValueError('decimal must be exactly one character'); (e) a non-empty thousands equal to a non-None decimal raises ValueError('thousands and decimal separators must differ'). A failed call leaves the state unchanged.",
+    "example": "separators(thousands=1) -> TypeError('thousands must be str or None, not int'); separators(decimal='') -> ValueError('decimal must be exactly one character'); separators(thousands='.', decimal='.') -> ValueError('thousands and decimal separators must differ')",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R6",
+    "text": "An empty string is a valid thousands separator and means no grouping separator. intcomma() then returns the digits without separators.",
+    "example": "with separators(thousands=''): intcomma(1234567) -> '1234567'",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R7",
+    "text": "intcomma(value) with no ndigits uses the current thousands separator to group digits in threes. intcomma(value, ndigits) additionally joins the fractional part with the current decimal separator instead of '.'.",
+    "example": "with separators(thousands='.', decimal=','): intcomma(1234567.891, 2) -> '1.234.567,89'; intcomma(1234567) -> '1.234.567'",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R8",
+    "text": "Precedence: an active separators() override takes priority over activate() and deactivate(). Calling activate() or deactivate() inside a separators() block does not change the overridden values until the block exits. When the block exits, the separators come from whatever activate()/deactivate() state is current at that moment.",
+    "example": "with separators(thousands='.'): activate('fr_FR'); thousands_separator() -> '.'; after the block, with no later activate(): thousands_separator() -> the value for fr_FR is not used until another activate() is called; the result is the locale value set by the last activate() call",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R9",
+    "text": "Overrides are isolated per execution context. An override set in one thread or asyncio task (through contextvars) is not visible in other threads or tasks started earlier or concurrently. A new thread starts with no override from the parent.",
+    "example": "In the main thread, inside with separators(thousands='.'): a worker thread started with threading.Thread calls thousands_separator() and gets ',' (the default), not '.'",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R10",
+    "text": "With no separators() block active, every function in humanize returns exactly the same output as in 4.17.0 for the same inputs and activate()/deactivate() history. The new code path must not change any existing result.",
+    "example": "Without any separators() call: intcomma(1234567) -> '1,234,567' and thousands_separator() -> ','",
+    "interacts_with_existing": false
+   }
+  ],
+  "out_of_scope": [
+   "Adding separators() parameters for naturalsize, intword, metric or other formatters beyond intcomma",
+   "Changing the translation catalogues or the output of activate() or get_translation()",
+   "Persisting overrides across processes or writing them to environment variables or config files",
+   "Locale-aware validation of separator characters (any single character is accepted)",
+   "Adding a decorator form or a global setter; only the context manager is added"
+  ],
+  "difficulty": "medium",
+  "difficulty_levers": [
+   "state",
+   "existing-interaction",
+   "error-paths",
+   "ordering",
+   "backward-compat"
+  ]
+ }
+}

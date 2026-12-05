@@ -1,0 +1,20 @@
+{
+    "task": {
+        "path": "build/composites/cli-runner-env-scope--help-variables-command-path"
+    },
+    "trial_name": "cli-runner-env-scope--help-varia__xwgaxW7",
+    "trials_dir": "runs/terminus-composite-cli-runner-env-scope--help-variables-command-path/2026-12-02__21-38-50",
+    "agent": {
+        "name": "terminus-2",
+        "model_name": "anthropic/claude-haiku-5-5",
+        "kwargs": {
+            "max_turns": 50,
+            "disable_web_search": true
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "5a85de79-4a04-4ba4-aa1d-27c963fdabd8"
+}

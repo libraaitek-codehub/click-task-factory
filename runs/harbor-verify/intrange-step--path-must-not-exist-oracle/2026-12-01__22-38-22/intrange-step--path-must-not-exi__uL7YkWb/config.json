@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/intrange-step--path-must-not-exist"
+    },
+    "trial_name": "intrange-step--path-must-not-exi__uL7YkWb",
+    "trials_dir": "runs/harbor-verify/intrange-step--path-must-not-exist-oracle/2026-12-01__22-38-22",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "0e0ed778-6c37-41e1-9e56-98a539f0284a"
+}

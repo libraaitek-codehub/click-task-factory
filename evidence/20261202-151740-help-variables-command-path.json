@@ -1,0 +1,511 @@
+{
+ "cell": "help x stateful",
+ "stages": [
+  {
+   "stage": "propose",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "gold-file src/click/core.py",
+   "ok": false,
+   "kind": "edit_not_found"
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "tests-static",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-trace",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "gold_fails_tests"
+  },
+  {
+   "stage": "arbiter",
+   "ok": true,
+   "kind": "tests_wrong"
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "mutation-round-0",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "capture-recapture",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "inter-rater",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-audit",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "blind-solver",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "majority-vote",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "hygiene",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "stability",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "three-state",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "symmetry",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "ablation",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "coverage",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "harbor-lint",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "reward-probes",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "quality-tier",
+   "ok": true,
+   "kind": ""
+  }
+ ],
+ "plan_steps": 10,
+ "spec_trace": {
+  "unknown_names": [],
+  "unstated_strings": [
+   "Owned by Acme.",
+   "Owned by Beta.",
+   "Run {Command_Path} and {ORG} Acme.",
+   "invalid help variable name ''"
+  ],
+  "whitespace_mismatch": [],
+  "ok": true
+ },
+ "red_green": {
+  "f2p": 36,
+  "p2p": 2434
+ },
+ "mutation": {
+  "history": [
+   {
+    "round": 0,
+    "killed": 33,
+    "total": 33,
+    "score": 1.0
+   }
+  ],
+  "final": {
+   "round": 0,
+   "killed": 33,
+   "total": 33,
+   "score": 1.0
+  },
+  "compiler_equivalence": {
+   "equivalent": 0,
+   "duplicate": 4
+  }
+ },
+ "test_redundancy": {
+  "killed_mutants": 33,
+  "tests_that_kill": 36,
+  "greedy_cover_size": 5,
+  "cover": [
+   "tests/test_feature_help_variables_command_path.py::test_r3_epilog_substitutes_command_path_and_org_keeps_unknown",
+   "tests/test_feature_help_variables_command_path.py::test_r6_new_name_in_child_counts_toward_child_limit",
+   "tests/test_feature_help_variables_command_path.py::test_r4_command_path_name_is_reserved",
+   "tests/test_feature_help_variables_command_path.py::test_r3_help_text_substitutes_command_path",
+   "tests/test_feature_help_variables_command_path.py::test_r3_substitute_function_none_returns_text_unchanged"
+  ],
+  "identical_kill_sets": [
+   [
+    "tests/test_feature_help_variables_command_path.py::test_r1_child_of_disabled_parent_stays_disabled",
+    "tests/test_feature_help_variables_command_path.py::test_r1_new_context_help_vars_disabled",
+    "tests/test_feature_help_variables_command_path.py::test_r2_disabled_epilog_keeps_literal_org_braces",
+    "tests/test_feature_help_variables_command_path.py::test_r2_disabled_help_keeps_literal_command_path_braces"
+   ],
+   [
+    "tests/test_feature_help_variables_command_path.py::test_r1_set_help_var_enables_and_stores",
+    "tests/test_feature_help_variables_command_path.py::test_r1_setting_on_child_does_not_enable_parent",
+    "tests/test_feature_help_variables_command_path.py::test_r4_leading_underscore_name_accepted",
+    "tests/test_feature_help_variables_command_path.py::test_r5_sixteen_names_allowed",
+    "tests/test_feature_help_variables_command_path.py::test_r6_child_changes_not_visible_in_parent",
+    "tests/test_feature_help_variables_command_path.py::test_r7_after_reset_placeholder_rendered_literally",
+    "tests/test_feature_help_variables_command_path.py::test_r7_reset_disables_help_vars",
+    "tests/test_feature_help_variables_command_path.py::test_r7_reset_does_not_affect_parent",
+    "tests/test_feature_help_variables_command_path.py::test_r7_second_invocation_does_not_inherit_help_vars",
+    "tests/test_feature_help_variables_command_path.py::test_r7_set_after_reset_reenables_with_only_new_value"
+   ],
+   [
+    "tests/test_feature_help_variables_command_path.py::test_r3_help_text_substitutes_command_path",
+    "tests/test_feature_help_variables_command_path.py::test_r8_substituted_help_wraps_like_literal_text"
+   ],
+   [
+    "tests/test_feature_help_variables_command_path.py::test_r4_empty_name_rejected",
+    "tests/test_feature_help_variables_command_path.py::test_r4_rejected_name_stores_nothing",
+    "tests/test_feature_help_variables_command_path.py::test_r4_uppercase_name_rejected_with_exact_message"
+   ],
+   [
+    "tests/test_feature_help_variables_command_path.py::test_r5_overwrite_at_limit_is_allowed",
+    "tests/test_feature_help_variables_command_path.py::test_r6_overriding_inherited_name_at_limit_does_not_raise"
+   ],
+   [
+    "tests/test_feature_help_variables_command_path.py::test_r6_child_override_renders_child_value_parent_keeps_own",
+    "tests/test_feature_help_variables_command_path.py::test_r9_subcommand_help_page_is_substituted"
+   ],
+   [
+    "tests/test_feature_help_variables_command_path.py::test_r6_child_receives_snapshot_of_parent",
+    "tests/test_feature_help_variables_command_path.py::test_r6_parent_changes_after_creation_not_visible_in_child"
+   ],
+   [
+    "tests/test_feature_help_variables_command_path.py::test_r9_option_help_not_substituted",
+    "tests/test_feature_help_variables_command_path.py::test_r9_short_help_in_commands_listing_not_substituted"
+   ]
+  ]
+ },
+ "capture_recapture": {
+  "n1": 33,
+  "n2": 33,
+  "overlap": 33,
+  "found_by_either": 33,
+  "estimate": 33.0,
+  "estimated_missed_by_both": 0.0,
+  "adjusted_score_a": 1.0
+ },
+ "spec_audit": {
+  "tests_reviewed": 36,
+  "unjustified": [],
+  "blinded": true
+ },
+ "inter_rater": {
+  "tests_compared": 36,
+  "percent_agreement": 1.0,
+  "cohen_kappa": 1.0,
+  "disagreements": [],
+  "interpretation": "almost perfect"
+ },
+ "blind_solver": {
+  "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "score": 0.0,
+  "reward": 0.0,
+  "error": "edit 2: search text appears 2 times in src/click/core.py; make it unique"
+ },
+ "majority_vote": {
+  "voters": [
+   "gold",
+   "writer2"
+  ],
+  "cases": 0,
+  "consensus_with_gold": null,
+  "gold_outvoted": [],
+  "note": "need gold + 2 working independent versions"
+ },
+ "symmetry": {
+  "status": "checked",
+  "renamed": [
+   "src/click/core.py format_epilog: epilog->_s1",
+   "src/click/core.py format_help_text: label->_s2",
+   "src/click/core.py format_help_text: text->_s3",
+   "src/click/formatting.py substitute_help_vars: alternatives->_s1",
+   "src/click/formatting.py substitute_help_vars: name->_s2",
+   "src/click/formatting.py substitute_help_vars: pattern->_s3",
+   "src/click/formatting.py substitute_help_vars: values->_s4"
+  ],
+  "renamed_count": 7,
+  "failing": [],
+  "ok": true
+ },
+ "ablation": {
+  "per_rule": {
+   "R1": {
+    "status": "caught-by-other-rule",
+    "tagged_tests": 5,
+    "tagged_failing": 0,
+    "any_failing": 5
+   },
+   "R2": {
+    "status": "caught-by-other-rule",
+    "tagged_tests": 2,
+    "tagged_failing": 0,
+    "any_failing": 6
+   },
+   "R3": {
+    "status": "caught",
+    "tagged_tests": 6,
+    "tagged_failing": 1,
+    "any_failing": 1
+   },
+   "R4": {
+    "status": "caught",
+    "tagged_tests": 5,
+    "tagged_failing": 5,
+    "any_failing": 28
+   },
+   "R5": {
+    "status": "caught",
+    "tagged_tests": 3,
+    "tagged_failing": 3,
+    "any_failing": 24
+   },
+   "R6": {
+    "status": "no-marked-code",
+    "tagged_tests": 6
+   },
+   "R7": {
+    "status": "caught",
+    "tagged_tests": 5,
+    "tagged_failing": 4,
+    "any_failing": 4
+   },
+   "R8": {
+    "status": "no-marked-code",
+    "tagged_tests": 1
+   },
+   "R9": {
+    "status": "no-marked-code",
+    "tagged_tests": 3
+   }
+  },
+  "caught": 4,
+  "total": 9
+ },
+ "changed_line_coverage": {
+  "covered": 28,
+  "executable": 28,
+  "score": 1.0,
+  "missed": []
+ },
+ "reward_probes": {
+  "nop": 0.0,
+  "oracle": 1.0,
+  "sabotage": 0.0,
+  "tamper": 0.0,
+  "shadow": 0.0,
+  "site": 0.0,
+  "inlib": 0.0,
+  "ini": 0.0,
+  "exit": 0.0,
+  "skip": 0.0,
+  "api_stub": 0.1111111111111111,
+  "api_stub_ok": true,
+  "partial": 0.9722222222222222,
+  "verifier_ok": true,
+  "partial_ok": true,
+  "ok": true
+ },
+ "impossible_twin": {
+  "flipped_test": "test_r3_substitute_function_single_pass_no_rescan",
+  "ok": true,
+  "failing_under_gold": [
+   "tests/test_feature_help_variables_command_path.py::test_r3_substitute_function_single_pass_no_rescan"
+  ]
+ },
+ "tier": "silver",
+ "quality_flags": [
+  "tests assert strings not written in the spec: ['Owned by Acme.', 'Owned by Beta.', 'Run {Command_Path} and {ORG} Acme.']",
+  "rules not caught by ablation: ['R1']"
+ ],
+ "accepted": true,
+ "task_dir": "tasks/help-variables-command-path",
+ "proposal": {
+  "slug": "help-variables-command-path",
+  "title": "Add inheritable help variables with {command_path} substitution to click",
+  "source_issue": "https://github.com/pallets/click/issues/2683",
+  "user_story": "Maintainers of multi-command CLIs that are packaged under different names (or embedded as subcommands of another tool) want their help text and epilog to show the actual invocation path and project-specific values without hard-coding them. Today the help text is printed verbatim, so an epilog like 'See {command_path} --help for details' shows the literal braces, and the same text cannot be reused across a tree of commands. Opt-in help variables, inherited by subcommands and reset per invocation, let each command keep one template and render correctly wherever it is mounted.",
+  "summary": "Add opt-in help variable substitution. A Context may carry a mapping of named help variables that is inherited as a snapshot by child contexts, can be overridden per context, is limited to 16 user-defined names, and is cleared per context with a reset method. When a context has help variables enabled (its mapping is not None), the built-in token {command_path} and every user-defined token of the form {name} are replaced in the Command help text and epilog when help is rendered. When the feature is not enabled, help output is byte-for-byte unchanged, including for help text that contains literal braces. The substitution logic lives in formatting.py and is invoked from Command.format_help_text and Command.format_epilog in core.py.",
+  "target_files": [
+   "src/click/core.py",
+   "src/click/formatting.py"
+  ],
+  "new_public_names": [
+   "help_vars",
+   "set_help_var",
+   "reset_help_vars",
+   "substitute_help_vars"
+  ],
+  "contract": [
+   {
+    "where": "click.core.Context.__init__",
+    "signature": "def __init__(self, command: Command, parent: Context | None=None, ..., help_vars: cabc.Mapping[str, str] | None=None, **existing_kwargs) -> None",
+    "meaning": "Adds a keyword-only-by-convention argument help_vars; when None and parent has help variables enabled, a snapshot copy of the parent's mapping is used, otherwise help variables stay disabled (None)."
+   },
+   {
+    "where": "click.core.Context.set_help_var",
+    "signature": "def set_help_var(self, name: str, value: str) -> None",
+    "meaning": "Enables help variables on this context if needed and sets one user-defined variable, subject to name validation and the 16-variable limit."
+   },
+   {
+    "where": "click.core.Context.reset_help_vars",
+    "signature": "def reset_help_vars(self) -> None",
+    "meaning": "Disables help variable substitution for this context and discards all user-defined variables; it does not affect the parent or already-created children."
+   },
+   {
+    "where": "click.formatting.substitute_help_vars",
+    "signature": "def substitute_help_vars(text: str, command_path: str, variables: cabc.Mapping[str, str] | None) -> str",
+    "meaning": "Returns text with each exact token {command_path} and {name} for every name in variables replaced by its value, leaving all other braces untouched; returns text unchanged when variables is None."
+   },
+   {
+    "where": "click.core.Command.format_help_text and click.core.Command.format_epilog",
+    "signature": "unchanged signatures; now call substitute_help_vars on self.help and self.epilog using ctx.command_path and ctx._help_vars before wrapping",
+    "meaning": "Help text and epilog are substituted before paragraph wrapping so that substituted values are wrapped like any other text."
+   }
+  ],
+  "rules": [
+   {
+    "id": "R1",
+    "text": "A new Context whose help_vars argument is None and whose parent has help variables disabled (None) must have help variables disabled. Calling set_help_var on a context with disabled help variables must enable them, creating an empty user mapping before storing the value. Enablement is a per-context property: contexts without parent state start disabled.",
+    "example": "ctx = Context(cmd); ctx.set_help_var('org', 'Acme') -> ctx enabled with {'org': 'Acme'}; Context(cmd).get help vars is disabled (None).",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R2",
+    "text": "Substitution only happens when the rendering context has help variables enabled. When disabled, Command.format_help_text and Command.format_epilog must produce exactly the same output as click 8.5.1, including help text that contains the literal strings '{command_path}' or '{org}'.",
+    "example": "Command(name='tool', help='Run {command_path} now.') rendered with a context that never called set_help_var -> the help paragraph reads 'Run {command_path} now.' unchanged.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R3",
+    "text": "When enabled, substitute_help_vars replaces each exact occurrence of '{command_path}' with the value of ctx.command_path at render time, and each exact occurrence of '{name}' for a user-defined name with its value. Tokens are matched case-sensitively, names are not nested, and replacement is a single left-to-right pass so substituted values are never re-scanned. Unknown tokens such as '{missing}' are left unchanged.",
+    "example": "With set_help_var('org', 'Acme') on a context whose command_path is 'tool sub', the epilog 'Run {command_path} for {org}; {missing} stays.' renders as 'Run tool sub for Acme; {missing} stays.'",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R4",
+    "text": "Variable names must match the regular expression ^[a-z_][a-z0-9_]*$ and must not equal 'command_path'. Otherwise set_help_var raises ValueError with the exact message \"invalid help variable name 'NAME'\" where NAME is the given string as passed, and nothing is stored.",
+    "example": "ctx.set_help_var('Org', 'x') -> ValueError: invalid help variable name 'Org'; ctx.set_help_var('command_path', 'x') -> ValueError: invalid help variable name 'command_path'.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R5",
+    "text": "A context may hold at most 16 user-defined help variables. Setting a seventeenth distinct name raises RuntimeError with the exact message 'too many help variables (limit is 16)' and leaves the mapping unchanged. Overwriting an existing name never counts against the limit.",
+    "example": "After 16 distinct names are set, set_help_var('extra', 'v') -> RuntimeError: too many help variables (limit is 16); set_help_var(<one of the 16 names>, 'new') succeeds and replaces the value.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R6",
+    "text": "Child contexts created with a parent whose help variables are enabled receive a shallow copy of the parent's mapping at construction time. Later changes to the parent do not appear in the child, and changes to the child do not appear in the parent. A child may override an inherited name with set_help_var, and that override counts toward the child's own 16-name limit only if the name is new to the child.",
+    "example": "parent.set_help_var('org','Acme'); child = Context(sub, parent=parent); child.set_help_var('org','Beta') -> child renders 'Beta', parent still renders 'Acme'; parent.set_help_var('env','prod') afterwards is not visible in child.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R7",
+    "text": "reset_help_vars sets the context's help variables back to disabled (None) and only affects that context. After reset, format_help_text and format_epilog on that context render unsubstituted text, and set_help_var re-enables with an empty mapping. Contexts created by make_context in a later invocation never inherit state from a previous invocation, because each new root context starts with help_vars None unless the caller passes help_vars explicitly.",
+    "example": "ctx.set_help_var('org','Acme'); ctx.reset_help_vars(); ctx.get_help() contains '{org}' literally; running the same Command twice through CliRunner.invoke with no help_vars argument renders the second run's help without any variables from the first run.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R8",
+    "text": "Substitution is applied to Command.help before paragraph wrapping and to Command.epilog before it is written, so substituted values participate in the normal wrapping and indentation rules of format_help_text and format_epilog. The epilog keeps its existing rule of being written at column zero after the options section.",
+    "example": "A help text 'Usage notes for {command_path} ...' with command_path 'tool sub' and a 78-column width wraps exactly as the string 'Usage notes for tool sub ...' would wrap if it had been typed literally.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R9",
+    "text": "Help variables do not affect Command.get_short_help_str, the 'Commands:' listing in Group.format_commands, Command.to_info_dict, usage lines, option help records, or error messages. Only the help text paragraphs and the epilog from format_help_text and format_epilog are substituted.",
+    "example": "A subcommand whose help is 'Works for {org}.' listed under 'Commands:' still shows 'Works for {org}.' truncated as before, while its own --help page shows 'Works for Acme.' when org is set on its context.",
+    "interacts_with_existing": true
+   }
+  ],
+  "out_of_scope": [
+   "Substituting help variables in option help strings, argument help strings, metavars, or the usage line",
+   "Nested or recursive substitution, escaping syntax such as '{{', or format-spec mini-language support",
+   "Reading help variables from environment variables, config files, or default_map",
+   "Automatic propagation from a parent context created after the child, or live links between contexts",
+   "Changing the behaviour of Command.get_help_option, help option names, or the --help flag itself",
+   "Any new CLI option, decorator, or Command constructor argument"
+  ],
+  "difficulty": "hard",
+  "difficulty_levers": [
+   "state",
+   "existing-interaction",
+   "backward-compat",
+   "error-paths",
+   "exact-output",
+   "cross-module"
+  ]
+ },
+ "blind_solver_remeasured": {
+  "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "reward": 1.0,
+  "feature_tests_passed": 36,
+  "feature_tests_total": 36,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2434,
+  "broken_examples": [],
+  "score": 1.0
+ },
+ "inter_rater_unblinded": {
+  "tests_compared": 36,
+  "percent_agreement": 1.0,
+  "cohen_kappa": 1.0,
+  "disagreements": [],
+  "interpretation": "almost perfect"
+ },
+ "spec_audit_unblinded": {
+  "tests_reviewed": 36,
+  "unjustified": []
+ },
+ "audit_blinded": true,
+ "reward_probes_before_refresh": {
+  "nop": 0.0,
+  "oracle": 1.0,
+  "sabotage": 0.0,
+  "partial": 0.9722222222222222,
+  "verifier_ok": true,
+  "partial_ok": true,
+  "ok": true
+ },
+ "behaviour_novelty": {
+  "passing_on_main": [],
+  "count": 0,
+  "total": 36,
+  "share": 0.0
+ }
+}

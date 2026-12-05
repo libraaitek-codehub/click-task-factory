@@ -1,0 +1,20 @@
+{
+    "task": {
+        "path": "tasks/help-variables-command-path"
+    },
+    "trial_name": "help-variables-command-path__d2Bg2vj",
+    "trials_dir": "runs/terminus-help-variables-command-path/2026-12-02__20-12-15",
+    "agent": {
+        "name": "terminus-2",
+        "model_name": "anthropic/claude-haiku-5-5",
+        "kwargs": {
+            "max_turns": 50,
+            "disable_web_search": true
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "8d7a9680-4f1a-4222-84c9-81dd71dd7829"
+}

@@ -1,0 +1,248 @@
+{
+ "cell": "testing x grammar",
+ "vagueness": {
+  "rules": 11,
+  "vague_words": {},
+  "rules_without_example": [],
+  "ok": true
+ },
+ "stages": [
+  {
+   "stage": "propose",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "gold",
+   "ok": false,
+   "kind": "too_small"
+  },
+  {
+   "stage": "grow-spec",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "tests-static",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-trace",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "gold_fails_tests"
+  },
+  {
+   "stage": "arbiter",
+   "ok": true,
+   "kind": "gold_wrong"
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "gold_fails_tests"
+  },
+  {
+   "stage": "arbiter",
+   "ok": true,
+   "kind": "gold_wrong"
+  },
+  {
+   "stage": "gold",
+   "ok": false,
+   "kind": "too_small"
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "gold_fails_tests"
+  },
+  {
+   "stage": "arbiter",
+   "ok": true,
+   "kind": "gold_wrong"
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "gold_fails_tests"
+  },
+  {
+   "stage": "REJECTED",
+   "ok": false,
+   "kind": "red_green"
+  }
+ ],
+ "plan_steps": 15,
+ "grown": {
+  "rules_before": 11,
+  "rules_after": 14,
+  "gold_lines_before": 9
+ },
+ "spec_trace": {
+  "unknown_names": [],
+  "unstated_strings": [
+   "line 2: input line before any command"
+  ],
+  "whitespace_mismatch": [],
+  "ok": true
+ },
+ "accepted": false,
+ "rejected_at": "red_green",
+ "reason": "could not reach a clean fail->pass with zero regressions",
+ "proposal": {
+  "slug": "cli-runner-transcript-invoke",
+  "title": "Add invoke_transcript to CliRunner for running scripted command transcripts",
+  "source_issue": "",
+  "user_story": "Maintainers of CLIs with many interactive-style workflows want to write one regression test that runs a sequence of commands, feeds stdin lines to specific commands, and collects every Result, without writing a separate Python test function per step. Today each step needs its own runner.invoke call with hand-built input strings, which is verbose and makes multi-step session tests hard to read.",
+  "summary": "Add a method CliRunner.invoke_transcript(cli, script, *, stop_on_error=False) that accepts a small line-oriented script. A line whose stripped form is '$' or starts with '$ ' starts a command, whose remainder is split with shlex into argv. A line whose stripped form is '<' or starts with '< ' appends a line of stdin to the most recent command. Blank lines and lines whose first non-space character is '#' are ignored. The whole script is parsed before any command runs, so a syntax error means nothing is executed. Each command is executed through the existing CliRunner.invoke with its own isolated streams, and the method returns the list of Result objects in script order. Malformed lines raise a new TranscriptError, a ClickException subclass that records the 1-based line number. When the feature is unused, CliRunner behaves exactly as before.",
+  "target_files": [
+   "src/click/testing.py",
+   "src/click/exceptions.py"
+  ],
+  "new_public_names": [
+   "invoke_transcript",
+   "TranscriptError"
+  ],
+  "contract": [
+   {
+    "where": "click.testing.CliRunner",
+    "signature": "def invoke_transcript(self, cli: Command, script: str, *, stop_on_error: bool = False) -> list[Result]",
+    "meaning": "Validates cli, parses the transcript script fully, then runs each '$' command in order through self.invoke and returns one Result per executed command."
+   },
+   {
+    "where": "click.exceptions.TranscriptError",
+    "signature": "class TranscriptError(ClickException): def __init__(self, message: str, lineno: int) -> None",
+    "meaning": "Raised for malformed transcript lines; str(error) equals the full message and error.lineno is the 1-based line number of the offending line."
+   }
+  ],
+  "rules": [
+   {
+    "id": "R1",
+    "text": "The script is split on '\\n' into lines numbered from 1. Each line is classified using its stripped form (leading and trailing spaces and tabs removed), checking in this order: (a) if the stripped line is empty, it is ignored; (b) if it starts with '#', it is ignored; (c) if it equals '$' or starts with '$ ', it is a command line; (d) if it equals '<' or starts with '< ', it is an input line; (e) otherwise it raises TranscriptError with message 'line N: unrecognized line' where N is the line number.",
+    "example": "script '  # note\\n\\n$ greet\\n$greet\\n' -> the first two lines are ignored, '$ greet' is a command, '$greet' on line 4 raises TranscriptError('line 4: unrecognized line') with lineno 4.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R2",
+    "text": "For a command line, the text after the '$' is stripped of surrounding whitespace and split with shlex.split (POSIX mode) into the argument list passed to invoke. A shlex ValueError with text E raises TranscriptError with message 'line N: invalid command: E'. If the split yields an empty list, the error is 'line N: empty command'. The '#' character is not special inside a command line.",
+    "example": "'$ greet  \"Bob Smith\"' -> args ['greet', 'Bob Smith']; '$ echo \"hi' on line 2 -> 'line 2: invalid command: No closing quotation'; '$ echo # hi' -> args ['echo', '#', 'hi']; '$' on line 5 -> 'line 5: empty command'.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R3",
+    "text": "The payload of an input line is taken from the raw (unstripped) line: it is the text after the first '<' that is the first non-space character of the line, with exactly one following space removed if present. Leading spaces after that removed space and all trailing whitespace are kept. An input line that appears before any command line raises TranscriptError with message 'line N: input line before any command'.",
+    "example": "'< Alice' as the first line -> 'line 1: input line before any command'; after '$ greet', the raw line '  <   x  ' yields payload '  x  ' (the text after '<' is '   x  ', one space is removed).",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R4",
+    "text": "The entire script is parsed (rules R1 to R3 applied to every line) before any command is executed. If any line is malformed, the TranscriptError for the earliest malformed line is raised and no command is invoked at all. stop_on_error has no effect on parsing.",
+    "example": "script '$ a\\n$ b\\nbad\\n' with stop_on_error=True -> TranscriptError('line 3: unrecognized line') is raised and invoke is never called for 'a' or 'b'.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R5",
+    "text": "Each input line is appended, in order, to the most recently seen command, as its payload followed by '\\n'. The input passed to invoke for that command is the concatenation of these strings. A command with no following input lines is invoked with input=None.",
+    "example": "script '$ greet\\n< Alice\\n<  Bob\\n$ count\\n' -> invoke(cli, ['greet'], input='Alice\\n Bob\\n') and invoke(cli, ['count'], input=None).",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R6",
+    "text": "invoke_transcript returns a list[Result] with exactly one entry per executed command, in script order, each produced by self.invoke(cli, argv, input=...). An empty script or a script with only blank and comment lines returns [] and invokes nothing.",
+    "example": "script '$ a\\n$ b\\n' with both commands exiting 0 -> a list of two Result objects, the first from ['a'] and the second from ['b']; script '# nothing\\n' -> [].",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R7",
+    "text": "The keyword-only argument stop_on_error defaults to False, in which case every command runs. When stop_on_error is True, execution stops immediately after the first command whose Result.exit_code is not 0; that Result is the last element of the returned list and later commands are not invoked. Exit code 0 is success; any other value, including 1 from an uncaught exception, counts as failure.",
+    "example": "script '$ ok\\n$ fail\\n$ never\\n' where 'fail' exits 2, with stop_on_error=True -> returns two Results with exit codes [0, 2]; with stop_on_error=False -> returns three Results with exit codes [0, 2, 0].",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R8",
+    "text": "Every command runs through its own invoke call, so each command gets a fresh isolated stdin, stdout and stderr. Output and stdin never leak between commands: the output of one Result never contains text from another command, and an input line is only visible to its own command. The runner's env and charset settings apply to every command.",
+    "example": "script '$ echo a\\n$ echo b\\n' -> result[0].output == 'a\\n' and result[1].output == 'b\\n' exactly, with no 'a' in result[1].output.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R9",
+    "text": "If the runner was constructed with catch_exceptions=False and a command raises an exception, that exception propagates out of invoke_transcript, no list is returned, and the commands after the raising one are not invoked. With catch_exceptions=True (default) the exception is captured in Result.exception and execution continues subject to stop_on_error.",
+    "example": "CliRunner(catch_exceptions=False) and script '$ boom\\n$ after\\n' where 'boom' raises ValueError -> ValueError propagates and 'after' is never run.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R10",
+    "text": "TranscriptError is a subclass of click.exceptions.ClickException. str(error) equals the message exactly, error.lineno holds the 1-based line number, and error.show() uses ClickException's existing output, which writes 'Error: ' followed by the message to stderr.",
+    "example": "str(TranscriptError('line 2: empty command', 2)) == 'line 2: empty command'; TranscriptError('line 2: empty command', 2).show() prints 'Error: line 2: empty command' to stderr.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R11",
+    "text": "Calling CliRunner.invoke and the other existing CliRunner methods is unchanged by this feature. A script that contains only '$' command lines with no input lines and no errors produces results identical to calling runner.invoke(cli, argv) for each argv in order.",
+    "example": "runner.invoke_transcript(cli, '$ greet Bob\\n')[0].output == runner.invoke(cli, ['greet', 'Bob']).output.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R12",
+    "text": "Input lines are not required to be consumed. If a command never reads stdin, its input is silently discarded: the command still runs, its exit code and output are unaffected, and no error or warning is produced. Input is only delivered through the same stdin stream that click.prompt, click.confirm and click.get_text_stream read from.",
+    "example": "script '$ count\\n< unused\\n' where 'count' prints '3' and never reads input -> result[0].output == '3\\n' and result[0].exit_code == 0, identical to runner.invoke(cli, ['count']).output.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R13",
+    "text": "If a command needs more input than its transcript supplies, click's usual prompt behaviour applies. When click.prompt or click.confirm reaches end of stdin, click raises Abort, which click's standalone handling turns into the message 'Aborted!' on stderr and exit code 1. This is a normal Result, not a TranscriptError, and it counts as a failure for stop_on_error.",
+    "example": "a command that prompts 'Name' then 'Age' with script '$ ask\\n< Alice\\n' -> first prompt receives 'Alice', second prompt hits end of input, result.exit_code == 1 and 'Aborted!' appears in the captured stderr; with stop_on_error=True no later command runs.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R14",
+    "text": "The cli argument is checked before the script is parsed. If cli is not an instance of click.Command, invoke_transcript raises TypeError with message 'cli must be a click.Command, not TYPE', where TYPE is type(cli).__name__. No line of the script is parsed and no command is invoked, so a malformed script does not produce a TranscriptError when cli is invalid.",
+    "example": "runner.invoke_transcript('greet', '$ x\\nbad\\n') -> TypeError(\"cli must be a click.Command, not str\"), not TranscriptError('line 2: unrecognized line').",
+    "interacts_with_existing": false
+   }
+  ],
+  "out_of_scope": [
+   "Asserting on or comparing expected output; the method only returns Result objects and does not assert anything.",
+   "Multi-line quoted arguments that span several script lines.",
+   "Reading transcripts from files or from stdin of the test process.",
+   "Expected-output lines such as '> ...' or any syntax other than '$', '<', blank and '#' lines.",
+   "Carrying state (environment changes, Context objects, or stdin remainders) from one command to the next.",
+   "Changing the behaviour of CliRunner.invoke, isolation, or the help and parser code paths."
+  ],
+  "difficulty": "hard",
+  "difficulty_levers": [
+   "grammar",
+   "ordering",
+   "error-paths",
+   "existing-interaction",
+   "cross-module",
+   "prompts"
+  ]
+ }
+}

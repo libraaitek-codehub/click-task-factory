@@ -1,0 +1,1775 @@
+[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ clear
+[?2004l[H[J[3J[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ cd /app && ls -la && git status | head -5 && grep -n 'def _process_args_for_options\|def _process_opts\|def _match_short_opt\|class OptionParser\|def __init__\|def parse_args\|def _process_args_for_args' src/click/parser.py
+[?2004ltotal 396
+drwxr-xr-x 1 agent agent   4096 Dec  1 11:10 [0m[01;34m.[0m
+drwxr-xr-x 1 root  root    4096 Dec  3 14:53 [01;34m..[0m
+drwxr-xr-x 1 agent agent   4096 Dec  1 11:10 [01;34m.devcontainer[0m
+-rw-r--r-- 1 agent agent    233 Dec  1 11:10 .editorconfig
+drwxr-xr-x 1 agent agent   4096 Dec  1 11:10 [01;34m.git[0m
+drwxr-xr-x 1 agent agent   4096 Dec  1 11:10 [01;34m.github[0m
+-rw-r--r-- 1 agent agent     81 Dec  1 11:10 .gitignore
+-rw-r--r-- 1 agent agent    925 Dec  1 11:10 .pre-commit-config.yaml
+-rw-r--r-- 1 agent agent    504 Dec  1 11:10 .readthedocs.yaml
+-rw-r--r-- 1 agent agent  72227 Dec  1 11:10 CHANGES.md
+-rw-r--r-- 1 agent agent   1475 Dec  1 11:10 LICENSE.txt
+-rw-r--r-- 1 agent agent   1778 Dec  1 11:10 README.md
+drwxr-xr-x 1 agent agent   4096 Dec  1 11:10 [01;34mdocs[0m
+drwxr-xr-x 1 agent agent   4096 Dec  1 11:10 [01;34mexamples[0m
+-rw-r--r-- 1 agent agent   5320 Dec  1 11:10 pyproject.toml
+drwxr-xr-x 1 agent agent   4096 Dec  1 11:10 [01;34msrc[0m
+drwxr-xr-x 1 agent agent   4096 Dec  1 11:10 [01;34mtests[0m
+-rw-r--r-- 1 agent agent 258435 Dec  1 11:10 uv.lock
+HEAD detached at cf19179
+nothing to commit, working tree clean
+128:    def __init__(
+186:    def __init__(self, obj: CoreArgument, dest: str | None, nargs: int = 1):
+217:    def __init__(self, rargs: list[str]) -> None:
+241:    def __init__(self, ctx: Context | None = None) -> None:
+298:    def parse_args(
+316:    def _process_args_for_args(self, state: _ParsingState) -> None:
+327:    def _process_args_for_options(self, state: _ParsingState) -> None:
+390:    def _match_short_opt(self, arg: str, state: _ParsingState) -> None:
+470:    def _process_opts(self, arg: str, state: _ParsingState) -> None:
+[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ grep -n 'def make_parser\|OptionParser(\|def __init__\|self.parent\|max_content_width\|ignore_unknown_options\|allow_interspersed_args' src/click/core.py | head -80
+[?2004l244:    :param max_content_width: the maximum width for content rendered by
+261:    :param allow_interspersed_args: if this is set to `False` then options
+264:    :param ignore_unknown_options: instructs click to ignore options it does
+300:        Added the ``color``, ``ignore_unknown_options``, and
+301:        ``max_content_width`` parameters.
+304:        Added the ``allow_extra_args`` and ``allow_interspersed_args``
+329:    max_content_width: int | None
+331:    allow_interspersed_args: bool
+332:    ignore_unknown_options: bool
+345:    def __init__(
+354:        max_content_width: int | None = None,
+357:        allow_interspersed_args: bool | None = None,
+358:        ignore_unknown_options: bool | None = None,
+365:        self.parent = parent
+419:        if max_content_width is None and parent is not None:
+420:            max_content_width = parent.max_content_width
+424:        self.max_content_width = max_content_width
+435:        if allow_interspersed_args is None:
+436:            allow_interspersed_args = command.allow_interspersed_args
+442:        self.allow_interspersed_args = allow_interspersed_args
+444:        if ignore_unknown_options is None:
+445:            ignore_unknown_options = command.ignore_unknown_options
+455:        self.ignore_unknown_options = ignore_unknown_options
+548:            "allow_interspersed_args": self.allow_interspersed_args,
+549:            "ignore_unknown_options": self.ignore_unknown_options,
+649:            width=self.terminal_width, max_width=self.max_content_width
+727:        if self.parent is not None:
+728:            parent_command_path = [self.parent.command_path]
+730:            if isinstance(self.parent.command, Command):
+731:                for param in self.parent.command.get_params(self):
+1016:    #: the default for the :attr:`Context.allow_interspersed_args` flag.
+1017:    allow_interspersed_args = True
+1019:    #: the default for the :attr:`Context.ignore_unknown_options` flag.
+1020:    ignore_unknown_options = False
+1036:    def __init__(
+1227:    def make_parser(self, ctx: Context) -> _OptionParser:
+1229:        parser = _OptionParser(ctx)
+1702:    allow_interspersed_args = False
+1730:    def __init__(
+2077:                    allow_interspersed_args=False,
+2159:    def __init__(
+2328:    def __init__(
+2983:    def __init__(
+3713:    def __init__(
+[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ sed -n 217,400p src/click/parser.py
+[?2004l    def __init__(self, rargs: list[str]) -> None:
+        self.opts: dict[str, t.Any] = {}
+        self.largs: list[str] = []
+        self.rargs = rargs
+        self.order: list[CoreParameter] = []
+
+
+class _OptionParser:
+    """The option parser is an internal class that is ultimately used to
+    parse options and arguments.  It's modelled after optparse and brings
+    a similar but vastly simplified API.  It should generally not be used
+    directly as the high level Click classes wrap it for you.
+
+    It's not nearly as extensible as optparse or argparse as it does not
+    implement features that are implemented on a higher level (such as
+    types or defaults).
+
+    :param ctx: optionally the :class:`~click.Context` where this parser
+                should go with.
+
+    .. deprecated:: 8.2
+        Will be removed in Click 9.0.
+    """
+
+    def __init__(self, ctx: Context | None = None) -> None:
+        #: The :class:`~click.Context` for this parser.  This might be
+        #: `None` for some advanced use cases.
+        self.ctx = ctx
+        #: This controls how the parser deals with interspersed arguments.
+        #: If this is set to `False`, the parser will stop on the first
+        #: non-option.  Click uses this to implement nested subcommands
+        #: safely.
+        self.allow_interspersed_args: bool = True
+        #: This tells the parser how to deal with unknown options.  By
+        #: default it will error out (which is sensible), but there is a
+        #: second mode where it will ignore it and continue processing
+        #: after shifting all the unknown options into the resulting args.
+        self.ignore_unknown_options: bool = False
+
+        if ctx is not None:
+            self.allow_interspersed_args = ctx.allow_interspersed_args
+            self.ignore_unknown_options = ctx.ignore_unknown_options
+
+        self._short_opt: dict[str, _Option] = {}
+        self._long_opt: dict[str, _Option] = {}
+        self._opt_prefixes = {"-", "--"}
+        self._args: list[_Argument] = []
+
+    def add_option(
+        self,
+        obj: CoreOption,
+        opts: cabc.Sequence[str],
+        dest: str | None,
+        action: str | None = None,
+        nargs: int = 1,
+        const: t.Any | None = None,
+    ) -> None:
+        """Adds a new option named `dest` to the parser.  The destination
+        is not inferred (unlike with optparse) and needs to be explicitly
+        provided.  Action can be any of ``store``, ``store_const``,
+        ``append``, ``append_const`` or ``count``.
+
+        The `obj` can be used to identify the option in the order list
+        that is returned from the parser.
+        """
+        opts = [_normalize_opt(opt, self.ctx) for opt in opts]
+        option = _Option(obj, opts, dest, action=action, nargs=nargs, const=const)
+        self._opt_prefixes.update(option.prefixes)
+        for opt in option._short_opts:
+            self._short_opt[opt] = option
+        for opt in option._long_opts:
+            self._long_opt[opt] = option
+
+    def add_argument(self, obj: CoreArgument, dest: str | None, nargs: int = 1) -> None:
+        """Adds a positional argument named `dest` to the parser.
+
+        The `obj` can be used to identify the option in the order list
+        that is returned from the parser.
+        """
+        self._args.append(_Argument(obj, dest=dest, nargs=nargs))
+
+    def parse_args(
+        self, args: list[str]
+    ) -> tuple[dict[str, t.Any], list[str], list[CoreParameter]]:
+        """Parses positional arguments and returns ``(values, args, order)``
+        for the parsed options and arguments as well as the leftover
+        arguments if there are any.  The order is a list of objects as they
+        appear on the command line.  If arguments appear multiple times they
+        will be memorized multiple times as well.
+        """
+        state = _ParsingState(args)
+        try:
+            self._process_args_for_options(state)
+            self._process_args_for_args(state)
+        except UsageError:
+            if self.ctx is None or not self.ctx.resilient_parsing:
+                raise
+        return state.opts, state.largs, state.order
+
+    def _process_args_for_args(self, state: _ParsingState) -> None:
+        pargs, args = _unpack_args(
+            state.largs + state.rargs, [x.nargs for x in self._args]
+        )
+
+        for idx, arg in enumerate(self._args):
+            arg.process(pargs[idx], state)
+
+        state.largs = args
+        state.rargs = []
+
+    def _process_args_for_options(self, state: _ParsingState) -> None:
+        while state.rargs:
+            arg = state.rargs.pop(0)
+            arglen = len(arg)
+            # Double dashes always handled explicitly regardless of what
+            # prefixes are valid.
+            if arg == "--":
+                return
+            elif arg[:1] in self._opt_prefixes and arglen > 1:
+                self._process_opts(arg, state)
+            elif self.allow_interspersed_args:
+                state.largs.append(arg)
+            else:
+                state.rargs.insert(0, arg)
+                return
+
+        # Say this is the original argument list:
+        # [arg0, arg1, ..., arg(i-1), arg(i), arg(i+1), ..., arg(N-1)]
+        #                            ^
+        # (we are about to process arg(i)).
+        #
+        # Then rargs is [arg(i), ..., arg(N-1)] and largs is a *subset* of
+        # [arg0, ..., arg(i-1)] (any options and their arguments will have
+        # been removed from largs).
+        #
+        # The while loop will usually consume 1 or more arguments per pass.
+        # If it consumes 1 (eg. arg is an option that takes no arguments),
+        # then after _process_arg() is done the situation is:
+        #
+        #   largs = subset of [arg0, ..., arg(i)]
+        #   rargs = [arg(i+1), ..., arg(N-1)]
+        #
+        # If allow_interspersed_args is false, largs will always be
+        # *empty* -- still a subset of [arg0, ..., arg(i-1)], but
+        # not a very interesting subset!
+
+    def _match_long_opt(
+        self, opt: str, explicit_value: str | None, state: _ParsingState
+    ) -> None:
+        if opt not in self._long_opt:
+            raise NoSuchOption(opt, possibilities=self._long_opt, ctx=self.ctx)
+
+        option = self._long_opt[opt]
+        if option.takes_value:
+            # At this point it's safe to modify rargs by injecting the
+            # explicit value, because no exception is raised in this
+            # branch.  This means that the inserted value will be fully
+            # consumed.
+            if explicit_value is not None:
+                state.rargs.insert(0, explicit_value)
+
+            value = self._get_value_from_state(opt, option, state)
+
+        elif explicit_value is not None:
+            raise BadOptionUsage(
+                opt, _("Option {name!r} does not take a value.").format(name=opt)
+            )
+
+        else:
+            value = UNSET
+
+        option.process(value, state)
+
+    def _match_short_opt(self, arg: str, state: _ParsingState) -> None:
+        stop = False
+        i = 1
+        prefix = arg[0]
+        unknown_options = []
+
+        for ch in arg[1:]:
+            opt = _normalize_opt(f"{prefix}{ch}", self.ctx)
+            option = self._short_opt.get(opt)
+            i += 1
+
+[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ sed -n 460,520p src/click/parser.py
+[?2004l                # use it as the value if omitting the value is allowed.
+                value = FLAG_NEEDS_VALUE
+            else:
+                value = state.rargs.pop(0)
+        else:
+            value = tuple(state.rargs[:nargs])
+            del state.rargs[:nargs]
+
+        return value
+
+    def _process_opts(self, arg: str, state: _ParsingState) -> None:
+        explicit_value = None
+        # Long option handling happens in two parts.  The first part is
+        # supporting explicitly attached values.  In any case, we will try
+        # to long match the option first.
+        if "=" in arg:
+            long_opt, explicit_value = arg.split("=", 1)
+        else:
+            long_opt = arg
+        norm_long_opt = _normalize_opt(long_opt, self.ctx)
+
+        # At this point we will match the (assumed) long option through
+        # the long option matching code.  Note that this allows options
+        # like "-foo" to be matched as long options.
+        try:
+            self._match_long_opt(norm_long_opt, explicit_value, state)
+        except NoSuchOption:
+            # At this point the long option matching failed, and we need
+            # to try with short options.  However there is a special rule
+            # which says, that if we have a two character options prefix
+            # (applies to "--foo" for instance), we do not dispatch to the
+            # short option code and will instead raise the no option
+            # error.
+            if arg[:2] not in self._opt_prefixes:
+                self._match_short_opt(arg, state)
+                return
+
+            if not self.ignore_unknown_options:
+                raise
+
+            state.largs.append(arg)
+
+
+def __getattr__(name: str) -> object:
+    import warnings
+
+    if name in {
+        "OptionParser",
+        "Argument",
+        "Option",
+        "split_opt",
+        "normalize_opt",
+        "ParsingState",
+    }:
+        warnings.warn(
+            f"'parser.{name}' is deprecated and will be removed in Click 9.0."
+            " The old parser is available in 'optparse'.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        return globals()[f"_{name}"]
+[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ sed -n 345,460p src/click/core.py
+[?2004l    def __init__(
+        self,
+        command: Command,
+        parent: Context | None = None,
+        info_name: str | None = None,
+        obj: t.Any | None = None,
+        auto_envvar_prefix: str | None = None,
+        default_map: cabc.MutableMapping[str, t.Any] | None = None,
+        terminal_width: int | None = None,
+        max_content_width: int | None = None,
+        resilient_parsing: bool = False,
+        allow_extra_args: bool | None = None,
+        allow_interspersed_args: bool | None = None,
+        ignore_unknown_options: bool | None = None,
+        help_option_names: list[str] | None = None,
+        token_normalize_func: t.Callable[[str], str] | None = None,
+        color: bool | None = None,
+        show_default: bool | None = None,
+    ) -> None:
+        #: the parent context or `None` if none exists.
+        self.parent = parent
+        #: the :class:`Command` for this context.
+        self.command = command
+        #: the descriptive information name
+        self.info_name = info_name
+        #: Map of parameter names to their parsed values. Parameters
+        #: with ``expose_value=False`` are not stored.
+        self.params = {}
+        #: the leftover arguments.
+        self.args = []
+        #: protected arguments.  These are arguments that are prepended
+        #: to `args` when certain parsing scenarios are encountered but
+        #: must be never propagated to another arguments.  This is used
+        #: to implement nested parsing.
+        self._protected_args = []
+        #: the collected prefixes of the command's options.
+        self._opt_prefixes = set(parent._opt_prefixes) if parent else set()
+
+        if obj is None and parent is not None:
+            obj = parent.obj
+
+        #: the user object stored.
+        self.obj = obj
+        self._meta = getattr(parent, "meta", {})
+
+        #: A dictionary (-like object) with defaults for parameters.
+        if (
+            default_map is None
+            and info_name is not None
+            and parent is not None
+            and parent.default_map is not None
+        ):
+            default_map = parent.default_map.get(info_name)
+
+        self.default_map = default_map
+
+        #: This flag indicates if a subcommand is going to be executed. A
+        #: group callback can use this information to figure out if it's
+        #: being executed directly or because the execution flow passes
+        #: onwards to a subcommand. By default it's None, but it can be
+        #: the name of the subcommand to execute.
+        #:
+        #: If chaining is enabled this will be set to ``'*'`` in case
+        #: any commands are executed.  It is however not possible to
+        #: figure out which ones.  If you require this knowledge you
+        #: should use a :func:`result_callback`.
+        self.invoked_subcommand = None
+
+        if terminal_width is None and parent is not None:
+            terminal_width = parent.terminal_width
+
+        #: The width of the terminal (None is autodetection).
+        self.terminal_width = terminal_width
+
+        if max_content_width is None and parent is not None:
+            max_content_width = parent.max_content_width
+
+        #: The maximum width of formatted content (None implies a sensible
+        #: default which is 80 for most things).
+        self.max_content_width = max_content_width
+
+        if allow_extra_args is None:
+            allow_extra_args = command.allow_extra_args
+
+        #: Indicates if the context allows extra args or if it should
+        #: fail on parsing.
+        #:
+        #: .. versionadded:: 3.0
+        self.allow_extra_args = allow_extra_args
+
+        if allow_interspersed_args is None:
+            allow_interspersed_args = command.allow_interspersed_args
+
+        #: Indicates if the context allows mixing of arguments and
+        #: options or not.
+        #:
+        #: .. versionadded:: 3.0
+        self.allow_interspersed_args = allow_interspersed_args
+
+        if ignore_unknown_options is None:
+            ignore_unknown_options = command.ignore_unknown_options
+
+        #: Instructs click to ignore options that a command does not
+        #: understand and will store it on the context for later
+        #: processing.  This is primarily useful for situations where you
+        #: want to call into external programs.  Generally this pattern is
+        #: strongly discouraged because it's not possibly to losslessly
+        #: forward all arguments.
+        #:
+        #: .. versionadded:: 4.0
+        self.ignore_unknown_options = ignore_unknown_options
+
+        if help_option_names is None:
+            if parent is not None:
+                help_option_names = parent.help_option_names
+            else:
+[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ sed -n 1227,1240p src/click/core.py
+[?2004l    def make_parser(self, ctx: Context) -> _OptionParser:
+        """Creates the underlying option parser for this command."""
+        parser = _OptionParser(ctx)
+        for param in self.get_params(ctx):
+            param.add_to_parser(parser, ctx)
+        return parser
+
+    def get_help(self, ctx: Context) -> str:
+        """Formats the help into a string and returns it.
+
+        Calls :meth:`format_help` internally.
+        """
+        formatter = ctx.make_formatter()
+        self.format_help(ctx, formatter)
+[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ sed -n 327,345p src/click/parser.py
+[?2004l    def _process_args_for_options(self, state: _ParsingState) -> None:
+        while state.rargs:
+            arg = state.rargs.pop(0)
+            arglen = len(arg)
+            # Double dashes always handled explicitly regardless of what
+            # prefixes are valid.
+            if arg == "--":
+                return
+            elif arg[:1] in self._opt_prefixes and arglen > 1:
+                self._process_opts(arg, state)
+            elif self.allow_interspersed_args:
+                state.largs.append(arg)
+            else:
+                state.rargs.insert(0, arg)
+                return
+
+        # Say this is the original argument list:
+        # [arg0, arg1, ..., arg(i-1), arg(i), arg(i+1), ..., arg(N-1)]
+        #                            ^
+[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ sed -n 470,500p src/click/parser.py
+[?2004l    def _process_opts(self, arg: str, state: _ParsingState) -> None:
+        explicit_value = None
+        # Long option handling happens in two parts.  The first part is
+        # supporting explicitly attached values.  In any case, we will try
+        # to long match the option first.
+        if "=" in arg:
+            long_opt, explicit_value = arg.split("=", 1)
+        else:
+            long_opt = arg
+        norm_long_opt = _normalize_opt(long_opt, self.ctx)
+
+        # At this point we will match the (assumed) long option through
+        # the long option matching code.  Note that this allows options
+        # like "-foo" to be matched as long options.
+        try:
+            self._match_long_opt(norm_long_opt, explicit_value, state)
+        except NoSuchOption:
+            # At this point the long option matching failed, and we need
+            # to try with short options.  However there is a special rule
+            # which says, that if we have a two character options prefix
+            # (applies to "--foo" for instance), we do not dispatch to the
+            # short option code and will instead raise the no option
+            # error.
+            if arg[:2] not in self._opt_prefixes:
+                self._match_short_opt(arg, state)
+                return
+
+            if not self.ignore_unknown_options:
+                raise
+
+            state.largs.append(arg)
+[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ cat > /tmp/edit.py << 'EOF'
+[?2004l[?2004h> p = 'src/click/core.py'
+[?2004l[?2004h> s = open(p).read()
+[?2004l[?2004h> old = """        show_default: bool | None = None,
+[?2004l[?2004h>     ) -> None:
+[?2004l[?2004h>         #: the parent context or `None` if none exists.
+[?2004l[?2004h> """
+[?2004l[?2004h> assert s.count(old) == 1
+[?2004l[?2004h> s = s.replace(old, """        show_default: bool | None = None,
+[?2004l[?2004h>         allow_negative_numbers: bool | None = None,
+[?2004l[?2004h>     ) -> None:
+[?2004l[?2004h>         #: the parent context or `None` if none exists.
+[?2004l[?2004h> """)
+[?2004l[?2004h> old2 = "        self.ignore_unknown_options = ignore_unknown_options
+[?2004l[?2004h> """
+[?2004l[?2004h> assert s.count(old2) == 1
+[?2004l[?2004h> new2 = old2 + """
+[?2004l[?2004h>         if allow_negative_numbers is None:
+[?2004l[?2004h>             if parent is not None:
+[?2004l[?2004h>                 allow_negative_numbers = parent.allow_negative_numbers
+[?2004l[?2004h>             else:
+[?2004l[?2004h>                 allow_negative_numbers = False
+[?2004l[?2004h> 
+[?2004l[?2004h>         #: When ``True``, tokens that look like negative numbers such as
+[?2004l[?2004h>         #: ``-3`` or ``-0.5`` are treated as positional values instead of
+[?2004l[?2004h>         #: options, unless they exactly match a registered option name.
+[?2004l[?2004h>         self.allow_negative_numbers = allow_negative_numbers
+[?2004l[?2004h> """
+[?2004l[?2004h> s = s.replace(old2, new2)
+[?2004l[?2004h> open(p, 'w').write(s)
+[?2004l[?2004h> 
+[?2004l[?2004h> p = 'src/click/parser.py'
+[?2004l[?2004h> s = open(p).read()
+[?2004l[?2004h> old3 = "        self.ignore_unknown_options: bool = False
+[?2004l[?2004h> "
+[?2004l[?2004h> assert s.count(old3) == 1
+[?2004l[?2004h> s = s.replace(old3, old3 + "        self.allow_negative_numbers: bool = False
+[?2004l[?2004h> ")
+[?2004l[?2004h> old4 = "            self.ignore_unknown_options = ctx.ignore_unknown_options
+[?2004l[?2004h> "
+[?2004l[?2004h> assert s.count(old4) == 1
+[?2004l[?2004h> s = s.replace(old4, old4 + "            self.allow_negative_numbers = ctx.allow_negative_numbers
+[?2004l[?2004h> ")
+[?2004l[?2004h> old5 = "            elif arg[:1] in self._opt_prefixes and arglen > 1:
+[?2004l[?2004h> "
+[?2004l[?2004h> assert s.count(old5) == 1
+[?2004l[?2004h> s = s.replace(old5, """            elif self._is_negative_number(arg):
+[?2004l[?2004h>                 if self.allow_interspersed_args:
+[?2004l[?2004h>                     state.largs.append(arg)
+[?2004l[?2004h>                 else:
+[?2004l[?2004h>                     state.rargs.insert(0, arg)
+[?2004l[?2004h>                     return
+[?2004l[?2004h> """ + old5)
+[?2004l[?2004h> old6 = "    def _process_args_for_args(self, state: _ParsingState) -> None:
+[?2004l[?2004h> "
+[?2004l[?2004h> assert s.count(old6) == 1
+[?2004l[?2004h> s = s.replace(old6, """    def _is_negative_number(self, arg: str) -> bool:
+[?2004l[?2004h>         """""Return True if arg is a negative-number positional token."""""
+[?2004l[?2004h>         if not self.allow_negative_numbers or arg[:1] != "-":
+[?2004l[?2004h>             return False
+[?2004l[?2004h>         if arg in self._short_opt or arg in self._long_opt:
+[?2004l[?2004h>             return False
+[?2004l[?2004h>         whole, dot, frac = arg[1:].partition(".")
+[?2004l[?2004h> 
+[?2004l[?2004h>         def digits(v: str) -> bool:
+[?2004l[?2004h>             return bool(v) and all("0" <= c <= "9" for c in v)
+[?2004l[?2004h> 
+[?2004l[?2004h>         if not digits(whole):
+[?2004l[?2004h>             return False
+[?2004l[?2004h>         if dot and not digits(frac):
+[?2004l[?2004h>             return False
+[?2004l[?2004h>         # A cluster whose first character is a registered short option
+[?2004l[?2004h>             # (e.g. -12 with -1 and -2) keeps its option meaning.
+[?2004l[?2004h>         if ("-" + whole[0]) in self._short_opt:
+[?2004l[?2004h>             return False
+[?2004l[?2004h>         return True
+[?2004l[?2004h> 
+[?2004l[?2004h> """ + old6)
+[?2004l[?2004h> open(p, 'w').write(s)
+[?2004l[?2004h> print('edits ok')
+[?2004l[?2004h> EOF
+[?2004l[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ python3 /tmp/edit.py && git diff --stat
+[?2004l  File "/tmp/edit.py", line 13
+    old2 = "        self.ignore_unknown_options = ignore_unknown_options
+           ^
+SyntaxError: unterminated string literal (detected at line 13)
+[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ cat > /tmp/check.py << 'EOF'
+[?2004l[?2004h> import click
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.argument('x')
+[?2004l[?2004h> def c(x):
+[?2004l[?2004h>     click.echo('x=' + x)
+[?2004l[?2004h> 
+[?2004l[?2004h> for args in (['-3'], ['-0.5'], ['-10.25'], ['-1.'], ['-.5']):
+[?2004l[?2004h>     ctx = click.Context(c, allow_negative_numbers=True)
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         c.parse_args(ctx, list(args))
+[?2004l[?2004h>         print(args, ctx.params)
+[?2004l[?2004h>     except click.UsageError as e:
+[?2004l[?2004h>         print(args, 'error', e.format_message())
+[?2004l[?2004h> print('root default', click.Context(c).allow_negative_numbers)
+[?2004l[?2004h> EOF
+[?2004l[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ python3 /tmp/check.py
+[?2004lTraceback (most recent call last):
+  File "/tmp/check.py", line 9, in <module>
+    ctx = click.Context(c, allow_negative_numbers=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Context.__init__() got an unexpected keyword argument 'allow_negative_numbers'
+[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ python3 -m pytest tests -q -x 2>&1 | tail -5
+[?2004l........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 12.61s
+[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ cat > /tmp/edit.py << 'EOF'
+[?2004l[?2004h> def rep(path, old, new):
+[?2004l[?2004h>     s = open(path).read()
+[?2004l[?2004h>     assert s.count(old) == 1, (path, old[:60])
+[?2004l[?2004h>     open(path, 'w').write(s.replace(old, new))
+[?2004l[?2004h> 
+[?2004l[?2004h> rep('src/click/core.py', '        show_default: bool | None = None,\n    ) -> None:\n        #: the parent context or `None` if none exists.\n', '        show_default: bool | None = None,\n        allow_negative_numbers: bool | None = None,\n    ) -> None:\n        #: the parent context or `None` if none exists.\n')
+[?2004l[?2004h> 
+[?2004l[?2004h> anchor = '        self.ignore_unknown_options = ignore_unknown_options\n'
+[?2004l[?2004h> add = ('\n'
+[?2004l[?2004h> '        if allow_negative_numbers is None:\n'
+[?2004l[?2004h> '            if parent is not None:\n'
+[?2004l[?2004h> '                allow_negative_numbers = parent.allow_negative_numbers\n'
+[?2004l[?2004h> '            else:\n'
+[?2004l[?2004h> '                allow_negative_numbers = False\n'
+[?2004l[?2004h> '\n'
+[?2004l[?2004h> '        #: When True, tokens such as -3 or -0.5 are treated as positional\n'
+[?2004l[?2004h> '        #: values instead of options, unless they exactly match an option name.\n'
+[?2004l[?2004h> '        self.allow_negative_numbers = allow_negative_numbers\n')
+[?2004l[?2004h> rep('src/click/core.py', anchor, anchor + add)
+[?2004l[?2004h> 
+[?2004l[?2004h> rep('src/click/parser.py', '        self.ignore_unknown_options: bool = False\n', '        self.ignore_unknown_options: bool = False\n        self.allow_negative_numbers: bool = False\n')
+[?2004l[?2004h> rep('src/click/parser.py', '            self.ignore_unknown_options = ctx.ignore_unknown_options\n', '            self.ignore_unknown_options = ctx.ignore_unknown_options\n            self.allow_negative_numbers = ctx.allow_negative_numbers\n')
+[?2004l[?2004h> rep('src/click/parser.py', '            elif arg[:1] in self._opt_prefixes and arglen > 1:\n', '            elif (\n                arg[:1] in self._opt_prefixes\n                and arglen > 1\n                and not self._is_negative_number(arg)\n            ):\n')
+[?2004l[?2004h> 
+[?2004l[?2004h> helper = ('    def _is_negative_number(self, arg: str) -> bool:\n'
+[?2004l[?2004h> '        """Return True if arg is a negative-number positional token."""\n'
+[?2004l[?2004h> '        if not self.allow_negative_numbers or arg[:1] != "-":\n'
+[?2004l[?2004h> '            return False\n'
+[?2004l[?2004h> '        if arg in self._short_opt or arg in self._long_opt:\n'
+[?2004l[?2004h> '            return False\n'
+[?2004l[?2004h> '        whole, dot, frac = arg[1:].partition(".")\n'
+[?2004l[?2004h> '\n'
+[?2004l[?2004h> '        def digits(v: str) -> bool:\n'
+[?2004l[?2004h> '            return bool(v) and all("0" <= c <= "9" for c in v)\n'
+[?2004l[?2004h> '\n'
+[?2004l[?2004h> '        if not digits(whole):\n'
+[?2004l[?2004h> '            return False\n'
+[?2004l[?2004h> '        if dot:\n'
+[?2004l[?2004h> '            return digits(frac)\n'
+[?2004l[?2004h> '        # Clusters such as -12 with -1 and -2 registered keep option meaning.\n'
+[?2004l[?2004h> '        if all(("-" + c) in self._short_opt for c in whole):\n'
+[?2004l[?2004h> '            return False\n'
+[?2004l[?2004h> '        return True\n'
+[?2004l[?2004h> '\n')
+[?2004l[?2004h> rep('src/click/parser.py', '    def _process_args_for_args(self, state: _ParsingState) -> None:\n', helper + '    def _process_args_for_args(self, state: _ParsingState) -> None:\n')
+[?2004l[?2004h> print('edits ok')
+[?2004l[?2004h> EOF
+[?2004l[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ python3 /tmp/edit.py && git diff --stat
+[?2004ledits ok
+[?1h= src/click/core.py   | 11 [32m+++++++++++[m[m
+ src/click/parser.py | 28 [32m+++++++++++++++++++++++++++[m[31m-[m[m
+ 2 files changed, 38 insertions(+), 1 deletion(-)[m
+[K[?1l>[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ python3 /tmp/check.py
+[?2004l['-3'] {'x': '-3'}
+['-0.5'] {'x': '-0.5'}
+['-10.25'] {'x': '-10.25'}
+['-1.'] error No such option '-1'.
+['-.5'] error No such option '-.'.
+root default False
+[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ python3 -m pytest tests -q -x 2>&1 | tail -5
+[?2004l........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 18.07s
+[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ cat > /tmp/verify.py << 'EOF'
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> 
+[?2004l[?2004h> r = CliRunner()
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.option('-1', 'one', is_flag=True)
+[?2004l[?2004h> @click.argument('x', required=False)
+[?2004l[?2004h> def c1(one, x):
+[?2004l[?2004h>     click.echo(f'one={one} x={x}')
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.option('-1', is_flag=True)
+[?2004l[?2004h> @click.option('-2', is_flag=True)
+[?2004l[?2004h>  def c2(**kw):
+[?2004l[?2004h>     click.echo(repr(kw))
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.option('--offset', type=float)
+[?2004l[?2004h> @click.argument('x', required=False)
+[?2004l[?2004h> def c3(offset, x):
+[?2004l[?2004h>     click.echo(f'offset={offset} x={x}')
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.argument('a')
+[?2004l[?2004h> @click.argument('b')
+[?2004l[?2004h> def c4(a, b):
+[?2004l[?2004h>     click.echo(f'a={a} b={b}')
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.argument('x')
+[?2004l[?2004h> def c5(x):
+[?2004l[?2004h>     click.echo(f'x={x}')
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.group()
+[?2004l[?2004h> def cli():
+[?2004l[?2004h>     pass
+[?2004l[?2004h> 
+[?2004l[?2004h> @cli.command()
+[?2004l[?2004h> @click.argument('y', required=False)
+[?2004l[?2004h> def run(y):
+[?2004l[?2004h>     click.echo(f'run y={y}')
+[?2004l[?2004h> 
+[?2004l[?2004h> def go(cmd, args, flag):
+[?2004l[?2004h>     res = cmd.main(args, standalone_mode=False, prog_name='t', **({} if flag is None else {}), ) if False else None
+[?2004l[?2004h>     ctx = click.Context(cmd, allow_negative_numbers=flag)
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         with ctx:
+[?2004l[?2004h>             rv = cmd.parse_args(ctx, list(args))
+[?2004l[?2004h>         print(cmd.name, args, flag, ctx.params)
+[?2004l[?2004h>     except click.UsageError as e:
+[?2004l[?2004h>         print(cmd.name, args, flag, 'ERR', e.format_message(), e.exit_code)
+[?2004l[?2004h> 
+[?2004l[?2004h> go(c1, ['-3'], True)
+[?2004l[?2004h> go(c1, ['-1'], True)
+[?2004l[?2004h> go(c1, ['-2'], True)
+[?2004l[?2004h> go(c2, ['-12'], True)
+[?2004l[?2004h> go(c2, ['-12'], False)
+[?2004l[?2004h> go(c3, ['--offset', '-2.5'], True)
+[?2004l[?2004h> go(c3, ['--offset=-2.5'], True)
+[?2004l[?2004h> go(c4, ['--', '-1', '-2'], True)
+[?2004l[?2004h> go(c4, ['-1', '--', '-2'], True)
+[?2004l[?2004h> go(c5, ['1', '-2'], True)
+[?2004l[?2004h> 
+[?2004l[?2004h> for flag in (True, False):
+[?2004l[?2004h>     res = r.invoke(c5, ['-3'] if flag else ['-3'], obj=None) if False else None
+[?2004l[?2004h> print('--- R7 via CLI ---')
+[?2004l[?2004h> ctx = click.Context(c5, allow_negative_numbers=True)
+[?2004l[?2004h> try:
+[?2004l[?2004h>     c5.main(['1', '-2'], standalone_mode=False, prog_name='t', allow_negative_numbers=None) if False else None
+[?2004l[?2004h> except Exception:
+[?2004l[?2004h>     pass
+[?2004l[?2004h> print('--- R8 group ---')
+[?2004l[?2004h> grp_ctx = click.Context(cli, allow_negative_numbers=True)
+[?2004l[?2004h> try:
+[?2004l[?2004h>     cli.parse_args(grp_ctx, ['-3', 'run'])
+[?2004l[?2004h> except click.UsageError as e:
+[?2004l[?2004h>     print('group err:', e.format_message(), e.exit_code)
+[?2004l[?2004h> print('--- R9 reuse ---')
+[?2004l[?2004h> c5_ctx = click.Context(c5, allow_negative_numbers=True)
+[?2004l[?2004h> c5.parse_args(c5_ctx, ['-3'])
+[?2004l[?2004h> print('on:', c5_ctx.params)
+[?2004l[?2004h> c5_ctx2 = click.Context(c5, allow_negative_numbers=False)
+[?2004l[?2004h> try:
+[?2004l[?2004h>     c5.parse_args(c5_ctx2, ['-3'])
+[?2004l[?2004h> except click.UsageError as e:
+[?2004l[?2004h>     print('off:', e.format_message())
+[?2004l[?2004h> print('--- R10 help ---')
+[?2004l[?2004h> h1 = click.Context(c5, allow_negative_numbers=True).get_help()
+[?2004l[?2004h> h2 = click.Context(c5, allow_negative_numbers=False).get_help()
+[?2004l[?2004h> print('help identical:', h1 == h2)
+[?2004l[?2004h> print('--- child inheritance ---')
+[?2004l[?2004h> root = click.Context(cli, allow_negative_numbers=True)
+[?2004l[?2004h> print(click.Context(run, parent=root).allow_negative_numbers)
+[?2004l[?2004h> print(click.Context(run, parent=root, allow_negative_numbers=False).allow_negative_numbers)
+[?2004l[?2004h> EOF
+[?2004l[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ python3 /tmp/verify.py
+[?2004l  File "/tmp/verify.py", line 15
+    def c2(**kw):
+IndentationError: unexpected indent
+[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ ruff check src/click/core.py src/click/parser.py; ruff format --check src/click/core.py src/click/parser.py; mypy src/click/core.py src/click/parser.py 2>&1 | tail -3
+[?2004lbash: ruff: command not found
+bash: ruff: command not found
+bash: mypy: command not found
+[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ python3 -m pytest tests -q 2>&1 | tail -3
+[?2004l........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 10.68s
+[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ cat > /tmp/verify2.py << 'EOF'
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.option('-1', 'one', is_flag=True)
+[?2004l[?2004h> @click.argument('x', required=False)
+[?2004l[?2004h> def c1(one, x):
+[?2004l[?2004h>     click.echo(f'one={one} x={x}')
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.option('-1', is_flag=True)
+[?2004l[?2004h> @click.option('-2', is_flag=True)
+[?2004l[?2004h> def c2(**kw):
+[?2004l[?2004h>     click.echo(repr(sorted(kw.items())))
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.option('--offset', type=float)
+[?2004l[?2004h> @click.argument('x', required=False)
+[?2004l[?2004h> def c3(offset, x):
+[?2004l[?2004h>     click.echo(f'offset={offset} x={x}')
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.argument('a')
+[?2004l[?2004h> @click.argument('b')
+[?2004l[?2004h> def c4(a, b):
+[?2004l[?2004h>     click.echo(f'a={a} b={b}')
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.argument('x')
+[?2004l[?2004h> def c5(x):
+[?2004l[?2004h>     click.echo(f'x={x}')
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command(context_settings={'allow_negative_numbers': True})
+[?2004l[?2004h> @click.argument('x')
+[?2004l[?2004h> def c6(x):
+[?2004l[?2004h>     click.echo(f'x={x}')
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.group(context_settings={'allow_negative_numbers': True})
+[?2004l[?2004h> def cli():
+[?2004l[?2004h>     pass
+[?2004l[?2004h> 
+[?2004l[?2004h> @cli.command()
+[?2004l[?2004h> @click.argument('y', required=False)
+[?2004l[?2004h> def run(y):
+[?2004l[?2004h>     click.echo(f'run y={y}')
+[?2004l[?2004h> 
+[?2004l[?2004h> def go(cmd, args, flag):
+[?2004l[?2004h>     kw = {} if flag is None else {'allow_negative_numbers': flag}
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         ctx = cmd.make_context(cmd.name, list(args), **kw)
+[?2004l[?2004h>         print(cmd.name, args, flag, dict(ctx.params))
+[?2004l[?2004h>     except click.UsageError as e:
+[?2004l[?2004h>         print(cmd.name, args, flag, 'ERR', e.format_message(), e.exit_code)
+[?2004l[?2004h> 
+[?2004l[?2004h> print('--- R2/R3/R4 ---')
+[?2004l[?2004h> go(c1, ['-3'], True)
+[?2004l[?2004h> go(c1, ['-1'], True)
+[?2004l[?2004h> go(c1, ['-2'], True)
+[?2004l[?2004h> go(c1, ['-1'], False)
+[?2004l[?2004h> go(c2, ['-12'], True)
+[?2004l[?2004h> go(c2, ['-12'], False)
+[?2004l[?2004h> go(c2, ['-1.'], True)
+[?2004l[?2004h> go(c2, ['-1.'], False)
+[?2004l[?2004h> print('--- R5 ---')
+[?2004l[?2004h> go(c3, ['--offset', '-2.5'], True)
+[?2004l[?2004h> go(c3, ['--offset=-2.5'], True)
+[?2004l[?2004h> go(c3, ['--offset', '-2.5'], False)
+[?2004l[?2004h> print('--- R6 ---')
+[?2004l[?2004h> go(c4, ['--', '-1', '-2'], True)
+[?2004l[?2004h> go(c4, ['-1', '--', '-2'], True)
+[?2004l[?2004h> print('--- R9 per-invocation ---')
+[?2004l[?2004h> go(c5, ['-3'], True)
+[?2004l[?2004h> go(c5, ['-3'], False)
+[?2004l[?2004h> go(c5, ['-3'], True)
+[?2004l[?2004h> print('--- R10 help ---')
+[?2004l[?2004h> h1 = c5.make_context('c5', [], allow_negative_numbers=True).get_help()
+[?2004l[?2004h> h2 = c5.make_context('c5', [], allow_negative_numbers=False).get_help()
+[?2004l[?2004h> print('help identical:', h1 == h2)
+[?2004l[?2004h> print('--- CLI errors ---')
+[?2004l[?2004h> r = CliRunner()
+[?2004l[?2004h> res = r.invoke(c6, ['1', '-2'])
+[?2004l[?2004h> print('R7', res.exit_code, repr(res.output))
+[?2004l[?2004h> res = r.invoke(c6, ['-3'])
+[?2004l[?2004h> print('R2 cli', res.exit_code, repr(res.output))
+[?2004l[?2004h> res = r.invoke(cli, ['-3', 'run'])
+[?2004l[?2004h> print('R8', res.exit_code, repr(res.output))
+[?2004l[?2004h> print('--- inheritance ---')
+[?2004l[?2004h> root = click.Context(cli, allow_negative_numbers=True)
+[?2004l[?2004h> print(click.Context(run, parent=root).allow_negative_numbers)
+[?2004l[?2004h> print(click.Context(run, parent=root, allow_negative_numbers=False).allow_negative_numbers)
+[?2004l[?2004h> print(click.Context(run).allow_negative_numbers)
+[?2004l[?2004h> EOF
+[?2004l[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ python3 /tmp/verify2.py
+[?2004lTraceback (most recent call last):
+  File "/tmp/verify2.py", line 12, in <module>
+    @click.option('-2', is_flag=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/click/decorators.py", line 374, in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/click/core.py", line 3015, in __init__
+    super().__init__(
+  File "/app/src/click/core.py", line 2367, in __init__
+    self.name, self.opts, self.secondary_opts = self._parse_decls(
+                                                ^^^^^^^^^^^^^^^^^^
+  File "/app/src/click/core.py", line 3319, in _parse_decls
+    raise TypeError(
+TypeError: Could not determine name for option with declarations ('-2',)
+[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ python3 -m pytest tests -q 2>&1 | tail -3
+[?2004l........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 12.99s
+[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ git diff
+[?2004l[?1h=[1mdiff --git a/src/click/core.py b/src/click/core.py[m[m
+[1mindex e4b6b57..234664f 100644[m[m
+[1m--- a/src/click/core.py[m[m
+[1m+++ b/src/click/core.py[m[m
+[36m@@ -360,6 +360,7 @@[m [mclass Context:[m[m
+         token_normalize_func: t.Callable[[str], str] | None = None,[m[m
+         color: bool | None = None,[m[m
+         show_default: bool | None = None,[m[m
+[32m+[m[32m        allow_negative_numbers: bool | None = None,[m[m
+     ) -> None:[m[m
+         #: the parent context or `None` if none exists.[m[m
+         self.parent = parent[m[m
+[36m@@ -454,6 +455,16 @@[m [mclass Context:[m[m
+         #: .. versionadded:: 4.0[m[m
+         self.ignore_unknown_options = ignore_unknown_options[m[m
+ [m[m
+[32m+[m[32m        if allow_negative_numbers is None:[m[m
+[32m+[m[32m            if parent is not None:[m[m
+[32m+[m[32m                allow_negative_numbers = parent.allow_negative_numbers[m[m
+[32m+[m[32m            else:[m[m
+[32m+[m[32m                allow_negative_numbers = False[m[m
+[32m+[m[m
+[32m+[m[32m        #: When True, tokens such as -3 or -0.5 are treated as positional[m[m
+[32m+[m[32m        #: values instead of options, unless they exactly match an option name.[m[m
+[32m+[m[32m        self.allow_negative_numbers = allow_negative_numbers[m[m
+[32m+[m[m
+         if help_option_names is None:[m[m
+             if parent is not None:[m[m
+                 help_option_names = parent.help_option_names[m[m
+[1mdiff --git a/src/click/parser.py b/src/click/parser.py[m[m
+[1mindex 4fcbf7c..53e2f77 100644[m[m
+[1m--- a/src/click/parser.py[m[m
+[1m+++ b/src/click/parser.py[m[m
+[36m@@ -252,10 +252,12 @@[m [mclass _OptionParser:[m[m
+         #: second mode where it will ignore it and continue processing[m[m
+         #: after shifting all the unknown options into the resulting args.[m[m
+         self.ignore_unknown_options: bool = False[m[m
+[32m+[m[32m        self.allow_negative_numbers: bool = False[m[m
+ [m[m
+:[K[K-[Klog file: [Kee[Kdd[K  [K--[Kii[K  [K""[Kss[K//[K@@[Kcc[Kll[Kii[Kcc[Kkk[K..[Koo[Kpp[Ktt[Kii[Koo[Knn[K(([K''[K--[K11[K''[K,,[K  [Kii[Kss[K__[Kff[Kll[Kaa[Kgg[K==[KTT[Krr[Kuu[Kee[K))[K//[K@@[Kcc[Kll[Kii[Kcc[Kkk[K..[Koo[Kpp[Ktt[Kii[Koo[Knn[K(([K''[K--[K11[K''[K,,[K  [K''[Koo[Knn[Kee[K''[K,,[K  [Kii[Kss[K__[Kff[Kll[Kaa[Kgg[K==[KTT[Krr[Kuu[Kee[K))[K//[K;;[K  [Kss[K//[K@@[Kcc[Kll[Kii[Kcc[Kkk[K..[Koo[Kpp[Ktt[Kii[Koo[Knn[K(([K''[K--[K22[K''[K,,[K  [Kii[Kss[K__[Kff[Kll[Kaa[Kgg[K==[KTT[Krr[Kuu[Kee[K))[K//[K@@[Kcc[Kll[Kii[Kcc[Kkk[K..[Koo[Kpp[Ktt[Kii[Koo[Knn[K(([K''[K--[K22[K''[K,,[K  [K''[Ktt[Kww[Koo[K''[K,,[K  [K[Kag=True)/; s/@click.option('-2', is_flag=True)/@click.option('-2', 'two', ii[Kss[K__[Kff[Kll[Kaa[Kgg[K==[KTT[Krr[Kuu[Kee[K))[K//[K""[K  [K//[Ktt[Kmm[Kpp[K//[Kvv[Kee[Krr[Kii[Kff[Kyy[K22[K..[Kpp[Kyy[K  [K&&[K&&[K  [Kpp[Kyy[Ktt[Khh[Koo[Knn[K33[K  [K//[Ktt[Kmm[Kpp[K//[Kvv[Kee[Krr[Kii[Kff[Kyy[K22[K..[Kpp[Kyy[KTraceback (most recent call last):
+  File "/tmp/verify2.py", line 12, in <module>
+    @click.option('-2', is_flag=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/click/decorators.py", line 374, in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/click/core.py", line 3015, in __init__
+    super().__init__(
+  File "/app/src/click/core.py", line 2367, in __init__
+    self.name, self.opts, self.secondary_opts = self._parse_decls(
+                                                ^^^^^^^^^^^^^^^^^^
+  File "/app/src/click/core.py", line 3319, in _parse_decls
+    raise TypeError(
+TypeError: Could not determine name for option with declarations ('-2',)
+[K[7mCannot write to "ed -i s/@click.option('-1', is_flag=True)/@click.option('-1', 'one', is_flag=True)/; s/@click.option('-2', is_flag=True)/@click.option('-2', 'two', is_flag=True)/ /tmp/verify2.py"  (press RETURN)[27m[40;1H[K[K[H[J[H[H[J[H[1mdiff --git a/src/click/core.py b/src/click/core.py[m[m
+[1mindex e4b6b57..234664f 100644[m[m
+[1m--- a/src/click/core.py[m[m
+[1m+++ b/src/click/core.py[m[m
+[36m@@ -360,6 +360,7 @@[m [mclass Context:[m[m
+         token_normalize_func: t.Callable[[str], str] | None = None,[m[m
+         color: bool | None = None,[m[m
+         show_default: bool | None = None,[m[m
+[32m+[m[32m        allow_negative_numbers: bool | None = None,[m[m
+     ) -> None:[m[m
+         #: the parent context or `None` if none exists.[m[m
+         self.parent = parent[m[m
+[36m@@ -454,6 +455,16 @@[m [mclass Context:[m[m
+         #: .. versionadded:: 4.0[m[m
+         self.ignore_unknown_options = ignore_unknown_options[m[m
+ [m[m
+[32m+[m[32m        if allow_negative_numbers is None:[m[m
+[32m+[m[32m            if parent is not None:[m[m
+[32m+[m[32m                allow_negative_numbers = parent.allow_negative_numbers[m[m
+[32m+[m[32m            else:[m[m
+[32m+[m[32m                allow_negative_numbers = False[m[m
+[32m+[m[m
+[32m+[m[32m        #: When True, tokens such as -3 or -0.5 are treated as positional[m[m
+[32m+[m[32m        #: values instead of options, unless they exactly match an option name.[m[m
+[32m+[m[32m        self.allow_negative_numbers = allow_negative_numbers[m[m
+[32m+[m[m
+         if help_option_names is None:[m[m
+             if parent is not None:[m[m
+                 help_option_names = parent.help_option_names[m[m
+[1mdiff --git a/src/click/parser.py b/src/click/parser.py[m[m
+[1mindex 4fcbf7c..53e2f77 100644[m[m
+[1m--- a/src/click/parser.py[m[m
+[1m+++ b/src/click/parser.py[m[m
+[36m@@ -252,10 +252,12 @@[m [mclass _OptionParser:[m[m
+         #: second mode where it will ignore it and continue processing[m[m
+         #: after shifting all the unknown options into the resulting args.[m[m
+         self.ignore_unknown_options: bool = False[m[m
+[32m+[m[32m        self.allow_negative_numbers: bool = False[m[m
+ [m[m
+:[K[K:[K[K[7mNo next tag  (press RETURN)[27m[40;1H[K[K:[K[K         if ctx is not None:[m[m
+             self.allow_interspersed_args = ctx.allow_interspersed_args[m[m
+             self.ignore_unknown_options = ctx.ignore_unknown_options[m[m
+[32m+[m[32m            self.allow_negative_numbers = ctx.allow_negative_numbers[m[m
+ [m[m
+         self._short_opt: dict[str, _Option] = {}[m[m
+         self._long_opt: dict[str, _Option] = {}[m[m
+[36m@@ -313,6 +315,26 @@[m [mclass _OptionParser:[m[m
+                 raise[m[m
+         return state.opts, state.largs, state.order[m[m
+ [m[m
+[32m+[m[32m    def _is_negative_number(self, arg: str) -> bool:[m[m
+[32m+[m[32m        """Return True if arg is a negative-number positional token."""[m[m
+[32m+[m[32m        if not self.allow_negative_numbers or arg[:1] != "-":[m[m
+[32m+[m[32m            return False[m[m
+[32m+[m[32m        if arg in self._short_opt or arg in self._long_opt:[m[m
+[32m+[m[32m            return False[m[m
+[32m+[m[32m        whole, dot, frac = arg[1:].partition(".")[m[m
+[32m+[m[m
+[32m+[m[32m        def digits(v: str) -> bool:[m[m
+:[K[K:[K[K[32m+[m[32m            return bool(v) and all("0" <= c <= "9" for c in v)[m[m
+[32m+[m[m
+[32m+[m[32m        if not digits(whole):[m[m
+[32m+[m[32m            return False[m[m
+[32m+[m[32m        if dot:[m[m
+[32m+[m[32m            return digits(frac)[m[m
+[32m+[m[32m        # Clusters such as -12 with -1 and -2 registered keep option meaning.[m[m
+[32m+[m[32m        if all(("-" + c) in self._short_opt for c in whole):[m[m
+[32m+[m[32m            return False[m[m
+[32m+[m[32m        return True[m[m
+[32m+[m[m
+     def _process_args_for_args(self, state: _ParsingState) -> None:[m[m
+         pargs, args = _unpack_args([m[m
+             state.largs + state.rargs, [x.nargs for x in self._args][m[m
+[36m@@ -332,7 +354,11 @@[m [mclass _OptionParser:[m[m
+             # prefixes are valid.[m[m
+             if arg == "--":[m[m
+                 return[m[m
+[31m-            elif arg[:1] in self._opt_prefixes and arglen > 1:[m[m
+[32m+[m[32m            elif ([m[m
+[32m+[m[32m                arg[:1] in self._opt_prefixes[m[m
+[32m+[m[32m                and arglen > 1[m[m
+[32m+[m[32m                and not self._is_negative_number(arg)[m[m
+[32m+[m[32m            ):[m[m
+                 self._process_opts(arg, state)[m[m
+             elif self.allow_interspersed_args:[m[m
+                 state.largs.append(arg)[m[m
+[K[K[7m(END)[27m[K[K-[Klog file: [Krr[Kcc[K//[Kcc[Kll[Kii[Kcc[Kkk[K//[Kpp[Kaa[Krr[Kss[Kee[Krr[K..[Kpp[Kyy[K  [K||[K  [Ktt[Kaa[Kii[Kll[K  [K--[K66[K00[K[K[7mCannot write to "rc/click/parser.py"  (press RETURN)[27m[40;1H[K[K[H[J[HM [m[m
+[HM[32m+[m[32m        self.allow_negative_numbers: bool = False[m[m
+[HM         self.ignore_unknown_options: bool = False[m[m
+[HM         #: after shifting all the unknown options into the resulting args.[m[m
+[HM         #: second mode where it will ignore it and continue processing[m[m
+[HM[36m@@ -252,10 +252,12 @@[m [mclass _OptionParser:[m[m
+[HM[1m+++ b/src/click/parser.py[m[m
+[HM[1m--- a/src/click/parser.py[m[m
+[HM[1mindex 4fcbf7c..53e2f77 100644[m[m
+[HM[1mdiff --git a/src/click/parser.py b/src/click/parser.py[m[m
+[HM                 help_option_names = parent.help_option_names[m[m
+[HM             if parent is not None:[m[m
+[HM         if help_option_names is None:[m[m
+[HM[32m+[m[m
+[HM[32m+[m[32m        self.allow_negative_numbers = allow_negative_numbers[m[m
+[HM[32m+[m[32m        #: values instead of options, unless they exactly match an option name.[m[m
+[HM[32m+[m[32m        #: When True, tokens such as -3 or -0.5 are treated as positional[m[m
+[HM[32m+[m[m
+[HM[32m+[m[32m                allow_negative_numbers = False[m[m
+[HM[32m+[m[32m            else:[m[m
+[HM[32m+[m[32m                allow_negative_numbers = parent.allow_negative_numbers[m[m
+[HM[32m+[m[32m            if parent is not None:[m[m
+[HM[32m+[m[32m        if allow_negative_numbers is None:[m[m
+[HM [m[m
+[HM         self.ignore_unknown_options = ignore_unknown_options[m[m
+[HM         #: .. versionadded:: 4.0[m[m
+[HM[36m@@ -454,6 +455,16 @@[m [mclass Context:[m[m
+[HM         self.parent = parent[m[m
+[HM         #: the parent context or `None` if none exists.[m[m
+[HM     ) -> None:[m[m
+[HM[32m+[m[32m        allow_negative_numbers: bool | None = None,[m[m
+[HM         show_default: bool | None = None,[m[m
+[HM         color: bool | None = None,[m[m
+[HM         token_normalize_func: t.Callable[[str], str] | None = None,[m[m
+[HM[36m@@ -360,6 +360,7 @@[m [mclass Context:[m[m
+[HM[1m+++ b/src/click/core.py[m[m
+[HM[1m--- a/src/click/core.py[m[m
+[HM[1mindex e4b6b57..234664f 100644[m[m
+[HM[1mdiff --git a/src/click/core.py b/src/click/core.py[m[m
+[40;1H[K:[K[K[K:[K[K[7mNo next tag  (press RETURN)[27m[40;1H[K[K...skipping...
+[m
+                   [1mSUMMARY[0m [1mOF[0m [1mLESS[0m [1mCOMMANDS[0m[m
+[m
+      Commands marked with * may be preceded by a number, [4mN[24m.[m
+      Notes in parentheses indicate the behavior if [4mN[24m is given.[m
+      A key preceded by a caret indicates the Ctrl key; thus ^K is ctrl-K.[m
+[m
+  h  H                 Display this help.[m
+  q  :q  Q  :Q  ZZ     Exit.[m
+ ---------------------------------------------------------------------------[m
+[m
+                           [1mMOVING[0m[m
+[m
+  e  ^E  j  ^N  CR  *  Forward  one line   (or [4mN[24m lines).[m
+  y  ^Y  k  ^K  ^P  *  Backward one line   (or [4mN[24m lines).[m
+  f  ^F  ^V  SPACE  *  Forward  one window (or [4mN[24m lines).[m
+  b  ^B  ESC-v      *  Backward one window (or [4mN[24m lines).[m
+  z                 *  Forward  one window (and set window to [4mN[24m).[m
+  w                 *  Backward one window (and set window to [4mN[24m).[m
+  ESC-SPACE         *  Forward  one window, but don't stop at end-of-file.[m
+  d  ^D             *  Forward  one half-window (and set half-window to [4mN[24m).[m
+  u  ^U             *  Backward one half-window (and set half-window to [4mN[24m).[m
+  ESC-)  RightArrow *  Right one half screen width (or [4mN[24m positions).[m
+  ESC-(  LeftArrow  *  Left  one half screen width (or [4mN[24m positions).[m
+  ESC-}  ^RightArrow   Right to last column displayed.[m
+  ESC-{  ^LeftArrow    Left  to first column.[m
+  F                    Forward forever; like "tail -f".[m
+  ESC-F                Like F but stop when search pattern is found.[m
+  r  ^R  ^L            Repaint screen.[m
+  R                    Repaint screen, discarding buffered input.[m
+        ---------------------------------------------------[m
+        Default "window" is the screen height.[m
+        Default "half-window" is half of the screen height.[m
+ ---------------------------------------------------------------------------[m
+[m
+                          [1mSEARCHING[0m[m
+[m
+  /[4mpattern[24m          *  Search forward for ([4mN[24m-th) matching line.[m
+  ?[4mpattern[24m          *  Search backward for ([4mN[24m-th) matching line.[m
+[7mHELP -- Press RETURN for more, or q when done[27m[K[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K?[K[K[7mNo previous regular expression  (press RETURN)[27m[40;1H[K[K:[K33[K  n                 *  Repeat previous search (for [4mN[24m-th occurrence).[m
+  N                 *  Repeat previous search in reverse direction.[m
+  ESC-n             *  Repeat previous search, spanning files.[m
+[7mHELP -- Press RETURN for more, or q when done[27m[K[K-[K[7mMedium prompt  (press RETURN)[27m[40;1H[K[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K[HM[m
+[HM                   [1mSUMMARY[0m [1mOF[0m [1mLESS[0m [1mCOMMANDS[0m[m
+[HM[m
+[40;1H[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K[7mNo next tag  (press RETURN)[27m[40;1H[K[K  n                 *  Repeat previous search (for [4mN[24m-th occurrence).[m
+[7mHELP -- Press RETURN for more, or q when done[27m[K[K-[Klog file: [Ktt[K  [Ktt[Kee[Kss[Ktt[Kss[K  [K--[Kqq[K  [K22[K>>[K&&[K11[K  [K||[K  [Ktt[Kaa[Kii[Kll[K  [K--[K33[K[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K[7mFinishing logfile... (interrupt to abort)[27m[K...skipping...
+[1mdiff --git a/src/click/core.py b/src/click/core.py[m[m
+[1mindex e4b6b57..234664f 100644[m[m
+[1m--- a/src/click/core.py[m[m
+[1m+++ b/src/click/core.py[m[m
+[36m@@ -360,6 +360,7 @@[m [mclass Context:[m[m
+         token_normalize_func: t.Callable[[str], str] | None = None,[m[m
+         color: bool | None = None,[m[m
+         show_default: bool | None = None,[m[m
+[32m+[m[32m        allow_negative_numbers: bool | None = None,[m[m
+     ) -> None:[m[m
+         #: the parent context or `None` if none exists.[m[m
+         self.parent = parent[m[m
+[36m@@ -454,6 +455,16 @@[m [mclass Context:[m[m
+         #: .. versionadded:: 4.0[m[m
+         self.ignore_unknown_options = ignore_unknown_options[m[m
+ [m[m
+[32m+[m[32m        if allow_negative_numbers is None:[m[m
+[32m+[m[32m            if parent is not None:[m[m
+[32m+[m[32m                allow_negative_numbers = parent.allow_negative_numbers[m[m
+[32m+[m[32m            else:[m[m
+[32m+[m[32m                allow_negative_numbers = False[m[m
+[32m+[m[m
+[32m+[m[32m        #: When True, tokens such as -3 or -0.5 are treated as positional[m[m
+[32m+[m[32m        #: values instead of options, unless they exactly match an option name.[m[m
+[32m+[m[32m        self.allow_negative_numbers = allow_negative_numbers[m[m
+[32m+[m[m
+         if help_option_names is None:[m[m
+             if parent is not None:[m[m
+                 help_option_names = parent.help_option_names[m[m
+[1mdiff --git a/src/click/parser.py b/src/click/parser.py[m[m
+[1mindex 4fcbf7c..53e2f77 100644[m[m
+[1m--- a/src/click/parser.py[m[m
+[1m+++ b/src/click/parser.py[m[m
+[36m@@ -252,10 +252,12 @@[m [mclass _OptionParser:[m[m
+         #: second mode where it will ignore it and continue processing[m[m
+         #: after shifting all the unknown options into the resulting args.[m[m
+         self.ignore_unknown_options: bool = False[m[m
+[32m+[m[32m        self.allow_negative_numbers: bool = False[m[m
+ [m[m
+[7mbyte 1934[27m[K[K[7mbyte 1934[27m[K[K[7mbyte 1934[27m[K[K         if ctx is not None:[m[m
+[7mbyte 1966[27m[K[K[7mbyte 1966[27m[K[K...skipping...
+[1mindex e4b6b57..234664f 100644[m[m
+[1m--- a/src/click/core.py[m[m
+[1m+++ b/src/click/core.py[m[m
+[36m@@ -360,6 +360,7 @@[m [mclass Context:[m[m
+         token_normalize_func: t.Callable[[str], str] | None = None,[m[m
+         color: bool | None = None,[m[m
+         show_default: bool | None = None,[m[m
+[32m+[m[32m        allow_negative_numbers: bool | None = None,[m[m
+     ) -> None:[m[m
+         #: the parent context or `None` if none exists.[m[m
+         self.parent = parent[m[m
+[36m@@ -454,6 +455,16 @@[m [mclass Context:[m[m
+         #: .. versionadded:: 4.0[m[m
+         self.ignore_unknown_options = ignore_unknown_options[m[m
+ [m[m
+[32m+[m[32m        if allow_negative_numbers is None:[m[m
+[32m+[m[32m            if parent is not None:[m[m
+[32m+[m[32m                allow_negative_numbers = parent.allow_negative_numbers[m[m
+[32m+[m[32m            else:[m[m
+[32m+[m[32m                allow_negative_numbers = False[m[m
+[32m+[m[m
+[32m+[m[32m        #: When True, tokens such as -3 or -0.5 are treated as positional[m[m
+[32m+[m[32m        #: values instead of options, unless they exactly match an option name.[m[m
+[32m+[m[32m        self.allow_negative_numbers = allow_negative_numbers[m[m
+[32m+[m[m
+         if help_option_names is None:[m[m
+             if parent is not None:[m[m
+                 help_option_names = parent.help_option_names[m[m
+[1mdiff --git a/src/click/parser.py b/src/click/parser.py[m[m
+[1mindex 4fcbf7c..53e2f77 100644[m[m
+[1m--- a/src/click/parser.py[m[m
+[1m+++ b/src/click/parser.py[m[m
+[36m@@ -252,10 +252,12 @@[m [mclass _OptionParser:[m[m
+         #: second mode where it will ignore it and continue processing[m[m
+         #: after shifting all the unknown options into the resulting args.[m[m
+         self.ignore_unknown_options: bool = False[m[m
+[32m+[m[32m        self.allow_negative_numbers: bool = False[m[m
+ [m[m
+         if ctx is not None:[m[m
+[7mbyte 1966[27m[K[K[7mbyte 1966[27m[K[K             self.allow_interspersed_args = ctx.allow_interspersed_args[m[m
+             self.ignore_unknown_options = ctx.ignore_unknown_options[m[m
+[32m+[m[32m            self.allow_negative_numbers = ctx.allow_negative_numbers[m[m
+ [m[m
+         self._short_opt: dict[str, _Option] = {}[m[m
+         self._long_opt: dict[str, _Option] = {}[m[m
+[36m@@ -313,6 +315,26 @@[m [mclass _OptionParser:[m[m
+                 raise[m[m
+         return state.opts, state.largs, state.order[m[m
+ [m[m
+[32m+[m[32m    def _is_negative_number(self, arg: str) -> bool:[m[m
+[32m+[m[32m        """Return True if arg is a negative-number positional token."""[m[m
+[32m+[m[32m        if not self.allow_negative_numbers or arg[:1] != "-":[m[m
+[32m+[m[32m            return False[m[m
+[32m+[m[32m        if arg in self._short_opt or arg in self._long_opt:[m[m
+[32m+[m[32m            return False[m[m
+[32m+[m[32m        whole, dot, frac = arg[1:].partition(".")[m[m
+[32m+[m[m
+[32m+[m[32m        def digits(v: str) -> bool:[m[m
+[32m+[m[32m            return bool(v) and all("0" <= c <= "9" for c in v)[m[m
+[32m+[m[m
+[32m+[m[32m        if not digits(whole):[m[m
+[32m+[m[32m            return False[m[m
+[32m+[m[32m        if dot:[m[m
+[32m+[m[32m            return digits(frac)[m[m
+[32m+[m[32m        # Clusters such as -12 with -1 and -2 registered keep option meaning.[m[m
+[32m+[m[32m        if all(("-" + c) in self._short_opt for c in whole):[m[m
+[32m+[m[32m            return False[m[m
+[32m+[m[32m        return True[m[m
+[32m+[m[m
+     def _process_args_for_args(self, state: _ParsingState) -> None:[m[m
+         pargs, args = _unpack_args([m[m
+             state.largs + state.rargs, [x.nargs for x in self._args][m[m
+[36m@@ -332,7 +354,11 @@[m [mclass _OptionParser:[m[m
+             # prefixes are valid.[m[m
+             if arg == "--":[m[m
+                 return[m[m
+[31m-            elif arg[:1] in self._opt_prefixes and arglen > 1:[m[m
+[32m+[m[32m            elif ([m[m
+[7mbyte 3951[27m[K[K[32m+[m[32m                arg[:1] in self._opt_prefixes[m[m
+[7mbyte 4014[27m[K[K[7mbyte 4014[27m[K[K[K[7mDetermining length of file... (interrupt to abort)[27m[K[H[J[HM [m[m
+[HM[32m+[m[32m        self.allow_negative_numbers: bool = False[m[m
+[HM         self.ignore_unknown_options: bool = False[m[m
+[HM         #: after shifting all the unknown options into the resulting args.[m[m
+[HM         #: second mode where it will ignore it and continue processing[m[m
+[HM[36m@@ -252,10 +252,12 @@[m [mclass _OptionParser:[m[m
+[HM[1m+++ b/src/click/parser.py[m[m
+[HM[1m--- a/src/click/parser.py[m[m
+[HM[1mindex 4fcbf7c..53e2f77 100644[m[m
+[HM[1mdiff --git a/src/click/parser.py b/src/click/parser.py[m[m
+[HM                 help_option_names = parent.help_option_names[m[m
+[HM             if parent is not None:[m[m
+[HM         if help_option_names is None:[m[m
+[HM[32m+[m[m
+[HM[32m+[m[32m        self.allow_negative_numbers = allow_negative_numbers[m[m
+[HM[32m+[m[32m        #: values instead of options, unless they exactly match an option name.[m[m
+[HM[32m+[m[32m        #: When True, tokens such as -3 or -0.5 are treated as positional[m[m
+[HM[32m+[m[m
+[HM[32m+[m[32m                allow_negative_numbers = False[m[m
+[HM[32m+[m[32m            else:[m[m
+[HM[32m+[m[32m                allow_negative_numbers = parent.allow_negative_numbers[m[m
+[HM[32m+[m[32m            if parent is not None:[m[m
+[HM[32m+[m[32m        if allow_negative_numbers is None:[m[m
+[HM [m[m
+[HM         self.ignore_unknown_options = ignore_unknown_options[m[m
+[HM         #: .. versionadded:: 4.0[m[m
+[HM[36m@@ -454,6 +455,16 @@[m [mclass Context:[m[m
+[HM         self.parent = parent[m[m
+[HM         #: the parent context or `None` if none exists.[m[m
+[HM     ) -> None:[m[m
+[HM[32m+[m[32m        allow_negative_numbers: bool | None = None,[m[m
+[HM         show_default: bool | None = None,[m[m
+[HM         color: bool | None = None,[m[m
+[HM         token_normalize_func: t.Callable[[str], str] | None = None,[m[m
+[HM[36m@@ -360,6 +360,7 @@[m [mclass Context:[m[m
+[HM[1m+++ b/src/click/core.py[m[m
+[HM[1m--- a/src/click/core.py[m[m
+[HM[1mindex e4b6b57..234664f 100644[m[m
+[HM[1mdiff --git a/src/click/core.py b/src/click/core.py[m[m
+[40;1H[K[7m45%[27m[K[K...skipping...
+[1mdiff --git a/src/click/core.py b/src/click/core.py[m[m
+[1mindex e4b6b57..234664f 100644[m[m
+[1m--- a/src/click/core.py[m[m
+[1m+++ b/src/click/core.py[m[m
+[36m@@ -360,6 +360,7 @@[m [mclass Context:[m[m
+         token_normalize_func: t.Callable[[str], str] | None = None,[m[m
+         color: bool | None = None,[m[m
+         show_default: bool | None = None,[m[m
+[32m+[m[32m        allow_negative_numbers: bool | None = None,[m[m
+     ) -> None:[m[m
+         #: the parent context or `None` if none exists.[m[m
+         self.parent = parent[m[m
+[36m@@ -454,6 +455,16 @@[m [mclass Context:[m[m
+         #: .. versionadded:: 4.0[m[m
+         self.ignore_unknown_options = ignore_unknown_options[m[m
+ [m[m
+[32m+[m[32m        if allow_negative_numbers is None:[m[m
+[32m+[m[32m            if parent is not None:[m[m
+[32m+[m[32m                allow_negative_numbers = parent.allow_negative_numbers[m[m
+[32m+[m[32m            else:[m[m
+[32m+[m[32m                allow_negative_numbers = False[m[m
+[32m+[m[m
+[32m+[m[32m        #: When True, tokens such as -3 or -0.5 are treated as positional[m[m
+[32m+[m[32m        #: values instead of options, unless they exactly match an option name.[m[m
+[32m+[m[32m        self.allow_negative_numbers = allow_negative_numbers[m[m
+[32m+[m[m
+         if help_option_names is None:[m[m
+             if parent is not None:[m[m
+                 help_option_names = parent.help_option_names[m[m
+[1mdiff --git a/src/click/parser.py b/src/click/parser.py[m[m
+[1mindex 4fcbf7c..53e2f77 100644[m[m
+[1m--- a/src/click/parser.py[m[m
+[1m+++ b/src/click/parser.py[m[m
+[36m@@ -252,10 +252,12 @@[m [mclass _OptionParser:[m[m
+         #: second mode where it will ignore it and continue processing[m[m
+         #: after shifting all the unknown options into the resulting args.[m[m
+         self.ignore_unknown_options: bool = False[m[m
+[32m+[m[32m        self.allow_negative_numbers: bool = False[m[m
+ [m[m
+[7m45%[27m[K[K[7mNo next tag  (press RETURN)[27m[40;1H[K[K[7m45%[27m[K[K...skipping...
+                 raise[m[m
+         return state.opts, state.largs, state.order[m[m
+ [m[m
+[32m+[m[32m    def _is_negative_number(self, arg: str) -> bool:[m[m
+[32m+[m[32m        """Return True if arg is a negative-number positional token."""[m[m
+[32m+[m[32m        if not self.allow_negative_numbers or arg[:1] != "-":[m[m
+[32m+[m[32m            return False[m[m
+[32m+[m[32m        if arg in self._short_opt or arg in self._long_opt:[m[m
+[32m+[m[32m            return False[m[m
+[32m+[m[32m        whole, dot, frac = arg[1:].partition(".")[m[m
+[32m+[m[m
+[32m+[m[32m        def digits(v: str) -> bool:[m[m
+[32m+[m[32m            return bool(v) and all("0" <= c <= "9" for c in v)[m[m
+[32m+[m[m
+[32m+[m[32m        if not digits(whole):[m[m
+[32m+[m[32m            return False[m[m
+[32m+[m[32m        if dot:[m[m
+[32m+[m[32m            return digits(frac)[m[m
+[32m+[m[32m        # Clusters such as -12 with -1 and -2 registered keep option meaning.[m[m
+[32m+[m[32m        if all(("-" + c) in self._short_opt for c in whole):[m[m
+[32m+[m[32m            return False[m[m
+[32m+[m[32m        return True[m[m
+[32m+[m[m
+     def _process_args_for_args(self, state: _ParsingState) -> None:[m[m
+         pargs, args = _unpack_args([m[m
+             state.largs + state.rargs, [x.nargs for x in self._args][m[m
+[36m@@ -332,7 +354,11 @@[m [mclass _OptionParser:[m[m
+             # prefixes are valid.[m[m
+             if arg == "--":[m[m
+                 return[m[m
+[31m-            elif arg[:1] in self._opt_prefixes and arglen > 1:[m[m
+[32m+[m[32m            elif ([m[m
+[32m+[m[32m                arg[:1] in self._opt_prefixes[m[m
+[32m+[m[32m                and arglen > 1[m[m
+[32m+[m[32m                and not self._is_negative_number(arg)[m[m
+[32m+[m[32m            ):[m[m
+                 self._process_opts(arg, state)[m[m
+             elif self.allow_interspersed_args:[m[m
+                 state.largs.append(arg)[m[m
+[7m(END)[27m[K[K[7m(END)[27m[K[K[7mNo previous tag  (press RETURN)[27m[40;1H[K[K_[K[7m?n?f%f .?m(%T %i of %m) ..?e(END) ?x- Next\: %x.:?pB%pB\%:byte %bB?s/%s...%t  (press RETURN)[27m[40;1H[K[K[7m(END)[27m[K[K[K[7m(END)[27m[K[KExamine: [KRR[K==[Kcc[Kaa[Ktt[K  [KPP[KAA[KGG[KEE[KRR[K==[Kcc[Kaa[Ktt[K;;[K  [Kpp[Kyy[Ktt[Khh[Koo[Knn[K33[K  [K//[Ktt[Kmm[Kpp[K//[Kvv[Kee[Krr[Kii[Kff[Kyy[K22[K..[Kpp[Kyy[K[K[7mR=cat: No such file or directory  (press RETURN)[27m[40;1H[K[K[7mPAGER=cat: No such file or directory  (press RETURN)[27m[40;1H[K[K[7mpython3: No such file or directory  (press RETURN)[27m[40;1H[K[K[7mNo next tag  (press RETURN)[27m[40;1H[K[K...skipping...
+import click[m
+from click.testing import CliRunner[m
+[m
+@click.command()[m
+@click.option('-1', 'one', is_flag=True)[m
+@click.argument('x', required=False)[m
+def c1(one, x):[m
+    click.echo(f'one={one} x={x}')[m
+[m
+@click.command()[m
+@click.option('-1', is_flag=True)[m
+@click.option('-2', is_flag=True)[m
+def c2(**kw):[m
+    click.echo(repr(sorted(kw.items())))[m
+[m
+@click.command()[m
+@click.option('--offset', type=float)[m
+@click.argument('x', required=False)[m
+def c3(offset, x):[m
+    click.echo(f'offset={offset} x={x}')[m
+[m
+@click.command()[m
+@click.argument('a')[m
+@click.argument('b')[m
+def c4(a, b):[m
+    click.echo(f'a={a} b={b}')[m
+[m
+@click.command()[m
+@click.argument('x')[m
+def c5(x):[m
+    click.echo(f'x={x}')[m
+[m
+@click.command(context_settings={'allow_negative_numbers': True})[m
+@click.argument('x')[m
+def c6(x):[m
+    click.echo(f'x={x}')[m
+[m
+@click.group(context_settings={'allow_negative_numbers': True})[m
+def cli():[m
+[K-[K--[Knn[Koo[K--[Kpp[Kaa[Kgg[Kee[Krr[K  [Kdd[Kii[Kff[Kff[K  [Kss[Krr[Kcc[K//[Kcc[Kll[Kii[Kcc[Kkk[K//[Kpp[Kaa[Krr[Kss[Kee[Krr[K..[Kpp[Kyy[K  [K||[K  [Ktt[Kaa[Kii[Kll[K  [K--[K44[K55[K[7mThere is no --no-pager diff src/click/parser.py | tail -45 option  (press RETURN)[27m[40;1H[K[K[K[7m/tmp/verify2.py (file 2 of 2) 34%[27m[K[K[K[7m34%[27m[K[K[7mNo next tag  (press RETURN)[27m[40;1H[K[K...skipping...
+[m
+                   [1mSUMMARY[0m [1mOF[0m [1mLESS[0m [1mCOMMANDS[0m[m
+[m
+      Commands marked with * may be preceded by a number, [4mN[24m.[m
+      Notes in parentheses indicate the behavior if [4mN[24m is given.[m
+      A key preceded by a caret indicates the Ctrl key; thus ^K is ctrl-K.[m
+[m
+  h  H                 Display this help.[m
+  q  :q  Q  :Q  ZZ     Exit.[m
+ ---------------------------------------------------------------------------[m
+[m
+                           [1mMOVING[0m[m
+[m
+  e  ^E  j  ^N  CR  *  Forward  one line   (or [4mN[24m lines).[m
+  y  ^Y  k  ^K  ^P  *  Backward one line   (or [4mN[24m lines).[m
+  f  ^F  ^V  SPACE  *  Forward  one window (or [4mN[24m lines).[m
+  b  ^B  ESC-v      *  Backward one window (or [4mN[24m lines).[m
+  z                 *  Forward  one window (and set window to [4mN[24m).[m
+  w                 *  Backward one window (and set window to [4mN[24m).[m
+  ESC-SPACE         *  Forward  one window, but don't stop at end-of-file.[m
+  d  ^D             *  Forward  one half-window (and set half-window to [4mN[24m).[m
+  u  ^U             *  Backward one half-window (and set half-window to [4mN[24m).[m
+  ESC-)  RightArrow *  Right one half screen width (or [4mN[24m positions).[m
+  ESC-(  LeftArrow  *  Left  one half screen width (or [4mN[24m positions).[m
+  ESC-}  ^RightArrow   Right to last column displayed.[m
+  ESC-{  ^LeftArrow    Left  to first column.[m
+  F                    Forward forever; like "tail -f".[m
+  ESC-F                Like F but stop when search pattern is found.[m
+  r  ^R  ^L            Repaint screen.[m
+  R                    Repaint screen, discarding buffered input.[m
+        ---------------------------------------------------[m
+        Default "window" is the screen height.[m
+        Default "half-window" is half of the screen height.[m
+ ---------------------------------------------------------------------------[m
+[m
+                          [1mSEARCHING[0m[m
+[m
+  /[4mpattern[24m          *  Search forward for ([4mN[24m-th) matching line.[m
+  ?[4mpattern[24m          *  Search backward for ([4mN[24m-th) matching line.[m
+[7mHELP -- Press RETURN for more, or q when done[27m[K[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K/[K[K[7mNo previous regular expression  (press RETURN)[27m[40;1H[K[K:[K33[K  n                 *  Repeat previous search (for [4mN[24m-th occurrence).[m
+  N                 *  Repeat previous search in reverse direction.[m
+  ESC-n             *  Repeat previous search, spanning files.[m
+[7mHELP -- Press RETURN for more, or q when done[27m[K[K-[K[7mShort prompt  (press RETURN)[27m[40;1H[K[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K[HM[m
+[HM                   [1mSUMMARY[0m [1mOF[0m [1mLESS[0m [1mCOMMANDS[0m[m
+[HM[m
+[40;1H[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K[7mNo next tag  (press RETURN)[27m[40;1H[K[K  n                 *  Repeat previous search (for [4mN[24m-th occurrence).[m
+[7mHELP -- Press RETURN for more, or q when done[27m[K[K-[Klog file: [Ktt[K  [Ktt[Kee[Kss[Ktt[Kss[K  [K--[Kqq[K  [K22[K>>[K&&[K11[K  [K||[K  [Ktt[Kaa[Kii[Kll[K  [K--[K33[K[KWarning: "t tests -q" exists; Overwrite, Append, Don't log, or Quit? [40;1H[KOverwrite, Append, Don't log, or Quit? (Type "O", "A", "D" or "Q") [40;1H[KOverwrite, Append, Don't log, or Quit? (Type "O", "A", "D" or "Q") [40;1H[KOverwrite, Append, Don't log, or Quit? (Type "O", "A", "D" or "Q") [40;1H[KOverwrite, Append, Don't log, or Quit? (Type "O", "A", "D" or "Q") [40;1H[KOverwrite, Append, Don't log, or Quit? (Type "O", "A", "D" or "Q") [40;1H[KOverwrite, Append, Don't log, or Quit? (Type "O", "A", "D" or "Q") [40;1H[H[J[H                   [1mSUMMARY[0m [1mOF[0m [1mLESS[0m [1mCOMMANDS[0m[m
+[m
+      Commands marked with * may be preceded by a number, [4mN[24m.[m
+      Notes in parentheses indicate the behavior if [4mN[24m is given.[m
+      A key preceded by a caret indicates the Ctrl key; thus ^K is ctrl-K.[m
+[m
+  h  H                 Display this help.[m
+  q  :q  Q  :Q  ZZ     Exit.[m
+ ---------------------------------------------------------------------------[m
+[m
+                           [1mMOVING[0m[m
+[m
+  e  ^E  j  ^N  CR  *  Forward  one line   (or [4mN[24m lines).[m
+  y  ^Y  k  ^K  ^P  *  Backward one line   (or [4mN[24m lines).[m
+  f  ^F  ^V  SPACE  *  Forward  one window (or [4mN[24m lines).[m
+  b  ^B  ESC-v      *  Backward one window (or [4mN[24m lines).[m
+  z                 *  Forward  one window (and set window to [4mN[24m).[m
+  w                 *  Backward one window (and set window to [4mN[24m).[m
+  ESC-SPACE         *  Forward  one window, but don't stop at end-of-file.[m
+  d  ^D             *  Forward  one half-window (and set half-window to [4mN[24m).[m
+  u  ^U             *  Backward one half-window (and set half-window to [4mN[24m).[m
+  ESC-)  RightArrow *  Right one half screen width (or [4mN[24m positions).[m
+  ESC-(  LeftArrow  *  Left  one half screen width (or [4mN[24m positions).[m
+  ESC-}  ^RightArrow   Right to last column displayed.[m
+  ESC-{  ^LeftArrow    Left  to first column.[m
+  F                    Forward forever; like "tail -f".[m
+  ESC-F                Like F but stop when search pattern is found.[m
+  r  ^R  ^L            Repaint screen.[m
+  R                    Repaint screen, discarding buffered input.[m
+        ---------------------------------------------------[m
+        Default "window" is the screen height.[m
+        Default "half-window" is half of the screen height.[m
+ ---------------------------------------------------------------------------[m
+[m
+                          [1mSEARCHING[0m[m
+[m
+  /[4mpattern[24m          *  Search forward for ([4mN[24m-th) matching line.[m
+  ?[4mpattern[24m          *  Search backward for ([4mN[24m-th) matching line.[m
+  n                 *  Repeat previous search (for [4mN[24m-th occurrence).[m
+[7mHELP -- Press RETURN for more, or q when done[27m[K[K...skipping...
+                   [1mSUMMARY[0m [1mOF[0m [1mLESS[0m [1mCOMMANDS[0m[m
+[m
+      Commands marked with * may be preceded by a number, [4mN[24m.[m
+      Notes in parentheses indicate the behavior if [4mN[24m is given.[m
+      A key preceded by a caret indicates the Ctrl key; thus ^K is ctrl-K.[m
+[m
+  h  H                 Display this help.[m
+  q  :q  Q  :Q  ZZ     Exit.[m
+ ---------------------------------------------------------------------------[m
+[m
+                           [1mMOVING[0m[m
+[m
+  e  ^E  j  ^N  CR  *  Forward  one line   (or [4mN[24m lines).[m
+  y  ^Y  k  ^K  ^P  *  Backward one line   (or [4mN[24m lines).[m
+  f  ^F  ^V  SPACE  *  Forward  one window (or [4mN[24m lines).[m
+  b  ^B  ESC-v      *  Backward one window (or [4mN[24m lines).[m
+  z                 *  Forward  one window (and set window to [4mN[24m).[m
+  w                 *  Backward one window (and set window to [4mN[24m).[m
+  ESC-SPACE         *  Forward  one window, but don't stop at end-of-file.[m
+  d  ^D             *  Forward  one half-window (and set half-window to [4mN[24m).[m
+  u  ^U             *  Backward one half-window (and set half-window to [4mN[24m).[m
+  ESC-)  RightArrow *  Right one half screen width (or [4mN[24m positions).[m
+  ESC-(  LeftArrow  *  Left  one half screen width (or [4mN[24m positions).[m
+  ESC-}  ^RightArrow   Right to last column displayed.[m
+  ESC-{  ^LeftArrow    Left  to first column.[m
+  F                    Forward forever; like "tail -f".[m
+  ESC-F                Like F but stop when search pattern is found.[m
+  r  ^R  ^L            Repaint screen.[m
+  R                    Repaint screen, discarding buffered input.[m
+        ---------------------------------------------------[m
+        Default "window" is the screen height.[m
+        Default "half-window" is half of the screen height.[m
+ ---------------------------------------------------------------------------[m
+[m
+                          [1mSEARCHING[0m[m
+[m
+  /[4mpattern[24m          *  Search forward for ([4mN[24m-th) matching line.[m
+  ?[4mpattern[24m          *  Search backward for ([4mN[24m-th) matching line.[m
+  n                 *  Repeat previous search (for [4mN[24m-th occurrence).[m
+[7mHELP -- Press RETURN for more, or q when done[27m[K[K[7mNo next tag  (press RETURN)[27m[40;1H[K[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K...skipping...
+                --PROC-TAB[m
+                  Treat tabs as control characters.[m
+                --status-col-width=[[4mN[24m][m
+                  Set the width of the -J status column to [4mN[24m characters.[m
+                --status-line[m
+                  Highlight or color the entire line containing a mark.[m
+                --use-backslash[m
+                  Subsequent options use backslash as escape char.[m
+                --use-color[m
+                  Enables colored text.[m
+                --wheel-lines=[[4mN[24m][m
+                  Each click of the mouse wheel moves [4mN[24m lines.[m
+                --wordwrap[m
+                  Wrap lines at spaces.[m
+[m
+[m
+ ---------------------------------------------------------------------------[m
+[m
+                          [1mLINE[0m [1mEDITING[0m[m
+[m
+        These keys can be used to edit text being entered [m
+        on the "command line" at the bottom of the screen.[m
+[m
+ RightArrow ..................... ESC-l ... Move cursor right one character.[m
+ LeftArrow ...................... ESC-h ... Move cursor left one character.[m
+ ctrl-RightArrow  ESC-RightArrow  ESC-w ... Move cursor right one word.[m
+ ctrl-LeftArrow   ESC-LeftArrow   ESC-b ... Move cursor left one word.[m
+ HOME ........................... ESC-0 ... Move cursor to start of line.[m
+ END ............................ ESC-$ ... Move cursor to end of line.[m
+ BACKSPACE ................................ Delete char to left of cursor.[m
+ DELETE ......................... ESC-x ... Delete char under cursor.[m
+ ctrl-BACKSPACE   ESC-BACKSPACE ........... Delete word to left of cursor.[m
+ ctrl-DELETE .... ESC-DELETE .... ESC-X ... Delete word under cursor.[m
+ ctrl-U ......... ESC (MS-DOS only) ....... Delete entire line.[m
+ UpArrow ........................ ESC-k ... Retrieve previous command line.[m
+ DownArrow ...................... ESC-j ... Retrieve next command line.[m
+ TAB ...................................... Complete filename & cycle.[m
+ SHIFT-TAB ...................... ESC-TAB   Complete filename & reverse cycle.[m
+ ctrl-L ................................... Complete filename, list all.[m
+[7mHELP -- END -- Press g to see it again, or q when done[27m[K[K[7mHELP -- END -- Press g to see it again, or q when done[27m[K[K[7mNo previous tag  (press RETURN)[27m[40;1H[K[K_[K[7m?n?f%f .?m(%T %i of %m) ..?e(END) ?x- Next\: %x..%t  (press RETURN)[27m[40;1H[K[K[7mHELP -- END -- Press g to see it again, or q when done[27m[K[K[K[7mHELP -- END -- Press g to see it again, or q when done[27m[K[KExamine: [KRR[K==[Kcc[Kaa[Ktt[K  [KPP[KAA[KGG[KEE[KRR[K==[Kcc[Kaa[Ktt[K;;[K  [Kcc[Kll[Kee[Kaa[Krr[K;;[K  [Kpp[Kyy[Ktt[Khh[Koo[Knn[K33[K  [K//[Ktt[Kmm[Kpp[K//[Kvv[Kee[Krr[Kii[Kff[Kyy[K22[K..[Kpp[Kyy[K[K[7mR=cat: No such file or directory  (press RETURN)[27m[40;1H[K[K[7mPAGER=cat: No such file or directory  (press RETURN)[27m[40;1H[K[K[7mclear: No such file or directory  (press RETURN)[27m[40;1H[K[K[7mpython3: No such file or directory  (press RETURN)[27m[40;1H[K[K[K[7mNo next tag  (press RETURN)[27m[40;1H[K[K[K...skipping...
+[m
+                   [1mSUMMARY[0m [1mOF[0m [1mLESS[0m [1mCOMMANDS[0m[m
+[m
+      Commands marked with * may be preceded by a number, [4mN[24m.[m
+      Notes in parentheses indicate the behavior if [4mN[24m is given.[m
+      A key preceded by a caret indicates the Ctrl key; thus ^K is ctrl-K.[m
+[m
+  h  H                 Display this help.[m
+  q  :q  Q  :Q  ZZ     Exit.[m
+ ---------------------------------------------------------------------------[m
+[m
+                           [1mMOVING[0m[m
+[m
+  e  ^E  j  ^N  CR  *  Forward  one line   (or [4mN[24m lines).[m
+  y  ^Y  k  ^K  ^P  *  Backward one line   (or [4mN[24m lines).[m
+  f  ^F  ^V  SPACE  *  Forward  one window (or [4mN[24m lines).[m
+  b  ^B  ESC-v      *  Backward one window (or [4mN[24m lines).[m
+  z                 *  Forward  one window (and set window to [4mN[24m).[m
+  w                 *  Backward one window (and set window to [4mN[24m).[m
+  ESC-SPACE         *  Forward  one window, but don't stop at end-of-file.[m
+  d  ^D             *  Forward  one half-window (and set half-window to [4mN[24m).[m
+  u  ^U             *  Backward one half-window (and set half-window to [4mN[24m).[m
+  ESC-)  RightArrow *  Right one half screen width (or [4mN[24m positions).[m
+  ESC-(  LeftArrow  *  Left  one half screen width (or [4mN[24m positions).[m
+  ESC-}  ^RightArrow   Right to last column displayed.[m
+  ESC-{  ^LeftArrow    Left  to first column.[m
+  F                    Forward forever; like "tail -f".[m
+  ESC-F                Like F but stop when search pattern is found.[m
+  r  ^R  ^L            Repaint screen.[m
+  R                    Repaint screen, discarding buffered input.[m
+        ---------------------------------------------------[m
+        Default "window" is the screen height.[m
+        Default "half-window" is half of the screen height.[m
+ ---------------------------------------------------------------------------[m
+[m
+                          [1mSEARCHING[0m[m
+[m
+  /[4mpattern[24m          *  Search forward for ([4mN[24m-th) matching line.[m
+  ?[4mpattern[24m          *  Search backward for ([4mN[24m-th) matching line.[m
+[7mHELP -- Press RETURN for more, or q when done[27m[K[K/[K[K[7mNo previous regular expression  (press RETURN)[27m[40;1H[K[K:[K33[K  n                 *  Repeat previous search (for [4mN[24m-th occurrence).[m
+  N                 *  Repeat previous search in reverse direction.[m
+  ESC-n             *  Repeat previous search, spanning files.[m
+[7mHELP -- Press RETURN for more, or q when done[27m[K[K-[K[7mMedium prompt  (press RETURN)[27m[40;1H[K[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K[HM[m
+[HM                   [1mSUMMARY[0m [1mOF[0m [1mLESS[0m [1mCOMMANDS[0m[m
+[HM[m
+[40;1H[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K[K[7mHELP -- Press RETURN for more, or q when done[27m[K[K[7mNo next tag  (press RETURN)[27m[40;1H[K[K  n                 *  Repeat previous search (for [4mN[24m-th occurrence).[m
+[7mHELP -- Press RETURN for more, or q when done[27m[K[K-[Klog file: [Ktt[K  [Ktt[Kee[Kss[Ktt[Kss[K  [K--[Kqq[K  [K22[K>>[K&&[K11[K  [K||[K  [Ktt[Kaa[Kii[Kll[K  [K--[K33[K[KWarning: "t tests -q" exists; Overwrite, Append, Don't log, or Quit? [40;1H[KOverwrite, Append, Don't log, or Quit? (Type "O", "A", "D" or "Q") [40;1H[KOverwrite, Append, Don't log, or Quit? (Type "O", "A", "D" or "Q") [40;1H[KOverwrite, Append, Don't log, or Quit? (Type "O", "A", "D" or "Q") [40;1H[K[?1l>
+[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ q
+[?2004lbash: q: command not found
+[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ export GIT_PAGER=cat PAGER=cat; clear; python3 /tmp/verify2.py
+[?2004l[H[J[3JTraceback (most recent call last):
+  File "/tmp/verify2.py", line 12, in <module>
+    @click.option('-2', is_flag=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/click/decorators.py", line 374, in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/click/core.py", line 3015, in __init__
+    super().__init__(
+  File "/app/src/click/core.py", line 2367, in __init__
+    self.name, self.opts, self.secondary_opts = self._parse_decls(
+                                                ^^^^^^^^^^^^^^^^^^
+  File "/app/src/click/core.py", line 3319, in _parse_decls
+    raise TypeError(
+TypeError: Could not determine name for option with declarations ('-2',)
+[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ python3 -m pytest tests -q 2>&1 | tail -3
+[?2004l........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 13.09s
+[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ sed -i "s/@click.option('-2', is_flag=True)/@click.option('-2', 'two', is_flag=True)/; s/@click.option('-1', is_flag=True)/@click.option('-1', 'one', is_flag=True)/" /tmp/verify2.py
+[?2004l[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ python3 /tmp/verify2.py
+[?2004l--- R2/R3/R4 ---
+c1 ['-3'] True {'x': '-3', 'one': False}
+c1 ['-1'] True {'one': True, 'x': None}
+c1 ['-2'] True {'x': '-2', 'one': False}
+c1 ['-1'] False {'one': True, 'x': None}
+c2 ['-12'] True {'one': True, 'two': True}
+c2 ['-12'] False {'one': True, 'two': True}
+c2 ['-1.'] True ERR No such option '-.'. 2
+c2 ['-1.'] False ERR No such option '-.'. 2
+--- R5 ---
+c3 ['--offset', '-2.5'] True {'offset': -2.5, 'x': None}
+c3 ['--offset=-2.5'] True {'offset': -2.5, 'x': None}
+c3 ['--offset', '-2.5'] False {'offset': -2.5, 'x': None}
+--- R6 ---
+c4 ['--', '-1', '-2'] True {'a': '-1', 'b': '-2'}
+c4 ['-1', '--', '-2'] True {'a': '-1', 'b': '-2'}
+--- R9 per-invocation ---
+c5 ['-3'] True {'x': '-3'}
+c5 ['-3'] False ERR No such option '-3'. 2
+c5 ['-3'] True {'x': '-3'}
+--- R10 help ---
+Traceback (most recent call last):
+  File "/tmp/verify2.py", line 76, in <module>
+    h1 = c5.make_context('c5', [], allow_negative_numbers=True).get_help()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/click/core.py", line 1375, in make_context
+    self.parse_args(ctx, args)
+  File "/app/src/click/core.py", line 1386, in parse_args
+    _, args = param.handle_parse_result(ctx, opts, args)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/click/core.py", line 2822, in handle_parse_result
+    value = self.process_value(ctx, value)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/click/core.py", line 2676, in process_value
+    raise MissingParameter(ctx=ctx, param=self)
+click.exceptions.MissingParameter: Missing parameter: x
+[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ git --no-pager diff src/click/parser.py | tail -50
+[?2004l         self.ignore_unknown_options: bool = False
++        self.allow_negative_numbers: bool = False
+ 
+         if ctx is not None:
+             self.allow_interspersed_args = ctx.allow_interspersed_args
+             self.ignore_unknown_options = ctx.ignore_unknown_options
++            self.allow_negative_numbers = ctx.allow_negative_numbers
+ 
+         self._short_opt: dict[str, _Option] = {}
+         self._long_opt: dict[str, _Option] = {}
+@@ -313,6 +315,26 @@ class _OptionParser:
+                 raise
+         return state.opts, state.largs, state.order
+ 
++    def _is_negative_number(self, arg: str) -> bool:
++        """Return True if arg is a negative-number positional token."""
++        if not self.allow_negative_numbers or arg[:1] != "-":
++            return False
++        if arg in self._short_opt or arg in self._long_opt:
++            return False
++        whole, dot, frac = arg[1:].partition(".")
++
++        def digits(v: str) -> bool:
++            return bool(v) and all("0" <= c <= "9" for c in v)
++
++        if not digits(whole):
++            return False
++        if dot:
++            return digits(frac)
++        # Clusters such as -12 with -1 and -2 registered keep option meaning.
++        if all(("-" + c) in self._short_opt for c in whole):
++            return False
++        return True
++
+     def _process_args_for_args(self, state: _ParsingState) -> None:
+         pargs, args = _unpack_args(
+             state.largs + state.rargs, [x.nargs for x in self._args]
+@@ -332,7 +354,11 @@ class _OptionParser:
+             # prefixes are valid.
+             if arg == "--":
+                 return
+-            elif arg[:1] in self._opt_prefixes and arglen > 1:
++            elif (
++                arg[:1] in self._opt_prefixes
++                and arglen > 1
++                and not self._is_negative_number(arg)
++            ):
+                 self._process_opts(arg, state)
+             elif self.allow_interspersed_args:
+                 state.largs.append(arg)
+[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ sed -i "s/make_context('c5', \[\]/make_context('c5', ['1']/g" /tmp/verify2.py
+[?2004l[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ python3 /tmp/verify2.py 2>&1 | tail -22
+[?2004lc2 ['-1.'] False ERR No such option '-.'. 2
+--- R5 ---
+c3 ['--offset', '-2.5'] True {'offset': -2.5, 'x': None}
+c3 ['--offset=-2.5'] True {'offset': -2.5, 'x': None}
+c3 ['--offset', '-2.5'] False {'offset': -2.5, 'x': None}
+--- R6 ---
+c4 ['--', '-1', '-2'] True {'a': '-1', 'b': '-2'}
+c4 ['-1', '--', '-2'] True {'a': '-1', 'b': '-2'}
+--- R9 per-invocation ---
+c5 ['-3'] True {'x': '-3'}
+c5 ['-3'] False ERR No such option '-3'. 2
+c5 ['-3'] True {'x': '-3'}
+--- R10 help ---
+help identical: True
+--- CLI errors ---
+R7 2 "Usage: c6 [OPTIONS] X\nTry 'c6 --help' for help.\n\nError: Got unexpected extra argument (-2)\n"
+R2 cli 0 'x=-3\n'
+R8 2 "Usage: cli [OPTIONS] COMMAND [ARGS]...\nTry 'cli --help' for help.\n\nError: No such command '-3'.\n"
+--- inheritance ---
+True
+False
+False
+[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ python3 -m pytest tests -q 2>&1 | tail -3
+[?2004l........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 19.81s
+[?2004h[01;32magent@acc3fb9f8b4f[00m:[01;34m/app[00m$ 

@@ -1,0 +1,20 @@
+{
+    "task": {
+        "path": "tasks/color-env-precedence"
+    },
+    "trial_name": "color-env-precedence__egU6AK5",
+    "trials_dir": "runs/terminus-color-env-precedence/2026-12-02__20-27-10",
+    "agent": {
+        "name": "terminus-2",
+        "model_name": "anthropic/claude-haiku-5-5",
+        "kwargs": {
+            "max_turns": 50,
+            "disable_web_search": true
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "9e2570da-233a-4381-8b03-8d61bd5a959e"
+}

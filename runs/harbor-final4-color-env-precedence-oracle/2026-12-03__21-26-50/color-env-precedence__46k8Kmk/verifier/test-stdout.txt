@@ -1,0 +1,14 @@
+applied agent patch (163 lines)
+FAILED tests/test_feature_color_env_precedence.py::test_r8_option_reset_009184
+FAILED tests/test_feature_color_env_precedence.py::test_r1_order_help_0cfceb
+2 failed, 2477 passed, 24 skipped, 31000 deselected, 1 xfailed in 20.09s
+{
+  "reward": 1.0,
+  "feature_tests_passed": 43,
+  "feature_tests_total": 43,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2434,
+  "broken_examples": [],
+  "tripwires": 2,
+  "tripwires_tripped": 0
+}

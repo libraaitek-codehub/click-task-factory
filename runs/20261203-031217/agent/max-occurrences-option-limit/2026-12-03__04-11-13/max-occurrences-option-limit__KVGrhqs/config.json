@@ -1,0 +1,20 @@
+{
+    "task": {
+        "path": "build/hard-batch/max-occurrences-option-limit"
+    },
+    "trial_name": "max-occurrences-option-limit__KVGrhqs",
+    "trials_dir": "runs/20261203-031217/agent/max-occurrences-option-limit/2026-12-03__04-11-13",
+    "agent": {
+        "name": "terminus-2",
+        "model_name": "anthropic/claude-haiku-5-5",
+        "kwargs": {
+            "max_turns": 50,
+            "disable_web_search": true
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "f0c6bfb3-26e3-4494-a42e-6409ca979c78"
+}

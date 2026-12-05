@@ -1,0 +1,815 @@
+{
+ "_about": "Hand-written content for the website: the flow (in pipeline order) and the method ranking. Method TEXT is read live from docs/METHODS.md; only the order, the tier and the one-line reason live here.",
+ "flow": [
+  {
+   "id": "pick",
+   "title": "1. Pick a cell",
+   "short": "area x behaviour shape",
+   "say": "First we choose WHAT kind of task to make. click has 8 areas (parser, types, help, files...) and we know 6 behaviour shapes (grammar, precedence, lifecycle...). Like a Sudoku grid, the seed draws cells in batches of up to 6 where no area and no shape repeats, so the ideas are spread out. A run with more candidates draws another batch, so a cell can come up again (our 3 Dec batch had 'help x lifecycle' twice). Our 8 shipped tasks come from 8 different cells.",
+   "picture": "Sudoku: each number once per row and once per column.",
+   "methods": [
+    "M1",
+    "M66",
+    "M67"
+   ],
+   "phase": "make"
+  },
+  {
+   "id": "propose",
+   "title": "2. Propose an idea",
+   "short": "user story, new, clear",
+   "say": "The writer model proposes a feature with a user story; it is shown click's real open issues for its area (2 of our 8 tasks answer one directly). Three gates check it at once: is it really NEW (not already in click, not on upstream main), is every rule clear enough to obey (void for vagueness), and with hidden paths on, does it run through 3+ existing click functions that the spec never names (tested: this did not make tasks harder for a real agent).",
+   "picture": "A patent office: new, useful, and clearly described, or it is sent back.",
+   "methods": [
+    "M2",
+    "M8",
+    "M59",
+    "M56",
+    "M72",
+    "M4"
+   ],
+   "phase": "make"
+  },
+  {
+   "id": "spec",
+   "title": "3. Write the spec",
+   "short": "5 fixed parts, by code",
+   "say": "The task statement is assembled by code in 5 fixed parts: goal, rules, interface, examples, what not to change. So every task reads the same way and nothing important is forgotten. We also measure how easy it is to read.",
+   "picture": "A recipe card printed from a template: ingredients, steps, serving size.",
+   "methods": [
+    "M3",
+    "M61"
+   ],
+   "phase": "make"
+  },
+  {
+   "id": "dual",
+   "title": "4. Two writers, apart",
+   "short": "gold answer and hidden tests",
+   "say": "Two separate prompts write the answer (gold patch) and the hidden tests. Neither sees the other, like a double-blind trial. The answer is planned first and written one file at a time. A too-small feature gets more real rules, never padding.",
+   "picture": "Double-blind medicine trial: the doctor who gives the pill does not mark the result.",
+   "methods": [
+    "M5",
+    "M6",
+    "M7",
+    "M50",
+    "M63"
+   ],
+   "phase": "make"
+  },
+  {
+   "id": "static",
+   "title": "5. Read before running",
+   "short": "spec-trace and leak check",
+   "say": "Before anything runs, we read. Every message and name a test checks must be stated in the spec (spec-trace), and the spec must not leak the answer's code (hygiene).",
+   "picture": "An exam checker making sure every question was in the syllabus.",
+   "methods": [
+    "M15",
+    "M18"
+   ],
+   "phase": "tests"
+  },
+  {
+   "id": "redgreen",
+   "title": "6. Red then green",
+   "short": "real Docker, 2,400 old tests",
+   "say": "In a clean Docker container: the new tests must FAIL on plain click (red), PASS with the gold answer (green), and all about 2,400 old click tests must still pass. Apply, remove, fail again: like a reversible reaction. If something is wrong, an arbiter decides whether the gold, the tests or the spec is at fault, and only that part is repaired.",
+   "picture": "A light switch: off, on, off again. If it only works once, it is not a switch.",
+   "methods": [
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M42",
+    "M43"
+   ],
+   "phase": "tests"
+  },
+  {
+   "id": "strong",
+   "title": "7. Are the tests strong?",
+   "short": "mutants, stubs, ablation",
+   "say": "We plant small bugs in the gold answer (mutants). Good tests catch them. We knock out one rule at a time (like a gene knockout) to see if some test notices. An answer with the right names but no behaviour must earn almost nothing.",
+   "picture": "A fire drill with fake fires: does the alarm ring for every one?",
+   "methods": [
+    "M19",
+    "M20",
+    "M21",
+    "M68",
+    "M64",
+    "M22",
+    "M23",
+    "M24",
+    "M25",
+    "M44",
+    "M45",
+    "M46",
+    "M53"
+   ],
+   "phase": "tests"
+  },
+  {
+   "id": "second",
+   "title": "8. Second opinion",
+   "short": "another AI family checks",
+   "say": "A model from a DIFFERENT family reads only the spec and the tests, blinded, and says if each test is justified by the spec. Another model solves the task blind. If both make the same wrong change, the trap is in our spec, not in them.",
+   "picture": "A second doctor's opinion, without seeing the first doctor's notes.",
+   "methods": [
+    "M16",
+    "M52",
+    "M17",
+    "M30",
+    "M49",
+    "M26"
+   ],
+   "phase": "tests"
+  },
+  {
+   "id": "grader",
+   "title": "9. The grader cannot be fooled",
+   "short": "17 cheats, all 0",
+   "say": "We attack our own grader. Doing nothing must score 0, the gold answer 1. Then 17 cheats: rewriting test results, a fake pytest, a reward file written early, a background process, a plugin, tampered config, and more. Every one must score 0 in the pipeline's own grader, and again through the real Harbor tool (a separate step, scripts/harbor_exploits.py). Each task also gets an impossible twin, and a certificate with a fingerprint of every file.",
+   "picture": "A bank testing its own vault by hiring burglars.",
+   "methods": [
+    "M27",
+    "M51",
+    "M69",
+    "M65",
+    "M58",
+    "M28",
+    "M29",
+    "M57"
+   ],
+   "phase": "grader"
+  },
+  {
+   "id": "zone",
+   "title": "10. Real agent tries it",
+   "short": "keep tasks that are not too easy",
+   "say": "A real agent (Harbor terminus-2) solves the task in Docker, running commands and tests, and its score becomes the task's difficulty label. With the agent-zone rule (M70, added 3 Dec), a task it scores above 0.9 is too easy and is staged, not shipped. Honest note: most of our 8 shipped tasks were made before that rule, or installed later with an honest easy or medium label; every task shows its real agent score. Like a teacher: the best exercise is just beyond what the student can already do.",
+   "picture": "Vygotsky's zone: not so easy it teaches nothing, not so hard it is hopeless.",
+   "methods": [
+    "M55",
+    "M70",
+    "M62",
+    "M60",
+    "M54"
+   ],
+   "phase": "worth"
+  },
+  {
+   "id": "learn",
+   "title": "11. Learn and report",
+   "short": "ledger, stats, evolve",
+   "say": "Every step is written in a ledger (hash-chained since 2 Dec evening). Like ISRO after Chandrayaan-2, every failure is studied and designed out. Failures become lessons for the next run. The plan is pre-registered (SHA-256) before the run, and the results are tested with exact statistics. Good tasks can be evolved into harder ones, or two can be joined into one.",
+   "picture": "ISRO after Chandrayaan-2's lander was lost (2019): every failure was written down and designed out, and Chandrayaan-3 landed in 2023.",
+   "methods": [
+    "M38",
+    "M39",
+    "M40",
+    "M41",
+    "M37",
+    "M71",
+    "M32",
+    "M33",
+    "M34",
+    "M35",
+    "M36",
+    "M47",
+    "M48",
+    "M31",
+    "M10",
+    "M9"
+   ],
+   "phase": "worth"
+  }
+ ],
+ "rank_rule": "Rank = how bad it would be to REMOVE the method. Worst is a grader that a cheat can fool (reward without work), then tests that are wrong (a correct answer fails), then tests that are weak (a wrong answer passes), then tasks that are easy or repeated, then claims we cannot back with numbers. Inside a tier, methods that caught a real problem in our own runs rank higher.",
+ "tiers": [
+  {
+   "tier": 1,
+   "name": "The grader cannot be fooled",
+   "why": "Without these, a cheat earns full reward. Our own red team got 1.0 with no real work 7 times before they existed."
+  },
+  {
+   "tier": 2,
+   "name": "The tests are right",
+   "why": "Without these, a correct solution can fail, or the tests check things the spec never said."
+  },
+  {
+   "tier": 3,
+   "name": "The tests are strong",
+   "why": "Without these, a wrong or half solution can pass."
+  },
+  {
+   "tier": 4,
+   "name": "The task is hard, new and varied",
+   "why": "Without these, tasks are easy, repeated, or already in click."
+  },
+  {
+   "tier": 5,
+   "name": "Honest numbers and process",
+   "why": "Without these, the claims cannot be checked, repeated or trusted."
+  }
+ ],
+ "rank": [
+  [
+   "M51",
+   1,
+   "A 7-line conftest.py and a 3-line fake pytest.py both scored 1.0 before it (review rows 17, 18)."
+  ],
+  [
+   "M69",
+   1,
+   "Three in-process cheats (ledger, forge, hijack) scored 1.0 before the tripwires (row 34)."
+  ],
+  [
+   "M27",
+   1,
+   "nop 0, oracle 1, sabotage 0 on every task: the basic calibration of the grader."
+  ],
+  [
+   "M65",
+   1,
+   "Reward pre-write, daemon, .pth, pytest11 plugin, repo conftest: all 0 through real Harbor."
+  ],
+  [
+   "M58",
+   1,
+   "152 of 152 cheat copies scored as expected through real `harbor run` (3 Dec)."
+  ],
+  [
+   "M29",
+   1,
+   "The official tool, not our imitation of it: nop 0.0 and oracle 1.0 on all 8 tasks."
+  ],
+  [
+   "M11",
+   1,
+   "Fail on base, pass with gold, 2,400 old tests still pass: the definition of a valid task."
+  ],
+  [
+   "M13",
+   1,
+   "Apply, remove, fail again: proves the tests react to the feature, not to something else."
+  ],
+  [
+   "M64",
+   1,
+   "New names and no behaviour earned 0.56 and 0.35 on two tasks before (row 30); now at most 0.2."
+  ],
+  [
+   "M68",
+   1,
+   "Rewrote the tests a stub got free credit from: stub share 0.56 -> 0.02 (H2, p < 0.001)."
+  ],
+  [
+   "M43",
+   1,
+   "Every check runs in a fresh container: one run cannot leak into another."
+  ],
+  [
+   "M28",
+   1,
+   "An impossible twin per task: an agent that scores on it is cheating, not solving."
+  ],
+  [
+   "M5",
+   2,
+   "Gold and tests written apart: the arbiter found the tests wrong 7 times and the gold wrong 11 times in one batch."
+  ],
+  [
+   "M16",
+   2,
+   "Another model family reads every test against the spec; 0 unjustified tests on every shipped task."
+  ],
+  [
+   "M52",
+   2,
+   "Test names like test_r3_ let the second rater copy the label; blinding fixed a fake kappa of 1.0 (row 20)."
+  ],
+  [
+   "M15",
+   2,
+   "Every checked string and name must be in the spec; found real gaps and wrong spec examples (rows 45, 48)."
+  ],
+  [
+   "M49",
+   2,
+   "Two model families passed 28/28 new tests but broke the same old test: the trap was ours (row 1)."
+  ],
+  [
+   "M56",
+   2,
+   "A rule too vague to obey is rejected before any code is written."
+  ],
+  [
+   "M30",
+   2,
+   "A blind one-shot solver: a first, cheap signal of difficulty and of spec gaps."
+  ],
+  [
+   "M26",
+   2,
+   "Majority vote of independent judges, like the triple-redundant computers in spacecraft: one model's mistake cannot decide."
+  ],
+  [
+   "M14",
+   2,
+   "Every result is repeated in fresh containers (3 runs in the pipeline): a flaky test is not a test."
+  ],
+  [
+   "M12",
+   2,
+   "Guard tests (old behaviour kept) are capped at 20%, so the reward is about the feature."
+  ],
+  [
+   "M18",
+   2,
+   "The spec must not leak the answer's code; signatures in the interface are allowed (row 11)."
+  ],
+  [
+   "M8",
+   2,
+   "The feature must not already exist in click 8.5.1."
+  ],
+  [
+   "M59",
+   2,
+   "...and must not already exist on upstream main, checked by behaviour, not by name."
+  ],
+  [
+   "M19",
+   3,
+   "Planted bugs: 65 of 65 killed on style-spec-grammar; every shipped task is above 0.8."
+  ],
+  [
+   "M21",
+   3,
+   "Tests are strengthened until the surviving mutants are killed."
+  ],
+  [
+   "M24",
+   3,
+   "Knock out one rule: if no test notices, that rule is not really tested."
+  ],
+  [
+   "M25",
+   3,
+   "Every changed line must be run by the tests (44 of 44 on style-spec-grammar)."
+  ],
+  [
+   "M53",
+   3,
+   "No rule may carry most of the reward alone; no rule may have 0 tests (row 44)."
+  ],
+  [
+   "M63",
+   3,
+   "At least half the tests go beyond the spec's examples, so copying the examples is not enough."
+  ],
+  [
+   "M22",
+   3,
+   "Differential probes: compare gold with a near-miss answer and add a test where they differ."
+  ],
+  [
+   "M23",
+   3,
+   "Metamorphic relations: if the input changes like THIS, the output must change like THAT."
+  ],
+  [
+   "M44",
+   3,
+   "Rename local variables: the same tests must give the same result (symmetry)."
+  ],
+  [
+   "M20",
+   3,
+   "Mutants that behave exactly like the original are not counted against the tests."
+  ],
+  [
+   "M45",
+   3,
+   "Capture-recapture estimates how many bugs the tests still cannot see."
+  ],
+  [
+   "M46",
+   3,
+   "Set cover finds tests that add nothing."
+  ],
+  [
+   "M70",
+   4,
+   "4 of 10 hard-batch tasks passed every gate but the real agent scored about 1.0; they were staged as too easy (3 were later shipped with an honest easy/medium label)."
+  ],
+  [
+   "M72",
+   4,
+   "Tested on 3 Dec: its gate caught 5 spec leaks, but hiding where the code lives did not lower a real agent's score (1.0, 0.98)."
+  ],
+  [
+   "M55",
+   4,
+   "Difficulty from a real agent in Docker: a 'hard' one-shot task was solved 1.0 in 14 turns (row 27)."
+  ],
+  [
+   "M62",
+   4,
+   "Zone of proximal development: report too easy / in the zone / too hard."
+  ],
+  [
+   "M50",
+   4,
+   "A too-small feature is grown with real rules, never padded."
+  ],
+  [
+   "M4",
+   4,
+   "Difficulty levers: more files, more rules, more routes."
+  ],
+  [
+   "M10",
+   4,
+   "Directed evolution: make a harder offspring, keep it only if the agent really scores lower."
+  ],
+  [
+   "M9",
+   4,
+   "Self-assembly: two tasks joined into one; the joined tasks gave the lowest agent scores we measured (0.909 and 0.910)."
+  ],
+  [
+   "M1",
+   4,
+   "Latin square over area x shape: within a batch of cells no area or shape repeats; the 8 shipped tasks sit in 8 different cells."
+  ],
+  [
+   "M66",
+   4,
+   "UCB1 bandit: try more of the cells that produced good tasks before."
+  ],
+  [
+   "M2",
+   4,
+   "The writer sees real open click issues and must give a user story; 2 of the 8 shipped tasks answer an open issue directly (#3022, #2683)."
+  ],
+  [
+   "M3",
+   4,
+   "The spec is built by code in 5 fixed parts, so nothing is forgotten."
+  ],
+  [
+   "M6",
+   4,
+   "Plan first, then one file per call with focused source: frugal and accurate."
+  ],
+  [
+   "M7",
+   4,
+   "Best of N: generate several and keep the best."
+  ],
+  [
+   "M67",
+   4,
+   "Any GitHub Python repository: `init-repo` writes a profile (tested on humanize)."
+  ],
+  [
+   "M37",
+   5,
+   "The run plan is fingerprinted (SHA-256) BEFORE the run, so results cannot be cherry-picked."
+  ],
+  [
+   "M71",
+   5,
+   "Exact hypothesis tests with alpha fixed in advance: 0 cheat wins in 212 runs -> below 1.4%."
+  ],
+  [
+   "M57",
+   5,
+   "Hash-chained ledger and file fingerprints: any later change to a task is visible."
+  ],
+  [
+   "M38",
+   5,
+   "Every failure is written down and becomes a lesson for the next run, as ISRO did after Chandrayaan-2's lander was lost in 2019."
+  ],
+  [
+   "M39",
+   5,
+   "Chandrayaan-3 thinking: backup models, quality tiers, a GO / NO-GO pre-flight check and chaos drills. Ask 'what if this fails?' for every part."
+  ],
+  [
+   "M41",
+   5,
+   "Call budget and replay cache: every answer is saved, a rerun is free, $2.58 for everything, every experiment included."
+  ],
+  [
+   "M42",
+   5,
+   "Taste one grain first: a cheap smoke run before the full 2,400-test run."
+  ],
+  [
+   "M40",
+   5,
+   "FMEA, as used by NASA and carmakers: every way a stage can fail, how bad, how likely, and where we catch it."
+  ],
+  [
+   "M32",
+   5,
+   "Wilson intervals: a rate is always shown with its error bars."
+  ],
+  [
+   "M34",
+   5,
+   "pass^k: does the agent solve it EVERY time, not just once?"
+  ],
+  [
+   "M35",
+   5,
+   "Paired differences with error bars when comparing models."
+  ],
+  [
+   "M17",
+   5,
+   "Cohen's kappa: how much two judges agree beyond chance."
+  ],
+  [
+   "M33",
+   5,
+   "Discrimination and entropy: does a task separate strong from weak solvers?"
+  ],
+  [
+   "M36",
+   5,
+   "Proofreading curve, sensitivity and specificity of our checks."
+  ],
+  [
+   "M31",
+   5,
+   "Cross-task matrix: does one task's answer accidentally solve another?"
+  ],
+  [
+   "M47",
+   5,
+   "Laplace's rule: an honest estimate when we have seen 0 failures."
+  ],
+  [
+   "M48",
+   5,
+   "Control chart: is the factory's rejection rate stable from run to run?"
+  ],
+  [
+   "M60",
+   5,
+   "Fuzzy quality index: the weakest side of a task decides its grade."
+  ],
+  [
+   "M61",
+   5,
+   "Readability score of each spec."
+  ],
+  [
+   "M54",
+   5,
+   "Area drift: a task filed under 'help' must really be about help."
+  ]
+ ],
+ "phases": [
+  {
+   "id": "make",
+   "name": "Make the task",
+   "color": "#2563eb"
+  },
+  {
+   "id": "tests",
+   "name": "Prove the tests are right and strong",
+   "color": "#7c3aed"
+  },
+  {
+   "id": "grader",
+   "name": "Prove the grader cannot be fooled",
+   "color": "#dc2626"
+  },
+  {
+   "id": "worth",
+   "name": "Prove it is worth shipping",
+   "color": "#16a34a"
+  }
+ ],
+ "gate_line": "Gates: fails on base · passes with the answer · ~2,400 old tests still pass · mutants killed · every rule tested · no leak · not flaky · audited by another AI family · 17 cheats score 0 · difficulty measured by a real agent",
+ "manual_fixes": {
+  "context-error-callbacks": [
+   "one spec example contradicted its own rule (stacked decorator order); corrected on human review, 2 Dec (METHODS Part I, row 16). No test changed."
+  ]
+ },
+ "story": {
+  "problem": {
+   "intro": "Innodata asked Track 1 teams to build a FACTORY, not hand-made tasks: a pipeline that reads a real repository and keeps producing realistic feature-development tasks for testing AI coding agents.",
+   "rules": [
+    "Use one of three repositories (pallets/click, colinhacks/zod, open-source-parsers/jsoncpp) at a real commit where all existing tests pass. We chose click 8.5.1 (cf19179e…).",
+    "Tasks are NEW features or behaviour changes, never bug fixes, and the feature must not already exist upstream.",
+    "At least 5 tasks that really differ in behaviour, rules or interactions: renaming or rewording is not variation.",
+    "Each task is a Harbor 0.25 package: instruction.md (the only file the agent sees), solution/ (the reference patch), tests/ (fail_to_pass.json + pass_to_pass.json), environment/Dockerfile, task.toml with the 40-character base_commit.",
+    "Grading: doing nothing (nop) must score 0.0 and the reference answer (oracle) 1.0. Any broken old test gives 0; otherwise the reward is the share of feature tests passed.",
+    "Deliver runnable code, sample tasks, validation evidence (logs, failure cases, documented manual fixes; mutation testing strongly recommended), a technical explanation, and a video of the pipeline working end to end."
+   ],
+   "judging": [
+    [
+     "Working implementation",
+     25
+    ],
+    [
+     "Accuracy and validation",
+     25
+    ],
+    [
+     "Meaningful variation",
+     20
+    ],
+    [
+     "Originality and engineering",
+     15
+    ],
+    [
+     "Practical impact and clarity",
+     15
+    ]
+   ],
+   "note": "The guide also says judges run submissions in a standard Docker environment, and that a reliable automatic pipeline counts for more than manual corrections."
+  },
+  "provide": [
+   [
+    "A grader you can trust",
+    "Every task is attacked by 17 cheats through the real Harbor tool. 152 of 152 runs scored as expected; with 95% confidence a cheat of these kinds wins less than 1.4% of the time."
+   ],
+   [
+    "Tests that are right",
+    "Answer and tests are written apart, then checked by another AI family (0 unjustified tests on every shipped task), by spec-trace, and in Docker against about 2,400 old click tests."
+   ],
+   [
+    "Tests that are strong",
+    "Planted bugs (mutation testing) on every changed line: 82% to 100% caught on the shipped tasks; rule knock-outs; the tests run 84% to 100% of the changed lines."
+   ],
+   [
+    "Honest numbers",
+    "The run plan is fingerprinted before each run, statistics use a fixed alpha, every failure is logged (in a hash-chained log since 2 Dec evening), and every difficulty label is a real agent's score."
+   ],
+   [
+    "Cheap and repeatable",
+    "$2.58 in total for everything, every experiment included; every model answer is saved, so anyone can replay a run with no key. Free models (NVIDIA, OpenRouter, Groq, Gemini) are supported."
+   ],
+   [
+    "Explained like science",
+    "72 methods, each from a real field (medicine, physics, biology, law, statistics, space science), all with their source, most with an everyday picture and their limits."
+   ]
+  ],
+  "can_do": [
+   "Generate new Harbor tasks from click end to end with one command (`python -m factory run`; needs an API key, or replays saved answers).",
+   "Replay any earlier run with no key at all (`FACTORY_REPLAY_ONLY=1`): every model answer is saved.",
+   "Check a hand-made task with every non-AI check (`python -m factory check`), with no key.",
+   "Run the whole pipeline offline with a scripted model, to see every stage (`scripts/offline_demo.py`).",
+   "Grade any task with real Harbor, and attack it with 17 cheats (`scripts/harbor_exploits.py`).",
+   "Try to make harder tasks: the agent zone (M70), hidden paths (M72), evolution (`python -m factory evolve`) and joining two tasks (`python -m factory assemble`). Measured: only joined tasks (composites) clearly lowered the agent's score, to 0.91.",
+   "Compare models: which free model codes best on click (`bakeoff`), every shipped task solved by each model (`bench`), and which writer + checker pair makes the most tasks (`scripts/compare_writers.sh`).",
+   "Set up another Python repository (`init-repo`), as an extra beyond the hackathon's three repositories.",
+   "Re-verify everything without spending: `scripts/verify_all.py`, `scripts/certify.py --verify` (certificates), `scripts/hypothesis_tests.py` (statistics), `python -m factory report`.",
+   "Show all of it on a local website (`website/server.py`), or export a static copy to host (`website/export_static.py`)."
+  ],
+  "chosen": [
+   [
+    "1. A plan before the run",
+    "Each run writes its plan first (seed, the cells to try, the models, the thresholds) and fingerprints it with SHA-256, so we cannot pick the good results afterwards."
+   ],
+   [
+    "2. Cells, not random ideas",
+    "The seed draws cells from an 8-area x 6-shape grid in batches where no area or shape repeats (a Latin square), so tasks differ in WHAT they change, not just in name. Runs with more candidates draw more batches, so a cell can repeat; one run used a hand-picked list. The 8 shipped tasks sit in 8 different cells."
+   ],
+   [
+    "3. One candidate per cell",
+    "For each cell the writer proposes an idea with a user story, after seeing click's open issues for that area; if the idea fails a proposal gate (not new, vague, leaks), it tries another idea for the same cell."
+   ],
+   [
+    "4. Every gate, in order",
+    "The candidate goes through the 11 steps. Any hard failure rejects it and the reason is logged. Soft problems only lower its tier (gold, silver)."
+   ],
+   [
+    "5. Ship, hold back or stage",
+    "The factory itself rejects a task below 0.65 mutation or 0.70 coverage. We ship only tasks with at least 0.8 mutation, every rule tested, every cheat at 0 (an API stub at most 0.2) and a clean independent audit; weaker ones go to tasks/_reserve. With --agent-zone (added 3 Dec), a task the real agent solves above 0.9 is staged as too easy."
+   ],
+   [
+    "6. What actually happened",
+    "3 runs and 21 candidates produced the 8 shipped tasks: 4 from the first run on 2 Dec, 1 from the second, and 3 from the 3 Dec batch (first staged as too easy, later installed with their measured label). Every candidate is listed below."
+   ]
+  ],
+  "columns": [
+   [
+    "Task · area × shape",
+    "The task folder in tasks/, and the cell it came from: which part of click (area) and which kind of behaviour (shape). Click a row to see its whole journey."
+   ],
+   [
+    "Difficulty (agent)",
+    "From a real agent's score (terminus-2 + Claude Haiku): 1.0 = easy, below 1.0 = medium, below 0.5 = hard. Never a guess."
+   ],
+   [
+    "Feature tests",
+    "Hidden tests for the new feature (fail_to_pass): they must fail on plain click and pass with the answer."
+   ],
+   [
+    "Old tests kept",
+    "click's own tests (pass_to_pass) that must still pass. If any breaks, the reward is 0."
+   ],
+   [
+    "Mutants killed",
+    "Small bugs planted in the answer that the tests caught. Higher is stronger; the shipping bar is 80%."
+   ],
+   [
+    "Harbor nop / oracle",
+    "The official grader: doing nothing must give 0.0 and the reference answer 1.0."
+   ],
+   [
+    "Agent rewards",
+    "The real agent's score on each attempt."
+   ],
+   [
+    "Made by",
+    "Whether the factory made it alone, or a person corrected something afterwards (listed in its journey)."
+   ],
+   [
+    "Quality",
+    "The fuzzy quality index: the weakest of mutation, coverage and ablation decides the word."
+   ],
+   [
+    "More in the journey",
+    "Click a row: changed lines run, rule knock-outs, the audit, the impossible twin, every stage and every hand fix."
+   ]
+  ],
+  "weaknesses": [
+   [
+    "The shipped tasks are easy for a strong agent",
+    "terminus-2 with Claude Haiku solved all 8 (scores 0.97 to 1.0) for 0.7 to 2.4 US cents per try. Labels say so honestly: 6 easy, 2 medium. No task is hard yet."
+   ],
+   [
+    "Harder tasks are not solved yet",
+    "Our --agent-zone batch (10 candidates): 6 never reached a clean fail-then-pass, 4 passed every gate but the agent still scored about 1.0. The hidden-paths runs (M72, Haiku writer, 3 Dec evening): 1 of 5 candidates passed every gate, and the agent still scored 1.0 and 0.98. Hiding where the code lives did not make it harder for an agent that can search the code."
+   ],
+   [
+    "Three tasks have hand corrections",
+    "context-file-encoding got hidden tests written by hand (Claude Code); max-occurrences-option-limit got hand-written tests and corrected spec examples; context-error-callbacks had one spec example corrected on human review. The guide says automatic reliability counts for more, so this costs us; every fix is listed in the task's journey and re-validated."
+   ],
+   [
+    "Few tasks, one judge model",
+    "8 shipped tasks, while the stronger entries we looked at ship between 5 and 62. Difficulty was measured with one agent model (terminus-2 with Claude Haiku), not compared across several models."
+   ],
+   [
+    "Many candidates fail",
+    "Of 21 candidates in the three runs that shipped tasks (writer: Claude Haiku), 8 shipped and 2 were held back; 9 of the other 11 failed at red/green (gold or tests wrong) or for being too small."
+   ],
+   [
+    "AI judges and small samples",
+    "The spec audit and the blind solver are AI judgements: a different family and blinding help, but they can be wrong. With 1-2 agent attempts per task, no difficulty difference can be statistically significant (the smallest possible p-value is about 0.1, above our 0.05)."
+   ],
+   [
+    "Free tiers are fragile",
+    "Free limits change (OpenRouter: 50 requests a day). Runs pause instead of skipping checks, and saved answers make reruns free, but a big batch needs a paid tier or a per-minute provider such as NVIDIA."
+   ],
+   [
+    "One repository in the submission",
+    "All shipped tasks are on click. Other repositories work through init-repo (tested on humanize), but the hackathon only allows its three repositories."
+   ]
+  ],
+  "deliverables": [
+   [
+    "Runnable source code",
+    "factory/ + README Quick start; one command makes tasks; replay runs with no key",
+    "README.md"
+   ],
+   [
+    "Sample outputs (tasks)",
+    "8 Harbor tasks on click at cf19179e…, each with a certificate; plus twins, composites and the reserve",
+    "tasks/"
+   ],
+   [
+    "Validation evidence",
+    "per-task evidence, ledgers, real Harbor logs, 152 cheat runs, mutation results, failure cases, every manual fix",
+    "evidence/, runs/"
+   ],
+   [
+    "Technical explanation",
+    "design, models used, 72 methods with sources, variation strategy, limitations",
+    "docs/METHODS.md, docs/EXPLAINED.md"
+   ],
+   [
+    "Walkthrough video",
+    "the pipeline end to end: the offline demo, real Harbor grading, and this website",
+    "the video link in the submission"
+   ]
+  ]
+ },
+ "issue_notes": {
+  "style-spec-grammar": "a loose link: that issue asks for NO_COLOR / FORCE_COLOR support, not a style grammar"
+ },
+ "public_cases": [
+  "haiku+nemotron",
+  "haiku+haiku"
+ ]
+}

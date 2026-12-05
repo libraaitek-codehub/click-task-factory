@@ -1,0 +1,198 @@
+{
+ "cell": "types x rendering",
+ "vagueness": {
+  "rules": 10,
+  "vague_words": {},
+  "rules_without_example": [],
+  "ok": true
+ },
+ "stages": [
+  {
+   "stage": "propose",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "tests-static",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-trace",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "gold_fails_tests"
+  },
+  {
+   "stage": "arbiter",
+   "ok": true,
+   "kind": "tests_wrong"
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "regression_broken"
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "regression_broken"
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "gold_fails_tests"
+  },
+  {
+   "stage": "REJECTED",
+   "ok": false,
+   "kind": "red_green"
+  }
+ ],
+ "plan_steps": 11,
+ "spec_trace": {
+  "unknown_names": [],
+  "unstated_strings": [],
+  "whitespace_mismatch": [],
+  "ok": true
+ },
+ "accepted": false,
+ "rejected_at": "red_green",
+ "reason": "could not reach a clean fail->pass with zero regressions",
+ "proposal": {
+  "slug": "repeat-marker-metavar",
+  "title": "Add repeat_marker to Option and Argument for repeatable metavars in help and usage",
+  "source_issue": "https://github.com/pallets/click/issues/3652",
+  "user_story": "CLI authors who accept repeatable options such as --tag or --include need the help text to show that the value can be given several times. Today a multiple=True option renders as '--tag TEXT' and users cannot tell it is repeatable without reading the docs. This feature lets an author choose the repeat indicator (for example '...' or '+') that is appended to the metavar in help, usage and error hints, while leaving every existing command unchanged.",
+  "summary": "Parameter gains an optional keyword repeat_marker. When it is set on an Option declared with multiple=True, or on an Argument or Option declared with nargs=-1, the marker string is appended to the final metavar text that click already renders (after type metavar, explicit metavar, and nargs joining). For Argument, the marker replaces the built-in '...' suffix that click adds for nargs=-1. The marker is validated by a new helper in types.py, and the rendering is wired through Parameter.make_metavar in core.py, so usage lines, help records, to_info_dict and Argument error hints all show the same text. When repeat_marker is None (the default) output is byte-identical to click 8.5.1.",
+  "target_files": [
+   "src/click/core.py",
+   "src/click/types.py"
+  ],
+  "new_public_names": [
+   "repeat_marker",
+   "validate_repeat_marker"
+  ],
+  "contract": [
+   {
+    "where": "click.core.Parameter.__init__ and all subclasses via **attrs (click.core.Option, click.core.Argument)",
+    "signature": "repeat_marker: str | None = None",
+    "meaning": "Optional text appended to the rendered metavar of a repeating parameter (multiple=True on Option, or nargs=-1 on Option or Argument)."
+   },
+   {
+    "where": "click.types.validate_repeat_marker",
+    "signature": "def validate_repeat_marker(marker: object) -> str",
+    "meaning": "Returns marker unchanged if it is a non-empty str without whitespace, otherwise raises ValueError with the exact message given in rule R2."
+   },
+   {
+    "where": "click.core.Parameter.make_metavar",
+    "signature": "def make_metavar(self, ctx: Context) -> str",
+    "meaning": "Existing method, extended so that the returned string ends with self.repeat_marker when it is set and the parameter repeats."
+   },
+   {
+    "where": "click.core.Parameter.to_info_dict",
+    "signature": "def to_info_dict(self) -> dict[str, t.Any]",
+    "meaning": "Existing method, gains the key 'repeat_marker' whose value is the marker or None."
+   }
+  ],
+  "rules": [
+   {
+    "id": "R1",
+    "text": "Parameter.__init__ accepts the keyword repeat_marker, default None, and stores it as self.repeat_marker. Subclasses Option and Argument accept it through **attrs without any signature change. When repeat_marker is None, every rendered string (usage, help record, metavar, error hint, to_info_dict apart from the new key) is identical to click 8.5.1.",
+    "example": "click.Option(['--tag'], multiple=True).repeat_marker -> None; click.Option(['--tag'], multiple=True, repeat_marker='...').repeat_marker -> '...'",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R2",
+    "text": "validate_repeat_marker(marker) is called from Parameter.__init__ whenever repeat_marker is not None. It raises ValueError('repeat_marker must be a non-empty string without whitespace.') if marker is not a str, is the empty string, or contains any whitespace character (str.isspace() true for any character). Validation happens before any other check in R3 and R4.",
+    "example": "Option(['--tag'], multiple=True, repeat_marker='') -> ValueError: repeat_marker must be a non-empty string without whitespace.; Option(['--tag'], multiple=True, repeat_marker='... ') -> same ValueError; repeat_marker=3 -> same ValueError",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R3",
+    "text": "A parameter is 'repeating' when it is an Option with multiple=True, or any Option or Argument with nargs=-1. If repeat_marker is not None and the parameter is not repeating, __init__ raises TypeError('repeat_marker requires multiple=True or nargs=-1.') unless the parameter is a flag, which is handled by R4. This check runs after R2.",
+    "example": "Option(['--tag'], repeat_marker='...') -> TypeError: repeat_marker requires multiple=True or nargs=-1.; Argument(['files'], nargs=2, repeat_marker='...') -> same TypeError",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R4",
+    "text": "If the parameter is a flag (is_flag=True, or a bool flag created by the flag-value rules), repeat_marker must be None, otherwise __init__ raises TypeError('repeat_marker cannot be used with flags.'). This check runs after R2 and before R3, so a flag with multiple=True and a valid marker raises this flag message, not the R3 message.",
+    "example": "Option(['--v'], is_flag=True, multiple=True, repeat_marker='...') -> TypeError: repeat_marker cannot be used with flags.; Option(['--v'], is_flag=True, repeat_marker='+') -> same TypeError",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R5",
+    "text": "make_metavar for a repeating non-flag Option computes the existing metavar exactly as in click 8.5.1 (explicit metavar, or type.get_metavar, or the uppercased name, with nargs>1 values joined by spaces), then appends repeat_marker to that string with no separator. When repeat_marker is None the result is unchanged.",
+    "example": "Option(['--tag'], type=str, multiple=True, repeat_marker='...') renders metavar 'TEXT...'; Option(['--pt'], type=(int, int), multiple=True, repeat_marker='+') renders metavar 'INTEGER INTEGER+'; Option(['--tag'], multiple=True, metavar='ITEM', repeat_marker='...') renders 'ITEM...'",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R6",
+    "text": "For a repeating Argument, the built-in suffix '...' that click 8.5.1 appends for nargs=-1 is replaced, not doubled: when repeat_marker is set the metavar ends with repeat_marker instead of '...'. The optional-wrapping in square brackets used by usage (required=False) is applied after the marker, exactly as it is applied after '...' today.",
+    "example": "Argument(['files'], nargs=-1, repeat_marker='+') renders metavar 'FILES+' and usage piece '[FILES+]'; Argument(['files'], nargs=-1, required=True, repeat_marker='+') usage piece 'FILES+'; Argument(['files'], nargs=-1) still renders 'FILES...' ",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R7",
+    "text": "The marker shows in the help record of an Option: Option.get_help_record builds its first column from make_metavar, so the column text is the option names followed by a space and the metavar with marker. Flags never show a metavar and are unaffected by R5. The usage line produced by Command.collect_usage_pieces uses the same make_metavar string.",
+    "example": "Option(['-t', '--tag'], multiple=True, repeat_marker='...') with help 'Tag to add.' gives help row '  -t, --tag TEXT...  Tag to add.' and usage '[OPTIONS]' still contains '[-t, --tag TEXT...]' only when the option is shown in usage (it is not, usage shows [OPTIONS]); the help row is the required output",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R8",
+    "text": "Argument.get_error_hint returns the quoted metavar, so with a marker the hint includes the marker: f\"'{make_metavar}'\" as in click 8.5.1 but with the marker included. Option.get_error_hint is unchanged and still uses the joined option names.",
+    "example": "Argument(['files'], nargs=-1, required=True, repeat_marker='+') with no values -> error line 'Error: Missing argument '\\''FILES+'\\''.' is NOT the format; the missing-argument message uses the hint \"'FILES+'\" exactly, i.e. the quoted text 'FILES+' with single quotes",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R9",
+    "text": "to_info_dict of Parameter includes the key 'repeat_marker' with the stored value (None or the string). Existing keys and their values are unchanged. Options and Arguments built without repeat_marker produce the new key with value None.",
+    "example": "Option(['--tag'], multiple=True, repeat_marker='...').to_info_dict()['repeat_marker'] -> '...'; Option(['--tag'], multiple=True).to_info_dict()['repeat_marker'] -> None",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R10",
+    "text": "Parsing, type conversion, defaults, envvars, prompts, callbacks and shell completion are not affected by repeat_marker: the marker is never removed from or matched against user input, and a value of '...' passed on the command line is still a plain value.",
+    "example": "Option(['--tag'], multiple=True, repeat_marker='...') invoked with args ['--tag', '...'] -> tag == ('...',)",
+    "interacts_with_existing": true
+   }
+  ],
+  "out_of_scope": [
+   "Changing the default metavar of any existing multiple=True option or nargs=-1 argument; the marker is strictly opt-in.",
+   "Adding a repeat marker to the short help (get_short_help_str) or to the command list.",
+   "Adding a new ParamType method or changing ParamType.get_metavar signatures.",
+   "Automatic markers based on the parameter type or on nargs values other than -1.",
+   "Localization or color of the marker.",
+   "Changing Choice, IntRange, FloatRange, Path or File behaviour.",
+   "Validating that a repeating parameter's marker is consistent with its metavar text beyond the rules above."
+  ],
+  "difficulty": "hard",
+  "difficulty_levers": [
+   "cross-module",
+   "existing-interaction",
+   "ordering",
+   "exact-output",
+   "backward-compat",
+   "error-paths"
+  ]
+ }
+}

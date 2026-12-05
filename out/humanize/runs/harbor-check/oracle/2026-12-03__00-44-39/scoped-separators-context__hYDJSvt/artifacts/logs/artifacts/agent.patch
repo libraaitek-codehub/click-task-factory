@@ -1,0 +1,169 @@
+diff --git a/src/humanize/__init__.py b/src/humanize/__init__.py
+index 4f54bc4..81882fd 100644
+--- a/src/humanize/__init__.py
++++ b/src/humanize/__init__.py
+@@ -12,7 +12,13 @@ __lazy_modules__ = {
+ }
+ 
+ from humanize.filesize import naturalsize
+-from humanize.i18n import activate, deactivate, decimal_separator, thousands_separator
++from humanize.i18n import (  # [rule R11]
++    activate,
++    deactivate,
++    decimal_separator,
++    separators,
++    thousands_separator,
++)
+ from humanize.lists import natural_list
+ from humanize.number import (
+     apnumber,
+@@ -54,5 +60,6 @@ __all__ = [
+     "ordinal",
+     "precisedelta",
+     "scientific",
++    "separators",  # [rule R11]
+     "thousands_separator",
+ ]
+diff --git a/src/humanize/i18n.py b/src/humanize/i18n.py
+index 8422e9d..07dc490 100644
+--- a/src/humanize/i18n.py
++++ b/src/humanize/i18n.py
+@@ -2,21 +2,38 @@
+ 
+ from __future__ import annotations
+ 
++import contextlib
+ import gettext as gettext_module
++from contextvars import ContextVar, Token
+ from threading import local
+ 
+ TYPE_CHECKING = False
+ if TYPE_CHECKING:
+     import os
+     import pathlib
++    from collections.abc import Iterator
+ 
+-__all__ = ["activate", "deactivate", "decimal_separator", "thousands_separator"]
++__all__ = [
++    "activate",
++    "deactivate",
++    "decimal_separator",
++    "separators",
++    "thousands_separator",
++]
+ 
+ _TRANSLATIONS: dict[str | None, gettext_module.NullTranslations] = {
+     None: gettext_module.NullTranslations()
+ }
+ _CURRENT = local()
+ 
++# [rule R1][rule R9] Per-context separator overrides set by separators().
++_THOUSANDS_OVERRIDE: ContextVar[str | None] = ContextVar(
++    "humanize_thousands_separator", default=None
++)
++_DECIMAL_OVERRIDE: ContextVar[str | None] = ContextVar(
++    "humanize_decimal_separator", default=None
++)
++
+ 
+ # Mapping of locale to thousands separator
+ _THOUSANDS_SEPARATOR: dict[str | None, str] = {
+@@ -201,7 +218,10 @@ def thousands_separator() -> str:
+     Returns:
+          str: Thousands separator.
+     """
+-    return _THOUSANDS_SEPARATOR.get(getattr(_CURRENT, "locale", None), ",")
++    override = _THOUSANDS_OVERRIDE.get()  # [rule R8]
++    if override is not None:
++        return override
++    return _THOUSANDS_SEPARATOR.get(getattr(_CURRENT, "locale", None), ",")  # [rule R10]
+ 
+ 
+ def decimal_separator() -> str:
+@@ -210,4 +230,61 @@ def decimal_separator() -> str:
+     Returns:
+          str: Decimal separator.
+     """
+-    return _DECIMAL_SEPARATOR.get(getattr(_CURRENT, "locale", None), ".")
++    override = _DECIMAL_OVERRIDE.get()  # [rule R8]
++    if override is not None:
++        return override
++    return _DECIMAL_SEPARATOR.get(getattr(_CURRENT, "locale", None), ".")  # [rule R10]
++
++
++def separators(
++    thousands: str | None = None, decimal: str | None = None
++) -> contextlib.AbstractContextManager[None]:
++    """Temporarily override the thousands and/or decimal separator.
++
++    Overrides apply to the current context until the block exits, then the
++    previous state is restored, even if the block raises. Parameters left as
++    ``None`` do not override anything.
++
++    Args:
++        thousands (str | None): Thousands separator. Empty string means no grouping.
++        decimal (str | None): Decimal separator, exactly one character.
++
++    Returns:
++        contextlib.AbstractContextManager[None]: Context manager for the block.
++
++    Raises:
++        TypeError: If a parameter is not a str or None.
++        ValueError: If a separator has an invalid length or both are equal.
++    """
++    # [rule R5] Validate everything before any state change.
++    if thousands is not None and not isinstance(thousands, str):
++        msg = f"thousands must be str or None, not {type(thousands).__name__}"
++        raise TypeError(msg)
++    if decimal is not None and not isinstance(decimal, str):
++        msg = f"decimal must be str or None, not {type(decimal).__name__}"
++        raise TypeError(msg)
++    if thousands is not None and len(thousands) > 1:
++        raise ValueError("thousands must be empty or a single character")
++    if decimal is not None and len(decimal) != 1:
++        raise ValueError("decimal must be exactly one character")
++    if thousands and decimal is not None and thousands == decimal:
++        raise ValueError("thousands and decimal separators must differ")
++    return _override_separators(thousands, decimal)
++
++
++@contextlib.contextmanager
++def _override_separators(
++    thousands: str | None, decimal: str | None
++) -> Iterator[None]:
++    """Apply overrides for the duration of a block and restore them on exit."""
++    # [rule R2][rule R3] Only set non-None parameters; keep one token per set.
++    tokens: list[tuple[ContextVar[str | None], Token[str | None]]] = []
++    try:
++        if thousands is not None:
++            tokens.append((_THOUSANDS_OVERRIDE, _THOUSANDS_OVERRIDE.set(thousands)))
++        if decimal is not None:
++            tokens.append((_DECIMAL_OVERRIDE, _DECIMAL_OVERRIDE.set(decimal)))
++        yield
++    finally:  # [rule R4] Restore in reverse order, never swallow exceptions.
++        for var, token in reversed(tokens):
++            var.reset(token)
+diff --git a/src/humanize/number.py b/src/humanize/number.py
+index e5a2612..049b4fe 100644
+--- a/src/humanize/number.py
++++ b/src/humanize/number.py
+@@ -199,9 +199,16 @@ def intcomma(value: NumberOrString, ndigits: int | None = None) -> str:
+         result = f"{value:,.{ndigits}f}"
+     else:
+         result = f"{value:,}"
+-    if thousands_sep != "," or decimal_sep != ".":
+-        result = result.translate(str.maketrans(",.", thousands_sep + decimal_sep))
+-    return result
++    if thousands_sep == "":  # [rule R6]
++        # No grouping separator: drop the default ',' grouping, keep sign and digits.
++        result = result.replace(",", "")
++    if thousands_sep != "," or decimal_sep != ".":  # [rule R7]
++        # Map the grouping ',' to the current thousands separator and the '.' to the
++        # current decimal separator in a single pass. Empty strings delete the char.
++        result = result.translate(
++            str.maketrans({",": thousands_sep, ".": decimal_sep})
++        )
++    return result  # [rule R10]
+ 
+ 
+ powers = [10**x for x in (3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 100)]

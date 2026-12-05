@@ -1,0 +1,110 @@
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..dbcb7af 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -318,3 +318,20 @@ def join_options(options: cabc.Iterable[str]) -> tuple[str, bool]:
+ 
+     rv.sort(key=lambda x: x[0])
+     return ", ".join(x[1] for x in rv), any_prefix_is_slash
++
++
++def truncate_text(text: str, limit: int) -> str:
++    """Truncate ``text`` to exactly ``limit`` characters when it is longer than
++    ``limit``, replacing the end with ``...``. Text that fits is returned unchanged.
++
++    :param text: The text to truncate.
++    :param limit: The maximum length of the result. Must be at least 4 when
++        truncation is needed.
++    """
++    if len(text) <= limit:
++        return text
++
++    if limit < 4:
++        raise ValueError("limit must be at least 4")
++
++    return text[: limit - 3] + "..."
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 9cf2314..c8607a0 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -13,6 +13,7 @@ from .core import Group
+ from .core import Option
+ from .core import Parameter
+ from .core import ParameterSource
++from .formatting import truncate_text
+ from .utils import echo
+ 
+ 
+@@ -274,6 +275,26 @@ class _SourceVarsDict(t.TypedDict):
+     prog_name: str
+ 
+ 
++def _validate_help_max_length(value: object) -> None:
++    if value is None:
++        return
++
++    if isinstance(value, bool) or not isinstance(value, int):
++        raise TypeError("help_max_length must be an int or None")
++
++    if value < 4:
++        raise ValueError("help_max_length must be at least 4")
++
++
++def _limit_help(max_length: object, help_: str | None) -> str | None:
++    _validate_help_max_length(max_length)
++
++    if help_ and max_length is not None:
++        return truncate_text(help_, max_length)  # type: ignore[arg-type]
++
++    return help_
++
++
+ class ShellComplete:
+     """Base class for providing shell completion support. A subclass for
+     a given shell will override attributes and methods to implement the
+@@ -364,6 +385,12 @@ class ShellComplete:
+         obj, incomplete = _resolve_incomplete(ctx, args, incomplete)
+         return obj.shell_complete(ctx, incomplete)
+ 
++    help_max_length: int | None = None
++    """Maximum number of characters of each completion item's help text.
++    ``None`` disables truncation. Only used by the Zsh, Fish and PowerShell
++    completion classes; Bash never shows help text.
++    """
++
+     def format_completion(self, item: CompletionItem[str]) -> str:
+         """Format a completion item into the form recognized by the
+         shell script. This must be implemented by subclasses.
+@@ -463,7 +490,7 @@ class ZshComplete(ShellComplete):
+         return args, incomplete
+ 
+     def format_completion(self, item: CompletionItem[str]) -> str:
+-        help_ = item.help or "_"
++        help_ = _limit_help(self.help_max_length, item.help) or "_"
+         # The zsh completion script uses `_describe` on items with help texts (which
+         # splits the item help from the item value at the first unescaped colon) and
+         # `compadd` on items without help text (which uses the item value as-is and does
+@@ -506,8 +533,9 @@ class FishComplete(ShellComplete):
+         # Command substitutions found in ARGUMENTS should return a newline-
+         # separated list of arguments, and each argument may optionally have a tab
+         # character followed by the argument description.
+-        if item.help:
+-            help_ = item.help.replace("\n", "\\n").replace("\t", " ")
++        help_text = _limit_help(self.help_max_length, item.help)
++        if help_text:
++            help_ = help_text.replace("\n", "\\n").replace("\t", " ")
+             return f"{item.type},{item.value}\t{help_}"
+ 
+         return f"{item.type},{item.value}"
+@@ -540,8 +568,9 @@ class PowerShellComplete(ShellComplete):
+         # Multi-line help text would break that framing, so collapse
+         # newlines and carriage returns to spaces. The literal "_"
+         # sentinel matches what ZshComplete uses for "no help text".
+-        if item.help:
+-            help_ = item.help.replace("\r", " ").replace("\n", " ")
++        help_text = _limit_help(self.help_max_length, item.help)
++        if help_text:
++            help_ = help_text.replace("\r", " ").replace("\n", " ")
+         else:
+             help_ = "_"
+         return f"{item.type}\n{item.value}\n{help_}"

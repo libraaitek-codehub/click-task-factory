@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/harbor-final4-style-spec-grammar-oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/style-spec-grammar"
+        }
+    ]
+}

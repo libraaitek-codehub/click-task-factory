@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/completion-help-max-length"
+    },
+    "trial_name": "completion-help-max-length__YXs7dJx",
+    "trials_dir": "runs/harbor-guide-check-20261205/completion-help-max-length-nop/2026-12-05__15-41-42",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "2ff2d968-1bd1-4a16-95fe-1fe3e08a4a49"
+}

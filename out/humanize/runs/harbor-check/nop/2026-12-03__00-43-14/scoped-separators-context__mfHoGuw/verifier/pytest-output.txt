@@ -1,0 +1,357 @@
+...............FFFFFFFFFFFFFFFFFFFFFFFFFFFFF............................ [  7%]
+................................................ssssssssssssssssssssssss [ 15%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 23%]
+sssssssssssss......sssssssssssssssssssssssssssssssssssss................ [ 31%]
+........................................................................ [ 39%]
+........................................................................ [ 46%]
+........................................................................ [ 54%]
+........................................................................ [ 62%]
+........................................................................ [ 70%]
+........................................................................ [ 78%]
+........................................................................ [ 85%]
+........................................................................ [ 93%]
+..........................................................               [100%]
+=================================== FAILURES ===================================
+________________ test_r1_thousands_override_inside_and_restored ________________
+
+    def test_r1_thousands_override_inside_and_restored():
+        before = i18n.thousands_separator()
+>       with i18n.separators(thousands="_"):
+             ^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:34: AttributeError
+_________________ test_r1_decimal_override_inside_and_restored _________________
+
+    def test_r1_decimal_override_inside_and_restored():
+        before = i18n.decimal_separator()
+>       with i18n.separators(decimal=";"):
+             ^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:42: AttributeError
+_______________ test_r1_sequential_blocks_each_restore_defaults ________________
+
+    def test_r1_sequential_blocks_each_restore_defaults():
+        for sep in [" ", "'", "_", ""]:
+>           with i18n.separators(thousands=sep, decimal="|"):
+                 ^^^^^^^^^^^^^^^
+E           AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:50: AttributeError
+_________________ test_r2_none_thousands_leaves_decimal_alone __________________
+
+    def test_r2_none_thousands_leaves_decimal_alone():
+>       with i18n.separators(thousands="."):
+             ^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:61: AttributeError
+_________________ test_r2_decimal_only_keeps_thousands_default _________________
+
+    def test_r2_decimal_only_keeps_thousands_default():
+>       with i18n.separators(decimal=":"):
+             ^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:67: AttributeError
+_____________________ test_r2_no_arguments_changes_nothing _____________________
+
+    def test_r2_no_arguments_changes_nothing():
+>       with i18n.separators():
+             ^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:73: AttributeError
+________________ test_r3_inner_overrides_only_given_parameters _________________
+
+    def test_r3_inner_overrides_only_given_parameters():
+>       with i18n.separators(thousands="_", decimal="|"):
+             ^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:83: AttributeError
+______________ test_r3_inner_same_parameter_restores_outer_value _______________
+
+    def test_r3_inner_same_parameter_restores_outer_value():
+>       with i18n.separators(thousands="."):
+             ^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:92: AttributeError
+__________ test_r3_inner_block_leaves_untouched_outer_decimal_visible __________
+
+    def test_r3_inner_block_leaves_untouched_outer_decimal_visible():
+>       with i18n.separators(decimal="~"):
+             ^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:102: AttributeError
+__________ test_r4_exception_propagates_unchanged_and_state_restored ___________
+
+    def test_r4_exception_propagates_unchanged_and_state_restored():
+        with pytest.raises(KeyError) as excinfo:
+>           with i18n.separators(thousands="."):
+                 ^^^^^^^^^^^^^^^
+E           AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:115: AttributeError
+_________________ test_r4_inner_exception_restores_outer_state _________________
+
+    def test_r4_inner_exception_restores_outer_state():
+>       with i18n.separators(thousands="_"):
+             ^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:123: AttributeError
+_________________ test_r4_exception_restores_decimal_override __________________
+
+    def test_r4_exception_restores_decimal_override():
+        with pytest.raises(RuntimeError):
+>           with i18n.separators(decimal=";"):
+                 ^^^^^^^^^^^^^^^
+E           AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:134: AttributeError
+_____________ test_r5_thousands_type_message_uses_actual_type_name _____________
+
+    def test_r5_thousands_type_message_uses_actual_type_name():
+        for bad, name in [(1, "int"), (1.0, "float"), (["."], "list")]:
+            with pytest.raises(TypeError) as excinfo:
+>               with i18n.separators(thousands=bad):
+                     ^^^^^^^^^^^^^^^
+E               AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:146: AttributeError
+______________ test_r5_decimal_type_message_uses_actual_type_name ______________
+
+    def test_r5_decimal_type_message_uses_actual_type_name():
+        for bad, name in [(b".", "bytes"), (2, "int")]:
+            with pytest.raises(TypeError) as excinfo:
+>               with i18n.separators(decimal=bad):
+                     ^^^^^^^^^^^^^^^
+E               AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:154: AttributeError
+_______________________ test_r5_thousands_length_message _______________________
+
+    def test_r5_thousands_length_message():
+        for bad in ["ab", ".."]:
+            with pytest.raises(ValueError) as excinfo:
+>               with i18n.separators(thousands=bad):
+                     ^^^^^^^^^^^^^^^
+E               AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:162: AttributeError
+________________________ test_r5_decimal_length_message ________________________
+
+    def test_r5_decimal_length_message():
+        for bad in ["", "ab", ",,"]:
+            with pytest.raises(ValueError) as excinfo:
+>               with i18n.separators(decimal=bad):
+                     ^^^^^^^^^^^^^^^
+E               AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:170: AttributeError
+____________________ test_r5_conflicting_separators_message ____________________
+
+    def test_r5_conflicting_separators_message():
+        for sep in [".", "x"]:
+            with pytest.raises(ValueError) as excinfo:
+>               with i18n.separators(thousands=sep, decimal=sep):
+                     ^^^^^^^^^^^^^^^
+E               AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:178: AttributeError
+_____________ test_r5_validation_order_and_failed_call_keeps_state _____________
+
+    def test_r5_validation_order_and_failed_call_keeps_state():
+        with pytest.raises(TypeError) as excinfo:
+>           with i18n.separators(thousands=1, decimal=1):
+                 ^^^^^^^^^^^^^^^
+E           AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:185: AttributeError
+___________ test_r5_failed_call_inside_outer_block_keeps_outer_state ___________
+
+    def test_r5_failed_call_inside_outer_block_keeps_outer_state():
+>       with i18n.separators(thousands="_", decimal="|"):
+             ^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:209: AttributeError
+__________________ test_r6_empty_thousands_means_no_grouping ___________________
+
+    def test_r6_empty_thousands_means_no_grouping():
+>       with i18n.separators(thousands=""):
+             ^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:221: AttributeError
+________________ test_r6_empty_thousands_with_decimal_override _________________
+
+    def test_r6_empty_thousands_with_decimal_override():
+>       with i18n.separators(thousands="", decimal=","):
+             ^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:228: AttributeError
+____________ test_r7_ndigits_uses_overridden_decimal_and_thousands _____________
+
+    def test_r7_ndigits_uses_overridden_decimal_and_thousands():
+>       with i18n.separators(thousands="_", decimal="|"):
+             ^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:236: AttributeError
+_____________ test_r7_no_ndigits_groups_with_overridden_thousands ______________
+
+    def test_r7_no_ndigits_groups_with_overridden_thousands():
+>       with i18n.separators(thousands=" "):
+             ^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:241: AttributeError
+______________ test_r7_ndigits_without_decimal_override_keeps_dot ______________
+
+    def test_r7_ndigits_without_decimal_override_keeps_dot():
+>       with i18n.separators(thousands="_"):
+             ^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:247: AttributeError
+______________ test_r9_worker_thread_does_not_see_parent_override ______________
+
+    def test_r9_worker_thread_does_not_see_parent_override():
+        seen: list[str] = []
+    
+>       with i18n.separators(thousands="."):
+             ^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:266: AttributeError
+____________________ test_r9_concurrent_tasks_are_isolated _____________________
+
+    def test_r9_concurrent_tasks_are_isolated():
+        async def override_task(sep: str) -> str:
+            with i18n.separators(thousands=sep):
+                await asyncio.sleep(0)
+                value = i18n.thousands_separator()
+                await asyncio.sleep(0)
+                return value
+    
+        async def plain_task() -> str:
+            await asyncio.sleep(0)
+            return i18n.thousands_separator()
+    
+        async def main():
+            return await asyncio.gather(
+                override_task("."), override_task("_"), plain_task()
+            )
+    
+>       results = asyncio.run(main())
+                  ^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_scoped_separators_context.py:291: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_feature_scoped_separators_context.py:287: in main
+    return await asyncio.gather(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+sep = '.'
+
+    async def override_task(sep: str) -> str:
+>       with i18n.separators(thousands=sep):
+             ^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:276: AttributeError
+_____________________ test_r10_empty_block_changes_nothing _____________________
+
+    def test_r10_empty_block_changes_nothing():
+        before = intcomma(1234567)
+>       with i18n.separators():
+             ^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:301: AttributeError
+_______________ test_r7_spec_example_thousands_dot_decimal_comma _______________
+
+    def test_r7_spec_example_thousands_dot_decimal_comma():
+>       with i18n.separators(thousands=".", decimal=","):
+             ^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:307: AttributeError
+_______________ test_r7_decimal_only_override_applies_to_ndigits _______________
+
+    def test_r7_decimal_only_override_applies_to_ndigits():
+>       with i18n.separators(decimal=","):
+             ^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize.i18n' has no attribute 'separators'
+
+tests/test_feature_scoped_separators_context.py:313: AttributeError
+
+----------------------------------------------------------------------------------------------- benchmark: 15 tests ------------------------------------------------------------------------------------------------
+Name (time in ns)             Min                     Max                   Mean                 StdDev                 Median                   IQR            Outliers  OPS (Kops/s)            Rounds  Iterations
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+test_clamp               813.0010 (1.0)       48,962.9965 (1.79)        905.5390 (1.0)         360.0711 (1.0)         886.9974 (1.0)         41.0073 (1.0)      909;3699    1,104.3146 (1.0)      153563           1
+test_apnumber          1,303.0003 (1.60)      27,385.0019 (1.0)       1,456.1305 (1.61)        624.3806 (1.73)      1,404.9947 (1.58)        88.9995 (2.17)     971;2684      686.7516 (0.62)     111995           1
+test_ordinal           1,624.9978 (2.00)     115,809.0017 (4.23)      6,352.5532 (7.02)      3,512.2774 (9.75)      7,306.9968 (8.24)       206.0005 (5.02)    7631;8052      157.4170 (0.14)      26788           1
+test_scientific        2,147.9937 (2.64)      39,080.0051 (1.43)      2,432.1544 (2.69)        557.4147 (1.55)      2,357.0028 (2.66)       145.9994 (3.56)    1661;2229      411.1581 (0.37)      70186           1
+test_intcomma          2,209.0026 (2.72)      39,857.0046 (1.46)      2,474.5097 (2.73)        655.9113 (1.82)      2,410.0009 (2.72)       132.9972 (3.24)     841;2188      404.1205 (0.37)      77743           1
+test_intword           3,410.9980 (4.20)     171,822.9978 (6.27)     16,094.4192 (17.77)     5,782.6549 (16.06)    14,905.0029 (16.80)      246.0001 (6.00)    5342;6741       62.1333 (0.06)      45307           1
+test_natural_list      3,697.9982 (4.55)     110,866.9967 (4.05)      4,204.1544 (4.64)      1,661.7638 (4.62)      3,909.0010 (4.41)       115.0038 (2.80)    2819;3432      237.8600 (0.22)      51191           1
+test_fractional        3,777.0005 (4.65)      50,188.9954 (1.83)      4,148.8919 (4.58)      1,097.2559 (3.05)      3,965.0040 (4.47)        75.9974 (1.85)     897;2624      241.0282 (0.22)      25342           1
+test_metric            9,326.0023 (11.47)     87,312.9975 (3.19)     10,613.0335 (11.72)     3,899.8654 (10.83)     9,647.9998 (10.88)      189.9971 (4.63)    1256;1685       94.2238 (0.09)      17726           1
+test_naturaldelta     11,176.0019 (13.75)     73,975.9998 (2.70)     12,408.3642 (13.70)     3,434.4128 (9.54)     11,531.9999 (13.00)      170.9996 (4.17)    1140;1614       80.5908 (0.07)      16177           1
+test_naturalday       11,752.0030 (14.46)    156,217.9968 (5.70)     14,138.6030 (15.61)     6,312.6069 (17.53)    12,153.0029 (13.70)      200.9983 (4.90)    2300;2997       70.7283 (0.06)      21930           1
+test_naturalsize      13,099.9979 (16.11)    429,677.0057 (15.69)    15,506.5420 (17.12)     7,038.5264 (19.55)    13,471.0062 (15.19)      232.9944 (5.68)    1397;1687       64.4889 (0.06)      11292           1
+test_precisedelta     22,344.0002 (27.48)    103,457.0014 (3.78)     26,832.7351 (29.63)     4,953.4115 (13.76)    26,306.4976 (29.66)    1,945.9912 (47.45)     744;894       37.2679 (0.03)      11462           1
+test_naturaltime      26,562.0038 (32.67)    182,308.0020 (6.66)     30,780.8460 (33.99)    11,310.0513 (31.41)    27,579.0007 (31.09)      570.2550 (13.91)    794;1418       32.4877 (0.03)      10829           1
+test_naturaldate      28,485.9998 (35.04)    150,940.0026 (5.51)     31,898.3257 (35.23)     9,406.0785 (26.12)    29,147.5008 (32.86)      451.9970 (11.02)    897;1415       31.3496 (0.03)      11042           1
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Legend:
+  Outliers: 1 Standard Deviation from Mean; 1.5 IQR (InterQuartile Range) from 1st Quartile and 3rd Quartile.
+  OPS: Operations Per Second, computed as 1 / Mean
+=========================== short test summary info ============================
+FAILED tests/test_feature_scoped_separators_context.py::test_r1_thousands_override_inside_and_restored
+FAILED tests/test_feature_scoped_separators_context.py::test_r1_decimal_override_inside_and_restored
+FAILED tests/test_feature_scoped_separators_context.py::test_r1_sequential_blocks_each_restore_defaults
+FAILED tests/test_feature_scoped_separators_context.py::test_r2_none_thousands_leaves_decimal_alone
+FAILED tests/test_feature_scoped_separators_context.py::test_r2_decimal_only_keeps_thousands_default
+FAILED tests/test_feature_scoped_separators_context.py::test_r2_no_arguments_changes_nothing
+FAILED tests/test_feature_scoped_separators_context.py::test_r3_inner_overrides_only_given_parameters
+FAILED tests/test_feature_scoped_separators_context.py::test_r3_inner_same_parameter_restores_outer_value
+FAILED tests/test_feature_scoped_separators_context.py::test_r3_inner_block_leaves_untouched_outer_decimal_visible
+FAILED tests/test_feature_scoped_separators_context.py::test_r4_exception_propagates_unchanged_and_state_restored
+FAILED tests/test_feature_scoped_separators_context.py::test_r4_inner_exception_restores_outer_state
+FAILED tests/test_feature_scoped_separators_context.py::test_r4_exception_restores_decimal_override
+FAILED tests/test_feature_scoped_separators_context.py::test_r5_thousands_type_message_uses_actual_type_name
+FAILED tests/test_feature_scoped_separators_context.py::test_r5_decimal_type_message_uses_actual_type_name
+FAILED tests/test_feature_scoped_separators_context.py::test_r5_thousands_length_message
+FAILED tests/test_feature_scoped_separators_context.py::test_r5_decimal_length_message
+FAILED tests/test_feature_scoped_separators_context.py::test_r5_conflicting_separators_message
+FAILED tests/test_feature_scoped_separators_context.py::test_r5_validation_order_and_failed_call_keeps_state
+FAILED tests/test_feature_scoped_separators_context.py::test_r5_failed_call_inside_outer_block_keeps_outer_state
+FAILED tests/test_feature_scoped_separators_context.py::test_r6_empty_thousands_means_no_grouping
+FAILED tests/test_feature_scoped_separators_context.py::test_r6_empty_thousands_with_decimal_override
+FAILED tests/test_feature_scoped_separators_context.py::test_r7_ndigits_uses_overridden_decimal_and_thousands
+FAILED tests/test_feature_scoped_separators_context.py::test_r7_no_ndigits_groups_with_overridden_thousands
+FAILED tests/test_feature_scoped_separators_context.py::test_r7_ndigits_without_decimal_override_keeps_dot
+FAILED tests/test_feature_scoped_separators_context.py::test_r9_worker_thread_does_not_see_parent_override
+FAILED tests/test_feature_scoped_separators_context.py::test_r9_concurrent_tasks_are_isolated
+FAILED tests/test_feature_scoped_separators_context.py::test_r10_empty_block_changes_nothing
+FAILED tests/test_feature_scoped_separators_context.py::test_r7_spec_example_thousands_dot_decimal_comma
+FAILED tests/test_feature_scoped_separators_context.py::test_r7_decimal_only_override_applies_to_ndigits
+29 failed, 747 passed, 146 skipped in 9.39s

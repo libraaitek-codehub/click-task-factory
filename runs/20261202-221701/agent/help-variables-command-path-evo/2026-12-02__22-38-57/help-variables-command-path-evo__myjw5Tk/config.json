@@ -1,0 +1,20 @@
+{
+    "task": {
+        "path": "build/evolve/help-variables-command-path-evo"
+    },
+    "trial_name": "help-variables-command-path-evo__myjw5Tk",
+    "trials_dir": "runs/20261202-221701/agent/help-variables-command-path-evo/2026-12-02__22-38-57",
+    "agent": {
+        "name": "terminus-2",
+        "model_name": "anthropic/claude-haiku-5-5",
+        "kwargs": {
+            "max_turns": 50,
+            "disable_web_search": true
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "873ffb47-970b-4dc8-b024-9ce0bf4afb2c"
+}

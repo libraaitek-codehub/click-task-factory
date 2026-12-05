@@ -1,0 +1,20 @@
+{
+    "task": {
+        "path": "build/composites/context-error-callbacks--completion-help-max-length"
+    },
+    "trial_name": "context-error-callbacks--complet__49kkSas",
+    "trials_dir": "runs/terminus-composite-context-error-callbacks--completion-help-max-length/2026-12-02__21-22-37",
+    "agent": {
+        "name": "terminus-2",
+        "model_name": "anthropic/claude-haiku-5-5",
+        "kwargs": {
+            "max_turns": 50,
+            "disable_web_search": true
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "81a405ef-2fde-4f4e-8d8f-43ac0885e691"
+}

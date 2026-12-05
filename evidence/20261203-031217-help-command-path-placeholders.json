@@ -1,0 +1,236 @@
+{
+ "cell": "help x lifecycle",
+ "vagueness": {
+  "rules": 10,
+  "vague_words": {},
+  "rules_without_example": [],
+  "ok": true
+ },
+ "stages": [
+  {
+   "stage": "propose",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "gold-file src/click/core.py",
+   "ok": false,
+   "kind": "edit_not_found"
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "tests-static",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-trace",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "gold_fails_tests"
+  },
+  {
+   "stage": "arbiter",
+   "ok": true,
+   "kind": "tests_wrong"
+  },
+  {
+   "stage": "tests-static",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-trace",
+   "ok": false,
+   "kind": "narrow_test"
+  },
+  {
+   "stage": "tests-static",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-trace",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "gold_fails_tests"
+  },
+  {
+   "stage": "arbiter",
+   "ok": true,
+   "kind": "spec_unclear"
+  },
+  {
+   "stage": "tests-static",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-trace",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "gold_fails_tests"
+  },
+  {
+   "stage": "arbiter",
+   "ok": true,
+   "kind": "gold_wrong"
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "gold_fails_tests"
+  },
+  {
+   "stage": "REJECTED",
+   "ok": false,
+   "kind": "red_green"
+  }
+ ],
+ "plan_steps": 11,
+ "spec_trace": {
+  "unknown_names": [],
+  "unstated_strings": [],
+  "whitespace_mismatch": [],
+  "ok": true
+ },
+ "accepted": false,
+ "rejected_at": "red_green",
+ "reason": "could not reach a clean fail->pass with zero regressions",
+ "proposal": {
+  "slug": "help-command-path-placeholders",
+  "title": "Add command path placeholders to help text and epilog",
+  "source_issue": "https://github.com/pallets/click/issues/2683",
+  "user_story": "Maintainers of nested CLIs often copy the same help text into many subcommands, and the text goes stale when a command is renamed or moved under another group. Authors need help text and epilogs that name the command they belong to, such as an example invocation, without hard-coding the program name. Opt-in placeholders let them do this while every existing help page stays byte-identical.",
+  "summary": "Add an opt-in keyword argument expand_help_placeholders to Command. When it is True, the literal tokens {command_path}, {info_name} and {parent_path} in the command's help text and epilog are replaced by values taken from the Context used for rendering, before any wrapping happens. Any other brace text is left untouched. The default False keeps all existing output unchanged. Group subcommand listings expand each subcommand's short help using that subcommand's own context, so the listed text names the subcommand's path rather than the group's.",
+  "target_files": [
+   "src/click/core.py",
+   "src/click/formatting.py"
+  ],
+  "new_public_names": [
+   "expand_help_placeholders",
+   "substitute_help_placeholders"
+  ],
+  "contract": [
+   {
+    "where": "click.core.Command.__init__",
+    "signature": "def __init__(self, name: str | None, ..., expand_help_placeholders: bool = False, **kwargs) -> None",
+    "meaning": "Stores the flag as the attribute self.expand_help_placeholders; when False, help and epilog rendering is unchanged."
+   },
+   {
+    "where": "click.formatting.substitute_help_placeholders",
+    "signature": "def substitute_help_placeholders(text: str, values: Mapping[str, str]) -> str",
+    "meaning": "Replaces each occurrence of {key} for key in values with values[key] using a single regex pass over the original text, leaving every other brace sequence unchanged."
+   },
+   {
+    "where": "click.core.Command.format_help_text / format_epilog / get_short_help_str",
+    "signature": "unchanged public signatures; behaviour changes only when self.expand_help_placeholders is True",
+    "meaning": "Apply substitute_help_placeholders with the placeholder values of the rendering context before wrapping or truncating the text."
+   },
+   {
+    "where": "click.core.Group.format_commands",
+    "signature": "unchanged signature",
+    "meaning": "Builds a child Context(sub, info_name=name, parent=ctx) for each subcommand whose expand_help_placeholders is True and uses it to expand that subcommand's short help."
+   }
+  ],
+  "rules": [
+   {
+    "id": "R1",
+    "text": "Command.__init__ accepts the keyword argument expand_help_placeholders with default False and stores it as the attribute self.expand_help_placeholders. Passing it as a positional argument is not supported and raises TypeError as for any other keyword-only use. Commands constructed without the keyword render exactly as click 8.5.1 does.",
+    "example": "Command('x', help='Run {command_path}').get_help(Context(Command('x'), info_name='x')) == 'Usage: x [OPTIONS]\\n\\n  Run {command_path}\\n\\nOptions:\\n  --help  Show this message and exit.\\n'",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R2",
+    "text": "When expand_help_placeholders is True, the exact tokens {command_path}, {info_name} and {parent_path} in Command.help (after inspect.cleandoc) and in Command.epilog are replaced by: command_path = ctx.command_path; info_name = ctx.info_name or '' ; parent_path = ctx.parent.command_path if ctx.parent is not None else ''. Tokens are matched literally, case-sensitively, and each occurrence is replaced.",
+    "example": "root = Group('tool', expand_help_placeholders=True, help='Use {command_path} wisely.'); sub = Command('sync'); root.add_command(sub). With ctx for 'tool sync' (parent is the tool context), sub.get_help(ctx) contains the line '  Use tool sync wisely.' only when sub has help='Use {command_path} wisely.' with the flag set on sub.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R3",
+    "text": "Substitution is a single pass over the original string: the replacement values are inserted verbatim and are not scanned again, so a value that itself contains brace text is output literally. Brace sequences other than the three exact tokens, including '{{', '}}', '{user}' and '{ command_path }', are left exactly as written.",
+    "example": "With values command_path='tool {info_name}' and help='A {command_path} B {{x}} {user}', the expanded text is 'A tool {info_name} B {{x}} {user}'.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R4",
+    "text": "Expansion happens before wrapping. format_help_text wraps the expanded paragraph text with the usual width rules, so the wrapped line breaks depend on the expanded length, not on the length of the template. The usage line produced by format_usage is never expanded.",
+    "example": "Command with expand_help_placeholders=True, help='Run {command_path} now.', invoked as 'tool a-very-long-subcommand-name' under root 'tool' with the default width 78 renders the paragraph as the single line '  Run tool a-very-long-subcommand-name now.' and the usage line 'Usage: tool a-very-long-subcommand-name [OPTIONS]' stays unchanged even if it contains {command_path} literally in a parameter help.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R5",
+    "text": "get_short_help_str(limit) applies R2 to self.help before it applies the existing truncation rules, so the limit counts characters of the expanded text. When the flag is False the method is unchanged.",
+    "example": "Command('sync', help='Sync via {command_path} now', expand_help_placeholders=True) with ctx command path 'tool sync' and limit=20: the expanded text is 'Sync via tool sync now' (23 characters), so get_short_help_str(20) returns 'Sync via tool sync...'.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R6",
+    "text": "In Group.format_commands, each listed subcommand whose expand_help_placeholders is True has its short help expanded with a context created as Context(sub, info_name=<name under which it is listed>, parent=ctx). The group's own context is not used to fill that subcommand's placeholders, and the context is not pushed on the context stack and is not closed by click.",
+    "example": "Group 'tool' (no flag) lists 'sync' whose help is 'Sync via {command_path}' with the flag set. The listing row is '  sync  Sync via tool sync', never 'Sync via tool'.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R7",
+    "text": "Command.to_info_dict(ctx) returns the raw, unexpanded help and epilog strings, exactly as stored, and does not add or remove keys because of the new flag.",
+    "example": "Command('sync', help='Run {command_path}', expand_help_placeholders=True).to_info_dict(ctx)['help'] == 'Run {command_path}'.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R8",
+    "text": "The placeholder values are computed at render time from the context passed to format_help / get_help. Calling get_help again with a context whose info_name was changed produces output reflecting the new info_name; no value is cached on the Command.",
+    "example": "cmd = Command('x', help='{info_name}', expand_help_placeholders=True); cmd.get_help(Context(cmd, info_name='a')) contains '  a' and then cmd.get_help(Context(cmd, info_name='b')) contains '  b'.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R9",
+    "text": "When a context has info_name None, {info_name} expands to the empty string and {command_path} expands to the value Context.command_path returns for that context (for a root context with no info_name this is the empty string). Rendering does not raise in this case.",
+    "example": "Context(Command('x', help='[{info_name}|{command_path}]', expand_help_placeholders=True)) with no info_name renders the help line '  []'.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R10",
+    "text": "If expand_help_placeholders is False, substitute_help_placeholders is never called for that command's help, epilog or short help, so tokens such as {command_path} appear verbatim in the output.",
+    "example": "Command('x', help='Run {command_path}') renders '  Run {command_path}' with get_help for any context.",
+    "interacts_with_existing": true
+   }
+  ],
+  "out_of_scope": [
+   "Expanding placeholders in option or argument help strings, option names, metavars, or the usage line.",
+   "Supporting placeholders other than {command_path}, {info_name} and {parent_path}, or any format-spec syntax such as {command_path!r}.",
+   "Inheriting the flag from a parent Group to its subcommands or through context_settings.",
+   "Expanding placeholders in the prompt text, error messages or shell completion output.",
+   "Changing Context.command_path, Context.to_info_dict or the stored help attribute of parameters.",
+   "Escaping or unescaping braces beyond leaving non-token text untouched."
+  ],
+  "difficulty": "hard",
+  "difficulty_levers": [
+   "cross-module",
+   "existing-interaction",
+   "ordering",
+   "exact-output",
+   "backward-compat"
+  ]
+ }
+}

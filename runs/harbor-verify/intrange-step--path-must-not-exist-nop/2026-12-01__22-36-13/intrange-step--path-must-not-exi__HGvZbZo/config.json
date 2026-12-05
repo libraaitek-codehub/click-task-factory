@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/intrange-step--path-must-not-exist"
+    },
+    "trial_name": "intrange-step--path-must-not-exi__HGvZbZo",
+    "trials_dir": "runs/harbor-verify/intrange-step--path-must-not-exist-nop/2026-12-01__22-36-13",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "e31d0a29-49c8-405e-954d-a7704bc0b69c"
+}

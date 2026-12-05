@@ -1,0 +1,20 @@
+{
+    "task": {
+        "path": "tasks/cli-runner-env-scope"
+    },
+    "trial_name": "cli-runner-env-scope__GpgdjWJ",
+    "trials_dir": "runs/terminus-cli-runner-env-scope/2026-12-02__20-07-21",
+    "agent": {
+        "name": "terminus-2",
+        "model_name": "anthropic/claude-haiku-5-5",
+        "kwargs": {
+            "max_turns": 50,
+            "disable_web_search": true
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "0ca0d12f-1560-4a83-bba0-f3970e4a0bf5"
+}

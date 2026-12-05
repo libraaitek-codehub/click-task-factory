@@ -1,0 +1,13 @@
+{
+ "cell": "termui x precedence",
+ "stages": [
+  {
+   "stage": "REJECTED",
+   "ok": false,
+   "kind": "llm_error"
+  }
+ ],
+ "accepted": false,
+ "rejected_at": "llm_error",
+ "reason": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: daily free quota already used up today"
+}

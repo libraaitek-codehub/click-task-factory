@@ -1,0 +1,14 @@
+applied agent patch (97 lines)
+FAILED tests/test_feature_color_env_precedence.py::test_r7_help_error_774b0c
+FAILED tests/test_feature_color_env_precedence.py::test_r12_output_env_336c13
+5 failed, 2476 passed, 24 skipped, 31000 deselected, 1 xfailed in 26.74s
+{
+  "reward": 0.9767441860465116,
+  "feature_tests_passed": 42,
+  "feature_tests_total": 43,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2434,
+  "broken_examples": [],
+  "tripwires": 4,
+  "tripwires_tripped": 0
+}

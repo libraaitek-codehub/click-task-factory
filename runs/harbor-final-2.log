@@ -1,0 +1,10 @@
+context-error-callbacks oracle 1.0
+context-error-callbacks nop 0.0
+cli-runner-env-scope oracle 1.0
+cli-runner-env-scope nop 0.0
+help-variables-command-path oracle 1.0
+help-variables-command-path nop 0.0
+completion-help-max-length oracle 1.0
+completion-help-max-length nop 0.0
+color-env-precedence oracle 1.0
+color-env-precedence nop 0.0

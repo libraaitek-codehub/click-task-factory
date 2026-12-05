@@ -1,0 +1,486 @@
+[?2004hroot@849843c8bcdc:/app# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@849843c8bcdc:/app# clear
+[?2004l[H[J[3J[?2004hroot@849843c8bcdc:/app# cd /app && git status | head -5 && ls && wc -l src/click/testing.py src/click/utils.py && grep -n 'env' src/click/testing.py | head -80
+[?2004lHEAD detached at cf19179
+nothing to commit, working tree clean
+CHANGES.md  LICENSE.txt  README.md  docs  examples  pyproject.toml  src  tests	uv.lock
+  796 src/click/testing.py
+  676 src/click/utils.py
+ 1472 total
+319:    script for unittesting purposes in a isolated environment.  This only
+324:    :param env: a dictionary with environment variables for overriding.
+354:    env: cabc.Mapping[str, str | None]
+362:        env: cabc.Mapping[str, str | None] | None = None,
+376:        self.env = env or {}
+388:    def make_env(
+391:        """Returns the environment overrides for invoking a script."""
+392:        rv = dict(self.env)
+401:        env: cabc.Mapping[str, str | None] | None = None,
+406:        and `os.environ` with the overrides from the given dictionary.
+413:        :param env: the environment overrides as dictionary.
+440:        env = self.make_env(env)
+563:        old_env = {}
+565:            for key, value in env.items():
+566:                old_env[key] = os.environ.get(key)
+569:                        del os.environ[key]
+573:                    os.environ[key] = value
+576:            for key, value in old_env.items():
+579:                        del os.environ[key]
+583:                    os.environ[key] = value
+600:        env: cabc.Mapping[str, str | None] | None = None,
+605:        """Invokes a command in an isolated environment.  The arguments are
+618:        :param env: the environment overrides.
+665:        with self.isolation(input=input, env=env, color=color) as outstreams:
+[?2004hroot@849843c8bcdc:/app# sed -n '1,30p;350,445p;555,590p' src/click/testing.py
+[?2004lfrom __future__ import annotations
+
+import collections.abc as cabc
+import contextlib
+import io
+import os
+import pdb
+import shlex
+import sys
+import tempfile
+import typing as t
+from types import TracebackType
+
+from . import _compat
+from . import formatting
+from . import termui
+from . import utils
+from ._compat import _find_binary_reader
+
+if t.TYPE_CHECKING:
+    from _typeshed import ReadableBuffer
+
+    from .core import Command
+
+if sys.platform == "win32":
+    CaptureMode: t.TypeAlias = t.Literal["sys"]  # pyright: ignore[reportRedeclaration]
+else:
+    CaptureMode: t.TypeAlias = t.Literal["sys", "fd"]  # pyright: ignore[reportRedeclaration]
+ExceptionInfo: t.TypeAlias = tuple[type[BaseException], BaseException, TracebackType]
+
+        ``mix_stderr`` parameter has been removed.
+    """
+
+    charset: str
+    env: cabc.Mapping[str, str | None]
+    echo_stdin: bool
+    catch_exceptions: bool
+    capture: CaptureMode
+
+    def __init__(
+        self,
+        charset: str = "utf-8",
+        env: cabc.Mapping[str, str | None] | None = None,
+        echo_stdin: bool = False,
+        catch_exceptions: bool = True,
+        capture: CaptureMode = "sys",
+    ) -> None:
+        if capture not in {"sys", "fd"}:
+            raise ValueError(
+                f"capture={capture!r} is not valid. Choose from 'sys' or 'fd'."
+            )
+        if capture == "fd" and sys.platform == "win32":
+            raise ValueError(
+                f"capture={capture!r} is not supported on Windows. Use 'sys'."
+            )
+        self.charset = charset
+        self.env = env or {}
+        self.echo_stdin = echo_stdin
+        self.catch_exceptions = catch_exceptions
+        self.capture = capture
+
+    def get_default_prog_name(self, cli: Command) -> str:
+        """Given a command object it will return the default program name
+        for it.  The default is the `name` attribute or ``"root"`` if not
+        set.
+        """
+        return cli.name or "root"
+
+    def make_env(
+        self, overrides: cabc.Mapping[str, str | None] | None = None
+    ) -> cabc.Mapping[str, str | None]:
+        """Returns the environment overrides for invoking a script."""
+        rv = dict(self.env)
+        if overrides:
+            rv.update(overrides)
+        return rv
+
+    @contextlib.contextmanager
+    def isolation(
+        self,
+        input: str | bytes | t.IO[t.Any] | None = None,
+        env: cabc.Mapping[str, str | None] | None = None,
+        color: bool = False,
+    ) -> cabc.Generator[tuple[io.BytesIO, io.BytesIO, io.BytesIO]]:
+        """A context manager that sets up the isolation for invoking of a
+        command line tool.  This sets up `<stdin>` with the given input data
+        and `os.environ` with the overrides from the given dictionary.
+        This also rebinds some internals in Click to be mocked (like the
+        prompt functionality).
+
+        This is automatically done in the :meth:`invoke` method.
+
+        :param input: the input stream to put into `sys.stdin`.
+        :param env: the environment overrides as dictionary.
+        :param color: whether the output should contain color codes. The
+                      application can still override this explicitly.
+
+        .. versionadded:: 8.2
+            An additional output stream is returned, which is a mix of
+            `<stdout>` and `<stderr>` streams.
+
+        .. versionchanged:: 8.2
+            Always returns the `<stderr>` stream.
+
+        .. versionchanged:: 8.0
+            `<stderr>` is opened with ``errors="backslashreplace"``
+            instead of the default ``"strict"``.
+
+        .. versionchanged:: 4.0
+            Added the ``color`` parameter.
+        """
+        bytes_input = make_input_stream(input, self.charset)
+        echo_input = None
+
+        old_stdin = sys.stdin
+        old_stdout = sys.stdout
+        old_stderr = sys.stderr
+        old_forced_width = formatting.FORCED_WIDTH
+        formatting.FORCED_WIDTH = 80
+
+        env = self.make_env(env)
+
+        stream_mixer = StreamMixer()
+
+        if self.echo_stdin:
+            bytes_input = echo_input = t.cast(
+            if stdout is None:
+                stdout = sys.__stdout__
+            old_pdb_init(
+                self, completekey=completekey, stdin=stdin, stdout=stdout, **kwargs
+            )
+
+        pdb.Pdb.__init__ = _patched_pdb_init  # type: ignore[assignment]
+
+        old_env = {}
+        try:
+            for key, value in env.items():
+                old_env[key] = os.environ.get(key)
+                if value is None:
+                    try:
+                        del os.environ[key]
+                    except Exception:
+                        pass
+                else:
+                    os.environ[key] = value
+            yield (stream_mixer.stdout, stream_mixer.stderr, stream_mixer.output)
+        finally:
+            for key, value in old_env.items():
+                if value is None:
+                    try:
+                        del os.environ[key]
+                    except Exception:
+                        pass
+                else:
+                    os.environ[key] = value
+            sys.stdout = old_stdout
+            sys.stderr = old_stderr
+            sys.stdin = old_stdin
+            termui.visible_prompt_func = old_visible_prompt_func
+            termui.hidden_prompt_func = old_hidden_prompt_func
+            termui._getchar = old__getchar_func
+            utils.should_strip_ansi = old_should_strip_ansi  # type: ignore
+[?2004hroot@849843c8bcdc:/app# sed -n '1,30p' src/click/utils.py
+[?2004lfrom __future__ import annotations
+
+import collections.abc as cabc
+import os
+import re
+import sys
+import typing as t
+from functools import update_wrapper
+from gettext import gettext as _
+from types import ModuleType
+from types import TracebackType
+
+from ._compat import _default_text_stderr
+from ._compat import _default_text_stdout
+from ._compat import _find_binary_writer
+from ._compat import binary_streams
+from ._compat import open_stream
+from ._compat import should_strip_ansi
+from ._compat import strip_ansi
+from ._compat import text_streams
+from ._compat import WIN
+from .globals import resolve_color_default
+
+if t.TYPE_CHECKING:
+    import typing_extensions as te
+
+    P = te.ParamSpec("P")
+
+R = t.TypeVar("R")
+
+[?2004hroot@849843c8bcdc:/app# python3 - <<'PY'
+[?2004l[?2004h> import re
+[?2004l[?2004h> p = 'src/click/testing.py'
+[?2004l[?2004h> s = open(p).read()
+[?2004l[?2004h> old_init = '        self.capture = capture\n'
+[?2004l[?2004h> assert s.count(old_init) == 1
+[?2004l[?2004h> s = s.replace(old_init, old_init + '        self._env_scopes: list[dict[str, str | None]] = []\n')
+[?2004l[?2004h> old_make = '''        """Returns the environment overrides for invoking a script."""
+[?2004l[?2004h>         rv = dict(self.env)
+[?2004l[?2004h>         if overrides:
+[?2004l[?2004h>             rv.update(overrides)
+[?2004l[?2004h>         return rv
+[?2004l[?2004h> '''
+[?2004l[?2004h> new_make = '''        """Returns the environment overrides for invoking a script.
+[?2004l[?2004h> 
+[?2004l[?2004h>         Per variable, the highest-priority layer that defines it wins:
+[?2004l[?2004h>         ``overrides``, then the innermost active :meth:`env_scope`, then outer
+[?2004l[?2004h>         scopes, then the constructor ``env``. ``None`` means unset.
+[?2004l[?2004h>         """
+[?2004l[?2004h>         layers: list[cabc.Mapping[str, str | None]] = [self.env]
+[?2004l[?2004h>         layers.extend(self._env_scopes)
+[?2004l[?2004h>         layers.append(overrides or {})
+[?2004l[?2004h>         return utils._merge_env_layers(layers)
+[?2004l[?2004h> 
+[?2004l[?2004h>     @contextlib.contextmanager
+[?2004l[?2004h>     def env_scope(
+[?2004l[?2004h>         self, env: cabc.Mapping[str, str | None]
+[?2004l[?2004h>     ) -> cabc.Generator[None]:
+[?2004l[?2004h>         """Push ``env`` as an environment layer for the duration of the block.
+[?2004l[?2004h> 
+[?2004l[?2004h>         Layers stack per runner; ``None`` values unset a variable. This never
+[?2004l[?2004h>         writes to ``os.environ``.
+[?2004l[?2004h>         """
+[?2004l[?2004h>         for key in env:
+[?2004l[?2004h>             if not isinstance(key, str) or not key or "=" in key:
+[?2004l[?2004h>                 raise TypeError(
+[?2004l[?2004h>                     f"env_scope keys must be non-empty strings without '='; got {key!r}"
+[?2004l[?2004h>                 )
+[?2004l[?2004h>         for key, value in env.items():
+[?2004l[?2004h>             if value is not None and not isinstance(value, str):
+[?2004l[?2004h>                 raise TypeError(
+[?2004l[?2004h>                     f"env_scope value for {key!r} must be str or None,"
+[?2004l[?2004h>                     f" got {type(value).__name__}"
+[?2004l[?2004h>                 )
+[?2004l[?2004h>         layer: dict[str, str | None] = dict(env)
+[?2004l[?2004h>         self._env_scopes.append(layer)
+[?2004l[?2004h>         try:
+[?2004l[?2004h>             yield
+[?2004l[?2004h>         finally:
+[?2004l[?2004h>             if not self._env_scopes or self._env_scopes[-1] is not layer:
+[?2004l[?2004h>                 raise RuntimeError("env_scope exited out of order")
+[?2004l[?2004h>             self._env_scopes.pop()
+[?2004l[?2004h> '''
+[?2004l[?2004h> assert s.count(old_make) == 1
+[?2004l[?2004h> s = s.replace(old_make, new_make)
+[?2004l[?2004h> open(p, 'w').write(s)
+[?2004l[?2004h> 
+[?2004l[?2004h> u = 'src/click/utils.py'
+[?2004l[?2004h> t_ = open(u).read()
+[?2004l[?2004h> if not t_.endswith('\n'):
+[?2004l[?2004h>     t_ += '\n'
+[?2004l[?2004h> t_ += '''
+[?2004l[?2004h> 
+[?2004l[?2004h> def _merge_env_layers(
+[?2004l[?2004h>     layers: cabc.Sequence[cabc.Mapping[str, str | None]],
+[?2004l[?2004h> ) -> dict[str, str | None]:
+[?2004l[?2004h>     """Merge environment layers ordered lowest to highest priority.
+[?2004l[?2004h> 
+[?2004l[?2004h>     Later layers override earlier ones per key. ``None`` is kept as an
+[?2004l[?2004h>     explicit unset marker. Returns a new dict and never mutates the inputs.
+[?2004l[?2004h>     """
+[?2004l[?2004h>     result: dict[str, str | None] = {}
+[?2004l[?2004h>     for layer in layers:
+[?2004l[?2004h>         for key, value in layer.items():
+[?2004l[?2004h>             result[key] = value
+[?2004l[?2004h>     return result
+[?2004l[?2004h> '''
+[?2004l[?2004h> open(u, 'w').write(t_)
+[?2004l[?2004h> print('patched')
+[?2004l[?2004h> PY
+[?2004lpatched
+[?2004hroot@849843c8bcdc:/app# cat > tests/test_env_scope.py <<'EOF'
+[?2004l[?2004h> import os
+[?2004l[?2004h> 
+[?2004l[?2004h> import pytest
+[?2004l[?2004h> 
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> from click.utils import _merge_env_layers
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.option('--token', envvar='TOKEN', default='dflt')
+[?2004l[?2004h> def cmd(token):
+[?2004l[?2004h>     click.echo(token)
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def test_priority():
+[?2004l[?2004h>     r = CliRunner(env={'MODE': 'ctor', 'X': 'ctor'})
+[?2004l[?2004h>     with r.env_scope({'MODE': 'outer'}):
+[?2004l[?2004h>         with r.env_scope({'MODE': 'inner'}):
+[?2004l[?2004h>             assert r.make_env({'MODE': 'call'})['MODE'] == 'call'
+[?2004l[?2004h>             assert r.make_env()['MODE'] == 'inner'
+[?2004l[?2004h>             assert r.make_env()['X'] == 'ctor'
+[?2004l[?2004h>     assert r.make_env() == {'MODE': 'ctor', 'X': 'ctor'}
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def test_none_masks_option_default():
+[?2004l[?2004h>     r = CliRunner(env={'TOKEN': 'abc'})
+[?2004l[?2004h>     with r.env_scope({'TOKEN': None}):
+[?2004l[?2004h>         assert r.invoke(cmd, []).output == 'dflt\n'
+[?2004l[?2004h>     assert r.invoke(cmd, []).output == 'abc\n'
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def test_exception_pops_layer():
+[?2004l[?2004h>     r = CliRunner()
+[?2004l[?2004h>     with pytest.raises(ValueError):
+[?2004l[?2004h>         with r.env_scope({'A': '1'}):
+[?2004l[?2004h>             raise ValueError
+[?2004l[?2004h>     assert r.make_env() == {}
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def test_validation_value():
+[?2004l[?2004h>     with pytest.raises(TypeError, match='must be str or None, got int'):
+[?2004l[?2004h>         with CliRunner().env_scope({'OK': 'a', 'BAD': 3}):
+[?2004l[?2004h>             pass
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def test_validation_key():
+[?2004l[?2004h>     with pytest.raises(TypeError, match='without'):
+[?2004l[?2004h>         with CliRunner().env_scope({'A=B': 'x'}):
+[?2004l[?2004h>             pass
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def test_out_of_order():
+[?2004l[?2004h>     r = CliRunner()
+[?2004l[?2004h>     cm1 = r.env_scope({'A': '1'})
+[?2004l[?2004h>     cm2 = r.env_scope({'B': '2'})
+[?2004l[?2004h>     cm1.__enter__()
+[?2004l[?2004h>     cm2.__enter__()
+[?2004l[?2004h>     with pytest.raises(RuntimeError, match='exited out of order'):
+[?2004l[?2004h>         cm1.__exit__(None, None, None)
+[?2004l[?2004h>     assert r.make_env() == {'A': '1', 'B': '2'}
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def test_merge_helper():
+[?2004l[?2004h>     a = {'A': '1', 'B': None}
+[?2004l[?2004h>     assert _merge_env_layers([a, {'B': '2'}]) == {'A': '1', 'B': '2'}
+[?2004l[?2004h>     assert _merge_env_layers([]) == {}
+[?2004l[?2004h>     assert a == {'A': '1', 'B': None}
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def test_isolation_restores_environ():
+[?2004l[?2004h>     os.environ.pop('Z', None)
+[?2004l[?2004h>     r = CliRunner()
+[?2004l[?2004h>     with r.env_scope({'Z': 'scope'}):
+[?2004l[?2004h>         with r.isolation(env={'Z': 'iso'}):
+[?2004l[?2004h>             assert os.environ['Z'] == 'iso'
+[?2004l[?2004h>     assert 'Z' not in os.environ
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@849843c8bcdc:/app# python -m pytest -q tests/test_env_scope.py 2>&1 | tail -15
+[?2004l........                                                                 [100%]
+8 passed in 0.28s
+[?2004hroot@849843c8bcdc:/app# python -m pytest -q 2>&1 | tail -5
+[?2004l........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+...................                                                      [100%]
+2442 passed, 24 skipped, 31000 deselected, 1 xfailed in 36.97s
+[?2004hroot@849843c8bcdc:/app# ruff check src/click/testing.py src/click/utils.py tests/test_env_scope.py 2>&1 | tail -15; ruff format --check src/click/testing.py src/click/utils.py tests/test_env_scope.py 2>&1 | tail -5; git diff --stat
+[?2004lbash: ruff: command not found
+bash: ruff: command not found
+[?1h= src/click/testing.py | 45 [32m++++++++++++++++++++++++++++++++++++++++[m[31m-----[m[m
+ src/click/utils.py   | 15 [32m+++++++++++++++[m[m
+ 2 files changed, 55 insertions(+), 5 deletions(-)[m
+[K[?1l>[?2004hroot@849843c8bcdc:/app# (python -m ruff check src/click tests/test_env_scope.py && python -m ruff format --check src/click tests/test_env_scope.py) 2>&1 | tail -8 || (uv run --offline ruff check src/click tests/test_env_scope.py 2>&1 | tail -8)
+[?2004l/usr/local/bin/python: No module named ruff
+[?2004hroot@849843c8bcdc:/app# awk 'length > 88 {print FILENAME":"FNR": "length}' src/click/testing.py src/click/utils.py tests/test_env_scope.py; grep -n 'line-length' pyproject.toml
+[?2004lsrc/click/testing.py:28: 93
+[?2004hroot@849843c8bcdc:/app# git diff src/click/testing.py | head -90
+[?2004ldiff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..1d66132 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -377,6 +377,7 @@ class CliRunner:
+         self.echo_stdin = echo_stdin
+         self.catch_exceptions = catch_exceptions
+         self.capture = capture
++        self._env_scopes: list[dict[str, str | None]] = []
+ 
+     def get_default_prog_name(self, cli: Command) -> str:
+         """Given a command object it will return the default program name
+@@ -388,11 +389,45 @@ class CliRunner:
+     def make_env(
+         self, overrides: cabc.Mapping[str, str | None] | None = None
+     ) -> cabc.Mapping[str, str | None]:
+-        """Returns the environment overrides for invoking a script."""
+-        rv = dict(self.env)
+-        if overrides:
+-            rv.update(overrides)
+-        return rv
++        """Returns the environment overrides for invoking a script.
++
++        Per variable, the highest-priority layer that defines it wins:
++        ``overrides``, then the innermost active :meth:`env_scope`, then outer
++        scopes, then the constructor ``env``. ``None`` means unset.
++        """
++        layers: list[cabc.Mapping[str, str | None]] = [self.env]
++        layers.extend(self._env_scopes)
++        layers.append(overrides or {})
++        return utils._merge_env_layers(layers)
++
++    @contextlib.contextmanager
++    def env_scope(
++        self, env: cabc.Mapping[str, str | None]
++    ) -> cabc.Generator[None]:
++        """Push ``env`` as an environment layer for the duration of the block.
++
++        Layers stack per runner; ``None`` values unset a variable. This never
++        writes to ``os.environ``.
++        """
++        for key in env:
++            if not isinstance(key, str) or not key or "=" in key:
++                raise TypeError(
++                    f"env_scope keys must be non-empty strings without '='; got {key!r}"
++                )
++        for key, value in env.items():
++            if value is not None and not isinstance(value, str):
++                raise TypeError(
++                    f"env_scope value for {key!r} must be str or None,"
++                    f" got {type(value).__name__}"
++                )
++        layer: dict[str, str | None] = dict(env)
++        self._env_scopes.append(layer)
++        try:
++            yield
++        finally:
++            if not self._env_scopes or self._env_scopes[-1] is not layer:
++                raise RuntimeError("env_scope exited out of order")
++            self._env_scopes.pop()
+ 
+     @contextlib.contextmanager
+     def isolation(
+[?2004hroot@849843c8bcdc:/app# python3 - <<'PY'
+[?2004l[?2004h> p = 'src/click/testing.py'
+[?2004l[?2004h> s = open(p).read()
+[?2004l[?2004h> old = '    def env_scope(\n        self, env: cabc.Mapping[str, str | None]\n    ) -> cabc.Generator[None]:\n'
+[?2004l[?2004h> new = '    def env_scope(self, env: cabc.Mapping[str, str | None]) -> cabc.Generator[None]:\n'
+[?2004l[?2004h> assert s.count(old) == 1
+[?2004l[?2004h> open(p, 'w').write(s.replace(old, new))
+[?2004l[?2004h> print('collapsed')
+[?2004l[?2004h> PY
+[?2004lcollapsed
+[?2004hroot@849843c8bcdc:/app# python -m pytest -q tests/test_env_scope.py tests/test_testing.py 2>&1 | tail -3
+[?2004l.........................................s...........                    [100%]
+52 passed, 1 skipped in 0.57s
+[?2004hroot@849843c8bcdc:/app# 

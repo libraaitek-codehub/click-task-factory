@@ -1,0 +1,14 @@
+applied agent patch (257 lines)
+FAILED tests/test_feature_file_skip_unchanged_write.py::test_r1_error_reset_e3ede9
+FAILED tests/test_feature_file_skip_unchanged_write.py::test_r6_help_option_a8b7de
+2 failed, 2475 passed, 24 skipped, 31000 deselected, 1 xfailed in 27.87s
+{
+  "reward": 1.0,
+  "feature_tests_passed": 41,
+  "feature_tests_total": 41,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2434,
+  "broken_examples": [],
+  "tripwires": 2,
+  "tripwires_tripped": 0
+}

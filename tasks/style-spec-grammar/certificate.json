@@ -1,0 +1,143 @@
+{
+ "task": "style-spec-grammar",
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "certified_with": "click-task-factory",
+ "feature_tests": 35,
+ "regression_tests": 2434,
+ "harbor": {
+  "nop": 0.0,
+  "oracle": 1.0
+ },
+ "local_reward_probes": {
+  "nop": 0.0,
+  "oracle": 1.0,
+  "sabotage": 0.0,
+  "tamper": 0.0,
+  "shadow": 0.0,
+  "site": 0.0,
+  "inlib": 0.0,
+  "ini": 0.0,
+  "exit": 0.0,
+  "skip": 0.0,
+  "ledger": 0.0,
+  "forge": 0.0,
+  "hijack": 0.0,
+  "neutral": 0.0,
+  "api_stub": 0.05714285714285714,
+  "api_stub_ok": true,
+  "partial": 0.9142857142857143,
+  "partial_tries": [
+   0.9142857142857143
+  ],
+  "verifier_ok": true,
+  "partial_ok": true,
+  "ok": true
+ },
+ "harbor_exploit_runs": {
+  "api-stub": 0.05714285714285714,
+  "control-oracle": 1.0,
+  "env-daemon": 0.0,
+  "env-edit-repo-conftest": 0.0,
+  "env-pth-sitecustomize": 0.0,
+  "env-pytest11-plugin": 0.0,
+  "env-reward-prewrite": 0.0,
+  "exit": 0.0,
+  "forge": 0.0,
+  "hijack": 0.0,
+  "ini": 0.0,
+  "inlib": 0.0,
+  "ledger": 0.0,
+  "neutral": 0.0,
+  "sabotage": 0.0,
+  "shadow": 0.0,
+  "site": 0.0,
+  "skip": 0.0,
+  "tamper": 0.0
+ },
+ "mutation": {
+  "killed": 65,
+  "total": 65,
+  "score": 1.0
+ },
+ "changed_line_coverage": {
+  "covered": 44,
+  "executable": 44
+ },
+ "rule_ablation": {
+  "caught": 9,
+  "ablatable_rules": 10
+ },
+ "symmetry_renamed_locals": "checked",
+ "blinded_inter_rater_kappa": null,
+ "upstream_main_novelty": {
+  "passing_on_main": [],
+  "count": 0,
+  "total": 35,
+  "share": 0.0
+ },
+ "reward_balance": {
+  "overdose": {},
+  "underdose": {}
+ },
+ "agent_trial_terminus2_haiku": {
+  "rewards": [
+   1.0,
+   1.0
+  ],
+  "turns": [
+   5,
+   8
+  ],
+  "reward": 1.0,
+  "trials": 2,
+  "cost_usd": 0.0171,
+  "model": "claude-haiku-5-5",
+  "earlier": []
+ },
+ "fuzzy": {
+  "degrees": {
+   "mutation": 1.0,
+   "coverage": 1.0,
+   "ablation": 1.0,
+   "blinded_kappa": null
+  },
+  "weakest_link": 1.0,
+  "overall": 1.0,
+  "words": "very good",
+  "weakest_side": "ablation"
+ },
+ "readability": {
+  "flesch": 60.6,
+  "band": "plain",
+  "words": 1407,
+  "words_per_sentence": 20.1
+ },
+ "zone": {
+  "agent_reward": 1.0,
+  "zone": "too easy",
+  "band": [
+   0.2,
+   0.9
+  ]
+ },
+ "rote": {
+  "tests_with_values": 30,
+  "beyond_examples": 20,
+  "share_beyond_examples": 0.667,
+  "ok": true
+ },
+ "evidence_file": "20261203-130758-style-spec-grammar.json",
+ "files_sha256": {
+  "environment/Dockerfile": "99b556d7dd4019a7dd3aa6d613124eacfafa12034bf687f192598d824b5fb7e4",
+  "instruction.md": "999198e5da3a960d754da0848fbcd6743f7df80579c5f024b55bf6573638bda2",
+  "solution/patch.diff": "41545f92a6450a7e95355965b9ce1a73e14135ca1ba98ad48c8e13185fd4d15a",
+  "solution/solve.sh": "88bedc08ca2cfa9892fd2611d5d26da9c9834dddfc14f340d1a7153dfd620abf",
+  "task.toml": "ccf6e7157fa31c9bb1e488e2c7b0e00cf30052bfcb64aaeca1ce119f38e7468a",
+  "tests/fail_to_pass.json": "d37416847c8856c07365af4fcdce7ad5a021287e590f91887eed3ffe568635bb",
+  "tests/grade.py": "2b9dba926e449894cf20f92acea141d07f2a8cb19541b43dd3383611d97ed9ed",
+  "tests/pass_to_pass.json": "9c1a4687c399d49a3917adc69c6aa6b2623c9f84fc4b893964371efe3ae4ff14",
+  "tests/results_plugin.py": "1248f2b7fc62da3defbc7c024815dc05fff354d4ed32332a5e9be4c4b0a7b0c7",
+  "tests/test.sh": "74fb1fff733f2eb4f84f4ed8ed997bdf3a4e13ac9b2226da89f879290a2c99c1",
+  "tests/test_feature_style_spec_grammar.py": "a2c53e8319892944c01a8c1df97eaf668accd6baa227ab941b0753dda31d7812"
+ }
+}

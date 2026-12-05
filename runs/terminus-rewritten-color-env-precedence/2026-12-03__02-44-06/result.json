@@ -1,0 +1,40 @@
+{
+    "id": "8e0b0c6c-426f-4b3c-995c-cbc87a720ae4",
+    "started_at": "2026-12-03T02:44:36.434882",
+    "updated_at": "2026-12-03T02:53:41.929256",
+    "finished_at": "2026-12-03T02:53:41.929256",
+    "n_total_trials": 2,
+    "stats": {
+        "n_completed_trials": 2,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "terminus-2__claude-haiku-5-5__adhoc": {
+                "n_trials": 2,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.9767441860465116
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.9767441860465116": [
+                            "color-env-precedence__PVTe5VW",
+                            "color-env-precedence__KAjWwiH"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 386281,
+        "n_cache_tokens": 336617,
+        "n_output_tokens": 42790,
+        "cost_usd": 0.030966869999999997
+    }
+}

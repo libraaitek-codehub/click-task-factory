@@ -1,0 +1,1 @@
+{"backend": "anthropic", "model": "claude-haiku-5-5", "purpose": "gold-file:filespec-grammar-type:src/click/__init__.py:1", "text": "```json\n{\"edits\": [{\"file\": \"src/click/__init__.py\", \"search\": \"from .types import File as File\\n\", \"replace\": \"from .types import File as File\\nfrom .types import FileSpec as FileSpec  # [rule R12]\\n\"}]}\n```"}

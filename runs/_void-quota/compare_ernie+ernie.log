@@ -1,0 +1,20 @@
+  pre-registered run plan, sha256 ca0384a7f8b24383...
+
+=== candidate 1: types x rendering ===
+  ! openrouter:baidu/ernie-5.5-flash-preview:free: daily free quota used up; skipping it for the rest of this run
+  [FAIL] cand1-types-rendering :: REJECTED (llm_error) - HTTP 429 daily quota: {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrout
+
+=== candidate 2: testing x stateful ===
+  [FAIL] cand2-testing-stateful :: REJECTED (llm_error) - openrouter:baidu/ernie-5.5-flash-preview:free: daily free quota already used up today
+
+=== candidate 3: parser x grammar ===
+  [FAIL] cand3-parser-grammar :: REJECTED (llm_error) - openrouter:baidu/ernie-5.5-flash-preview:free: daily free quota already used up today
+
+=== candidate 4: help x api ===
+  [FAIL] cand4-help-api :: REJECTED (llm_error) - openrouter:baidu/ernie-5.5-flash-preview:free: daily free quota already used up today
+
+=== candidate 5: termui x precedence ===
+  [FAIL] cand5-termui-precedence :: REJECTED (llm_error) - openrouter:baidu/ernie-5.5-flash-preview:free: daily free quota already used up today
+
+run 20261203-073540: 0 task(s) accepted -> []
+report: evidence/REPORT.md

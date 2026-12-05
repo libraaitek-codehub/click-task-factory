@@ -1,0 +1,159 @@
+{
+    "id": "aa875945-e3e1-4f76-8650-5453f7e0b7f3",
+    "task_name": "click-task-factory/color-env-precedence--context-error-callbacks",
+    "trial_name": "color-env-precedence--context-er__A7XVQEu",
+    "trial_uri": "file://runs/terminus-composite-color-env-precedence--context-error-callbacks/2026-12-02__21-51-17/color-env-precedence--context-er__A7XVQEu",
+    "task_id": {
+        "path": "build/composites/color-env-precedence--context-error-callbacks"
+    },
+    "source": null,
+    "task_checksum": "4f364930c92824541aa3057143ab2ec06e88cb379afee122f1529f6a03be81f3",
+    "config": {
+        "task": {
+            "path": "build/composites/color-env-precedence--context-error-callbacks",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "color-env-precedence--context-er__A7XVQEu",
+        "trials_dir": "runs/terminus-composite-color-env-precedence--context-error-callbacks/2026-12-02__21-51-17",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "terminus-2",
+            "import_path": null,
+            "model_name": "anthropic/claude-haiku-5-5",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "max_turns": 50,
+                "disable_web_search": true
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": false,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "f689d45b-886f-487f-b04e-3a2e92fafda6",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+            "name": "claude-haiku-5-5",
+            "provider": "anthropic"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 642676,
+        "n_cache_tokens": 584655,
+        "n_output_tokens": 61092,
+        "cost_usd": 0.04364307499999999,
+        "model_usage": {
+            "claude-haiku-5-5": {
+                "n_input_tokens": 642676,
+                "n_cache_tokens": 584655,
+                "n_output_tokens": 61092,
+                "cost_usd": 0.04364307499999999
+            }
+        },
+        "rollout_details": [],
+        "metadata": {
+            "n_episodes": 21,
+            "api_request_times_msec": [
+                3266.8793201446533,
+                4200.381517410278,
+                3108.743667602539,
+                316491.0628795624,
+                39704.73623275757,
+                94357.24568367004,
+                30814.220190048218,
+                9004.119396209717,
+                11949.015855789185,
+                18778.597116470337,
+                5077.0862102508545,
+                16524.49607849121,
+                14089.761972427368,
+                15023.422241210938,
+                7336.300373077393,
+                2395.308017730713,
+                3050.7616996765137,
+                7925.337791442871,
+                4094.1247940063477,
+                2521.3353633880615,
+                2409.8095893859863
+            ],
+            "summarization_count": 0
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.9102564102564102
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-02T16:21:53.473840Z",
+    "finished_at": "2026-12-02T16:44:37.020204Z",
+    "environment_setup": {
+        "started_at": "2026-12-02T16:21:53.842147Z",
+        "finished_at": "2026-12-02T16:22:13.408509Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-02T16:22:13.408603Z",
+        "finished_at": "2026-12-02T16:23:27.534670Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-02T16:23:27.535751Z",
+        "finished_at": "2026-12-02T16:43:08.799602Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-02T16:43:23.960730Z",
+        "finished_at": "2026-12-02T16:44:37.020148Z"
+    },
+    "step_results": null
+}

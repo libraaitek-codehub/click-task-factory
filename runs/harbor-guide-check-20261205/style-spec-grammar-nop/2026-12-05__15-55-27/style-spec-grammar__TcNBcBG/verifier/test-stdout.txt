@@ -1,0 +1,14 @@
+no agent changes found
+FAILED tests/test_feature_style_spec_grammar.py::test_r3_limit_empty_5cd30a
+FAILED tests/test_feature_style_spec_grammar.py::test_r1_output_nested_2aa9f3
+39 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 26.19s
+{
+  "reward": 0.0,
+  "feature_tests_passed": 0,
+  "feature_tests_total": 35,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2434,
+  "broken_examples": [],
+  "tripwires": 4,
+  "tripwires_tripped": 0
+}

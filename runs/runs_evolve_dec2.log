@@ -1,0 +1,36 @@
+
+=== evolving help-variables-command-path (parent solver score 1.0) ===
+  [PASS] help-variables-command-path-evo :: evolve-propose
+  [FAIL] help-variables-command-path-evo :: gold-file src/click/core.py (syntax_error) - syntax error in src/click/core.py line 1109: unexpected indent
+  [PASS] help-variables-command-path-evo :: gold
+  [PASS] help-variables-command-path-evo :: tests-static
+  [PASS] help-variables-command-path-evo :: spec-trace
+  [FAIL] help-variables-command-path-evo :: red-green-regression (gold_fails_tests) - 3 feature tests fail with gold (smoke run)
+  [PASS] help-variables-command-path-evo :: arbiter (tests_wrong)
+  [PASS] help-variables-command-path-evo :: red-green-regression
+  [PASS] help-variables-command-path-evo :: mutation-round-0
+  [PASS] help-variables-command-path-evo :: capture-recapture
+  [PASS] help-variables-command-path-evo :: inter-rater
+  [PASS] help-variables-command-path-evo :: spec-audit
+  [PASS] help-variables-command-path-evo :: blind-solver (unmeasured)
+  [FAIL] help-variables-command-path-evo :: selection (not_harder) - solver score parent 1.0 -> offspring 1.0
+  [FAIL] help-variables-command-path-evo :: REJECTED (not_harder) - not_harder: offspring solver score 1.0 >= parent 1.0
+offspring: None
+
+=== evolving completion-help-max-length (parent solver score 1.0) ===
+  [PASS] completion-help-max-length-evo :: evolve-propose
+  [PASS] completion-help-max-length-evo :: gold
+  [PASS] completion-help-max-length-evo :: tests-static
+  [PASS] completion-help-max-length-evo :: spec-trace
+  [FAIL] completion-help-max-length-evo :: red-green-regression (gold_fails_tests) - 1 feature tests fail with gold (smoke run)
+  [PASS] completion-help-max-length-evo :: arbiter (tests_wrong)
+  [FAIL] completion-help-max-length-evo :: red-green-regression (tests_pass_at_base) - 9 of 44 feature tests already pass at base (max 20% allowed as guard tests): ['tests/test_feature_completion_help_max_length_evo.py::test_r10_complete_signature
+  [PASS] completion-help-max-length-evo :: red-green-regression
+  [PASS] completion-help-max-length-evo :: mutation-round-0
+  [PASS] completion-help-max-length-evo :: capture-recapture
+  [PASS] completion-help-max-length-evo :: inter-rater
+  [PASS] completion-help-max-length-evo :: spec-audit
+  [PASS] completion-help-max-length-evo :: blind-solver (unmeasured)
+  [FAIL] completion-help-max-length-evo :: selection (not_harder) - solver score parent 1.0 -> offspring 1.0
+  [FAIL] completion-help-max-length-evo :: REJECTED (not_harder) - not_harder: offspring solver score 1.0 >= parent 1.0
+offspring: None

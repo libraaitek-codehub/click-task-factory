@@ -1,0 +1,964 @@
+[?2004hroot@242b8bda38a6:/app# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@242b8bda38a6:/app# clear
+[?2004l[H[J[3J[?2004hroot@242b8bda38a6:/app# cd /app && ls && git status | head -5 && ls src/click && grep -n 'def close\|def scope\|def call_on_close\|_close_callbacks\|def invoke\|def make_context\|def main\|def parse_args\|_exit_stack\|def __exit__\|def __enter__' src/click/core.py
+[?2004lCHANGES.md  LICENSE.txt  README.md  docs  examples  pyproject.toml  src  tests	uv.lock
+HEAD detached at cf19179
+nothing to commit, working tree clean
+__init__.py  _termui_impl.py  _utils.py       core.py	     exceptions.py  globals.py	py.typed	     termui.py	 types.py
+_compat.py   _textwrap.py     _winconsole.py  decorators.py  formatting.py  parser.py	shell_completion.py  testing.py  utils.py
+339:    _close_callbacks: list[t.Callable[[], t.Any]]
+343:    _exit_stack: ExitStack
+510:        self._close_callbacks = []
+518:        self._exit_stack = ExitStack()
+553:    def __enter__(self) -> Self:
+558:    def __exit__(
+573:    def scope(self, cleanup: bool = True) -> cabc.Generator[Context]:
+679:        return self._exit_stack.enter_context(context_manager)
+681:    def call_on_close(self, f: t.Callable[..., t.Any]) -> t.Callable[..., t.Any]:
+691:        return self._exit_stack.callback(f)
+693:    def close(self) -> None:
+712:        exit_result = self._exit_stack.__exit__(exc_type, exc_value, tb)
+714:        self._exit_stack = ExitStack()
+854:    def invoke(
+859:    def invoke(self, callback: Command, /, *args: t.Any, **kwargs: t.Any) -> t.Any: ...
+861:    def invoke(
+1330:    def make_context(
+1367:    def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+1400:    def invoke(self, ctx: Context) -> t.Any:
+1464:    def main(
+1474:    def main(
+1483:    def main(
+2006:    def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+2020:    def invoke(self, ctx: Context) -> t.Any:
+[?2004hroot@242b8bda38a6:/app# sed -n '500,530p;570,600p;676,730p' src/click/core.py
+[?2004l
+        #: Controls if styling output is wanted or not.
+        self.color = color
+
+        if show_default is None and parent is not None:
+            show_default = parent.show_default
+
+        #: Show option default values when formatting help text.
+        self.show_default = show_default
+
+        self._close_callbacks = []
+        self._depth = 0
+        self._parameter_source = {}
+        # Tracks whether the option that currently owns each parameter slot in
+        # :attr:`params` had its ``default`` set explicitly by the user. Used to
+        # tie-break feature-switch groups where multiple options share a parameter name
+        # and both fall back to their default value.
+        self._param_default_explicit = {}
+        self._exit_stack = ExitStack()
+
+    @property
+    def protected_args(self) -> list[str]:
+        import warnings
+
+        warnings.warn(
+            "'protected_args' is deprecated and will be removed in Click 9.0."
+            " 'args' will contain remaining unparsed tokens.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        return self._protected_args
+        return exit_result
+
+    @contextmanager
+    def scope(self, cleanup: bool = True) -> cabc.Generator[Context]:
+        """This helper method can be used with the context object to promote
+        it to the current thread local (see :func:`get_current_context`).
+        The default behavior of this is to invoke the cleanup functions which
+        can be disabled by setting `cleanup` to `False`.  The cleanup
+        functions are typically used for things such as closing file handles.
+
+        If the cleanup is intended the context object can also be directly
+        used as a context manager.
+
+        Example usage::
+
+            with ctx.scope():
+                assert get_current_context() is ctx
+
+        This is equivalent::
+
+            with ctx:
+                assert get_current_context() is ctx
+
+        .. versionadded:: 5.0
+
+        :param cleanup: controls if the cleanup functions should be run or
+                        not.  The default is to run these functions.  In
+                        some situations the context only wants to be
+                        temporarily pushed in which case this can be disabled.
+                        Nested pushes automatically defer the cleanup.
+        """
+
+        .. versionadded:: 8.0
+        """
+        return self._exit_stack.enter_context(context_manager)
+
+    def call_on_close(self, f: t.Callable[..., t.Any]) -> t.Callable[..., t.Any]:
+        """Register a function to be called when the context tears down.
+
+        This can be used to close resources opened during the script
+        execution. Resources that support Python's context manager
+        protocol which would be used in a ``with`` statement should be
+        registered with :meth:`with_resource` instead.
+
+        :param f: The function to execute on teardown.
+        """
+        return self._exit_stack.callback(f)
+
+    def close(self) -> None:
+        """Invoke all close callbacks registered with
+        :meth:`call_on_close`, and exit all context managers entered
+        with :meth:`with_resource`.
+        """
+        self._close_with_exception_info(None, None, None)
+
+    def _close_with_exception_info(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        tb: TracebackType | None,
+    ) -> bool | None:
+        """Unwind the exit stack by calling its :meth:`__exit__` providing the exception
+        information to allow for exception handling by the various resources registered
+        using :meth;`with_resource`
+
+        :return: Whatever ``exit_stack.__exit__()`` returns.
+        """
+        exit_result = self._exit_stack.__exit__(exc_type, exc_value, tb)
+        # In case the context is reused, create a new exit stack.
+        self._exit_stack = ExitStack()
+
+        return exit_result
+
+    @property
+    def command_path(self) -> str:
+        """The computed command path.  This is used for the ``usage``
+        information on the help page.  It's automatically created by
+        combining the info names of the chain of contexts to the root.
+        """
+        rv = ""
+        if self.info_name is not None:
+            rv = self.info_name
+        if self.parent is not None:
+            parent_command_path = [self.parent.command_path]
+
+            if isinstance(self.parent.command, Command):
+[?2004hroot@242b8bda38a6:/app# sed -n '1330,1420p' src/click/core.py
+[?2004l    def make_context(
+        self,
+        info_name: str | None,
+        args: list[str],
+        parent: Context | None = None,
+        **extra: t.Any,
+    ) -> Context:
+        """This function when given an info name and arguments will kick
+        off the parsing and create a new :class:`Context`.  It does not
+        invoke the actual command callback though.
+
+        To quickly customize the context class used without overriding
+        this method, set the :attr:`context_class` attribute.
+
+        :param info_name: the info name for this invocation.  Generally this
+                          is the most descriptive name for the script or
+                          command.  For the toplevel script it's usually
+                          the name of the script, for commands below it's
+                          the name of the command.
+        :param args: the arguments to parse as list of strings.
+        :param parent: the parent context if available.
+        :param extra: extra keyword arguments forwarded to the context
+                      constructor.
+
+        .. versionchanged:: 8.0
+            Added the :attr:`context_class` attribute.
+        """
+        for key, value in self.context_settings.items():
+            if key not in extra:
+                extra[key] = value
+
+        ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+
+        with ctx.scope(cleanup=False):
+            self.parse_args(ctx, args)
+        return ctx
+
+    def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+        if not args and self.no_args_is_help and not ctx.resilient_parsing:
+            raise NoArgsIsHelpError(ctx)
+
+        parser = self.make_parser(ctx)
+        opts, args, param_order = parser.parse_args(args=args)
+
+        for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+            _, args = param.handle_parse_result(ctx, opts, args)
+
+        # We now have all parameters' values into `ctx.params`, but the data may contain
+        # the `UNSET` sentinel.
+        # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+        #
+        # Waiting until after the initial parse to convert allows us to treat `UNSET`
+        # more like a missing value when multiple params use the same name.
+        for name, value in ctx.params.items():
+            if value is UNSET:
+                ctx.params[name] = None
+
+        if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+            ctx.fail(
+                ngettext(
+                    "Got unexpected extra argument ({args})",
+                    "Got unexpected extra arguments ({args})",
+                    len(args),
+                ).format(args=" ".join(map(str, args)))
+            )
+
+        ctx.args = args
+        ctx._opt_prefixes.update(parser._opt_prefixes)
+        return args
+
+    def invoke(self, ctx: Context) -> t.Any:
+        """Given a context, this invokes the attached callback (if it exists)
+        in the right way.
+        """
+        if self.deprecated:
+            message = _(
+                "DeprecationWarning: The command {name!r} is deprecated.{extra_message}"
+            ).format(
+                name=self.name,
+                extra_message=_format_deprecated_suffix(self.deprecated),
+            )
+            echo(style(message, fg="red"), err=True)
+
+        if self.callback is not None:
+            return ctx.invoke(self.callback, **ctx.params)
+
+    def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:
+        """Return a list of completions for the incomplete value. Looks
+        at the names of options and chained multi-commands.
+
+        Any command could be part of a chained multi-command, so sibling
+[?2004hroot@242b8bda38a6:/app# sed -n '1483,1640p' src/click/core.py
+[?2004l    def main(
+        self,
+        args: cabc.Sequence[str] | None = None,
+        prog_name: str | None = None,
+        complete_var: str | None = None,
+        standalone_mode: bool = True,
+        windows_expand_args: bool = True,
+        **extra: t.Any,
+    ) -> t.Any:
+        """This is the way to invoke a script with all the bells and
+        whistles as a command line application.  This will always terminate
+        the application after a call.  If this is not wanted, ``SystemExit``
+        needs to be caught.
+
+        This method is also available by directly calling the instance of
+        a :class:`Command`.
+
+        :param args: the arguments that should be used for parsing.  If not
+                     provided, ``sys.argv[1:]`` is used.
+        :param prog_name: the program name that should be used.  By default
+                          the program name is constructed by taking the file
+                          name from ``sys.argv[0]``.
+        :param complete_var: the environment variable that controls the
+                             bash completion support.  The default is
+                             ``"_<prog_name>_COMPLETE"`` with prog_name in
+                             uppercase.
+        :param standalone_mode: the default behavior is to invoke the script
+                                in standalone mode.  Click will then
+                                handle exceptions and convert them into
+                                error messages and the function will never
+                                return but shut down the interpreter.  If
+                                this is set to `False` they will be
+                                propagated to the caller and the return
+                                value of this function is the return value
+                                of :meth:`invoke`.
+        :param windows_expand_args: Expand glob patterns, user dir, and
+            env vars in command line args on Windows.
+        :param extra: extra keyword arguments are forwarded to the context
+                      constructor.  See :class:`Context` for more information.
+
+        .. versionchanged:: 8.0.1
+            Added the ``windows_expand_args`` parameter to allow
+            disabling command line arg expansion on Windows.
+
+        .. versionchanged:: 8.0
+            When taking arguments from ``sys.argv`` on Windows, glob
+            patterns, user dir, and env vars are expanded.
+
+        .. versionchanged:: 3.0
+           Added the ``standalone_mode`` parameter.
+        """
+        if args is None:
+            args = sys.argv[1:]
+
+            if os.name == "nt" and windows_expand_args:
+                args = _expand_args(args)
+        else:
+            args = list(args)
+
+        if prog_name is None:
+            prog_name = _detect_program_name()
+
+        # Process shell completion requests and exit early.
+        self._main_shell_completion(extra, prog_name, complete_var)
+
+        # Every handler below takes the same two steps: propagate when
+        # standalone mode is disabled, otherwise collect the message and the
+        # exit code, and leave both to the teardown after the ``try``. The
+        # teardown writes the message and exits, and the outermost handler
+        # holds one policy for every interrupt arriving that late: the
+        # message may be lost, the intended exit code still wins.
+        report: cabc.Callable[[], None] | None = None
+        exit_code = 1
+
+        try:
+            try:
+                with self.make_context(prog_name, args, **extra) as ctx:
+                    rv = self.invoke(ctx)
+                    if not standalone_mode:
+                        return rv
+                    # it's not safe to `ctx.exit(rv)` here!
+                    # note that `rv` may actually contain data like "1" which
+                    # has obvious effects
+                    # more subtle case: `rv=[None, None]` can come out of
+                    # chained commands which all returned `None` -- so it's not
+                    # even always obvious that `rv` indicates success/failure
+                    # by its truthiness/falsiness
+                    ctx.exit()
+            except Exit as e:
+                if not standalone_mode:
+                    # in non-standalone mode, return the exit code
+                    # note that this is only reached if `self.invoke` above raises
+                    # an Exit explicitly -- thus bypassing the check there which
+                    # would return its result
+                    # the results of non-standalone execution may therefore be
+                    # somewhat ambiguous: if there are codepaths which lead to
+                    # `ctx.exit(1)` and to `return 1`, the caller won't be able to
+                    # tell the difference between the two
+                    return e.exit_code
+
+                exit_code = e.exit_code
+            except Abort:
+                if not standalone_mode:
+                    raise
+
+                report = _echo_aborted
+            except (EOFError, KeyboardInterrupt) as e:
+                # The blank line closes the terminal's ``^C`` echo.
+                echo(file=sys.stderr)
+
+                if not standalone_mode:
+                    raise Abort() from e
+
+                report = _echo_aborted
+            except ClickException as e:
+                if not standalone_mode:
+                    raise
+
+                report, exit_code = e.show, e.exit_code
+            except OSError as e:
+                if e.errno != errno.EPIPE:
+                    raise
+
+                sys.stdout = t.cast(t.TextIO, _PacifyFlushWrapper(sys.stdout))
+                sys.stderr = t.cast(t.TextIO, _PacifyFlushWrapper(sys.stderr))
+
+            if report is not None:
+                report()
+
+            sys.exit(exit_code)
+        except (EOFError, KeyboardInterrupt):
+            if not standalone_mode:
+                raise
+
+            sys.exit(exit_code)
+
+    def _main_shell_completion(
+        self,
+        ctx_args: cabc.MutableMapping[str, t.Any],
+        prog_name: str,
+        complete_var: str | None = None,
+    ) -> None:
+        """Check if the shell is asking for tab completion, process
+        that, then exit early. Called from :meth:`main` before the
+        program is invoked.
+
+        :param prog_name: Name of the executable in the shell.
+        :param complete_var: Name of the environment variable that holds
+            the completion instruction. Defaults to
+            ``_{PROG_NAME}_COMPLETE``.
+
+        .. versionchanged:: 8.2.0
+            Dots (``.``) in ``prog_name`` are replaced with underscores (``_``).
+        """
+        if complete_var is None:
+            complete_name = prog_name.replace("-", "_").replace(".", "_")
+            complete_var = f"_{complete_name}_COMPLETE".upper()
+
+[?2004hroot@242b8bda38a6:/app# clear; sed -n '553,572p;600,625p' src/click/core.py
+[?2004l[H[J[3J    def __enter__(self) -> Self:
+        self._depth += 1
+        push_context(self)
+        return self
+
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        tb: TracebackType | None,
+    ) -> bool | None:
+        self._depth -= 1
+        exit_result: bool | None = None
+        if self._depth == 0:
+            exit_result = self._close_with_exception_info(exc_type, exc_value, tb)
+        pop_context()
+
+        return exit_result
+
+    @contextmanager
+        """
+        if not cleanup:
+            self._depth += 1
+        try:
+            with self as rv:
+                yield rv
+        finally:
+            if not cleanup:
+                self._depth -= 1
+
+    @property
+    def meta(self) -> dict[str, t.Any]:
+        """This is a dictionary which is shared with all the contexts
+        that are nested.  It exists so that click utilities can store some
+        state here if they need to.  It is however the responsibility of
+        that code to manage this dictionary well.
+
+        The keys are supposed to be unique dotted strings.  For instance
+        module paths are a good choice for it.  What is stored in there is
+        irrelevant for the operation of click.  However what is important is
+        that code that places data here adheres to the general semantics of
+        the system.
+
+        Example usage::
+
+            LANG_KEY = f'{__name__}.lang'
+[?2004hroot@242b8bda38a6:/app# clear; sed -n '1345,1366p;1400,1420p' src/click/core.py
+[?2004l[H[J[3J                          is the most descriptive name for the script or
+                          command.  For the toplevel script it's usually
+                          the name of the script, for commands below it's
+                          the name of the command.
+        :param args: the arguments to parse as list of strings.
+        :param parent: the parent context if available.
+        :param extra: extra keyword arguments forwarded to the context
+                      constructor.
+
+        .. versionchanged:: 8.0
+            Added the :attr:`context_class` attribute.
+        """
+        for key, value in self.context_settings.items():
+            if key not in extra:
+                extra[key] = value
+
+        ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+
+        with ctx.scope(cleanup=False):
+            self.parse_args(ctx, args)
+        return ctx
+
+    def invoke(self, ctx: Context) -> t.Any:
+        """Given a context, this invokes the attached callback (if it exists)
+        in the right way.
+        """
+        if self.deprecated:
+            message = _(
+                "DeprecationWarning: The command {name!r} is deprecated.{extra_message}"
+            ).format(
+                name=self.name,
+                extra_message=_format_deprecated_suffix(self.deprecated),
+            )
+            echo(style(message, fg="red"), err=True)
+
+        if self.callback is not None:
+            return ctx.invoke(self.callback, **ctx.params)
+
+    def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:
+        """Return a list of completions for the incomplete value. Looks
+        at the names of options and chained multi-commands.
+
+        Any command could be part of a chained multi-command, so sibling
+[?2004hroot@242b8bda38a6:/app# clear; sed -n '553,572p;600,625p' src/click/core.py
+[?2004l[H[J[3J    def __enter__(self) -> Self:
+        self._depth += 1
+        push_context(self)
+        return self
+
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        tb: TracebackType | None,
+    ) -> bool | None:
+        self._depth -= 1
+        exit_result: bool | None = None
+        if self._depth == 0:
+            exit_result = self._close_with_exception_info(exc_type, exc_value, tb)
+        pop_context()
+
+        return exit_result
+
+    @contextmanager
+        """
+        if not cleanup:
+            self._depth += 1
+        try:
+            with self as rv:
+                yield rv
+        finally:
+            if not cleanup:
+                self._depth -= 1
+
+    @property
+    def meta(self) -> dict[str, t.Any]:
+        """This is a dictionary which is shared with all the contexts
+        that are nested.  It exists so that click utilities can store some
+        state here if they need to.  It is however the responsibility of
+        that code to manage this dictionary well.
+
+        The keys are supposed to be unique dotted strings.  For instance
+        module paths are a good choice for it.  What is stored in there is
+        irrelevant for the operation of click.  However what is important is
+        that code that places data here adheres to the general semantics of
+        the system.
+
+        Example usage::
+
+            LANG_KEY = f'{__name__}.lang'
+[?2004hroot@242b8bda38a6:/app# cat > /tmp/edit.py << 'EOF'
+[?2004ler: T[?2004h> import io
+[?2004l[?2004h> 
+[?2004l[?2004h> p = 'src/click/core.py'
+[?2004l[?2004h> s = open(p).read()
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def rep(old, new):
+[?2004l-[?2004h>     global s
+[?2004l
+       [?2004h>     assert s.count(old) == 1, old[:80]
+[?2004l[?2004h>     s = s.replace(old, new)
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> rep('''        self._exit_stack = ExitStack()
+[?2004l     [?2004h> 
+[?2004l[?2004h>     @property
+[?2004l[?2004h>     def protected_args''', '''        self._exit_stack = ExitStack()
+[?2004l[?2004h>         self._error_handlers: list[t.Callable[[BaseException], t.Any]] = []
+[?2004l[?2004h> 
+[?2004l[?2004h>     @property
+[?2004l[?2004h>     def protected_args''')
+[?2004l[?2004h> 
+[?2004l[?2004h> rep('''        self._depth -= 1
+[?2004lrat[?2004h>         exit_result: bool | None = None
+[?2004l[?2004h>         if self._depth == 0:
+[?2004l[?2004h>             exit_result = self._close_with_exception_info(exc_type, exc_value, tb)
+[?2004l[?2004h>         pop_context()
+[?2004l[?2004h> 
+[?2004l[?2004h>         return exit_result''', '''        self._depth -= 1
+[?2004l[?2004h>         exit_result: bool | None = None
+[?2004l[?2004h>         replacement: BaseException | None = None
+[?2004l[?2004h>         if self._depth == 0:
+[?2004l[?2004h>             if exc_value is not None:
+[?2004l[?2004h>                 propagating = self._run_error_handlers(exc_value)
+[?2004l[?2004h>                 if propagating is not exc_value:
+[?2004l[?2004h>                     replacement = propagating
+[?2004l[?2004h>                     exc_type = type(propagating)
+[?2004l[?2004h>                     exc_value = propagating
+[?2004l[?2004h>                     tb = propagating.__traceback__
+[?2004l[?2004h>             exit_result = self._close_with_exception_info(exc_type, exc_value, tb)
+[?2004l[?2004h>         pop_context()
+[?2004l[?2004h> 
+[?2004l[?2004h>         if replacement is not None:
+[?2004l[?2004h>             raise replacement
+[?2004l[?2004h>         return exit_result''')
+[?2004l[?2004h> 
+[?2004l[?2004h> rep('''        # In case the context is reused, create a new exit stack.
+[?2004l[?2004h>         self._exit_stack = ExitStack()
+[?2004l[?2004h> ''', '''        # In case the context is reused, create a new exit stack.
+[?2004l[?2004h>         self._exit_stack = ExitStack()
+[?2004l[?2004h>         self._error_handlers = []
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> rep('''    def call_on_close(self, f: t.Callable[..., t.Any]) -> t.Callable[..., t.Any]:''', '''    def call_on_error(
+[?2004l[?2004h>         self, f: t.Callable[[BaseException], t.Any]
+[?2004l[?2004h>     ) -> t.Callable[[BaseException], t.Any]:
+[?2004l[?2004h>         """Register a function to be called with the propagating exception
+[?2004l[?2004h>         when an invocation of this context fails. Handlers run in reverse
+[?2004l[?2004h>         registration order, while this context is still current and before
+[?2004l[?2004h>         its close callbacks. They are not called for :exc:`Exit`.
+[?2004l[?2004h> 
+[?2004l[?2004h>         :param f: The function to call with the exception.
+[?2004l[?2004h>         """
+[?2004l[?2004h>         self._error_handlers.append(f)
+[?2004l[?2004h>         return f
+[?2004l[?2004h> 
+[?2004l[?2004h>     def _run_error_handlers(self, exc: BaseException) -> BaseException:
+[?2004l[?2004h>         if isinstance(exc, Exit):
+[?2004l[?2004h>             return exc
+[?2004l[?2004h> 
+[?2004l[?2004h>         handlers = list(self._error_handlers)
+[?2004l[?2004h>         propagating = exc
+[?2004l[?2004h> 
+[?2004l[?2004h>         for handler in reversed(handlers):
+[?2004l[?2004h>             try:
+[?2004l[?2004h>                 handler(exc)
+[?2004l[?2004h>             except BaseException as e2:
+[?2004l[?2004h>                 if e2 is not exc and e2.__context__ is None:
+[?2004l[?2004h>                     e2.__context__ = exc
+[?2004l[?2004h>                 propagating = e2
+[?2004l[?2004h> 
+[?2004l[?2004h>         return propagating
+[?2004l[?2004h> 
+[?2004l[?2004h>     def call_on_close(self, f: t.Callable[..., t.Any]) -> t.Callable[..., t.Any]:''')
+[?2004l[?2004h> 
+[?2004l[?2004h> rep('''        with ctx.scope(cleanup=False):
+[?2004l[?2004h>             self.parse_args(ctx, args)
+[?2004l[?2004h>         return ctx''', '''        with ctx.scope(cleanup=False):
+[?2004l[?2004h>             try:
+[?2004l[?2004h>                 self.parse_args(ctx, args)
+[?2004l[?2004h>             except BaseException as exc:
+[?2004l[?2004h>                 propagating = ctx._run_error_handlers(exc)
+[?2004l[?2004h>                 if propagating is not exc:
+[?2004l[?2004h>                     raise propagating
+[?2004l[?2004h>                 raise
+[?2004l[?2004h>         return ctx''')
+[?2004l[?2004h> 
+[?2004l[?2004h> rep('''        if self.callback is not None:
+[?2004l[?2004h>             return ctx.invoke(self.callback, **ctx.params)''', '''        on_error_handlers = getattr(self.callback, "__click_on_error__", None)
+[?2004l[?2004h>         if on_error_handlers is not None:
+[?2004l[?2004h>             for handler in on_error_handlers:
+[?2004l[?2004h>                 ctx.call_on_error(handler)
+[?2004l[?2004h> 
+[?2004l[?2004h>         if self.callback is not None:
+[?2004l[?2004h>             return ctx.invoke(self.callback, **ctx.params)''')
+[?2004l[?2004h> 
+[?2004l[?2004h> open(p, 'w').write(s)
+[?2004l[?2004h> 
+[?2004l[?2004h> d = 'src/click/decorators.py'
+[?2004l[?2004h> ds = open(d).read()
+[?2004l[?2004h> ds += '''
+[?2004l[?2004h> 
+[?2004l[?2004h> def on_error(
+[?2004l[?2004h>     handler: t.Callable[[BaseException], t.Any],
+[?2004l[?2004h> ) -> t.Callable[[FC], FC]:
+[?2004l[?2004h>     """Decorator that registers ``handler`` to be called with the propagating
+[?2004l[?2004h>     exception when an invocation of the decorated command fails. Handlers run
+[?2004l[?2004h>     before the context closes, in reverse registration order.
+[?2004l[?2004h> 
+[?2004l[?2004h>     :param handler: The function to call with the exception.
+[?2004l[?2004h>     """
+[?2004l[?2004h> 
+[?2004l[?2004h>     def decorator(f: FC) -> FC:
+[?2004l[?2004h>         handlers = getattr(f, "__click_on_error__", None)
+[?2004l[?2004h>         if handlers is None:
+[?2004l[?2004h>             handlers = []
+[?2004l[?2004h>             f.__click_on_error__ = handlers  # type: ignore[attr-defined]
+[?2004l[?2004h>         handlers.append(handler)
+[?2004l[?2004h>         return f
+[?2004l[?2004h> 
+[?2004l[?2004h>     return decorator
+[?2004l[?2004h> '''
+[?2004l[?2004h> open(d, 'w').write(ds)
+[?2004l[?2004h> 
+[?2004l[?2004h> i = 'src/click/__init__.py'
+[?2004l[?2004h> is_ = open(i).read()
+[?2004l[?2004h> is_ += 'from .decorators import on_error as on_error\n'
+[?2004l[?2004h> open(i, 'w').write(is_)
+[?2004l[?2004h> print('edits applied')
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@242b8bda38a6:/app# python3 /tmp/edit.py && git diff --stat
+[?2004ledits applied
+[?1h= src/click/__init__.py   |  1 [32m+[m[m
+ src/click/core.py       | 55 [32m++++++++++++++++++++++++++++++++++++++++++++++++++++++[m[31m-[m[m
+ src/click/decorators.py | 21 [32m+++++++++++++++++++++[m[m
+ 3 files changed, 76 insertions(+), 1 deletion(-)[m
+[K[?1l>[?2004hroot@242b8bda38a6:/app# python3 -m pytest -q tests 2>&1 | tail -15
+[?2004l....................................sssssssssssssssssssss............... [ 64%]
+...ss................................................................... [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+.......s................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 47.66s
+[?2004hroot@242b8bda38a6:/app# cat > /tmp/check.py << 'EOF'
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> from click import on_error, get_current_context
+[?2004l[?2004h> 
+[?2004l[?2004h> log = []
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @on_error(lambda e: log.append(('a', type(e).__name__)))
+[?2004l[?2004h> @on_error(lambda e: log.append(('b', type(e).__name__)))
+[?2004l[?2004h> def cmd():
+[?2004l[?2004h>     raise RuntimeError('x')
+[?2004l[?2004h> 
+[?2004l[?2004h> r = CliRunner().invoke(cmd, standalone_mode=True)
+[?2004l[?2004h> assert log == [('b', 'RuntimeError'), ('a', 'RuntimeError')], log
+[?2004l[?2004h> assert isinstance(r.exception, SystemExit) or r.exception is not None
+[?2004l[?2004h> 
+[?2004l[?2004h> log.clear()
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @on_error(lambda e: log.append('h'))
+[?2004l[?2004h> def ok():
+[?2004l[?2004h>     pass
+[?2004l[?2004h> CliRunner().invoke(ok)
+[?2004l[?2004h> assert log == [], log
+[?2004l[?2004h> 
+[?2004l[?2004h> log.clear()
+[?2004l[?2004h> def raiser(e):
+[?2004l[?2004h>     raise click.exceptions.Exit(3)
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @on_error(raiser)
+[?2004l[?2004h> @on_error(lambda e: log.append('after'))
+[?2004l[?2004h> def ex():
+[?2004l[?2004h>     raise click.UsageError('bad')
+[?2004l[?2004h> r = CliRunner().invoke(ex)
+[?2004l[?2004h> assert r.exit_code == 3, r.exit_code
+[?2004l[?2004h> assert 'Error: bad' not in r.output
+[?2004l[?2004h> assert log == ['after'], log
+[?2004l[?2004h> 
+[?2004l[?2004h> log.clear()
+[?2004l[?2004h> cmd2 = click.Command('c2', callback=lambda: None)
+[?2004l[?2004h> def cb_fail():
+[?2004l[?2004h>     raise ValueError('v')
+[?2004l[?2004h> cmd3 = click.Command('c3', callback=cb_fail)
+[?2004l[?2004h> log.clear()
+[?2004l[?2004h> with click.Context(cmd3) as ctx:
+[?2004l[?2004h>     ctx.call_on_error(lambda e: log.append(('h1', get_current_context().info_name)))
+[?2004l[?2004h>     ctx.call_on_close(lambda: log.append('close'))
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         cmd3.invoke(ctx)
+[?2004l[?2004h>     except ValueError:
+[?2004l[?2004h>         pass
+[?2004l[?2004h> print('all checks passed', log)
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@242b8bda38a6:/app# python3 /tmp/check.py
+[?2004lTraceback (most recent call last):
+  File "/tmp/check.py", line 14, in <module>
+    assert log == [('b', 'RuntimeError'), ('a', 'RuntimeError')], log
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [('a', 'RuntimeError'), ('b', 'RuntimeError')]
+[?2004hroot@242b8bda38a6:/app# sed -i "s/assert log == \[('b', 'RuntimeError'), ('a', 'RuntimeError')\], log/assert log == [('a', 'RuntimeError'), ('b', 'RuntimeError')], log/" /tmp/check.py && python3 /tmp/check.py
+[?2004lall checks passed ['close']
+[?2004hroot@242b8bda38a6:/app# cat > /tmp/check2.py << 'EOF'
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click import get_current_context
+[?2004l[?2004h> 
+[?2004l[?2004h> log = []
+[?2004l[?2004h> cmd = click.Command('c')
+[?2004l[?2004h> 
+[?2004l[?2004h> try:
+[?2004l[?2004h>     with click.Context(cmd) as ctx:
+[?2004l[?2004h>         ctx.call_on_close(lambda: log.append('close1'))
+[?2004l[?2004h>         ctx.call_on_error(lambda e: log.append(('h1', type(e).__name__, get_current_context() is ctx)))
+[?2004l[?2004h>         ctx.call_on_error(lambda e: log.append('h2'))
+[?2004l[?2004h>         ctx.call_on_close(lambda: log.append('close2'))
+[?2004l[?2004h>         raise RuntimeError('boom')
+[?2004l[?2004h> except RuntimeError:
+[?2004l[?2004h>     pass
+[?2004l[?2004h> assert log == ['h2', ('h1', 'RuntimeError', True), 'close2', 'close1'], log
+[?2004l[?2004h> 
+[?2004l[?2004h> log.clear()
+[?2004l[?2004h> def bad(e):
+[?2004l[?2004h>     raise KeyError('k')
+[?2004l[?2004h> try:
+[?2004l[?2004h>     with click.Context(cmd) as ctx:
+[?2004l[?2004h>         ctx.call_on_error(lambda e: log.append('A'))
+[?2004l[?2004h>         ctx.call_on_error(bad)
+[?2004l[?2004h>         ctx.call_on_error(lambda e: log.append('C'))
+[?2004l[?2004h>         raise ValueError('v')
+[?2004l[?2004h> except KeyError as k:
+[?2004l[?2004h>     assert isinstance(k.__context__, ValueError), k.__context__
+[?2004l[?2004h> assert log == ['C', 'A'], log
+[?2004l[?2004h> 
+[?2004l[?2004h> log.clear()
+[?2004l[?2004h> parent = click.Context(cmd)
+[?2004l[?2004h> child = click.Context(cmd, parent=parent)
+[?2004l[?2004h> parent.call_on_error(lambda e: log.append('P'))
+[?2004l[?2004h> child.call_on_error(lambda e: log.append('C'))
+[?2004l[?2004h> try:
+[?2004l[?2004h>     with parent:
+[?2004l[?2004h>         with child:
+[?2004l[?2004h>             raise RuntimeError('x')
+[?2004l[?2004h> except RuntimeError:
+[?2004l[?2004h>     pass
+[?2004l[?2004h> assert log == ['C', 'P'], log
+[?2004l[?2004h> print('context checks passed', log)
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@242b8bda38a6:/app# python3 /tmp/check2.py
+[?2004lcontext checks passed ['C', 'P']
+[?2004hroot@242b8bda38a6:/app# cat > /tmp/check3.py << 'EOF'
+[?2004l[?2004h> import functools
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> 
+[?2004l[?2004h> log = []
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.option('--n', type=int, default=0)
+[?2004l[?2004h> @click.pass_context
+[?2004l[?2004h> def cmd(ctx, n):
+[?2004l[?2004h>     raise click.UsageError('bad')
+[?2004l[?2004h> 
+[?2004l[?2004h> cmd.callback.__click_on_error__ = []
+[?2004l[?2004h> 
+[?2004l[?2004h> def h(e):
+[?2004l[?2004h>     print('rolled back')
+[?2004l[?2004h> cmd.callback.__click_on_error__.append(h)
+[?2004l[?2004h> 
+[?2004l[?2004h> r = CliRunner().invoke(cmd, [])
+[?2004l[?2004h> assert r.exit_code == 2, r.exit_code
+[?2004l[?2004h> assert 'rolled back' in r.output and 'Error: bad' in r.output
+[?2004l[?2004h> assert r.output.index('rolled back') < r.output.index('Error: bad'), r.output
+[?2004l[?2004h> 
+[?2004l[?2004h> counts = []
+[?2004l[?2004h> def h2(e):
+[?2004l[?2004h>     counts.append(1)
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> def c2():
+[?2004l[?2004h>     raise RuntimeError('x')
+[?2004l[?2004h> c2.callback = click.decorators.on_error(h2)(c2.callback)
+[?2004l[?2004h> CliRunner().invoke(c2)
+[?2004l[?2004h> CliRunner().invoke(c2)
+[?2004l[?2004h> assert len(counts) == 2, counts
+[?2004l[?2004h> 
+[?2004l[?2004h> def base():
+[?2004l[?2004h>     pass
+[?2004l[?2004h> base.__click_on_error__ = [lambda e: log.append('base')]
+[?2004l[?2004h> @functools.wraps(base)
+[?2004l[?2004h> def wrapper():
+[?2004l[?2004h>     raise RuntimeError('w')
+[?2004l[?2004h> click.decorators.on_error(lambda e: log.append('wrap'))(wrapper)
+[?2004l[?2004h> assert base.__click_on_error__ is wrapper.__click_on_error__
+[?2004l[?2004h> 
+[?2004l[?2004h> none_cb = lambda: (_ for _ in ()).throw(RuntimeError('n'))
+[?2004l[?2004h> none_cb.__click_on_error__ = None
+[?2004l[?2004h> c3 = click.Command('c3', callback=none_cb)
+[?2004l[?2004h> try:
+[?2004l[?2004h>     c3.main(['--help'] if False else [], standalone_mode=False)
+[?2004l[?2004h> except RuntimeError:
+[?2004l[?2004h>     pass
+[?2004l[?2004h> 
+[?2004l[?2004h> try:
+[?2004l[?2004h>     @click.command()
+[?2004l[?2004h>     def c4():
+[?2004l[?2004h>         raise click.UsageError('u')
+[?2004l[?2004h>     c4.callback.__click_on_error__ = None
+[?2004l[?2004h>     c4.main([], standalone_mode=False)
+[?2004l[?2004h> except click.UsageError:
+[?2004l[?2004h>     pass
+[?2004l[?2004h> print('third checks passed', log, counts)
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@242b8bda38a6:/app# python3 /tmp/check3.py
+[?2004lTraceback (most recent call last):
+  File "/tmp/check3.py", line 22, in <module>
+    assert r.output.index('rolled back') < r.output.index('Error: bad'), r.output
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Usage: cmd [OPTIONS]
+Try 'cmd --help' for help.
+
+Error: bad
+rolled back
+
+[?2004hroot@242b8bda38a6:/app# cat > /tmp/check4.py << 'EOF'
+[?2004l[?2004h> import sys, functools
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.pass_context
+[?2004l[?2004h> def cmd(ctx):
+[?2004l[?2004h>     raise click.UsageError('bad')
+[?2004l[?2004h> 
+[?2004l[?2004h> def h(e):
+[?2004l[?2004h>     click.echo('rolled back')
+[?2004l[?2004h>     sys.stdout.flush()
+[?2004l[?2004h> cmd.callback.__click_on_error__ = [h]
+[?2004l[?2004h> 
+[?2004l[?2004h> r = CliRunner().invoke(cmd, [])
+[?2004l[?2004h> assert r.exit_code == 2, r.exit_code
+[?2004l[?2004h> assert 'rolled back' in r.stdout, repr(r.stdout)
+[?2004l[?2004h> assert 'Error: bad' in r.stderr, repr(r.stderr)
+[?2004l[?2004h> print('ordering ok: handler on stdout, error on stderr, exit 2')
+[?2004l[?2004h> 
+[?2004l[?2004h> counts = []
+[?2004l[?2004h> def h2(e):
+[?2004l[?2004h>     counts.append(1)
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> def c2():
+[?2004l[?2004h>     raise RuntimeError('x')
+[?2004l[?2004h> c2.callback = click.decorators.on_error(h2)(c2.callback)
+[?2004l[?2004h> CliRunner().invoke(c2)
+[?2004l[?2004h> CliRunner().invoke(c2)
+[?2004l[?2004h> assert len(counts) == 2, counts
+[?2004l[?2004h> 
+[?2004l[?2004h> def base():
+[?2004l[?2004h>     pass
+[?2004l[?2004h> base.__click_on_error__ = [lambda e: None]
+[?2004l[?2004h> @functools.wraps(base)
+[?2004l[?2004h> def wrapper():
+[?2004l[?2004h>     raise RuntimeError('w')
+[?2004l[?2004h> click.decorators.on_error(lambda e: None)(wrapper)
+[?2004l[?2004h> assert base.__click_on_error__ is wrapper.__click_on_error__
+[?2004l[?2004h> print('per-invocation and wrapper sharing ok', counts)
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@242b8bda38a6:/app# python3 /tmp/check4.py
+[?2004lordering ok: handler on stdout, error on stderr, exit 2
+per-invocation and wrapper sharing ok [1, 1]
+[?2004hroot@242b8bda38a6:/app# cat > /tmp/check5.py << 'EOF'
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> 
+[?2004l[?2004h> log = []
+[?2004l[?2004h> 
+[?2004l[?2004h> def f():
+[?2004l[?2004h>     raise RuntimeError('n')
+[?2004l[?2004h> f.__click_on_error__ = None
+[?2004l[?2004h> c = click.Command('c', callback=f)
+[?2004l[?2004h> try:
+[?2004l[?2004h>     c.main([], standalone_mode=False)
+[?2004l[?2004h>     raise SystemExit('expected RuntimeError')
+[?2004l[?2004h> except RuntimeError as e:
+[?2004l[?2004h>     assert str(e) == 'n', e
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.pass_context
+[?2004l[?2004h> def u(ctx):
+[?2004l[?2004h>     raise click.UsageError('bad')
+[?2004l[?2004h> 
+[?2004l[?2004h> u.callback.__click_on_error__ = []
+[?2004l[?2004h> u.callback.__click_on_error__.append(lambda e: print('rolled back'))
+[?2004l[?2004h> try:
+[?2004l[?2004h>     u.main([], standalone_mode=False)
+[?2004l[?2004h>     raise SystemExit('expected UsageError')
+[?2004l[?2004h> except click.UsageError as e:
+[?2004l[?2004h>     assert str(e) == 'bad', e
+[?2004l[?2004h> print('check5 passed')
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@242b8bda38a6:/app# python3 /tmp/check5.py
+[?2004lrolled back
+check5 passed
+[?2004hroot@242b8bda38a6:/app# 

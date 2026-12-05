@@ -1,0 +1,343 @@
+{
+ "stages": [
+  {
+   "stage": "evolve-propose",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "tests-static",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-trace",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "gold_fails_tests"
+  },
+  {
+   "stage": "arbiter",
+   "ok": true,
+   "kind": "tests_wrong"
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "mutation-round-0",
+   "ok": false,
+   "kind": "mutants_survive"
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "mutation-round-1",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "capture-recapture",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "inter-rater",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-audit",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "blind-solver",
+   "ok": true,
+   "kind": "unmeasured"
+  },
+  {
+   "stage": "selection",
+   "ok": false,
+   "kind": "unmeasured"
+  },
+  {
+   "stage": "REJECTED",
+   "ok": false,
+   "kind": "unmeasured"
+  }
+ ],
+ "cell": "help x stateful",
+ "parent": "help-variables-command-path",
+ "parent_solver_score": 1.0,
+ "plan_steps": 14,
+ "spec_trace": {
+  "unknown_names": [],
+  "unstated_strings": [],
+  "whitespace_mismatch": [],
+  "ok": true
+ },
+ "red_green": {
+  "f2p": 42,
+  "p2p": 0
+ },
+ "mutation": {
+  "history": [
+   {
+    "round": 0,
+    "killed": 35,
+    "total": 63,
+    "score": 0.556
+   },
+   {
+    "round": 1,
+    "killed": 62,
+    "total": 63,
+    "score": 0.984
+   }
+  ],
+  "final": {
+   "round": 1,
+   "killed": 62,
+   "total": 63,
+   "score": 0.984
+  },
+  "compiler_equivalence": {
+   "equivalent": 0,
+   "duplicate": 9
+  }
+ },
+ "test_redundancy": {
+  "killed_mutants": 62,
+  "tests_that_kill": 42,
+  "greedy_cover_size": 12,
+  "cover": [
+   "tests/test_feature_help_variables_command_path_evo.py::test_r3_spec_example_epilog_on_child_renders",
+   "tests/test_feature_help_variables_command_path_evo.py::test_r3_unknown_token_left_unchanged",
+   "tests/test_feature_help_variables_command_path_evo.py::test_r11_failed_constructor_leaves_parent_unchanged",
+   "tests/test_feature_help_variables_command_path_evo.py::test_r11_sixteen_entries_accepted_in_constructor",
+   "tests/test_feature_help_variables_command_path_evo.py::test_r5_seventeenth_name_rejected_exact_message",
+   "tests/test_feature_help_variables_command_path_evo.py::test_r11_first_failing_key_determines_error",
+   "tests/test_feature_help_variables_command_path_evo.py::test_r11_too_many_in_constructor",
+   "tests/test_feature_help_variables_command_path_evo.py::test_r4_command_path_name_rejected",
+   "tests/test_feature_help_variables_command_path_evo.py::test_r10_explicit_mapping_precedence_in_render",
+   "tests/test_feature_help_variables_command_path_evo.py::test_r12_non_str_value_keeps_existing",
+   "tests/test_feature_help_variables_command_path_evo.py::test_r2_none_variables_returns_text_unchanged",
+   "tests/test_feature_help_variables_command_path_evo.py::test_r3_adjacent_tokens_all_replaced"
+  ],
+  "identical_kill_sets": [
+   [
+    "tests/test_feature_help_variables_command_path_evo.py::test_r10_none_inherits_parent",
+    "tests/test_feature_help_variables_command_path_evo.py::test_r6_child_snapshot_is_copy"
+   ],
+   [
+    "tests/test_feature_help_variables_command_path_evo.py::test_r11_first_failing_key_determines_error",
+    "tests/test_feature_help_variables_command_path_evo.py::test_r11_non_str_value_in_constructor"
+   ],
+   [
+    "tests/test_feature_help_variables_command_path_evo.py::test_r12_non_str_value_keeps_existing",
+    "tests/test_feature_help_variables_command_path_evo.py::test_r12_type_check_runs_before_limit_check"
+   ],
+   [
+    "tests/test_feature_help_variables_command_path_evo.py::test_r12_underscore_name_accepted",
+    "tests/test_feature_help_variables_command_path_evo.py::test_r1_set_help_var_enables_with_single_value",
+    "tests/test_feature_help_variables_command_path_evo.py::test_r5_sixteen_names_accepted_boundary",
+    "tests/test_feature_help_variables_command_path_evo.py::test_r6_child_override_does_not_touch_parent",
+    "tests/test_feature_help_variables_command_path_evo.py::test_r7_reset_leaves_parent_untouched",
+    "tests/test_feature_help_variables_command_path_evo.py::test_r7_set_after_reset_starts_empty",
+    "tests/test_feature_help_variables_command_path_evo.py::test_r9_group_listing_keeps_braces",
+    "tests/test_feature_help_variables_command_path_evo.py::test_r9_to_info_dict_keeps_braces"
+   ],
+   [
+    "tests/test_feature_help_variables_command_path_evo.py::test_r4_invalid_name_exact_message",
+    "tests/test_feature_help_variables_command_path_evo.py::test_r4_name_must_fully_match_no_trailing_newline",
+    "tests/test_feature_help_variables_command_path_evo.py::test_r4_rejected_call_keeps_disabled"
+   ],
+   [
+    "tests/test_feature_help_variables_command_path_evo.py::test_r1_new_context_help_vars_disabled",
+    "tests/test_feature_help_variables_command_path_evo.py::test_r2_epilog_literal_braces_when_disabled"
+   ]
+  ]
+ },
+ "capture_recapture": {
+  "n1": 62,
+  "n2": 62,
+  "overlap": 62,
+  "found_by_either": 62,
+  "estimate": 62.0,
+  "estimated_missed_by_both": 0.0,
+  "adjusted_score_a": 1.0
+ },
+ "spec_audit": {
+  "tests_reviewed": 42,
+  "unjustified": []
+ },
+ "inter_rater": {
+  "tests_compared": 42,
+  "percent_agreement": 1.0,
+  "cohen_kappa": 1.0,
+  "disagreements": [],
+  "interpretation": "almost perfect"
+ },
+ "blind_solver": {
+  "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "score": null,
+  "reward": null,
+  "unmeasured": true,
+  "error": "edit 2: search text appears 2 times in src/click/core.py; make it unique by adding a nearby line that differs. The matches are at:\n--- match at line 519:\n        # and both fall back to their default value.\n        self._param_default_explicit = {}\n        self._exit_stack = ExitStack()\n\n    @proper"
+ },
+ "accepted": false,
+ "reason": "unmeasured: offspring blind-solver run gave no usable patch; difficulty unknown",
+ "proposal": {
+  "slug": "help-variables-command-path-evo",
+  "title": "Add inheritable help variables with {command_path} substitution to click",
+  "source_issue": "https://github.com/pallets/click/issues/2683",
+  "user_story": "Maintainers of multi-command CLIs that are packaged under different names (or embedded as subcommands of another tool) want their help text and epilog to show the actual invocation path and project-specific values without hard-coding them. Today the help text is printed verbatim, so an epilog like 'See {command_path} --help for details' shows the literal braces, and the same text cannot be reused across a tree of commands. Opt-in help variables, inherited by subcommands and reset per invocation, let each command keep one template and render correctly wherever it is mounted.",
+  "summary": "Add opt-in help variable substitution. A Context may carry a mapping of named help variables that is inherited as a snapshot by child contexts, can be overridden per context (including by passing an explicit mapping to the constructor, which takes precedence over the parent), is validated atomically at construction and at set time, is limited to 16 user-defined names, and is cleared per context with a reset method. When a context has help variables enabled (its mapping is not None), the built-in token {command_path} and every user-defined token of the form {name} are replaced in the Command help text and epilog when help is rendered. When the feature is not enabled, help output is byte-for-byte unchanged, including for help text that contains literal braces. The substitution logic lives in formatting.py and is invoked from Command.format_help_text and Command.format_epilog in core.py.",
+  "target_files": [
+   "src/click/core.py",
+   "src/click/formatting.py"
+  ],
+  "new_public_names": [
+   "help_vars",
+   "set_help_var",
+   "reset_help_vars",
+   "substitute_help_vars"
+  ],
+  "contract": [
+   {
+    "where": "click.core.Context.__init__",
+    "signature": "def __init__(self, command: Command, parent: Context | None=None, ..., help_vars: cabc.Mapping[str, str] | None=None, **existing_kwargs) -> None",
+    "meaning": "Adds a keyword-only-by-convention argument help_vars. Resolution order: (1) if help_vars is not None, it is validated and shallow-copied, and the parent is ignored entirely (no merge); (2) otherwise, if parent has help variables enabled, a snapshot copy of the parent's mapping is used; (3) otherwise help variables stay disabled (None). Validation of an explicit mapping happens before the context is fully initialized, so a failing call raises and leaves no partially built context behind."
+   },
+   {
+    "where": "click.core.Context.set_help_var",
+    "signature": "def set_help_var(self, name: str, value: str) -> None",
+    "meaning": "Enables help variables on this context if needed and sets one user-defined variable, subject to name validation, value type validation, and the 16-variable limit."
+   },
+   {
+    "where": "click.core.Context.reset_help_vars",
+    "signature": "def reset_help_vars(self) -> None",
+    "meaning": "Disables help variable substitution for this context and discards all user-defined variables; it does not affect the parent or already-created children."
+   },
+   {
+    "where": "click.formatting.substitute_help_vars",
+    "signature": "def substitute_help_vars(text: str, command_path: str, variables: cabc.Mapping[str, str] | None) -> str",
+    "meaning": "Returns text with each exact token {command_path} and {name} for every name in variables replaced by its value, leaving all other braces untouched; returns text unchanged when variables is None. Values are inserted verbatim and are not themselves scanned."
+   },
+   {
+    "where": "click.core.Command.format_help_text and click.core.Command.format_epilog",
+    "signature": "unchanged signatures; now call substitute_help_vars on self.help and self.epilog using ctx.command_path and ctx._help_vars before wrapping",
+    "meaning": "Help text and epilog are substituted before paragraph wrapping so that substituted values are wrapped like any other text. A None help or epilog is passed through without error and produces no output, as before."
+   }
+  ],
+  "rules": [
+   {
+    "id": "R1",
+    "text": "A new Context whose help_vars argument is None and whose parent has help variables disabled (None) must have help variables disabled. Calling set_help_var on a context with disabled help variables must enable them, creating an empty user mapping before storing the value. Enablement is a per-context property: contexts without parent state start disabled.",
+    "example": "ctx = Context(cmd); ctx.set_help_var('org', 'Acme') -> ctx enabled with {'org': 'Acme'}; Context(cmd) has help variables disabled (None).",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R2",
+    "text": "Substitution only happens when the rendering context has help variables enabled. When disabled, Command.format_help_text and Command.format_epilog must produce exactly the same output as click 8.5.1, including help text that contains the literal strings '{command_path}' or '{org}', and including the output of the default --help option, which must not change in any way.",
+    "example": "Command(name='tool', help='Run {command_path} now.') rendered with a context that never called set_help_var -> the help paragraph reads 'Run {command_path} now.' unchanged.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R3",
+    "text": "When enabled, substitute_help_vars replaces each exact, case-sensitive occurrence of '{command_path}' with the value of ctx.command_path at render time, and each exact occurrence of '{name}' for a user-defined name with its value. Names are not nested, and replacement is a single left-to-right pass so substituted values are never re-scanned. Unknown tokens such as '{missing}' are left unchanged. When two candidate tokens start at the same position, the longer token name is not considered; only exact matches of a full token are replaced.",
+    "example": "With set_help_var('org', 'Acme') on a context whose command_path is 'tool sub', the epilog 'Run {command_path} for {org}; {missing} stays.' renders as 'Run tool sub for Acme; {missing} stays.'",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R4",
+    "text": "Variable names must fully match the regular expression ^[a-z_][a-z0-9_]*$ and must not equal 'command_path'. Otherwise set_help_var raises ValueError with the exact message \"invalid help variable name 'NAME'\" where NAME is the given string as passed, and nothing is stored. Enabling help variables as a side effect of a rejected call is not allowed: a rejected set_help_var on a disabled context leaves help_vars None.",
+    "example": "ctx.set_help_var('Org', 'x') -> ValueError: invalid help variable name 'Org'; ctx.set_help_var('command_path', 'x') -> ValueError: invalid help variable name 'command_path'; afterwards ctx's help variables are still disabled (None) if they were disabled before.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R5",
+    "text": "A context may hold at most 16 user-defined help variables. Setting a seventeenth distinct name raises RuntimeError with the exact message 'too many help variables (limit is 16)' and leaves the mapping unchanged. Overwriting an existing name never counts against the limit.",
+    "example": "After 16 distinct names are set, set_help_var('extra', 'v') -> RuntimeError: too many help variables (limit is 16); set_help_var(<one of the 16 names>, 'new') succeeds and replaces the value.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R6",
+    "text": "Child contexts created with a parent whose help variables are enabled receive a shallow copy of the parent's mapping at construction time. Later changes to the parent do not appear in the child, and changes to the child do not appear in the parent. A child may override an inherited name with set_help_var, and that override counts toward the child's own 16-name limit only if the name is new to the child; an inherited name that is overridden does not count as an additional name.",
+    "example": "parent.set_help_var('org','Acme'); child = Context(sub, parent=parent); child.set_help_var('org','Beta') -> child renders 'Beta', parent still renders 'Acme'; parent.set_help_var('env','prod') afterwards is not visible in child.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R7",
+    "text": "reset_help_vars sets the context's help variables back to disabled (None) and only affects that context. After reset, format_help_text and format_epilog on that context render unsubstituted text, and set_help_var re-enables with an empty mapping. Contexts created by make_context in a later invocation never inherit state from a previous invocation, because each new root context starts with help_vars None unless the caller passes help_vars explicitly.",
+    "example": "ctx.set_help_var('org','Acme'); ctx.reset_help_vars(); ctx.get_help() contains '{org}' literally; running the same Command twice through CliRunner.invoke with no help_vars argument renders the second run's help without any variables from the first run.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R8",
+    "text": "Substitution is applied to Command.help before paragraph wrapping and to Command.epilog before it is written, so substituted values participate in the normal wrapping and indentation rules of format_help_text and format_epilog. Paragraphs marked as no-rewrap blocks by Click's existing marker keep their line layout, and the substituted value is inserted in place without being re-wrapped separately. The epilog keeps its existing rule of being written at column zero after the options section.",
+    "example": "A help text 'Usage notes for {command_path} ...' with command_path 'tool sub' and a 78-column width wraps exactly as the string 'Usage notes for tool sub ...' would wrap if it had been typed literally.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R9",
+    "text": "Help variables do not affect Command.get_short_help_str, the 'Commands:' listing in Group.format_commands, Command.to_info_dict, usage lines, option help records, or error messages. Only the help text paragraphs and the epilog from format_help_text and format_epilog are substituted.",
+    "example": "A subcommand whose help is 'Works for {org}.' listed under 'Commands:' still shows 'Works for {org}.' truncated as before, while its own --help page shows 'Works for Acme.' when org is set on its context.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R10",
+    "text": "An explicit help_vars argument to Context.__init__ takes precedence over the parent entirely: the parent's mapping is ignored and is not merged in, even when the parent has help variables enabled. Passing an empty mapping enables help variables on the new context with no user-defined names, which is distinct from passing None (which inherits from the parent or stays disabled). The explicit mapping is shallow-copied, so later mutation of the caller's dict does not affect the context.",
+    "example": "parent.set_help_var('org','Acme'); Context(sub, parent=parent, help_vars={'env':'prod'}) renders '{org}' literally and '{env}' as 'prod'; Context(sub, parent=parent, help_vars={}) is enabled and renders '{org}' literally; Context(sub, parent=parent, help_vars=None) inherits 'org' as 'Acme'.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R11",
+    "text": "An explicit help_vars mapping passed to Context.__init__ is validated with the same name rules as R4 and the same limit as R5, plus a value rule: every value must be a str, otherwise TypeError is raised with the exact message 'help variable value must be str' (naming nothing else). Validation runs over the keys in the mapping's iteration order and the first failing key determines the error. A failing constructor call raises and produces no context; the parent is not modified in any case.",
+    "example": "Context(cmd, help_vars={'Org': 'x'}) -> ValueError: invalid help variable name 'Org'; Context(cmd, help_vars={'org': 1}) -> TypeError: help variable value must be str; Context(cmd, help_vars={f'v{i}': 'x' for i in range(17)}) -> RuntimeError: too many help variables (limit is 16).",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R12",
+    "text": "The value rule of R11 also applies to set_help_var: a non-str value raises TypeError with the exact message 'help variable value must be str' and nothing is stored, and the check runs before the name limit check. An empty string is a valid value and renders as an empty substitution, and the name '_' is valid. Values are inserted verbatim, and the standard whitespace handling of format_help_text then applies to the result, so runs of spaces inside a wrapped paragraph collapse as they would for literal text.",
+    "example": "ctx.set_help_var('org', '') then help text 'Hi {org}!' renders 'Hi !'; ctx.set_help_var('org', None) -> TypeError: help variable value must be str, and an existing 'org' value is kept; ctx.set_help_var('_', 'x') is accepted.",
+    "interacts_with_existing": false
+   }
+  ],
+  "out_of_scope": [
+   "Substituting help variables in option help strings, argument help strings, metavars, or the usage line",
+   "Nested or recursive substitution, escaping syntax such as '{{', or format-spec mini-language support",
+   "Reading help variables from environment variables, config files, or default_map",
+   "Automatic propagation from a parent context created after the child, or live links between contexts",
+   "Merging an explicit help_vars mapping with inherited parent variables",
+   "Changing the behaviour of Command.get_help_option, help option names, or the --help flag itself",
+   "Any new CLI option, decorator, or Command constructor argument"
+  ],
+  "difficulty": "hard",
+  "difficulty_levers": [
+   "state",
+   "existing-interaction",
+   "backward-compat",
+   "error-paths",
+   "exact-output",
+   "cross-module",
+   "precedence",
+   "atomicity"
+  ]
+ }
+}

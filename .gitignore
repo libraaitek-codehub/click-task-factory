@@ -1,0 +1,10 @@
+.venv/
+repos/
+__pycache__/
+*.pyc
+build/
+runs_offline_demo.log
+.env
+.cache/spend.lock
+*.tmp
+.DS_Store

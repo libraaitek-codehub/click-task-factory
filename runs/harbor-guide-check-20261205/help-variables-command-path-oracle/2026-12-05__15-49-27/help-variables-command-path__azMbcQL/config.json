@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/help-variables-command-path"
+    },
+    "trial_name": "help-variables-command-path__azMbcQL",
+    "trials_dir": "runs/harbor-guide-check-20261205/help-variables-command-path-oracle/2026-12-05__15-49-27",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "d9ea5860-7dcf-482e-b478-61a841d44848"
+}

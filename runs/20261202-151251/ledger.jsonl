@@ -1,0 +1,6 @@
+{"time": "2026-12-02 15:13:26", "candidate": "color-env-policy", "stage": "propose", "ok": true, "kind": "", "attempt": 1, "detail": ""}
+{"time": "2026-12-02 15:13:59", "candidate": "color-env-policy", "stage": "gold", "ok": false, "kind": "too_small", "attempt": 1, "detail": "gold adds 23 lines in 3 files (need 60 lines, 2 files)"}
+{"time": "2026-12-02 15:14:18", "candidate": "color-env-policy", "stage": "grow-spec", "ok": true, "kind": "", "attempt": 0, "detail": "rules 10 -> 13 (solution was 23 lines)"}
+{"time": "2026-12-02 15:14:55", "candidate": "color-env-policy", "stage": "gold", "ok": false, "kind": "too_small", "attempt": 2, "detail": "gold adds 39 lines in 4 files (need 60 lines, 2 files)"}
+{"time": "2026-12-02 15:14:55", "candidate": "color-env-policy", "stage": "REJECTED", "ok": false, "kind": "too_small", "attempt": 0, "detail": "gold adds 39 lines in 4 files (need 60 lines, 2 files) (even after growing the spec once)"}
+{"time": "2026-12-02 15:15:36", "candidate": "context-error-callbacks", "stage": "propose", "ok": true, "kind": "", "attempt": 1, "detail": ""}

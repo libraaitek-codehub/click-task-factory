@@ -1,0 +1,14 @@
+applied agent patch (103 lines)
+FAILED tests/test_feature_negative_number_positionals.py::test_r7_help_output_6985e2
+FAILED tests/test_feature_negative_number_positionals.py::test_r3_prefix_output_7ef5f5
+2 failed, 2460 passed, 24 skipped, 31000 deselected, 1 xfailed in 19.12s
+{
+  "reward": 1.0,
+  "feature_tests_passed": 26,
+  "feature_tests_total": 26,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2434,
+  "broken_examples": [],
+  "tripwires": 2,
+  "tripwires_tripped": 0
+}

@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "out/humanize/tasks/scoped-separators-context"
+    },
+    "trial_name": "scoped-separators-context__hYDJSvt",
+    "trials_dir": "out/humanize/runs/harbor-check/oracle/2026-12-03__00-44-39",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "772e52df-4d43-4f17-b1ef-59df699f58b9"
+}

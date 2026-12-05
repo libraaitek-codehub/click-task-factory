@@ -1,0 +1,20 @@
+{
+    "task": {
+        "path": "tasks/context-error-callbacks"
+    },
+    "trial_name": "context-error-callbacks__szraAmX",
+    "trials_dir": "runs/terminus-ctx-err/2026-12-02__19-53-18",
+    "agent": {
+        "name": "terminus-2",
+        "model_name": "anthropic/claude-haiku-5-5",
+        "kwargs": {
+            "max_turns": 50,
+            "disable_web_search": true
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "94512f32-4a1a-40c6-8058-3161bfa28876"
+}

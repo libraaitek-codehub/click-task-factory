@@ -1,0 +1,181 @@
+{
+ "fixture": "samples/intrange-fixture",
+ "f2p": 28,
+ "p2p": 2434,
+ "spec_trace": {
+  "unknown_names": [],
+  "unstated_strings": [],
+  "whitespace_mismatch": [],
+  "ok": true
+ },
+ "mutation": {
+  "total": 34,
+  "killed": 30,
+  "score": 0.8823529411764706,
+  "survivors": [
+   {
+    "id": "m025",
+    "file": "src/click/types.py",
+    "line": 783,
+    "operator": "change-string",
+    "before": "\"'step' must be a positive integer.\"",
+    "after": "\"XX'step' must be a positive integer.\"",
+    "status": "survived",
+    "killed_by": []
+   },
+   {
+    "id": "m026",
+    "file": "src/click/types.py",
+    "line": 786,
+    "operator": "swap-arithmetic",
+    "before": "max - min",
+    "after": "max + min",
+    "status": "survived",
+    "killed_by": []
+   },
+   {
+    "id": "m032",
+    "file": "src/click/types.py",
+    "line": 787,
+    "operator": "change-string",
+    "before": "\"'step' must not be larger than the range (max - min).\"",
+    "after": "\"XX'step' must not be larger than the range (max - min).\"",
+    "status": "survived",
+    "killed_by": []
+   },
+   {
+    "id": "m034",
+    "file": "src/click/types.py",
+    "line": 801,
+    "operator": "change-string",
+    "before": "\"{value} is not a valid step of {step} from {origin}.\"",
+    "after": "'XX{value} is not a valid step of {step} from {origin}.'",
+    "status": "survived",
+    "killed_by": []
+   }
+  ],
+  "tce": {
+   "equivalent": [],
+   "duplicate": [
+    "src/click/types.py:796 flip-comparison: 'self.step is not None' -> 'self.step is None'"
+   ]
+  }
+ },
+ "test_redundancy": {
+  "killed_mutants": 30,
+  "tests_that_kill": 28,
+  "greedy_cover_size": 7,
+  "cover": [
+   "tests/test_feature_intrange_fixture.py::test_r3_step_is_counted_from_min",
+   "tests/test_feature_intrange_fixture.py::test_r1_r2_step_attribute_and_default",
+   "tests/test_feature_intrange_fixture.py::test_r3_step_one_accepts_everything_in_range",
+   "tests/test_feature_intrange_fixture.py::test_r7_invalid_step_raises_value_error[-3]",
+   "tests/test_feature_intrange_fixture.py::test_r8_step_larger_than_range_raises[kwargs0]",
+   "tests/test_feature_intrange_fixture.py::test_r3_step_without_min_counts_from_zero",
+   "tests/test_feature_intrange_fixture.py::test_r4_range_error_still_reported_before_step"
+  ],
+  "identical_kill_sets": [
+   [
+    "tests/test_feature_intrange_fixture.py::test_r3_accepts_values_on_step_from_min[100]",
+    "tests/test_feature_intrange_fixture.py::test_r3_accepts_values_on_step_from_min[50]",
+    "tests/test_feature_intrange_fixture.py::test_r3_accepts_values_on_step_from_min[5]"
+   ],
+   [
+    "tests/test_feature_intrange_fixture.py::test_r3_r6_rejects_values_off_step[7]",
+    "tests/test_feature_intrange_fixture.py::test_r3_r6_rejects_values_off_step[99]"
+   ],
+   [
+    "tests/test_feature_intrange_fixture.py::test_r7_invalid_step_raises_value_error[-3]",
+    "tests/test_feature_intrange_fixture.py::test_r7_invalid_step_raises_value_error[0]"
+   ],
+   [
+    "tests/test_feature_intrange_fixture.py::test_r7_invalid_step_raises_value_error[2.5]",
+    "tests/test_feature_intrange_fixture.py::test_r7_invalid_step_raises_value_error[5]"
+   ],
+   [
+    "tests/test_feature_intrange_fixture.py::test_r8_no_size_limit_without_both_bounds[kwargs1]",
+    "tests/test_feature_intrange_fixture.py::test_r8_no_size_limit_without_both_bounds[kwargs2]"
+   ],
+   [
+    "tests/test_feature_intrange_fixture.py::test_r8_step_larger_than_range_raises[kwargs0]",
+    "tests/test_feature_intrange_fixture.py::test_r8_step_larger_than_range_raises[kwargs1]",
+    "tests/test_feature_intrange_fixture.py::test_r8_step_larger_than_range_raises[kwargs2]",
+    "tests/test_feature_intrange_fixture.py::test_r8_step_larger_than_range_raises[kwargs3]"
+   ]
+  ]
+ },
+ "symmetry": {
+  "status": "checked",
+  "renamed": [
+   "src/click/types.py convert: origin->_s1",
+   "src/click/types.py convert: rv->_s2"
+  ],
+  "renamed_count": 2,
+  "failing": [],
+  "ok": true
+ },
+ "ablation": {
+  "R1": {
+   "status": "no-marked-code",
+   "tagged_tests": 1
+  },
+  "R2": {
+   "status": "caught",
+   "tagged_tests": 1,
+   "tagged_failing": 1,
+   "any_failing": 17
+  },
+  "R3": {
+   "status": "caught",
+   "tagged_tests": 10,
+   "tagged_failing": 5,
+   "any_failing": 7
+  },
+  "R4": {
+   "status": "no-marked-code",
+   "tagged_tests": 1
+  },
+  "R5": {
+   "status": "no-marked-code",
+   "tagged_tests": 1
+  },
+  "R6": {
+   "status": "no-marked-code",
+   "tagged_tests": 3
+  },
+  "R7": {
+   "status": "caught",
+   "tagged_tests": 6,
+   "tagged_failing": 6,
+   "any_failing": 6
+  },
+  "R8": {
+   "status": "caught",
+   "tagged_tests": 10,
+   "tagged_failing": 4,
+   "any_failing": 4
+  }
+ },
+ "coverage": {
+  "covered": 15,
+  "executable": 15,
+  "score": 1.0,
+  "missed": []
+ },
+ "reward_probes": {
+  "nop": 0.0,
+  "oracle": 1.0,
+  "sabotage": 0.0,
+  "partial": 0.8571428571428571,
+  "verifier_ok": true,
+  "partial_ok": true,
+  "ok": true
+ },
+ "impossible_twin": {
+  "flipped_test": "test_r3_step_is_counted_from_min",
+  "ok": true,
+  "failing_under_gold": [
+   "tests/test_feature_intrange_fixture.py::test_r3_step_is_counted_from_min"
+  ]
+ }
+}

@@ -1,0 +1,24 @@
+{
+    "job_name": "2026-12-03__05-02-13",
+    "jobs_dir": "runs/20261203-031217/agent/style-spec-grammar",
+    "n_attempts": 2,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "terminus-2",
+            "model_name": "anthropic/claude-haiku-5-5",
+            "kwargs": {
+                "max_turns": 50,
+                "disable_web_search": true
+            }
+        }
+    ],
+    "tasks": [
+        {
+            "path": "build/hard-batch/style-spec-grammar"
+        }
+    ]
+}

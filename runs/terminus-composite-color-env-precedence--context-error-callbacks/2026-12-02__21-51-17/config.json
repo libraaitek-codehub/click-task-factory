@@ -1,0 +1,24 @@
+{
+    "job_name": "2026-12-02__21-51-17",
+    "jobs_dir": "runs/terminus-composite-color-env-precedence--context-error-callbacks",
+    "n_attempts": 2,
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "terminus-2",
+            "model_name": "anthropic/claude-haiku-5-5",
+            "kwargs": {
+                "max_turns": 50,
+                "disable_web_search": true
+            }
+        }
+    ],
+    "tasks": [
+        {
+            "path": "build/composites/color-env-precedence--context-error-callbacks"
+        }
+    ]
+}

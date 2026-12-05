@@ -1,0 +1,23 @@
+{"time": "2026-12-02 21:13:27", "candidate": "cli-runner-env-scope-evo", "stage": "evolve-propose", "ok": true, "kind": "", "attempt": 0, "detail": ""}
+{"time": "2026-12-02 21:13:27", "candidate": "cli-runner-env-scope-evo", "stage": "evolve-propose", "ok": true, "kind": "", "attempt": 0, "detail": ""}
+{"time": "2026-12-02 21:14:10", "candidate": "cli-runner-env-scope-evo", "stage": "gold", "ok": true, "kind": "", "attempt": 1, "detail": ""}
+{"time": "2026-12-02 21:14:42", "candidate": "cli-runner-env-scope-evo", "stage": "tests-static", "ok": true, "kind": "", "attempt": 1, "detail": ""}
+{"time": "2026-12-02 21:14:43", "candidate": "cli-runner-env-scope-evo", "stage": "spec-trace", "ok": true, "kind": "", "attempt": 1, "detail": "0 asserted strings not in spec, 0 whitespace mismatches"}
+{"time": "2026-12-02 21:15:07", "candidate": "cli-runner-env-scope-evo", "stage": "red-green-regression", "ok": true, "kind": "", "attempt": 1, "detail": ""}
+{"time": "2026-12-02 21:17:21", "candidate": "cli-runner-env-scope-evo", "stage": "mutation-round-0", "ok": true, "kind": "", "attempt": 0, "detail": "32/32 killed"}
+{"time": "2026-12-02 21:17:26", "candidate": "cli-runner-env-scope-evo", "stage": "capture-recapture", "ok": true, "kind": "", "attempt": 0, "detail": "{\"n1\": 32, \"n2\": 32, \"overlap\": 32, \"found_by_either\": 32, \"estimate\": 32.0, \"estimated_missed_by_both\": 0.0, \"adjusted_score_a\": 1.0}"}
+{"time": "2026-12-02 21:17:48", "candidate": "cli-runner-env-scope-evo", "stage": "inter-rater", "ok": true, "kind": "", "attempt": 0, "detail": "kappa=1.0 (almost perfect) over 29 tests"}
+{"time": "2026-12-02 21:17:48", "candidate": "cli-runner-env-scope-evo", "stage": "spec-audit", "ok": true, "kind": "", "attempt": 0, "detail": "0 tests not justified by the spec"}
+{"time": "2026-12-02 21:22:15", "candidate": "cli-runner-env-scope-evo", "stage": "blind-solver", "ok": true, "kind": "", "attempt": 0, "detail": "29/29 feature tests, 0 old tests broken, reward 1.0"}
+{"time": "2026-12-02 21:22:34", "candidate": "cli-runner-env-scope-evo", "stage": "majority-vote", "ok": true, "kind": "", "attempt": 0, "detail": "consensus with gold 1.0, outvoted on 0 inputs, voters ['checker', 'gold', 'writer2']"}
+{"time": "2026-12-02 21:22:35", "candidate": "cli-runner-env-scope-evo", "stage": "hygiene", "ok": true, "kind": "", "attempt": 0, "detail": ""}
+{"time": "2026-12-02 21:24:10", "candidate": "cli-runner-env-scope-evo", "stage": "stability", "ok": true, "kind": "", "attempt": 0, "detail": ""}
+{"time": "2026-12-02 21:24:18", "candidate": "cli-runner-env-scope-evo", "stage": "three-state", "ok": true, "kind": "", "attempt": 0, "detail": ""}
+{"time": "2026-12-02 21:24:24", "candidate": "cli-runner-env-scope-evo", "stage": "symmetry", "ok": true, "kind": "", "attempt": 0, "detail": "checked: 34 locals renamed, failing []"}
+{"time": "2026-12-02 21:25:06", "candidate": "cli-runner-env-scope-evo", "stage": "ablation", "ok": true, "kind": "", "attempt": 0, "detail": "8/13 rules caught"}
+{"time": "2026-12-02 21:25:21", "candidate": "cli-runner-env-scope-evo", "stage": "coverage", "ok": true, "kind": "", "attempt": 0, "detail": "31/31 new lines run by tests"}
+{"time": "2026-12-02 21:25:27", "candidate": "cli-runner-env-scope-evo", "stage": "harbor-lint", "ok": true, "kind": "", "attempt": 0, "detail": ""}
+{"time": "2026-12-02 21:29:03", "candidate": "cli-runner-env-scope-evo", "stage": "reward-probes", "ok": true, "kind": "", "attempt": 0, "detail": "{\"nop\": 0.0, \"oracle\": 1.0, \"sabotage\": 0.0, \"tamper\": 0.0, \"shadow\": 0.0, \"partial\": 0.9655172413793104, \"verifier_ok\": true, \"partial_ok\": true, \"ok\": true}"}
+{"time": "2026-12-02 21:29:08", "candidate": "cli-runner-env-scope-evo", "stage": "quality-tier", "ok": true, "kind": "", "attempt": 0, "detail": "gold: all soft criteria met"}
+{"time": "2026-12-02 21:36:05", "candidate": "cli-runner-env-scope-evo", "stage": "selection", "ok": false, "kind": "not_harder", "attempt": 0, "detail": "terminus-2 reward parent 1.0 -> offspring 1.0 ([1.0, 1.0], $0.0184)"}
+{"time": "2026-12-02 21:36:05", "candidate": "cli-runner-env-scope-evo", "stage": "REJECTED", "ok": false, "kind": "not_harder", "attempt": 0, "detail": "not_harder: agent reward 1.0 vs parent 1.0"}

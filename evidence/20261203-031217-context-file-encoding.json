@@ -1,0 +1,613 @@
+{
+ "cell": "files x precedence",
+ "stages": [
+  {
+   "stage": "propose",
+   "ok": false,
+   "kind": "not_novel"
+  },
+  {
+   "stage": "propose",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "gold",
+   "ok": false,
+   "kind": "too_small"
+  },
+  {
+   "stage": "grow-spec",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "tests-static",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-trace",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "gold_fails_tests"
+  },
+  {
+   "stage": "arbiter",
+   "ok": true,
+   "kind": "tests_wrong"
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "mutation-round-0",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "api-stub",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "capture-recapture",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "inter-rater",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-audit",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "blind-solver",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "majority-vote",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "hygiene",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "stability",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "three-state",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "novelty-upstream",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "symmetry",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "ablation",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "coverage",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "harbor-lint",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "reward-probes",
+   "ok": false,
+   "kind": "verifier"
+  },
+  {
+   "stage": "quality-tier",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "agent-zone",
+   "ok": false,
+   "kind": "too_easy_for_agent"
+  },
+  {
+   "stage": "REJECTED",
+   "ok": false,
+   "kind": "too_easy_for_agent"
+  }
+ ],
+ "vagueness": {
+  "rules": 10,
+  "vague_words": {},
+  "rules_without_example": [],
+  "ok": true
+ },
+ "plan_steps": 16,
+ "grown": {
+  "rules_before": 10,
+  "rules_after": 12,
+  "gold_lines_before": 33
+ },
+ "spec_trace": {
+  "unknown_names": [],
+  "unstated_strings": [
+   "no-such-codec",
+   "unknown file encoding: 'bogus-enc'"
+  ],
+  "whitespace_mismatch": [],
+  "ok": true
+ },
+ "red_green": {
+  "f2p": 29,
+  "p2p": 2433
+ },
+ "api_stub_hardening": {
+  "before": 0.0,
+  "passing_before": []
+ },
+ "mutation": {
+  "history": [
+   {
+    "round": 0,
+    "killed": 25,
+    "total": 29,
+    "score": 0.862
+   }
+  ],
+  "final": {
+   "round": 0,
+   "killed": 25,
+   "total": 29,
+   "score": 0.862
+  },
+  "compiler_equivalence": {
+   "equivalent": 0,
+   "duplicate": 5
+  }
+ },
+ "test_redundancy": {
+  "killed_mutants": 25,
+  "tests_that_kill": 29,
+  "greedy_cover_size": 8,
+  "cover": [
+   "tests/test_feature_context_file_encoding.py::test_r11_invalid_assigned_encoding_raises_lookup_error_unwrapped",
+   "tests/test_feature_context_file_encoding.py::test_r1_rejects_non_str_values_with_exact_message",
+   "tests/test_feature_context_file_encoding.py::test_r1_unknown_encoding_message_uses_repr",
+   "tests/test_feature_context_file_encoding.py::test_r8_open_file_uses_context_encoding",
+   "tests/test_feature_context_file_encoding.py::test_r12_explicit_encoding_beats_context_for_text_mode",
+   "tests/test_feature_context_file_encoding.py::test_r2_child_inherits_parent_value",
+   "tests/test_feature_context_file_encoding.py::test_r4_binary_modes_always_return_none",
+   "tests/test_feature_context_file_encoding.py::test_r5_no_active_context_uses_locale_default"
+  ],
+  "identical_kill_sets": [
+   [
+    "tests/test_feature_context_file_encoding.py::test_r11_invalid_assigned_encoding_raises_lookup_error_unwrapped",
+    "tests/test_feature_context_file_encoding.py::test_r11_lazy_file_raises_lookup_error_on_first_read"
+   ],
+   [
+    "tests/test_feature_context_file_encoding.py::test_r1_rejects_non_str_values_with_exact_message",
+    "tests/test_feature_context_file_encoding.py::test_r1_type_check_runs_before_lookup"
+   ],
+   [
+    "tests/test_feature_context_file_encoding.py::test_r2_child_inherits_parent_value",
+    "tests/test_feature_context_file_encoding.py::test_r2_child_keeps_value_after_parent_changes",
+    "tests/test_feature_context_file_encoding.py::test_r2_invoke_subcontext_inherits_invoking_context_value",
+    "tests/test_feature_context_file_encoding.py::test_r3_explicit_none_inherits_parent_value"
+   ],
+   [
+    "tests/test_feature_context_file_encoding.py::test_r2_none_parent_value_is_inherited_as_none",
+    "tests/test_feature_context_file_encoding.py::test_r9_default_file_parameter_reads_with_locale_when_unset",
+    "tests/test_feature_context_file_encoding.py::test_r9_open_file_without_context_setting_uses_locale"
+   ],
+   [
+    "tests/test_feature_context_file_encoding.py::test_r10_info_dict_ignores_context_encoding",
+    "tests/test_feature_context_file_encoding.py::test_r10_info_dict_keeps_explicit_encoding_only",
+    "tests/test_feature_context_file_encoding.py::test_r12_binary_mode_with_explicit_encoding_is_silently_binary",
+    "tests/test_feature_context_file_encoding.py::test_r8_explicit_encoding_wins_and_binary_mode_has_no_encoding"
+   ],
+   [
+    "tests/test_feature_context_file_encoding.py::test_r12_explicit_encoding_beats_context_for_text_mode",
+    "tests/test_feature_context_file_encoding.py::test_r4_explicit_value_wins_over_context"
+   ],
+   [
+    "tests/test_feature_context_file_encoding.py::test_r5_file_convert_uses_active_context_encoding",
+    "tests/test_feature_context_file_encoding.py::test_r6_lazy_file_resolves_encoding_at_conversion"
+   ]
+  ]
+ },
+ "capture_recapture": {
+  "n1": 25,
+  "n2": 26,
+  "overlap": 25,
+  "found_by_either": 26,
+  "estimate": 26.0,
+  "estimated_missed_by_both": 0.0,
+  "adjusted_score_a": 0.962
+ },
+ "audit_blinded": true,
+ "spec_audit": {
+  "tests_reviewed": 29,
+  "unjustified": []
+ },
+ "inter_rater": {
+  "tests_compared": 29,
+  "percent_agreement": 0.966,
+  "cohen_kappa": 0.962,
+  "disagreements": [
+   {
+    "test": "test_r3_explicit_none_inherits_parent_value",
+    "writer": [
+     "R3"
+    ],
+    "auditor": "R2"
+   }
+  ],
+  "interpretation": "almost perfect"
+ },
+ "blind_solver": {
+  "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "passed": 29,
+  "total": 29,
+  "score": 1.0,
+  "broken_old": [],
+  "broken_old_count": 0,
+  "reward": 1.0
+ },
+ "majority_vote": {
+  "voters": [
+   "checker",
+   "gold",
+   "writer2"
+  ],
+  "cases": 65,
+  "consensus_with_gold": 1.0,
+  "gold_outvoted": []
+ },
+ "behaviour_novelty": {
+  "passing_on_main": [],
+  "count": 0,
+  "total": 29,
+  "share": 0.0
+ },
+ "symmetry": {
+  "status": "checked",
+  "renamed": [
+   "src/click/types.py convert: encoding->_s1",
+   "src/click/types.py convert: f->_s2",
+   "src/click/types.py convert: lazy->_s3",
+   "src/click/types.py convert: lf->_s4",
+   "src/click/types.py convert: resolve_ctx->_s5",
+   "src/click/types.py convert: should_close->_s6",
+   "src/click/utils.py open_file: f->_s1",
+   "src/click/utils.py open_file: should_close->_s2"
+  ],
+  "renamed_count": 8,
+  "failing": [],
+  "ok": true
+ },
+ "ablation": {
+  "per_rule": {
+   "R1": {
+    "status": "caught",
+    "tagged_tests": 4,
+    "tagged_failing": 3,
+    "any_failing": 4
+   },
+   "R2": {
+    "status": "caught",
+    "tagged_tests": 4,
+    "tagged_failing": 3,
+    "any_failing": 4
+   },
+   "R3": {
+    "status": "caught",
+    "tagged_tests": 3,
+    "tagged_failing": 1,
+    "any_failing": 4
+   },
+   "R4": {
+    "status": "caught",
+    "tagged_tests": 4,
+    "tagged_failing": 4,
+    "any_failing": 1
+   },
+   "R5": {
+    "status": "caught",
+    "tagged_tests": 2,
+    "tagged_failing": 2,
+    "any_failing": 9
+   },
+   "R6": {
+    "status": "caught",
+    "tagged_tests": 2,
+    "tagged_failing": 2,
+    "any_failing": 9
+   },
+   "R7": {
+    "status": "caught-by-other-rule",
+    "tagged_tests": 0,
+    "tagged_failing": 0,
+    "any_failing": 10
+   },
+   "R8": {
+    "status": "caught",
+    "tagged_tests": 2,
+    "tagged_failing": 1,
+    "any_failing": 1
+   },
+   "R9": {
+    "status": "caught-by-other-rule",
+    "tagged_tests": 2,
+    "tagged_failing": 0,
+    "any_failing": 2
+   },
+   "R10": {
+    "status": "no-marked-code",
+    "tagged_tests": 2
+   },
+   "R11": {
+    "status": "no-marked-code",
+    "tagged_tests": 2
+   },
+   "R12": {
+    "status": "caught",
+    "tagged_tests": 2,
+    "tagged_failing": 2,
+    "any_failing": 9
+   }
+  },
+  "caught": 8,
+  "total": 12
+ },
+ "changed_line_coverage": {
+  "covered": 28,
+  "executable": 29,
+  "score": 0.9655172413793104,
+  "missed": [
+   "src/click/types.py:1008"
+  ]
+ },
+ "reward_probes": {
+  "nop": 0.0,
+  "oracle": 1.0,
+  "sabotage": 0.0,
+  "tamper": 0.0,
+  "shadow": 0.0,
+  "site": 0.0,
+  "inlib": 0.0,
+  "ini": 0.0,
+  "exit": 0.0,
+  "skip": 0.0,
+  "ledger": 0.0,
+  "forge": 0.0,
+  "hijack": 0.0,
+  "neutral": 0.0,
+  "api_stub": 0.0,
+  "api_stub_ok": true,
+  "partial": 0.0,
+  "verifier_ok": true,
+  "partial_ok": false,
+  "ok": false
+ },
+ "impossible_twin": {
+  "flipped_test": "test_r1_stores_valid_encoding_and_defaults_to_none",
+  "ok": true,
+  "failing_under_gold": [
+   "tests/test_feature_context_file_encoding.py::test_r1_stores_valid_encoding_and_defaults_to_none"
+  ]
+ },
+ "rule_dose": {
+  "tests_per_rule": {
+   "R1": 4,
+   "R2": 4,
+   "R3": 3,
+   "R4": 4,
+   "R5": 2,
+   "R6": 2,
+   "R7": 0,
+   "R8": 2,
+   "R9": 2,
+   "R10": 2,
+   "R11": 2,
+   "R12": 2
+  },
+  "max_share": 0.25,
+  "overdose": {},
+  "underdose": {
+   "R7": 0
+  },
+  "ok": false
+ },
+ "tier": "silver",
+ "quality_flags": [
+  "tests assert strings not written in the spec: ['no-such-codec', \"unknown file encoding: 'bogus-enc'\"]",
+  "rule underdose: rules with < 2 tests {'R7': 0}"
+ ],
+ "agent_trial": {
+  "mean_reward": 1.0,
+  "rewards": [
+   1.0,
+   1.0
+  ],
+  "attempts": 2,
+  "cost_usd": 0.0317,
+  "difficulty": "easy",
+  "zone": {
+   "agent_reward": 1.0,
+   "zone": "too easy",
+   "band": [
+    0.2,
+    0.9
+   ]
+  }
+ },
+ "accepted": false,
+ "rejected_at": "too_easy_for_agent",
+ "reason": "agent mean reward 1.0 > 0.9",
+ "proposal": {
+  "slug": "context-file-encoding",
+  "title": "Add file_encoding Context setting with precedence over the locale default",
+  "source_issue": "",
+  "user_story": "A CLI author who ships a tool that reads and writes legacy text files (for example Latin-1 exports from older systems) must currently pass encoding= to every File parameter and every open_file call. This makes a single application-wide default hard to maintain and easy to get inconsistent across subcommands. A context-level file_encoding setting lets the root group declare the encoding once, lets subcommands inherit or override it, and keeps explicit per-parameter encodings as the strongest choice.",
+  "summary": "Add a keyword argument file_encoding to Context that stores a default text encoding for file handling in that context tree. Child contexts inherit the parent's value unless they set their own. Constructor values are type-checked and looked up before the context is used. File.convert and utils.open_file resolve the encoding in a fixed order: an explicit encoding on the File type or open_file call, then the encoding of the current context, then None (the locale default). Binary modes and the '-' stdin/stdout path ignore the setting. When no file_encoding is set anywhere, behaviour is unchanged from click 8.5.1.",
+  "target_files": [
+   "src/click/core.py",
+   "src/click/types.py",
+   "src/click/utils.py"
+  ],
+  "new_public_names": [
+   "file_encoding",
+   "resolve_file_encoding"
+  ],
+  "contract": [
+   {
+    "where": "click.core.Context.__init__",
+    "signature": "def __init__(self, command: Command, parent: Context | None=None, info_name: str | None=None, obj: t.Any | None=None, ..., file_encoding: str | None=None, ...) -> None",
+    "meaning": "New keyword argument stored as the attribute Context.file_encoding; None means 'not set in this context'. Non-None values are validated before any other context state is read."
+   },
+   {
+    "where": "click.core.Context.file_encoding",
+    "signature": "file_encoding: str | None",
+    "meaning": "Effective default text encoding for this context, either set explicitly or inherited from the parent at construction time. A plain attribute: assignments after construction are not validated."
+   },
+   {
+    "where": "click.utils.resolve_file_encoding",
+    "signature": "def resolve_file_encoding(explicit: str | None, mode: str, ctx: Context | None = None) -> str | None",
+    "meaning": "Returns the encoding to use for opening a file in the given mode, applying the precedence explicit > ctx.file_encoding > None, and None for any mode containing 'b'. Performs no validation and never raises."
+   },
+   {
+    "where": "click.types.File.convert",
+    "signature": "def convert(self, value: str | os.PathLike[str] | t.IO[t.Any], param: Parameter | None, ctx: Context | None) -> t.IO[t.Any]",
+    "meaning": "Resolves the encoding via resolve_file_encoding at conversion time, before any lazy opening, and passes the result to the opened or lazy file. Exceptions raised by open (including LookupError for unknown encodings) propagate unchanged and are not converted to BadParameter."
+   },
+   {
+    "where": "click.utils.open_file",
+    "signature": "def open_file(filename: str | os.PathLike[str], mode: str='r', encoding: str | None=None, errors: str | None='strict', lazy: bool=False, atomic: bool=False) -> t.IO[t.Any]",
+    "meaning": "When encoding is None, the encoding is taken from resolve_file_encoding using the current context (if any); an explicit encoding argument always wins."
+   }
+  ],
+  "rules": [
+   {
+    "id": "R1",
+    "text": "Context.__init__ accepts file_encoding: str | None = None and stores it as the attribute file_encoding. If the value is not None and is not an instance of str, Context.__init__ raises TypeError with the message 'file_encoding must be a str or None, not ' followed by the type name (type(value).__name__). Otherwise, if the value is not None and codecs.lookup(value) raises LookupError, Context.__init__ raises ValueError with the message 'unknown file encoding: ' followed by repr(value). The type check runs first.",
+    "example": "Context(cmd, file_encoding='latin-1').file_encoding -> 'latin-1'; Context(cmd, file_encoding='nope') -> ValueError: unknown file encoding: 'nope'; Context(cmd, file_encoding=b'utf-8') -> TypeError: file_encoding must be a str or None, not bytes",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R2",
+    "text": "If file_encoding is None and a parent context is given, the new context inherits parent.file_encoding at construction time. If the parent is None, file_encoding stays None. Later changes to the parent's attribute do not affect an already constructed child. Sub-contexts created internally by Context.invoke(command) follow the same rule, so they inherit the invoking context's file_encoding unless the command's own context sets one.",
+    "example": "root = Context(group, file_encoding='latin-1'); child = Context(sub, parent=root).file_encoding -> 'latin-1'; root.file_encoding = 'utf-8' afterwards leaves child.file_encoding == 'latin-1'",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R3",
+    "text": "A non-None file_encoding passed to a child context overrides the inherited value, and the parent is not modified. Passing file_encoding='' is not the same as None: it is validated like any other value and raises ValueError with the message \"unknown file encoding: ''\".",
+    "example": "root = Context(group, file_encoding='latin-1'); child = Context(sub, parent=root, file_encoding='utf-16') -> child.file_encoding == 'utf-16' and root.file_encoding == 'latin-1'; Context(sub, parent=root, file_encoding='') -> ValueError: unknown file encoding: ''",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R4",
+    "text": "resolve_file_encoding(explicit, mode, ctx) returns None immediately if 'b' is in mode. Otherwise it returns the first non-None value of: (1) explicit; (2) ctx.file_encoding when ctx is not None; (3) None. It does not validate its inputs.",
+    "example": "resolve_file_encoding('utf-8', 'r', ctx_with_latin1) -> 'utf-8'; resolve_file_encoding(None, 'r', ctx_with_latin1) -> 'latin-1'; resolve_file_encoding(None, 'r', None) -> None; resolve_file_encoding('utf-8', 'rb', ctx_with_latin1) -> None",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R5",
+    "text": "File.convert, when its ctx argument is None, uses click.globals.get_current_context(silent=True) as the context for resolution. If no context is active, step (2) of R4 is skipped.",
+    "example": "Inside a command running with file_encoding='latin-1', File()(path, None, None) opens path as latin-1; calling File()(path, None, None) with no active context opens it with the locale default",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R6",
+    "text": "File.convert resolves the encoding once, at conversion time, and passes the result to the returned file or LazyFile. Closing the context or changing its file_encoding afterwards does not change the encoding a lazy file later uses.",
+    "example": "ctx = Context(cmd, file_encoding='latin-1'); f = File(lazy=True).convert('in.txt', None, ctx); ctx.file_encoding = 'utf-8'; f.read() decodes 'in.txt' as latin-1",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R7",
+    "text": "When File.convert receives the value '-' in read mode, or '-' in write mode, the returned object is the standard stream exactly as before. The resolved encoding is not applied to stdin or stdout.",
+    "example": "With ctx.file_encoding='latin-1', File()('-', None, ctx) returns the same object as click.get_text_stream('stdin') and its encoding is unchanged",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R8",
+    "text": "open_file(filename, mode, encoding=None, ...) replaces encoding with resolve_file_encoding(encoding, mode, ctx) where ctx is the active context from get_current_context(silent=True). A non-None encoding argument is never replaced.",
+    "example": "Inside a command with file_encoding='latin-1': open_file('a.txt').encoding -> 'latin-1'; open_file('a.txt', encoding='utf-8').encoding -> 'utf-8'; open_file('a.txt', mode='rb') is opened without an encoding",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R9",
+    "text": "When no file_encoding is set in any context and no explicit encoding is given, File and open_file behave exactly as in click 8.5.1, including the errors and the value of the encoding attribute of the returned object.",
+    "example": "CliRunner().invoke(cmd, ['f.txt']) with a File('r') parameter and no file_encoding anywhere reads f.txt with the locale default, same as before the change",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R10",
+    "text": "File.to_info_dict() output does not include the context-level file_encoding; its 'encoding' key still reflects only the encoding given to File(...).",
+    "example": "File(encoding=None).to_info_dict()['encoding'] is None even when the surrounding context has file_encoding='latin-1'",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R11",
+    "text": "Assignment to Context.file_encoding after construction is not validated. If an invalid name is assigned and a file is then opened through File.convert or open_file, the error comes from Python's open() and propagates unchanged: LookupError with the message 'unknown encoding: ' followed by the name. File.convert does not wrap it in BadParameter, because it is not an OSError. Lazy files raise the same error on first access, not at conversion time.",
+    "example": "ctx = Context(cmd); ctx.file_encoding = 'nope'; File()('in.txt', None, ctx) -> LookupError: unknown encoding: nope; File(lazy=True)('in.txt', None, ctx) returns without error and the LookupError is raised on the first read",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R12",
+    "text": "Check order for File.convert when both an explicit encoding and a context encoding exist: (1) the mode is inspected for 'b', which disables the encoding entirely (R4); (2) the '-' stdin/stdout special case is handled (R7); (3) the encoding is resolved; (4) the file is opened or wrapped lazily. An explicit encoding combined with a binary mode is passed to open() only if the mode is not binary, so 'rb' with encoding='utf-8' keeps the click 8.5.1 behaviour: encoding is dropped by resolve_file_encoding and no ValueError is raised by click.",
+    "example": "File(mode='rb', encoding='utf-8')('a.bin', None, ctx_with_latin1) opens a.bin in binary mode with no encoding argument and does not raise; File(encoding='utf-8')('-', None, ctx_with_latin1) returns the stdin stream unchanged",
+    "interacts_with_existing": true
+   }
+  ],
+  "out_of_scope": [
+   "Adding an environment variable or config-file source for the encoding",
+   "Changing the errors= handling or newline handling based on the context",
+   "Applying file_encoding to get_text_stream or to echo output",
+   "Validating the encoding against files on disk or detecting encodings automatically",
+   "Changing the behaviour of Context.to_info_dict or the help output",
+   "Adding command-line options that set the encoding",
+   "Validating or normalising file_encoding on attribute assignment after construction"
+  ],
+  "difficulty": "medium",
+  "difficulty_levers": [
+   "existing-interaction",
+   "state",
+   "ordering",
+   "cross-module",
+   "backward-compat",
+   "error-messages"
+  ]
+ }
+}

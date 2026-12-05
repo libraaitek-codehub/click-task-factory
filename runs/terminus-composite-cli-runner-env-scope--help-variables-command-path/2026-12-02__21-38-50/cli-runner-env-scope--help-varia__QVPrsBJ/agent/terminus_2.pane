@@ -1,0 +1,451 @@
+[?2004hroot@0641099c4485:/app# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@0641099c4485:/app# clear
+[?2004l[H[J[3J[?2004hroot@0641099c4485:/app# cd /app && git status | head -5 && ls && wc -l src/click/testing.py src/click/core.py src/click/formatting.py src/click/utils.py
+[?2004lHEAD detached at cf19179
+nothing to commit, working tree clean
+CHANGES.md  LICENSE.txt  README.md  docs  examples  pyproject.toml  src  tests	uv.lock
+   796 src/click/testing.py
+  3825 src/click/core.py
+   320 src/click/formatting.py
+   676 src/click/utils.py
+  5617 total
+[?2004hroot@0641099c4485:/app# grep -n 'def make_env\|def isolation\|self.env\|def invoke\|^import\|^from' src/click/testing.py
+[?2004l1:from __future__ import annotations
+3:import collections.abc as cabc
+4:import contextlib
+5:import io
+6:import os
+7:import pdb
+8:import shlex
+9:import sys
+10:import tempfile
+11:import typing as t
+12:from types import TracebackType
+14:from . import _compat
+15:from . import formatting
+16:from . import termui
+17:from . import utils
+18:from ._compat import _find_binary_reader
+376:        self.env = env or {}
+388:    def make_env(
+392:        rv = dict(self.env)
+398:    def isolation(
+595:    def invoke(
+[?2004hroot@0641099c4485:/app# grep -n 'def __init__\|def format_help_text\|def format_epilog\|self._close_callbacks\|def command_path\|def reset\|class Context' src/click/core.py | head -40
+[?2004l213:class Context:
+345:    def __init__(
+510:        self._close_callbacks = []
+719:    def command_path(self) -> str:
+1036:    def __init__(
+1278:    def format_help_text(self, ctx: Context, formatter: HelpFormatter) -> None:
+1321:    def format_epilog(self, ctx: Context, formatter: HelpFormatter) -> None:
+1730:    def __init__(
+2159:    def __init__(
+2328:    def __init__(
+2983:    def __init__(
+3713:    def __init__(
+[?2004hroot@0641099c4485:/app# sed -n '365,470p' src/click/testing.py
+[?2004l        capture: CaptureMode = "sys",
+    ) -> None:
+        if capture not in {"sys", "fd"}:
+            raise ValueError(
+                f"capture={capture!r} is not valid. Choose from 'sys' or 'fd'."
+            )
+        if capture == "fd" and sys.platform == "win32":
+            raise ValueError(
+                f"capture={capture!r} is not supported on Windows. Use 'sys'."
+            )
+        self.charset = charset
+        self.env = env or {}
+        self.echo_stdin = echo_stdin
+        self.catch_exceptions = catch_exceptions
+        self.capture = capture
+
+    def get_default_prog_name(self, cli: Command) -> str:
+        """Given a command object it will return the default program name
+        for it.  The default is the `name` attribute or ``"root"`` if not
+        set.
+        """
+        return cli.name or "root"
+
+    def make_env(
+        self, overrides: cabc.Mapping[str, str | None] | None = None
+    ) -> cabc.Mapping[str, str | None]:
+        """Returns the environment overrides for invoking a script."""
+        rv = dict(self.env)
+        if overrides:
+            rv.update(overrides)
+        return rv
+
+    @contextlib.contextmanager
+    def isolation(
+        self,
+        input: str | bytes | t.IO[t.Any] | None = None,
+        env: cabc.Mapping[str, str | None] | None = None,
+        color: bool = False,
+    ) -> cabc.Generator[tuple[io.BytesIO, io.BytesIO, io.BytesIO]]:
+        """A context manager that sets up the isolation for invoking of a
+        command line tool.  This sets up `<stdin>` with the given input data
+        and `os.environ` with the overrides from the given dictionary.
+        This also rebinds some internals in Click to be mocked (like the
+        prompt functionality).
+
+        This is automatically done in the :meth:`invoke` method.
+
+        :param input: the input stream to put into `sys.stdin`.
+        :param env: the environment overrides as dictionary.
+        :param color: whether the output should contain color codes. The
+                      application can still override this explicitly.
+
+        .. versionadded:: 8.2
+            An additional output stream is returned, which is a mix of
+            `<stdout>` and `<stderr>` streams.
+
+        .. versionchanged:: 8.2
+            Always returns the `<stderr>` stream.
+
+        .. versionchanged:: 8.0
+            `<stderr>` is opened with ``errors="backslashreplace"``
+            instead of the default ``"strict"``.
+
+        .. versionchanged:: 4.0
+            Added the ``color`` parameter.
+        """
+        bytes_input = make_input_stream(input, self.charset)
+        echo_input = None
+
+        old_stdin = sys.stdin
+        old_stdout = sys.stdout
+        old_stderr = sys.stderr
+        old_forced_width = formatting.FORCED_WIDTH
+        formatting.FORCED_WIDTH = 80
+
+        env = self.make_env(env)
+
+        stream_mixer = StreamMixer()
+
+        if self.echo_stdin:
+            bytes_input = echo_input = t.cast(
+                t.BinaryIO, EchoingStdin(bytes_input, stream_mixer.stdout)
+            )
+
+        sys.stdin = text_input = _NamedTextIOWrapper(
+            bytes_input, encoding=self.charset, name="<stdin>", mode="r"
+        )
+
+        if self.echo_stdin:
+            # Force unbuffered reads, otherwise TextIOWrapper reads a
+            # large chunk which is echoed early.
+            text_input._CHUNK_SIZE = 1  # type: ignore
+
+        sys.stdout = _NamedTextIOWrapper(
+            stream_mixer.stdout,
+            encoding=self.charset,
+            name="<stdout>",
+            mode="w",
+        )
+
+        sys.stderr = _NamedTextIOWrapper(
+            stream_mixer.stderr,
+            encoding=self.charset,
+            name="<stderr>",
+            mode="w",
+            errors="backslashreplace",
+[?2004hroot@0641099c4485:/app# sed -n '1278,1340p' src/click/core.py
+[?2004l    def format_help_text(self, ctx: Context, formatter: HelpFormatter) -> None:
+        """Writes the help text to the formatter if it exists."""
+        if self.help is not None:
+            # truncate the help text to the first form feed
+            text = inspect.cleandoc(self.help).partition("\f")[0]
+        else:
+            text = ""
+
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            text = f"{text} {label}" if text else label
+
+        if text:
+            formatter.write_paragraph()
+
+            with formatter.indentation():
+                formatter.write_text(text)
+
+    def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+        """Writes all the options into the formatter if they exist."""
+        opts = []
+        for param in self.get_params(ctx):
+            rv = param.get_help_record(ctx)
+            if rv is not None and not isinstance(param, Argument):
+                opts.append(rv)
+
+        if opts:
+            with formatter.section(_("Options")):
+                formatter.write_dl(opts)
+
+    def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+        """Writes all arguments into the formatter, if at least one is documented.
+
+        An argument with no help gets an empty description, the same way an option
+        with no help does. That keeps the section an exhaustive list of the
+        positional arguments, matching the usage line.
+        """
+        args = [param for param in self.get_params(ctx) if isinstance(param, Argument)]
+
+        if any(arg.help is not None for arg in args):
+            with formatter.section(_("Positional arguments")):
+                formatter.write_dl([arg.get_help_record(ctx) for arg in args])
+
+    def format_epilog(self, ctx: Context, formatter: HelpFormatter) -> None:
+        """Writes the epilog into the formatter if it exists."""
+        if self.epilog:
+            epilog = inspect.cleandoc(self.epilog)
+            formatter.write_paragraph()
+
+            with formatter.indentation():
+                formatter.write_text(epilog)
+
+    def make_context(
+        self,
+        info_name: str | None,
+        args: list[str],
+        parent: Context | None = None,
+        **extra: t.Any,
+    ) -> Context:
+        """This function when given an info name and arguments will kick
+        off the parsing and create a new :class:`Context`.  It does not
+        invoke the actual command callback though.
+
+[?2004hroot@0641099c4485:/app# cat > /tmp/patch.py <<'PYEOF'
+[?2004l[?2004h> def rd(p):
+[?2004l[?2004h>     return open(p).read()
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def wr(p, s):
+[?2004l[?2004h>     open(p, 'w').write(s)
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def rep(s, old, new):
+[?2004l[?2004h>     assert s.count(old) == 1, (s.count(old), old[:80])
+[?2004l[?2004h>     return s.replace(old, new)
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> # ---- testing.py ----
+[?2004l[?2004h> p = 'src/click/testing.py'
+[?2004l[?2004h> s = rd(p)
+[?2004l[?2004h> s = rep(s, '        self.env = env or {}\n', '''        self.env = env or {}
+[?2004l[?2004h>         self._env_scopes: list[cabc.Mapping[str, str | None]] = []
+[?2004l[?2004h> ''')
+[?2004l[?2004h> s = rep(s, '''        rv = dict(self.env)
+[?2004l[?2004h>         if overrides:
+[?2004l[?2004h>             rv.update(overrides)
+[?2004l[?2004h>         return rv
+[?2004l[?2004h> ''', '''        layers: list[cabc.Mapping[str, str | None]] = [self.env, *self._env_scopes]
+[?2004l[?2004h>         if overrides:
+[?2004l[?2004h>             layers.append(overrides)
+[?2004l[?2004h>         return utils._merge_env_layers(layers)
+[?2004l[?2004h> 
+[?2004l[?2004h>     @contextlib.contextmanager
+[?2004l[?2004h>     def env_scope(
+[?2004l[?2004h>         self, env: cabc.Mapping[str, str | None]
+[?2004l[?2004h>     ) -> cabc.Generator[None]:
+[?2004l[?2004h>         # Pushes env as a layer. Priority: invoke/isolation env, innermost
+[?2004l[?2004h>         # scope, outer scopes, constructor env. None unsets and masks lower layers.
+[?2004l[?2004h>         layer = dict(env)
+[?2004l[?2004h>         for key in layer:
+[?2004l[?2004h>             if not isinstance(key, str) or not key or '=' in key:
+[?2004l[?2004h>                 raise TypeError(
+[?2004l[?2004h>                     f"env_scope keys must be non-empty strings without '='; got {key!r}"
+[?2004l[?2004h>                 )
+[?2004l[?2004h>         for key, value in layer.items():
+[?2004l[?2004h>             if value is not None and not isinstance(value, str):
+[?2004l[?2004h>                 raise TypeError(
+[?2004l[?2004h>                     f"env_scope value for {key!r} must be str or None,"
+[?2004l[?2004h>                     f" got {type(value).__name__}"
+[?2004l[?2004h>                 )
+[?2004l[?2004h>         self._env_scopes.append(layer)
+[?2004l[?2004h>         try:
+[?2004l[?2004h>             yield
+[?2004l[?2004h>         finally:
+[?2004l[?2004h>             if not self._env_scopes or self._env_scopes[-1] is not layer:
+[?2004l[?2004h>                 raise RuntimeError('env_scope exited out of order')
+[?2004l[?2004h>             self._env_scopes.pop()
+[?2004l[?2004h> ''')
+[?2004l[?2004h> wr(p, s)
+[?2004l[?2004h> 
+[?2004l[?2004h> # ---- utils.py ----
+[?2004l[?2004h> p = 'src/click/utils.py'
+[?2004l[?2004h> s = rd(p)
+[?2004l[?2004h> s += '''
+[?2004l[?2004h> 
+[?2004l[?2004h> def _merge_env_layers(
+[?2004l[?2004h>     layers: cabc.Sequence[cabc.Mapping[str, str | None]],
+[?2004l[?2004h> ) -> dict[str, str | None]:
+[?2004l[?2004h>     # Later layers override earlier ones per key; None is kept as an unset marker.
+[?2004l[?2004h>     merged: dict[str, str | None] = {}
+[?2004l[?2004h>     for layer in layers:
+[?2004l[?2004h>         merged.update(layer)
+[?2004l[?2004h>     return merged
+[?2004l[?2004h> '''
+[?2004l[?2004h> wr(p, s)
+[?2004l[?2004h> 
+[?2004l[?2004h> # ---- formatting.py ----
+[?2004l[?2004h> p = 'src/click/formatting.py'
+[?2004l[?2004h> s = rd(p)
+[?2004l[?2004h> s = rep(s, 'from __future__ import annotations\n', 'from __future__ import annotations\n\nimport collections.abc as cabc\nimport re\n')
+[?2004l[?2004h> s += '''
+[?2004l[?2004h> 
+[?2004l[?2004h> _HELP_VAR_RE = re.compile('[{]([^{}]*)[}]')
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def substitute_help_vars(
+[?2004l[?2004h>     text: str, command_path: str, variables: cabc.Mapping[str, str] | None
+[?2004l[?2004h> ) -> str:
+[?2004l[?2004h>     if variables is None:
+[?2004l[?2004h>         return text
+[?2004l[?2004h>     values = {'command_path': command_path, **variables}
+[?2004l[?2004h>     return _HELP_VAR_RE.sub(lambda m: values.get(m.group(1), m.group(0)), text)
+[?2004l[?2004h> '''
+[?2004l[?2004h> wr(p, s)
+[?2004l[?2004h> 
+[?2004l[?2004h> # ---- core.py ----
+[?2004l[?2004h> p = 'src/click/core.py'
+[?2004l[?2004h> s = rd(p)
+[?2004l[?2004h> s = rep(s, 'from __future__ import annotations\n', 'from __future__ import annotations\n\nimport collections.abc as cabc\nimport re\n\nfrom .formatting import substitute_help_vars\n')
+[?2004l[?2004h> ci = s.index('\nclass Context:')
+[?2004l[?2004h> di = s.index('    def __init__(', ci)
+[?2004l[?2004h> ei = s.index('    ) -> None:', di)
+[?2004l[?2004h> sig = s[di:ei]
+[?2004l[?2004h> line = '        help_vars: cabc.Mapping[str, str] | None = None,\n'
+[?2004l[?2004h> if '        **' in sig:
+[?2004l[?2004h>     pos = di + sig.index('        **')
+[?2004l[?2004h> else:
+[?2004l[?2004h>     pos = ei
+[?2004l[?2004h> s = s[:pos] + line + s[pos:]
+[?2004l[?2004h> s = rep(s, '        self._close_callbacks = []\n', '''        if help_vars is not None:
+[?2004l[?2004h>             self._help_vars: dict[str, str] | None = dict(help_vars)
+[?2004l[?2004h>         elif parent is not None and parent._help_vars is not None:
+[?2004l[?2004h>             self._help_vars = dict(parent._help_vars)
+[?2004l[?2004h>         else:
+[?2004l[?2004h>             self._help_vars = None
+[?2004l[?2004h>         self._close_callbacks = []
+[?2004l[?2004h> ''')
+[?2004l[?2004h> s = rep(s, '    @property\n    def command_path(self)', '''    def set_help_var(self, name: str, value: str) -> None:
+[?2004l[?2004h>         if (
+[?2004l[?2004h>             not isinstance(name, str)
+[?2004l[?2004h>             or name == 'command_path'
+[?2004l[?2004h>             or not re.fullmatch('[a-z_][a-z0-9_]*', name)
+[?2004l[?2004h>         ):
+[?2004l[?2004h>             raise ValueError(f"invalid help variable name '{name}'")
+[?2004l[?2004h>         current = self._help_vars or {}
+[?2004l[?2004h>         if name not in current and len(current) >= 16:
+[?2004l[?2004h>             raise RuntimeError('too many help variables (limit is 16)')
+[?2004l[?2004h>         if self._help_vars is None:
+[?2004l[?2004h>             self._help_vars = {}
+[?2004l[?2004h>         self._help_vars[name] = value
+[?2004l[?2004h> 
+[?2004l[?2004h>     def reset_help_vars(self) -> None:
+[?2004l[?2004h>         self._help_vars = None
+[?2004l[?2004h> 
+[?2004l[?2004h>     @property
+[?2004l[?2004h>     def command_path(self)''')
+[?2004l[?2004h> s = rep(s, '        if self.help is not None:\n            # truncate the help text', '        if self.help is not None:\n            help_src = substitute_help_vars(self.help, ctx.command_path, ctx._help_vars)\n            # truncate the help text')
+[?2004l[?2004h> s = rep(s, 'inspect.cleandoc(self.help).partition', 'inspect.cleandoc(help_src).partition')
+[?2004l[?2004h> s = rep(s, '            epilog = inspect.cleandoc(self.epilog)', '            epilog = inspect.cleandoc(\n                substitute_help_vars(self.epilog, ctx.command_path, ctx._help_vars)\n            )')
+[?2004l[?2004h> wr(p, s)
+[?2004l[?2004h> print('patched')
+[?2004l[?2004h> PYEOF
+[?2004l[?2004hroot@0641099c4485:/app# cd /app && python3 /tmp/patch.py && python3 -c 'import click; print(click.__version__)'
+[?2004lpatched
+<string>:1: DeprecationWarning: The '__version__' attribute is deprecated and will be removed in Click 9.1. Use feature detection or 'importlib.metadata.version("click")' instead.
+8.5.1
+[?2004hroot@0641099c4485:/app# python3 - <<'PYEOF'
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> r = CliRunner(env={'MODE': 'ctor', 'X': 'ctor'})
+[?2004l[?2004h> with r.env_scope({'MODE': 'outer'}):
+[?2004l[?2004h>     with r.env_scope({'MODE': 'inner'}):
+[?2004l[?2004h>         assert r.make_env({'MODE': 'call'})['MODE'] == 'call'
+[?2004l[?2004h>         assert r.make_env()['MODE'] == 'inner'
+[?2004l[?2004h>         assert r.make_env()['X'] == 'ctor'
+[?2004l[?2004h> assert r.make_env() == {'MODE': 'ctor', 'X': 'ctor'}
+[?2004l[?2004h> @click.command(epilog='Run {command_path} for {org}; {missing} stays.')
+[?2004l[?2004h> def cli():
+[?2004l[?2004h>     pass
+[?2004l[?2004h> ctx = click.Context(cli, info_name='tool')
+[?2004l[?2004h> print(repr(cli.get_help(ctx)[-60:]))
+[?2004l[?2004h> ctx.set_help_var('org', 'Acme')
+[?2004l[?2004h> print(cli.get_help(ctx))
+[?2004l[?2004h> print('smoke ok')
+[?2004l[?2004h> PYEOF
+[?2004l' and exit.\n\n  Run {command_path} for {org}; {missing} stays.'
+Usage: tool [OPTIONS]
+
+Options:
+  --help  Show this message and exit.
+
+  Run tool for Acme; {missing} stays.
+smoke ok
+[?2004hroot@0641099c4485:/app# python3 -m pytest -q tests 2>&1 | tail -15
+[?2004l....................................sssssssssssssssssssss............... [ 64%]
+...ss................................................................... [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+.......s................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 51.65s
+[?2004hroot@0641099c4485:/app# python3 - <<'PYEOF'
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.core import Context
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command(help='Run {command_path} for {org}.')
+[?2004l[?2004h> def cli():
+[?2004l[?2004h>     pass
+[?2004l[?2004h> 
+[?2004l[?2004h> for bad in ['Org', 'command_path', '1x', 'a-b']:
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         Context(cli).set_help_var(bad, 'x')
+[?2004l[?2004h>         print('NO ERROR for', bad)
+[?2004l[?2004h>     except ValueError as e:
+[?2004l[?2004h>         print(e)
+[?2004l[?2004h> 
+[?2004l[?2004h> c = Context(cli, info_name='tool')
+[?2004l[?2004h> for i in range(16):
+[?2004l[?2004h>     c.set_help_var(f'v{i}', 'x')
+[?2004l[?2004h> c.set_help_var('v0', 'new')
+[?2004l[?2004h> try:
+[?2004l[?2004h>     c.set_help_var('extra', 'y')
+[?2004l[?2004h>     print('NO LIMIT ERROR')
+[?2004l[?2004h> except RuntimeError as e:
+[?2004l[?2004h>     print(e)
+[?2004l[?2004h> 
+[?2004l[?2004h> p = Context(cli, info_name='tool')
+[?2004l[?2004h> p.set_help_var('org', 'Acme')
+[?2004l[?2004h> ch = Context(cli, parent=p, info_name='sub')
+[?2004l[?2004h> ch.set_help_var('org', 'Beta')
+[?2004l[?2004h> p.set_help_var('env', 'prod')
+[?2004l[?2004h> print(ch._help_vars, p._help_vars)
+[?2004l[?2004h> print(cli.get_help(ch).splitlines()[0] if False else 'ok')
+[?2004l[?2004h> p.reset_help_vars()
+[?2004l[?2004h> print(p._help_vars, Context(cli)._help_vars)
+[?2004l[?2004h> print('checks done')
+[?2004l[?2004h> PYEOF
+[?2004linvalid help variable name 'Org'
+invalid help variable name 'command_path'
+invalid help variable name '1x'
+invalid help variable name 'a-b'
+too many help variables (limit is 16)
+{'org': 'Beta'} {'org': 'Acme', 'env': 'prod'}
+ok
+None None
+checks done
+[?2004hroot@0641099c4485:/app# 

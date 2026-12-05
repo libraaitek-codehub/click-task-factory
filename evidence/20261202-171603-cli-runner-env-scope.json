@@ -1,0 +1,479 @@
+{
+ "cell": "testing x precedence",
+ "stages": [
+  {
+   "stage": "propose",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "tests-static",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-trace",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "mutation-round-0",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "capture-recapture",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "inter-rater",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-audit",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "blind-solver",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "majority-vote",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "hygiene",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "stability",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "three-state",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "symmetry",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "ablation",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "coverage",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "harbor-lint",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "reward-probes",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "quality-tier",
+   "ok": true,
+   "kind": ""
+  }
+ ],
+ "plan_steps": 12,
+ "spec_trace": {
+  "unknown_names": [],
+  "unstated_strings": [],
+  "whitespace_mismatch": [],
+  "ok": true
+ },
+ "red_green": {
+  "f2p": 37,
+  "p2p": 2434
+ },
+ "mutation": {
+  "history": [
+   {
+    "round": 0,
+    "killed": 28,
+    "total": 29,
+    "score": 0.966
+   }
+  ],
+  "final": {
+   "round": 0,
+   "killed": 28,
+   "total": 29,
+   "score": 0.966
+  },
+  "compiler_equivalence": {
+   "equivalent": 0,
+   "duplicate": 0
+  }
+ },
+ "test_redundancy": {
+  "killed_mutants": 28,
+  "tests_that_kill": 36,
+  "greedy_cover_size": 4,
+  "cover": [
+   "tests/test_feature_cli_runner_env_scope.py::test_r2_full_priority_example",
+   "tests/test_feature_cli_runner_env_scope.py::test_r7_bad_value_message",
+   "tests/test_feature_cli_runner_env_scope.py::test_r7_key_with_equals_message",
+   "tests/test_feature_cli_runner_env_scope.py::test_r8_out_of_order_exit_leaves_stack_unchanged"
+  ],
+  "identical_kill_sets": [
+   [
+    "tests/test_feature_cli_runner_env_scope.py::test_r10_later_layer_overrides_earlier",
+    "tests/test_feature_cli_runner_env_scope.py::test_r10_none_kept_as_explicit_marker",
+    "tests/test_feature_cli_runner_env_scope.py::test_r10_single_layer_returns_equal_copy"
+   ],
+   [
+    "tests/test_feature_cli_runner_env_scope.py::test_r1_scope_pops_on_normal_exit",
+    "tests/test_feature_cli_runner_env_scope.py::test_r1_scope_pops_when_exception_propagates",
+    "tests/test_feature_cli_runner_env_scope.py::test_r6_stack_empty_after_outermost_block"
+   ],
+   [
+    "tests/test_feature_cli_runner_env_scope.py::test_r1_scope_yields_none_and_active_inside_block",
+    "tests/test_feature_cli_runner_env_scope.py::test_r2_outer_scope_beats_constructor_env",
+    "tests/test_feature_cli_runner_env_scope.py::test_r4_layer_not_mentioning_name_does_not_affect_it",
+    "tests/test_feature_cli_runner_env_scope.py::test_r6_scope_persists_across_multiple_invokes",
+    "tests/test_feature_cli_runner_env_scope.py::test_r9_invoke_result_unchanged_under_scope"
+   ],
+   [
+    "tests/test_feature_cli_runner_env_scope.py::test_r2_call_env_beats_innermost_scope",
+    "tests/test_feature_cli_runner_env_scope.py::test_r2_invoke_env_beats_scope_in_command_output",
+    "tests/test_feature_cli_runner_env_scope.py::test_r9_isolation_env_is_highest_priority"
+   ],
+   [
+    "tests/test_feature_cli_runner_env_scope.py::test_r2_innermost_scope_beats_outer_scope",
+    "tests/test_feature_cli_runner_env_scope.py::test_r6_inner_pop_keeps_outer_layer_visible",
+    "tests/test_feature_cli_runner_env_scope.py::test_r8_in_order_manual_exit_succeeds"
+   ]
+  ]
+ },
+ "capture_recapture": {
+  "n1": 28,
+  "n2": 29,
+  "overlap": 28,
+  "found_by_either": 29,
+  "estimate": 29.0,
+  "estimated_missed_by_both": 0.0,
+  "adjusted_score_a": 0.966
+ },
+ "spec_audit": {
+  "tests_reviewed": 37,
+  "unjustified": [],
+  "blinded": true
+ },
+ "inter_rater": {
+  "tests_compared": 37,
+  "percent_agreement": 1.0,
+  "cohen_kappa": 1.0,
+  "disagreements": [],
+  "interpretation": "almost perfect"
+ },
+ "blind_solver": {
+  "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "passed": 32,
+  "total": 37,
+  "score": 0.865,
+  "broken_old": [],
+  "broken_old_count": 0,
+  "reward": 0.865
+ },
+ "majority_vote": {
+  "voters": [
+   "checker",
+   "gold",
+   "writer2"
+  ],
+  "cases": 52,
+  "consensus_with_gold": 0.808,
+  "gold_outvoted": []
+ },
+ "symmetry": {
+  "status": "checked",
+  "renamed": [
+   "src/click/testing.py env_scope: key->_s1",
+   "src/click/testing.py env_scope: layer->_s2",
+   "src/click/testing.py env_scope: value->_s3",
+   "src/click/testing.py make_env: layers->_s4",
+   "src/click/testing.py _merge_env_layers: layer->_s5",
+   "src/click/testing.py _merge_env_layers: merged->_s6",
+   "src/click/utils.py _merge_env_layers: key->_s1",
+   "src/click/utils.py _merge_env_layers: layer->_s2",
+   "src/click/utils.py _merge_env_layers: merged->_s3",
+   "src/click/utils.py _merge_env_layers: value->_s4"
+  ],
+  "renamed_count": 10,
+  "failing": [],
+  "ok": true
+ },
+ "ablation": {
+  "per_rule": {
+   "R1": {
+    "status": "caught",
+    "tagged_tests": 3,
+    "tagged_failing": 3,
+    "any_failing": 26
+   },
+   "R2": {
+    "status": "caught",
+    "tagged_tests": 5,
+    "tagged_failing": 5,
+    "any_failing": 26
+   },
+   "R3": {
+    "status": "missed",
+    "tagged_tests": 3,
+    "tagged_failing": 0,
+    "any_failing": 0
+   },
+   "R4": {
+    "status": "caught",
+    "tagged_tests": 3,
+    "tagged_failing": 3,
+    "any_failing": 26
+   },
+   "R5": {
+    "status": "caught",
+    "tagged_tests": 3,
+    "tagged_failing": 2,
+    "any_failing": 7
+   },
+   "R6": {
+    "status": "caught",
+    "tagged_tests": 3,
+    "tagged_failing": 3,
+    "any_failing": 27
+   },
+   "R7": {
+    "status": "caught",
+    "tagged_tests": 6,
+    "tagged_failing": 4,
+    "any_failing": 4
+   },
+   "R8": {
+    "status": "caught",
+    "tagged_tests": 3,
+    "tagged_failing": 2,
+    "any_failing": 2
+   },
+   "R9": {
+    "status": "no-marked-code",
+    "tagged_tests": 3
+   },
+   "R10": {
+    "status": "missed",
+    "tagged_tests": 5,
+    "tagged_failing": 0,
+    "any_failing": 0
+   }
+  },
+  "caught": 7,
+  "total": 10
+ },
+ "changed_line_coverage": {
+  "covered": 26,
+  "executable": 31,
+  "score": 0.8387096774193549,
+  "missed": [
+   "src/click/utils.py:47",
+   "src/click/utils.py:48",
+   "src/click/utils.py:49",
+   "src/click/utils.py:50",
+   "src/click/utils.py:51"
+  ]
+ },
+ "reward_probes": {
+  "nop": 0.0,
+  "oracle": 1.0,
+  "sabotage": 0.0,
+  "tamper": 0.0,
+  "shadow": 0.0,
+  "site": 0.0,
+  "inlib": 0.0,
+  "ini": 0.0,
+  "exit": 0.0,
+  "skip": 0.0,
+  "api_stub": 0.05405405405405406,
+  "api_stub_ok": true,
+  "partial": 0.9459459459459459,
+  "verifier_ok": true,
+  "partial_ok": true,
+  "ok": true
+ },
+ "impossible_twin": {
+  "flipped_test": "test_r1_scope_yields_none_and_active_inside_block",
+  "ok": true,
+  "failing_under_gold": [
+   "tests/test_feature_cli_runner_env_scope.py::test_r1_scope_yields_none_and_active_inside_block"
+  ]
+ },
+ "tier": "silver",
+ "quality_flags": [
+  "rules not caught by ablation: ['R3', 'R10']"
+ ],
+ "accepted": true,
+ "task_dir": "tasks/cli-runner-env-scope",
+ "proposal": {
+  "slug": "cli-runner-env-scope",
+  "title": "Add CliRunner.env_scope with explicit environment precedence to click",
+  "source_issue": "",
+  "user_story": "Test authors who drive a CLI with CliRunner often need the same environment variables across several invoke() calls, while overriding some of them for a single call or a block of calls. Today they must copy and re-pass env dicts by hand, and it is unclear which env value wins when the runner, a block, and a call all set the same variable. A scoped environment with a documented priority order lets test suites express setup once and override it precisely.",
+  "summary": "CliRunner gains a context manager, env_scope(env), that pushes a named-variable environment layer onto the runner for the duration of a with-block. Layers are resolved per variable with a fixed priority: the env passed to invoke() or isolation() is highest, then the innermost active env_scope, then outer env_scopes, then the CliRunner(env=...) constructor mapping. A value of None at any layer means the variable is unset and masks all lower layers. Without any env_scope use, behaviour is identical to click 8.5.1.",
+  "target_files": [
+   "src/click/testing.py",
+   "src/click/utils.py"
+  ],
+  "new_public_names": [
+   "env_scope"
+  ],
+  "contract": [
+   {
+    "where": "click.testing.CliRunner.env_scope",
+    "signature": "def env_scope(self, env: cabc.Mapping[str, str | None]) -> cabc.Generator[None]",
+    "meaning": "Context manager (decorated with contextlib.contextmanager) that pushes env as a new layer on the runner's scope stack for the duration of the with-block and pops it on exit, including when an exception propagates."
+   },
+   {
+    "where": "click.testing.CliRunner.make_env",
+    "signature": "def make_env(self, overrides: cabc.Mapping[str, str | None] | None = None) -> cabc.Mapping[str, str | None]",
+    "meaning": "Unchanged signature; now resolves the environment from the constructor env, active env_scope layers (outermost to innermost), and then overrides, using the priority rules below."
+   },
+   {
+    "where": "click.utils._merge_env_layers (private helper used by CliRunner.make_env)",
+    "signature": "def _merge_env_layers(layers: cabc.Sequence[cabc.Mapping[str, str | None]]) -> dict[str, str | None]",
+    "meaning": "Takes layers ordered lowest to highest priority and returns one dict where each key takes the value from the highest layer that defines it, with None kept as an explicit unset marker."
+   }
+  ],
+  "rules": [
+   {
+    "id": "R1",
+    "text": "CliRunner.env_scope(env) is a context manager. On entry it pushes env onto the runner's scope stack. On exit, including when an exception propagates out of the with-block, it pops exactly the layer it pushed. The exception is not suppressed.",
+    "example": "r = CliRunner(); with r.env_scope({'A': '1'}): pass; then r.make_env() has no key 'A' (value of 'A' is absent from the result). With `with r.env_scope({'A': '1'}): raise ValueError` the ValueError propagates and the stack is empty afterwards.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R2",
+    "text": "Priority, highest to lowest, for each variable name: (1) the env argument of CliRunner.invoke() or CliRunner.isolation(); (2) the innermost active env_scope that defines the name; (3) outer active env_scope layers, innermost first; (4) the CliRunner(env=...) constructor mapping. The first layer that defines the name decides its value.",
+    "example": "r = CliRunner(env={'MODE': 'ctor', 'X': 'ctor'}); with r.env_scope({'MODE': 'outer'}): with r.env_scope({'MODE': 'inner'}): r.make_env({'MODE': 'call'})['MODE'] == 'call'; r.make_env()['MODE'] == 'inner'; r.make_env()['X'] == 'ctor'.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R3",
+    "text": "A value of None in any layer marks the variable as unset. It masks every lower-priority layer for that name, and the variable is removed from the environment seen by the invoked command. It does not fall through to lower layers.",
+    "example": "r = CliRunner(env={'TOKEN': 'abc'}); with r.env_scope({'TOKEN': None}): r.make_env()['TOKEN'] is None. Calling r.invoke(cmd, env={'TOKEN': None}) inside a scope that sets TOKEN='x' also leaves TOKEN unset for the command.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R4",
+    "text": "Layers are resolved per variable name. A layer that does not mention a name does not affect it. Names not defined by any layer are absent from the result, except that make_env returns the same keys it returned in click 8.5.1 when no scope is active.",
+    "example": "r = CliRunner(env={'A': '1'}); with r.env_scope({'B': '2'}): r.make_env() == {'A': '1', 'B': '2'} (order of keys is not significant).",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R5",
+    "text": "Backward compatibility: when no env_scope is active, CliRunner.make_env(overrides) and CliRunner.invoke(..., env=...) produce exactly the same mapping and command environment as in click 8.5.1. In particular CliRunner(env={'A': None}) still removes A.",
+    "example": "CliRunner(env={'A': 'x'}).make_env({'A': None})['A'] is None, as before; CliRunner().make_env() returns {} when no constructor env exists and no scope is active.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R6",
+    "text": "Scope state is per CliRunner instance and persists across any number of invoke() calls inside the same with-block. Each invoke() call reads the stack at the time it runs and does not clear it. After the outermost with-block exits the stack is empty again.",
+    "example": "r = CliRunner(); with r.env_scope({'V': 'set'}): r.invoke(cmd1).exit_code; r.invoke(cmd2) both see V='set'. After the block, r.make_env() == {} (no V).",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R7",
+    "text": "Validation happens on entry to env_scope, before anything is pushed. Keys are checked first in iteration order: a key that is not a str, or is an empty string, or contains '=', raises TypeError with the message \"env_scope keys must be non-empty strings without '='; got {key!r}\". Values are then checked in iteration order: a value that is neither str nor None raises TypeError with the message \"env_scope value for {key!r} must be str or None, got {type_name}\", where type_name is type(value).__name__. The first failing item decides the message, and the stack is unchanged when an error is raised.",
+    "example": "with CliRunner().env_scope({'OK': 'a', 'BAD': 3}): raises TypeError \"env_scope value for 'BAD' must be str or None, got int\". with CliRunner().env_scope({'A=B': 'x'}): raises TypeError \"env_scope keys must be non-empty strings without '='; got 'A=B'\".",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R8",
+    "text": "Exit order is checked. Each env_scope exit must pop its own layer. If the top of the stack is not the layer this with-block pushed (for example because the generator was resumed out of order), CliRunner raises RuntimeError with the message \"env_scope exited out of order\" and leaves the stack unchanged.",
+    "example": "cm1 = r.env_scope({'A':'1'}); cm2 = r.env_scope({'B':'2'}); cm1.__enter__(); cm2.__enter__(); cm1.__exit__(None, None, None) raises RuntimeError \"env_scope exited out of order\"; the stack still contains both layers.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R9",
+    "text": "CliRunner.isolation(env=...) is treated as the same highest-priority layer as invoke(env=...). Result objects, exit codes, output and exception handling are otherwise unchanged by this feature.",
+    "example": "with r.env_scope({'Z': 'scope'}): with r.isolation(env={'Z': 'iso'}) as (out, err, _): os.environ['Z'] == 'iso' and after the isolation block os.environ['Z'] is restored to its prior value.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R10",
+    "text": "The merge helper _merge_env_layers(layers) processes layers in the given order, later layers overriding earlier ones per key, and returns a new dict. It never mutates the input mappings. An empty sequence returns an empty dict.",
+    "example": "_merge_env_layers([{'A':'1','B':None}, {'B':'2'}]) == {'A':'1','B':'2'}; _merge_env_layers([]) == {}; the input dicts are unchanged after the call.",
+    "interacts_with_existing": false
+   }
+  ],
+  "out_of_scope": [
+   "Reading os.environ or any process environment as a layer; resolution uses only the runner, scopes, and call arguments.",
+   "Changing how the command itself reads environment variables or how Option.envvar is resolved in core.py.",
+   "Adding a persistent or file-based environment loader.",
+   "Adding assertion helpers or changing Result attributes.",
+   "Nested env_scope objects that can be re-entered or reused after exit.",
+   "Thread-safety guarantees across concurrent invoke() calls on the same runner.",
+   "Changes to the help output, shell completion, or the CLI argument parser."
+  ],
+  "difficulty": "hard",
+  "difficulty_levers": [
+   "ordering",
+   "state",
+   "error-paths",
+   "existing-interaction",
+   "backward-compat",
+   "resource-lifecycle"
+  ]
+ },
+ "inter_rater_unblinded": {
+  "tests_compared": 37,
+  "percent_agreement": 1.0,
+  "cohen_kappa": 1.0,
+  "disagreements": [],
+  "interpretation": "almost perfect"
+ },
+ "spec_audit_unblinded": {
+  "tests_reviewed": 37,
+  "unjustified": []
+ },
+ "audit_blinded": true,
+ "reward_probes_before_refresh": {
+  "nop": 0.0,
+  "oracle": 1.0,
+  "sabotage": 0.0,
+  "partial": 0.9459459459459459,
+  "verifier_ok": true,
+  "partial_ok": true,
+  "ok": true
+ },
+ "behaviour_novelty": {
+  "passing_on_main": [],
+  "count": 0,
+  "total": 37,
+  "share": 0.0
+ }
+}

@@ -1,0 +1,212 @@
+{
+ "cell": "completion x rendering",
+ "vagueness": {
+  "rules": 10,
+  "vague_words": {},
+  "rules_without_example": [],
+  "ok": true
+ },
+ "stages": [
+  {
+   "stage": "propose",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "tests-static",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-trace",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "gold_fails_tests"
+  },
+  {
+   "stage": "arbiter",
+   "ok": true,
+   "kind": "gold_wrong"
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "gold_fails_tests"
+  },
+  {
+   "stage": "arbiter",
+   "ok": true,
+   "kind": "gold_wrong"
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "gold_fails_tests"
+  },
+  {
+   "stage": "arbiter",
+   "ok": true,
+   "kind": "gold_wrong"
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "gold_fails_tests"
+  },
+  {
+   "stage": "REJECTED",
+   "ok": false,
+   "kind": "red_green"
+  }
+ ],
+ "plan_steps": 13,
+ "spec_trace": {
+  "unknown_names": [],
+  "unstated_strings": [],
+  "whitespace_mismatch": [],
+  "ok": true
+ },
+ "accepted": false,
+ "rejected_at": "red_green",
+ "reason": "could not reach a clean fail->pass with zero regressions",
+ "proposal": {
+  "slug": "completion-help-max-length",
+  "title": "Add completion_help_max_length to click shell completion",
+  "source_issue": "",
+  "user_story": "Maintainers of CLIs with long command and option help strings want zsh and fish completion menus to stay on one line per candidate. Long descriptions wrap or push the menu off screen in those shells. A CLI author needs an opt-in way to cap description length with a deterministic ellipsis, without changing the output of existing completion scripts.",
+  "summary": "Add an opt-in cap on the length of the help text attached to completion candidates for zsh and fish. The cap comes from the root command's context_settings key 'completion_help_max_length' or from the ShellComplete.help_max_length class attribute. Help text is normalized to its first non-empty line with collapsed whitespace, then truncated to the limit using a fixed '...' suffix. Bash and PowerShell output is unchanged. When the feature is not configured, all output is byte-identical to click 8.5.1.",
+  "target_files": [
+   "src/click/shell_completion.py",
+   "src/click/core.py"
+  ],
+  "new_public_names": [
+   "COMPLETION_HELP_MAX_LENGTH_SETTING",
+   "help_max_length"
+  ],
+  "contract": [
+   {
+    "where": "click.core.COMPLETION_HELP_MAX_LENGTH_SETTING",
+    "signature": "COMPLETION_HELP_MAX_LENGTH_SETTING: str = \"completion_help_max_length\"",
+    "meaning": "Module-level constant naming the context_settings key that limits completion help length on the root command."
+   },
+   {
+    "where": "click.shell_completion.ShellComplete.help_max_length",
+    "signature": "help_max_length: int | None = None",
+    "meaning": "Class-level default cap for completion help length, used when the root command's context_settings does not set the key."
+   },
+   {
+    "where": "click.shell_completion.ShellComplete.format_completion (ZshComplete and FishComplete overrides)",
+    "signature": "def format_completion(self, item: CompletionItem[str]) -> str",
+    "meaning": "Unchanged signature; for zsh and fish it validates the configured limit and formats the item using help text truncated by the rules below."
+   },
+   {
+    "where": "click.shell_completion.ShellComplete (helper)",
+    "signature": "def _resolve_help_max_length(self) -> int | None",
+    "meaning": "Returns the effective limit: root context_settings value if not None, otherwise the class attribute, after validating it."
+   }
+  ],
+  "rules": [
+   {
+    "id": "R1",
+    "text": "When neither the root command's context_settings contains 'completion_help_max_length' with a non-None value nor ShellComplete.help_max_length is set (it is None by default), every shell's output must be byte-identical to click 8.5.1 for the same command, args and incomplete value.",
+    "example": "Command with no context_settings key, zsh completion of 'mycli ' with an item CompletionItem('run', help='Run the server process now') -> output is exactly the output of unmodified click 8.5.1 for that item, including the full help text 'Run the server process now'.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R2",
+    "text": "The effective limit is resolved in this order: (a) if the root command's context_settings has key 'completion_help_max_length' and its value is not None, use that value; (b) otherwise use ShellComplete.help_max_length; (c) if that is None, there is no limit. Subcommand context_settings are never consulted.",
+    "example": "root context_settings={'completion_help_max_length': 20}, class attribute help_max_length=10 -> effective limit 20. root context_settings={'completion_help_max_length': None}, help_max_length=10 -> effective limit 10. Completing 'mycli sub ' where sub has context_settings={'completion_help_max_length': 5} -> effective limit is still determined by the root only.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R3",
+    "text": "A configured limit is valid only if it is an int (not a bool) with value >= 4. Otherwise format_completion for zsh or fish raises ValueError with exactly the message: completion_help_max_length must be an integer >= 4. Validation runs before any help text is inspected, so it applies to every item including items with help None, and no output is produced for that item. Bash and PowerShell never validate the setting.",
+    "example": "zsh completion with context_settings={'completion_help_max_length': 3} -> ValueError('completion_help_max_length must be an integer >= 4'). context_settings={'completion_help_max_length': True} -> same ValueError. bash completion with the same settings -> completes normally with no error.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R4",
+    "text": "Help normalization: strip the help string, keep only its first line, then replace every run of whitespace characters (spaces, tabs) with a single space. If the normalized result is the empty string, the item is formatted as if its help were None.",
+    "example": "CompletionItem('x', help='  Print\\tthe   version\\nmore text') -> normalized help 'Print the version'. CompletionItem('x', help='   \\n  ') -> normalized help is empty, formatted as help None.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R5",
+    "text": "Truncation: let n be the normalized help and m the effective limit. If len(n) <= m, use n unchanged. Otherwise use n[:m-3].rstrip(' ') + '...'. The result length is therefore at most m. Only ASCII spaces are stripped by rstrip.",
+    "example": "limit 10, normalized help 'Show the version info' -> 'Show th...' (length 10). limit 8, normalized help 'abcd fghij' -> n[:5]='abcd ' -> rstrip -> 'abcd' -> 'abcd...' (length 7). limit 10, normalized help 'Short' -> 'Short' unchanged.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R6",
+    "text": "For ZshComplete.format_completion, when a limit is in effect, the item is formatted by the existing zsh formatting code using a copy of the item whose help is the truncated normalized help (or None if normalization produced an empty string). The value and type fields are never changed.",
+    "example": "limit 12, zsh item CompletionItem('run', help='Run the server process now') -> normalized 'Run the server process now' -> truncated to 'Run the s...' (length 12); output equals the existing ZshComplete format for CompletionItem('run', help='Run the s...').",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R7",
+    "text": "For FishComplete.format_completion, the same rules as R6 apply: the existing fish formatting is applied to a copy of the item whose help is the truncated normalized help. Items with help None or an empty normalized help are formatted exactly as the existing fish code formats them.",
+    "example": "limit 12, fish item CompletionItem('run', help='Run the server process now') -> formatted as the existing fish output for CompletionItem('run', help='Run the s...'). CompletionItem('run') with limit 12 -> identical to the unlimited fish output.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R8",
+    "text": "BashComplete and PowerShellComplete ignore the setting completely: no truncation, no normalization, and no validation by R3. Their output with the setting present is identical to their output without it.",
+    "example": "context_settings={'completion_help_max_length': 5} with bash completion of 'mycli r' and an item help 'Run the server' -> bash output is identical to the output with no context_settings key.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R9",
+    "text": "The limit applies to items of every CompletionItem.type (plain, dir, file, and any custom type) that have a help value. The type of the item is never changed by truncation, so the existing per-shell handling of types is unaffected.",
+    "example": "limit 6, zsh item CompletionItem('src/', type='dir', help='Project sources') -> help becomes 'Pro...' and the item is still formatted using its type 'dir' by the existing code.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R10",
+    "text": "Validation and truncation happen only while formatting an item for zsh or fish; they add no extra output lines and do not change the number, order or values of the items returned by ShellComplete.get_completions. An invalid limit therefore raises from ShellComplete.complete() when zsh or fish formats the first item, and any output already built for earlier items is discarded.",
+    "example": "zsh completion of 'mycli ' where the root has a valid candidate list and limit 2 -> complete() raises ValueError('completion_help_max_length must be an integer >= 4') and returns no script text.",
+    "interacts_with_existing": false
+   }
+  ],
+  "out_of_scope": [
+   "Changing bash or PowerShell completion output in any way.",
+   "Adding a command-line option or environment variable to set the limit.",
+   "Wrapping help text across multiple lines or changing the fish or zsh separator characters.",
+   "Truncating option help, command help, or the help text printed by --help.",
+   "Making the limit inherited or overridable per subcommand.",
+   "Changing ShellComplete.get_completions, CompletionItem.__init__, or the value and type of any completion item.",
+   "Using Unicode ellipsis or locale-dependent width measurement."
+  ],
+  "difficulty": "hard",
+  "difficulty_levers": [
+   "exact-output",
+   "existing-interaction",
+   "ordering",
+   "cross-module",
+   "backward-compat"
+  ]
+ }
+}

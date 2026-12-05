@@ -1,0 +1,60 @@
+{
+ "haiku+nemotron": {
+  "funnel": {
+   "candidates": 5,
+   "rejected": [
+    {
+     "task": "choice-metavar-max-length",
+     "why": "proposal"
+    },
+    {
+     "task": "cli-runner-invocation-limit",
+     "why": "proposal"
+    },
+    {
+     "task": "negative-number-positionals",
+     "why": "too_easy_for_agent"
+    },
+    {
+     "task": "help-repeat-marker",
+     "why": "too_small"
+    },
+    {
+     "task": "prompt-answer-envvar",
+     "why": "too_small"
+    }
+   ],
+   "accepted": "[]",
+   "hidden_path_rejections": 5
+  }
+ },
+ "haiku+haiku": {
+  "funnel": {
+   "candidates": 5,
+   "rejected": [
+    {
+     "task": "choice-metavar-max-length",
+     "why": "proposal"
+    },
+    {
+     "task": "cli-runner-invocation-limit",
+     "why": "proposal"
+    },
+    {
+     "task": "negative-number-positionals",
+     "why": "too_easy_for_agent"
+    },
+    {
+     "task": "help-repeat-marker",
+     "why": "too_small"
+    },
+    {
+     "task": "prompt-answer-envvar",
+     "why": "too_small"
+    }
+   ],
+   "accepted": "[]",
+   "hidden_path_rejections": 5
+  }
+ }
+}

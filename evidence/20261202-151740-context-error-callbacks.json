@@ -1,0 +1,518 @@
+{
+ "cell": "core x lifecycle",
+ "stages": [
+  {
+   "stage": "propose",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "tests-static",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-trace",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "mutation-round-0",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "capture-recapture",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "inter-rater",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-audit",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "blind-solver",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "majority-vote",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "hygiene",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "stability",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "three-state",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "symmetry",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "ablation",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "coverage",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "harbor-lint",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "reward-probes",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "quality-tier",
+   "ok": true,
+   "kind": ""
+  }
+ ],
+ "plan_steps": 15,
+ "spec_trace": {
+  "unknown_names": [],
+  "unstated_strings": [
+   "Error: Invalid value for '--n': 'abc' is not a valid integer.",
+   "Usage: cmd [OPTIONS]"
+  ],
+  "whitespace_mismatch": [
+   "ValueError deploy\n"
+  ],
+  "ok": true
+ },
+ "red_green": {
+  "f2p": 35,
+  "p2p": 2434
+ },
+ "mutation": {
+  "history": [
+   {
+    "round": 0,
+    "killed": 23,
+    "total": 28,
+    "score": 0.821
+   }
+  ],
+  "final": {
+   "round": 0,
+   "killed": 23,
+   "total": 28,
+   "score": 0.821
+  },
+  "compiler_equivalence": {
+   "equivalent": 0,
+   "duplicate": 1
+  }
+ },
+ "test_redundancy": {
+  "killed_mutants": 23,
+  "tests_that_kill": 35,
+  "greedy_cover_size": 5,
+  "cover": [
+   "tests/test_feature_context_error_callbacks.py::test_r3_nested_handlers_innermost_first_lifo",
+   "tests/test_feature_context_error_callbacks.py::test_r5_handler_raise_replaces_exception_and_others_still_run",
+   "tests/test_feature_context_error_callbacks.py::test_r10_call_on_error_handlers_discarded_when_context_closed",
+   "tests/test_feature_context_error_callbacks.py::test_r1_call_on_error_returns_same_object",
+   "tests/test_feature_context_error_callbacks.py::test_r2_help_does_not_call_handler"
+  ],
+  "identical_kill_sets": [
+   [
+    "tests/test_feature_context_error_callbacks.py::test_r10_handlers_not_accumulated_across_invocations",
+    "tests/test_feature_context_error_callbacks.py::test_r2_abort_triggers_handler",
+    "tests/test_feature_context_error_callbacks.py::test_r2_usage_error_triggers_handler_once",
+    "tests/test_feature_context_error_callbacks.py::test_r4_current_context_is_failing_context_inside_handler",
+    "tests/test_feature_context_error_callbacks.py::test_r4_handler_called_with_exactly_one_positional_argument"
+   ],
+   [
+    "tests/test_feature_context_error_callbacks.py::test_r1_handlers_kept_in_registration_order_observed_on_failure",
+    "tests/test_feature_context_error_callbacks.py::test_r6_handlers_then_close_callbacks_lifo"
+   ],
+   [
+    "tests/test_feature_context_error_callbacks.py::test_r2_keyboard_interrupt_triggers_handler",
+    "tests/test_feature_context_error_callbacks.py::test_r9_clickexception_handler_runs_before_message_and_exit_code",
+    "tests/test_feature_context_error_callbacks.py::test_r9_handler_output_precedes_usage_error_message",
+    "tests/test_feature_context_error_callbacks.py::test_r9_standalone_false_reraises_after_handler"
+   ],
+   [
+    "tests/test_feature_context_error_callbacks.py::test_r3_single_context_handlers_run_lifo",
+    "tests/test_feature_context_error_callbacks.py::test_r8_stacked_handlers_registered_in_list_order_fail_lifo"
+   ],
+   [
+    "tests/test_feature_context_error_callbacks.py::test_r5_handler_raise_replaces_exception_and_others_still_run",
+    "tests/test_feature_context_error_callbacks.py::test_r5_last_raising_handler_wins"
+   ],
+   [
+    "tests/test_feature_context_error_callbacks.py::test_r11_success_output_unchanged",
+    "tests/test_feature_context_error_callbacks.py::test_r2_ctx_exit_does_not_call_handler"
+   ],
+   [
+    "tests/test_feature_context_error_callbacks.py::test_r2_help_does_not_call_handler",
+    "tests/test_feature_context_error_callbacks.py::test_r8_on_error_returns_function_unchanged"
+   ]
+  ]
+ },
+ "capture_recapture": {
+  "n1": 23,
+  "n2": 23,
+  "overlap": 23,
+  "found_by_either": 23,
+  "estimate": 23.0,
+  "estimated_missed_by_both": 0.0,
+  "adjusted_score_a": 1.0
+ },
+ "spec_audit": {
+  "tests_reviewed": 35,
+  "unjustified": [],
+  "blinded": true
+ },
+ "inter_rater": {
+  "tests_compared": 35,
+  "percent_agreement": 0.971,
+  "cohen_kappa": 0.968,
+  "disagreements": [
+   {
+    "test": "test_r1_handlers_kept_in_registration_order_observed_on_failure",
+    "writer": [
+     "R1"
+    ],
+    "auditor": "R1,R3"
+   }
+  ],
+  "interpretation": "almost perfect"
+ },
+ "blind_solver": {
+  "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "passed": 10,
+  "total": 35,
+  "score": 0.286,
+  "broken_old": [],
+  "broken_old_count": 0,
+  "reward": 0.286
+ },
+ "majority_vote": {
+  "voters": [
+   "checker",
+   "gold",
+   "writer2"
+  ],
+  "cases": 46,
+  "consensus_with_gold": 0.478,
+  "gold_outvoted": []
+ },
+ "symmetry": {
+  "status": "checked",
+  "renamed": [
+   "src/click/core.py invoke: handler->_s1",
+   "src/click/core.py invoke: message->_s2",
+   "src/click/core.py _close_with_exception_info: exit_result->_s3",
+   "src/click/core.py _run_error_handlers: handler->_s4",
+   "src/click/core.py _run_error_handlers: handlers->_s5",
+   "src/click/core.py _run_error_handlers: propagating->_s6",
+   "src/click/core.py __exit__: exit_result->_s7",
+   "src/click/core.py __exit__: propagating->_s8",
+   "src/click/decorators.py on_error: handlers->_s1"
+  ],
+  "renamed_count": 9,
+  "failing": [],
+  "ok": true
+ },
+ "ablation": {
+  "per_rule": {
+   "R1": {
+    "status": "caught",
+    "tagged_tests": 4,
+    "tagged_failing": 2,
+    "any_failing": 26
+   },
+   "R2": {
+    "status": "caught",
+    "tagged_tests": 6,
+    "tagged_failing": 3,
+    "any_failing": 22
+   },
+   "R3": {
+    "status": "caught",
+    "tagged_tests": 3,
+    "tagged_failing": 3,
+    "any_failing": 27
+   },
+   "R4": {
+    "status": "caught",
+    "tagged_tests": 3,
+    "tagged_failing": 2,
+    "any_failing": 22
+   },
+   "R5": {
+    "status": "caught",
+    "tagged_tests": 3,
+    "tagged_failing": 3,
+    "any_failing": 4
+   },
+   "R6": {
+    "status": "no-marked-code",
+    "tagged_tests": 2
+   },
+   "R7": {
+    "status": "no-marked-code",
+    "tagged_tests": 3
+   },
+   "R8": {
+    "status": "caught",
+    "tagged_tests": 3,
+    "tagged_failing": 3,
+    "any_failing": 21
+   },
+   "R9": {
+    "status": "no-marked-code",
+    "tagged_tests": 3
+   },
+   "R10": {
+    "status": "caught",
+    "tagged_tests": 2,
+    "tagged_failing": 1,
+    "any_failing": 1
+   },
+   "R11": {
+    "status": "no-marked-code",
+    "tagged_tests": 3
+   }
+  },
+  "caught": 7,
+  "total": 11
+ },
+ "changed_line_coverage": {
+  "covered": 38,
+  "executable": 39,
+  "score": 0.9743589743589743,
+  "missed": [
+   "src/click/core.py:742"
+  ]
+ },
+ "reward_probes": {
+  "nop": 0.0,
+  "oracle": 1.0,
+  "sabotage": 0.0,
+  "tamper": 0.0,
+  "shadow": 0.0,
+  "site": 0.0,
+  "inlib": 0.0,
+  "ini": 0.0,
+  "exit": 0.0,
+  "skip": 0.0,
+  "api_stub": 0.2,
+  "api_stub_ok": true,
+  "partial": 0.9714285714285714,
+  "verifier_ok": true,
+  "partial_ok": true,
+  "ok": true
+ },
+ "impossible_twin": {
+  "flipped_test": "test_r1_same_handler_registered_twice_is_appended_twice",
+  "ok": true,
+  "failing_under_gold": [
+   "tests/test_feature_context_error_callbacks.py::test_r1_same_handler_registered_twice_is_appended_twice"
+  ]
+ },
+ "tier": "silver",
+ "quality_flags": [
+  "tests assert strings not written in the spec: [\"Error: Invalid value for '--n': 'abc' is not a valid integer.\", 'Usage: cmd [OPTIONS]', 'ValueError deploy\\n']",
+  "rules not caught by ablation: ['R1', 'R2', 'R3', 'R5', 'R10']"
+ ],
+ "accepted": true,
+ "task_dir": "tasks/context-error-callbacks",
+ "proposal": {
+  "slug": "context-error-callbacks",
+  "title": "Add error callbacks to click Context and command invocation",
+  "source_issue": "",
+  "user_story": "Command authors who open resources, start transactions, or write partial output during a command need a cleanup or rollback step that runs only when the invocation fails, and that runs before the error message is printed. Today they must wrap the whole body in try/except inside every command, or rely on call_on_close, which also runs on success and does not see the exception. This feature lets a command register handlers that receive the failing exception while the context is still active.",
+  "summary": "Add Context.call_on_error(f), which registers a handler to be called with the propagating exception when an invocation fails, and a decorator click.on_error(handler) that attaches handlers to a command function so they are registered on that command's context before its callback runs. Error handlers run while the failing context is still the current context, in innermost-first unwinding order, and before that context's close callbacks. Successful invocations never call them. Exit (raised by ctx.exit and by eager --help/--version) does not trigger them. Parse-time failures run only the handlers registered so far, and the context is still not closed, preserving existing behaviour for call_on_close.",
+  "target_files": [
+   "src/click/core.py",
+   "src/click/decorators.py"
+  ],
+  "new_public_names": [
+   "call_on_error",
+   "on_error"
+  ],
+  "contract": [
+   {
+    "where": "click.core.Context.call_on_error",
+    "signature": "def call_on_error(self, f: t.Callable[[BaseException], t.Any]) -> t.Callable[[BaseException], t.Any]",
+    "meaning": "Registers f as an error handler on this context, appends it to the context's error-handler list, and returns f unchanged."
+   },
+   {
+    "where": "click.decorators.on_error",
+    "signature": "def on_error(handler: t.Callable[[BaseException], t.Any]) -> t.Callable[[FC], FC]",
+    "meaning": "Decorator that appends handler to the __click_on_error__ list of the decorated function (creating the list if absent) and returns the function unchanged, so that Command.invoke registers it on the command's context before calling the callback."
+   },
+   {
+    "where": "click.core.Command.invoke",
+    "signature": "def invoke(self, ctx: Context) -> t.Any",
+    "meaning": "Before calling the callback, registers every handler in getattr(self.callback, '__click_on_error__', []) on ctx via ctx.call_on_error, in the stored order, and runs the error-handling sequence defined in the rules when an exception escapes."
+   },
+   {
+    "where": "click.core.Context.scope / click.core.Context.close",
+    "signature": "def scope(self, cleanup: bool=True) -> cabc.Generator[Context]",
+    "meaning": "Error handlers run inside the scope before close() is invoked, so close callbacks always run after them and the context is still current while they run."
+   }
+  ],
+  "rules": [
+   {
+    "id": "R1",
+    "text": "Context.call_on_error(f) appends f to the context's error-handler list and returns f itself (identity). Handlers are kept in registration order; nothing is called at registration time. Calling it on a context with no failure has no visible effect.",
+    "example": "ctx.call_on_error(h1); ctx.call_on_error(h2) -> ctx error list is [h1, h2]; ctx.call_on_error(h1) returns h1 (same object); no output is produced.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R2",
+    "text": "Error handlers are called only when an exception escapes the context body, which covers parse_args during make_context and invoke during Command.invoke. They are not called for click.exceptions.Exit (raised by ctx.exit(), eager --help, eager --version), and they are not called when the body completes normally. Abort, ClickException subclasses (including UsageError and BadParameter), and KeyboardInterrupt do trigger them.",
+    "example": "Command with handler h, invoked as `tool --help`: h is never called. Invoked as `tool --count abc` (BadParameter during parse): h is called once with the BadParameter. Invoked successfully: h is not called.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R3",
+    "text": "When an exception escapes a nested context, the error handlers of the innermost context run first. Each context's handlers run in reverse registration order (LIFO). Then the exception continues to the parent context, whose handlers run the same way, and so on up to the root context.",
+    "example": "Group 'app' with handler G1, G2 (registered in that order) and subcommand 'sub' with handler S1, S2. 'sub' raises RuntimeError('x'). Handler call order: S2, S1, G2, G1, each receiving the same RuntimeError('x') object.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R4",
+    "text": "Each error handler is called with exactly one positional argument, the exception object currently propagating, and its return value is ignored. The handler is called while the failing context is still the current context, so get_current_context() returns that context inside the handler.",
+    "example": "handler = lambda exc: print(type(exc).__name__, get_current_context().info_name); command 'deploy' raises ValueError -> stdout is 'ValueError deploy'.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R5",
+    "text": "If an error handler raises an exception E2, the propagating exception becomes E2 for the rest of unwinding, and the remaining handlers of that same context still run, each receiving the original exception (not E2). If several handlers raise, the propagating exception is the one raised by the last handler that raised. The original exception is kept as E2.__context__ by Python's normal chaining.",
+    "example": "Handlers [A, B, C] in registration order; LIFO runs C, B, A. B raises KeyError('k') while the original is ValueError('v'). C and A receive ValueError('v'); the final propagating exception is KeyError('k') with __context__ ValueError('v') after A runs (A returns normally).",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R6",
+    "text": "Ordering within a context on failure is: (1) error handlers, LIFO; (2) close() of that context, which runs call_on_close callbacks in their existing LIFO order; then the exception continues unwinding. Close callbacks run even if an error handler raised.",
+    "example": "ctx.call_on_close(c1); ctx.call_on_error(h1); ctx.call_on_close(c2). Command raises RuntimeError. Event order: h1, c2, c1, then the RuntimeError propagates.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R7",
+    "text": "Parse-time failures in make_context: error handlers registered on the context before the failure are called, in LIFO order, but the context is NOT closed and call_on_close callbacks are NOT run. This preserves the existing behaviour of make_context, which never closes a context whose parse_args raised.",
+    "example": "Parameter callback registers h on ctx and then a later parameter raises BadParameter. h is called with that BadParameter; a call_on_close callback registered on ctx is not called.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R8",
+    "text": "Decorator on_error(handler) appends handler to f.__click_on_error__ and returns f unchanged. When stacked, the list is in the order the decorators are applied from bottom to top. Command.invoke registers them on the context in that list order, so they are LIFO-ordered during failure as per R3.",
+    "example": "@click.command() @on_error(a) @on_error(b) def cmd(): raise SystemExit-free RuntimeError. Registration order is [a, b]; on failure handler call order is b, a.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R9",
+    "text": "In standalone mode (Command.main default), error handlers run before the exception is converted and displayed. The output of a handler therefore appears before the error message printed by ClickException.show() on stderr, and before the exit with the exception's exit code. With standalone_mode=False, the original exception is re-raised after handlers have run.",
+    "example": "Handler prints 'rolled back' to stdout. Command raises UsageError('bad'). Stdout contains 'rolled back'; stderr contains 'Error: bad'; exit code is 2; with standalone_mode=False the UsageError is raised after 'rolled back' is printed.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R10",
+    "text": "Handlers registered by on_error are per invocation: each Command.invoke registers fresh handlers on the context it creates, so calling the same command again (via main or CliRunner.invoke) never accumulates handlers from earlier runs. Handlers registered via call_on_error on a context object are discarded when that context is closed.",
+    "example": "Running CliRunner().invoke(cmd) twice where cmd has one on_error handler h: h is called once per failing run (total 2 calls across two runs), never 3 or more.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R11",
+    "text": "If no error handlers are registered, the behaviour of Context, Command.invoke, make_context and main is byte-for-byte unchanged: same exceptions, same messages, same close timing, and same exit codes.",
+    "example": "A command without on_error decorators and without call_on_error calls behaves exactly as click 8.5.1: a UsageError still prints 'Usage: ...' and 'Error: ...' and exits with 2.",
+    "interacts_with_existing": true
+   }
+  ],
+  "out_of_scope": [
+   "Running error handlers for success paths or for ctx.exit()/Exit exceptions",
+   "Suppressing or swallowing exceptions: handlers cannot cancel propagation except by raising a different exception (R5)",
+   "Async handlers or awaiting coroutine results",
+   "Changing the text, format, or exit code of ClickException, UsageError, or Abort messages",
+   "Running error handlers on shell completion, --help rendering, or Command.get_help",
+   "Registering error handlers globally or by parameter name",
+   "Retrying the command after an error",
+   "Changing when call_on_close callbacks run on successful invocations"
+  ],
+  "difficulty": "hard",
+  "difficulty_levers": [
+   "ordering",
+   "resource-lifecycle",
+   "existing-interaction",
+   "state",
+   "error-paths",
+   "cross-module"
+  ]
+ },
+ "blind_solver_remeasured": {
+  "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "reward": 0.2857142857142857,
+  "feature_tests_passed": 10,
+  "feature_tests_total": 35,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2434,
+  "broken_examples": [],
+  "score": 0.286
+ },
+ "inter_rater_unblinded": {
+  "tests_compared": 35,
+  "percent_agreement": 1.0,
+  "cohen_kappa": 1.0,
+  "disagreements": [],
+  "interpretation": "almost perfect"
+ },
+ "spec_audit_unblinded": {
+  "tests_reviewed": 35,
+  "unjustified": []
+ },
+ "audit_blinded": true,
+ "reward_probes_before_refresh": {
+  "nop": 0.0,
+  "oracle": 1.0,
+  "sabotage": 0.0,
+  "partial": 0.4,
+  "verifier_ok": true,
+  "partial_ok": true,
+  "ok": true
+ },
+ "behaviour_novelty": {
+  "passing_on_main": [],
+  "count": 0,
+  "total": 35,
+  "share": 0.0
+ }
+}

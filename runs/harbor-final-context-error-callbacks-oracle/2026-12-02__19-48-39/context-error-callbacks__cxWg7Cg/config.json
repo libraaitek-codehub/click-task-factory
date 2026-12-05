@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/context-error-callbacks"
+    },
+    "trial_name": "context-error-callbacks__cxWg7Cg",
+    "trials_dir": "runs/harbor-final-context-error-callbacks-oracle/2026-12-02__19-48-39",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "5a6f61c5-65a6-4e87-82ea-64c2475698c9"
+}

@@ -1,0 +1,24 @@
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:48 0:00:00
+adhoc • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 48s
+Results written to 
+runs/harbor-guide-check-20261205/context-file-encoding-nop/2026-12-05__15-45-54/
+result.json
+Inspect results by running `harbor view 
+runs/harbor-guide-check-20261205/context-file-encoding-nop`
+Share results by running `harbor upload 
+runs/harbor-guide-check-20261205/context-file-encoding-nop/2026-12-05__15-45-54`
+

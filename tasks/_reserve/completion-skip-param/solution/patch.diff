@@ -1,0 +1,218 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..19388c7 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2875,17 +2875,25 @@ class Parameter(ABC):
+ 
+         .. versionadded:: 8.0
+         """
+-        if self._custom_shell_complete is not None:
+-            results = self._custom_shell_complete(ctx, self, incomplete)
++        from click.shell_completion import CompletionSkipped
+ 
+-            if results and isinstance(results[0], str):
+-                from click.shell_completion import CompletionItem
++        try:  # [rule R2]
++            if self._custom_shell_complete is not None:  # [rule R12]
++                results = self._custom_shell_complete(ctx, self, incomplete)
++            else:
++                return self.type.shell_complete(ctx, self, incomplete)
++        except CompletionSkipped:  # [rule R2]
++            # [rule R13] One skip decision per call; this parameter contributes nothing.
++            # [rule R9][rule R10] No parsing state or caching is touched here.
++            return []
+ 
+-                results = [CompletionItem(c) for c in results]
++        # [rule R4] Other exceptions propagate unchanged (no try/except here).
++        if results and isinstance(results[0], str):
++            from click.shell_completion import CompletionItem
+ 
+-            return t.cast("list[CompletionItem]", results)
++            results = [CompletionItem(c) for c in results]
+ 
+-        return self.type.shell_complete(ctx, self, incomplete)
++        return t.cast("list[CompletionItem]", results)
+ 
+ 
+ class Option(Parameter):
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 9cf2314..8017f9a 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -4,6 +4,7 @@ import collections.abc as cabc
+ import os
+ import re
+ import typing as t
++from contextlib import ExitStack  # [rule R6]
+ from gettext import gettext as _
+ 
+ from .core import Argument
+@@ -268,6 +269,14 @@ Register-ArgumentCompleter -Native -CommandName %(prog_name)s -ScriptBlock {
+ """
+ 
+ 
++class CompletionSkipped(Exception):  # [rule R1]
++    """Raised by a ``ParamType.shell_complete`` implementation, or by a custom
++    autocompletion callable, to say that this parameter contributes no
++    completion items for the current incomplete value. The message argument
++    is accepted but never displayed.
++    """
++
++
+ class _SourceVarsDict(t.TypedDict):
+     complete_func: str
+     complete_var: str
+@@ -360,9 +369,18 @@ class ShellComplete:
+         :param args: List of complete args before the incomplete value.
+         :param incomplete: Value being completed. May be empty.
+         """
+-        ctx = _resolve_context(self.cli, self.ctx_args, self.prog_name, args)
+-        obj, incomplete = _resolve_incomplete(ctx, args, incomplete)
+-        return obj.shell_complete(ctx, incomplete)
++        contexts: list[Context] = []  # [rule R6]
++
++        try:
++            completions = _collect_completions(
++                self.cli, self.ctx_args, self.prog_name, args, incomplete, contexts
++            )
++        except BaseException:
++            _close_contexts(contexts)
++            raise
++
++        _close_contexts(contexts)
++        return completions
+ 
+     def format_completion(self, item: CompletionItem[str]) -> str:
+         """Format a completion item into the form recognized by the
+@@ -379,9 +397,21 @@ class ShellComplete:
+         completions, then calls :meth:`format_completion` for each
+         completion.
+         """
+-        args, incomplete = self.get_completion_args()
+-        completions = self.get_completions(args, incomplete)
+-        out = [self.format_completion(item) for item in completions]
++        contexts: list[Context] = []  # [rule R6]
++
++        try:
++            args, incomplete = self.get_completion_args()
++            # [rule R7] collect items first, then format them.
++            completions = _collect_completions(
++                self.cli, self.ctx_args, self.prog_name, args, incomplete, contexts
++            )
++            out = [self.format_completion(item) for item in completions]
++        except BaseException:
++            _close_contexts(contexts)
++            raise
++
++        # [rule R5] only remaining items are formatted; nothing is written.
++        _close_contexts(contexts)
+         return "\n".join(out)
+ 
+ 
+@@ -688,11 +718,53 @@ def _is_incomplete_option(ctx: Context, args: list[str], param: Parameter) -> bo
+     return last_option is not None and last_option in param.opts
+ 
+ 
++class _DeferredClose:  # [rule R6]
++    """Hand back a context without entering or closing it, and register it
++    so the completion run can close it later.
++    """
++
++    def __init__(self, ctx: Context, contexts: list[Context]) -> None:
++        contexts.append(ctx)
++        self.ctx = ctx
++
++    def __enter__(self) -> Context:
++        return self.ctx
++
++    def __exit__(self, exc_type: t.Any, exc: t.Any, tb: t.Any) -> None:
++        return None
++
++
++def _close_contexts(contexts: list[Context]) -> None:  # [rule R14]
++    """Close every context exactly once, innermost first."""
++    with ExitStack() as stack:
++        # Contexts are stored outermost first; ExitStack runs callbacks
++        # in LIFO order, so the innermost context is closed first.
++        for ctx in contexts:
++            stack.callback(ctx.close)
++
++
++def _collect_completions(
++    cli: Command,
++    ctx_args: cabc.MutableMapping[str, t.Any],
++    prog_name: str,
++    args: list[str],
++    incomplete: str,
++    contexts: list[Context],
++) -> list[CompletionItem[str]]:
++    """Resolve the context and object for the incomplete value and return
++    its completion items. Every context created is appended to ``contexts``.
++    """
++    ctx = _resolve_context(cli, ctx_args, prog_name, args, contexts)
++    obj, incomplete = _resolve_incomplete(ctx, args, incomplete)
++    return obj.shell_complete(ctx, incomplete)
++
++
+ def _resolve_context(
+     cli: Command,
+     ctx_args: cabc.MutableMapping[str, t.Any],
+     prog_name: str,
+     args: list[str],
++    contexts: list[Context] | None = None,
+ ) -> Context:
+     """Produce the context hierarchy starting with the command and
+     traversing the complete arguments. This only follows the commands,
+@@ -702,8 +774,13 @@ def _resolve_context(
+     :param prog_name: Name of the executable in the shell.
+     :param args: List of complete args before the incomplete value.
+     """
++    if contexts is None:
++        contexts = []
++
+     ctx_args["resilient_parsing"] = True
+-    with cli.make_context(prog_name, args.copy(), **ctx_args) as ctx:
++    with _DeferredClose(
++        cli.make_context(prog_name, args.copy(), **ctx_args), contexts
++    ) as ctx:
+         args = ctx._protected_args + ctx.args
+ 
+         while args:
+@@ -716,8 +793,11 @@ def _resolve_context(
+                     if cmd is None:
+                         return ctx
+ 
+-                    with cmd.make_context(
+-                        name, args, parent=ctx, resilient_parsing=True
++                    with _DeferredClose(
++                        cmd.make_context(
++                            name, args, parent=ctx, resilient_parsing=True
++                        ),
++                        contexts,
+                     ) as sub_ctx:
+                         ctx = sub_ctx
+                         args = ctx._protected_args + ctx.args
+@@ -730,13 +810,16 @@ def _resolve_context(
+                         if cmd is None:
+                             return ctx
+ 
+-                        with cmd.make_context(
+-                            name,
+-                            args,
+-                            parent=ctx,
+-                            allow_extra_args=True,
+-                            allow_interspersed_args=False,
+-                            resilient_parsing=True,
++                        with _DeferredClose(
++                            cmd.make_context(
++                                name,
++                                args,
++                                parent=ctx,
++                                allow_extra_args=True,
++                                allow_interspersed_args=False,
++                                resilient_parsing=True,
++                            ),
++                            contexts,
+                         ) as sub_sub_ctx:
+                             sub_ctx = sub_sub_ctx
+                             args = sub_ctx.args

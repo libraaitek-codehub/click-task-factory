@@ -1,0 +1,776 @@
+[?2004h[01;32magent@ac03ab3b87bd[00m:[01;34m/app[00m$ asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004h[01;32magent@ac03ab3b87bd[00m:[01;34m/app[00m$ clear
+[?2004l[H[J[3J[?2004h[01;32magent@ac03ab3b87bd[00m:[01;34m/app[00m$ cd /app && git status | head -5 && ls && grep -n 'atomic\|class _LazyFile\|def open_file\|def __init__\|def convert\|def close\|def open\|def to_info_dict' src/click/types.py src/click/utils.py
+[?2004lHEAD detached at cf19179
+nothing to commit, working tree clean
+CHANGES.md  LICENSE.txt  README.md  [0m[01;34mdocs[0m  [01;34mexamples[0m  pyproject.toml  [01;34msrc[0m  [01;34mtests[0m  uv.lock
+src/click/types.py:122:    def to_info_dict(self) -> ParamTypeInfoDict:
+src/click/types.py:179:    def convert(
+src/click/types.py:268:    def __init__(self, func: t.Callable[[_ValueT_contra], _ValueT_co]) -> None:
+src/click/types.py:272:    def to_info_dict(self) -> FuncParamTypeInfoDict[_ValueT_contra, _ValueT_co]:
+src/click/types.py:275:    def convert(
+src/click/types.py:295:    def convert(
+src/click/types.py:307:    def convert(
+src/click/types.py:375:    def __init__(
+src/click/types.py:381:    def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:
+src/click/types.py:454:    def convert(
+src/click/types.py:547:    def __init__(self, formats: cabc.Sequence[str] | None = None):
+src/click/types.py:554:    def to_info_dict(self) -> DateTimeInfoDict:
+src/click/types.py:566:    def convert(
+src/click/types.py:598:    def convert(
+src/click/types.py:642:    def __init__(
+src/click/types.py:656:    def to_info_dict(self) -> NumberRangeInfoDict[_FloatValueT_co]:
+src/click/types.py:666:    def convert(
+src/click/types.py:794:    def __init__(
+src/click/types.py:870:    def convert(
+src/click/types.py:891:    def convert(
+src/click/types.py:934:    Files can also be opened atomically in which case all writes go into a
+src/click/types.py:942:        Added the ``atomic`` parameter.
+src/click/types.py:952:    atomic: bool
+src/click/types.py:954:    def __init__(
+src/click/types.py:960:        atomic: bool = False,
+src/click/types.py:966:        self.atomic = atomic
+src/click/types.py:968:    def to_info_dict(self) -> FileInfoDict:
+src/click/types.py:984:    def convert(
+src/click/types.py:998:                    value, self.mode, self.encoding, self.errors, atomic=self.atomic
+src/click/types.py:1007:                value, self.mode, self.encoding, self.errors, atomic=self.atomic
+src/click/types.py:1107:    def __init__(
+src/click/types.py:1136:    def to_info_dict(self) -> PathInfoDict:
+src/click/types.py:1161:    def convert(
+src/click/types.py:1272:    def __init__(self, types: cabc.Sequence[type[t.Any] | ParamType[t.Any]]) -> None:
+src/click/types.py:1275:    def to_info_dict(self) -> TupleInfoDict:
+src/click/types.py:1289:    def convert(
+src/click/types.py:1347:def convert_type(ty: None, default: None = None) -> StringParamType: ...
+src/click/types.py:1349:def convert_type(
+src/click/types.py:1353:def convert_type(
+src/click/types.py:1356:def convert_type(
+src/click/utils.py:103:class _LazyFile:
+src/click/utils.py:116:    atomic: bool
+src/click/utils.py:120:    def __init__(
+src/click/utils.py:126:        atomic: bool = False,
+src/click/utils.py:132:        self.atomic = atomic
+src/click/utils.py:153:    def open(self) -> t.IO[t.Any]:
+src/click/utils.py:162:                self.name, self.mode, self.encoding, self.errors, atomic=self.atomic
+src/click/utils.py:171:    def close(self) -> None:
+src/click/utils.py:176:    def close_intelligently(self) -> None:
+src/click/utils.py:216:    def __init__(self, file: t.IO[t.Any]) -> None:
+src/click/utils.py:381:def open_file(
+src/click/utils.py:387:    atomic: bool = False,
+src/click/utils.py:390:    a standard stream, lazy open on write, and atomic write. Similar to
+src/click/utils.py:412:    :param atomic: Write to a temporary file and replace the given file
+src/click/utils.py:419:            "t.IO[t.Any]", _LazyFile(filename, mode, encoding, errors, atomic=atomic)
+src/click/utils.py:422:    f, should_close = open_stream(filename, mode, encoding, errors, atomic=atomic)
+src/click/utils.py:534:    def __init__(self, wrapped: t.IO[t.Any]) -> None:
+[?2004h[01;32magent@ac03ab3b87bd[00m:[01;34m/app[00m$ sed -n 100,185p src/click/utils.py && sed -n 378,430p src/click/utils.py
+[?2004l    return textwrap.shorten(text, max_length, placeholder="...", break_on_hyphens=False)
+
+
+class _LazyFile:
+    """A lazy file works like a regular file but it does not fully open
+    the file but it does perform some basic checks early to see if the
+    filename parameter does make sense.  This is useful for safely opening
+    files for writing.
+
+    :meta private:
+    """
+
+    name: str
+    mode: str
+    encoding: str | None
+    errors: str | None
+    atomic: bool
+    _f: t.IO[t.Any] | None
+    should_close: bool
+
+    def __init__(
+        self,
+        filename: str | os.PathLike[str],
+        mode: str = "r",
+        encoding: str | None = None,
+        errors: str | None = "strict",
+        atomic: bool = False,
+    ) -> None:
+        self.name = os.fspath(filename)
+        self.mode = mode
+        self.encoding = encoding
+        self.errors = errors
+        self.atomic = atomic
+
+        if self.name == "-":
+            self._f, self.should_close = open_stream(filename, mode, encoding, errors)
+        else:
+            if "r" in mode:
+                # Open and close the file in case we're opening it for
+                # reading so that we can catch at least some errors in
+                # some cases early.
+                open(filename, mode).close()
+            self._f = None
+            self.should_close = True
+
+    def __getattr__(self, name: str) -> t.Any:
+        return getattr(self.open(), name)
+
+    def __repr__(self) -> str:
+        if self._f is not None:
+            return repr(self._f)
+        return f"<unopened file '{format_filename(self.name)}' {self.mode}>"
+
+    def open(self) -> t.IO[t.Any]:
+        """Opens the file if it's not yet open.  This call might fail with
+        a :exc:`FileError`.  Not handling this error will produce an error
+        that Click shows.
+        """
+        if self._f is not None:
+            return self._f
+        try:
+            rv, self.should_close = open_stream(
+                self.name, self.mode, self.encoding, self.errors, atomic=self.atomic
+            )
+        except OSError as e:
+            from .exceptions import FileError
+
+            raise FileError(self.name, hint=e.strerror) from e
+        self._f = rv
+        return rv
+
+    def close(self) -> None:
+        """Closes the underlying file, no matter what."""
+        if self._f is not None:
+            self._f.close()
+
+    def close_intelligently(self) -> None:
+        """This function only closes the file if it was opened by the lazy
+        file wrapper.  For instance this will never close stdin.
+        """
+        if self.should_close:
+            self.close()
+
+    def __enter__(self) -> _LazyFile:
+        return self
+
+    return opener(encoding, errors)
+
+
+def open_file(
+    filename: str | os.PathLike[str],
+    mode: str = "r",
+    encoding: str | None = None,
+    errors: str | None = "strict",
+    lazy: bool = False,
+    atomic: bool = False,
+) -> t.IO[t.Any]:
+    """Open a file, with extra behavior to handle ``'-'`` to indicate
+    a standard stream, lazy open on write, and atomic write. Similar to
+    the behavior of the :class:`~click.File` param type.
+
+    If ``'-'`` is given to open ``stdout`` or ``stdin``, the stream is
+    wrapped so that using it in a context manager will not close it.
+    This makes it possible to use the function without accidentally
+    closing a standard stream:
+
+    .. code-block:: python
+
+        with open_file(filename) as f:
+            ...
+
+    :param filename: The name or Path of the file to open, or ``'-'`` for
+        ``stdin``/``stdout``.
+    :param mode: The mode in which to open the file.
+    :param encoding: The encoding to decode or encode a file opened in
+        text mode.
+    :param errors: The error handling mode.
+    :param lazy: Wait to open the file until it is accessed. For read
+        mode, the file is temporarily opened to raise access errors
+        early, then closed until it is read again.
+    :param atomic: Write to a temporary file and replace the given file
+        on close.
+
+    .. versionadded:: 3.0
+    """
+    if lazy:
+        return t.cast(
+            "t.IO[t.Any]", _LazyFile(filename, mode, encoding, errors, atomic=atomic)
+        )
+
+    f, should_close = open_stream(filename, mode, encoding, errors, atomic=atomic)
+
+    if not should_close:
+        f = t.cast("t.IO[t.Any]", _KeepOpenFile(f))
+
+    return f
+
+
+def format_filename(
+[?2004h[01;32magent@ac03ab3b87bd[00m:[01;34m/app[00m$ sed -n 928,1012p src/click/types.py
+[?2004l    first IO. The default is to be non-lazy for standard input and output
+    streams as well as files opened for reading, `lazy` otherwise. When opening a
+    file lazily for reading, it is still opened temporarily for validation, but
+    will not be held open until first IO. lazy is mainly useful when opening
+    for writing to avoid creating the file until it is needed.
+
+    Files can also be opened atomically in which case all writes go into a
+    separate file in the same folder and upon completion the file will
+    be moved over to the original location.  This is useful if a file
+    regularly read by other users is modified.
+
+    See :ref:`file-args` for more information.
+
+    .. versionchanged:: 2.0
+        Added the ``atomic`` parameter.
+    """
+
+    name = "filename"
+    envvar_list_splitter: t.ClassVar[str] = os.path.pathsep
+
+    mode: str
+    encoding: str | None
+    errors: str | None
+    lazy: bool | None
+    atomic: bool
+
+    def __init__(
+        self,
+        mode: str = "r",
+        encoding: str | None = None,
+        errors: str | None = "strict",
+        lazy: bool | None = None,
+        atomic: bool = False,
+    ) -> None:
+        self.mode = mode
+        self.encoding = encoding
+        self.errors = errors
+        self.lazy = lazy
+        self.atomic = atomic
+
+    def to_info_dict(self) -> FileInfoDict:
+        return {
+            "mode": self.mode,
+            "encoding": self.encoding,
+            **super().to_info_dict(),
+        }
+
+    def resolve_lazy_flag(self, value: str | os.PathLike[str]) -> bool:
+        if self.lazy is not None:
+            return self.lazy
+        if os.fspath(value) == "-":
+            return False
+        elif "w" in self.mode:
+            return True
+        return False
+
+    def convert(
+        self,
+        value: str | os.PathLike[str] | t.IO[t.Any],
+        param: Parameter | None,
+        ctx: Context | None,
+    ) -> t.IO[t.Any]:
+        if _is_file_like(value):
+            return value
+
+        try:
+            lazy = self.resolve_lazy_flag(value)
+
+            if lazy:
+                lf = _LazyFile(
+                    value, self.mode, self.encoding, self.errors, atomic=self.atomic
+                )
+
+                if ctx is not None:
+                    ctx.call_on_close(lf.close_intelligently)
+
+                return t.cast("t.IO[t.Any]", lf)
+
+            f, should_close = open_stream(
+                value, self.mode, self.encoding, self.errors, atomic=self.atomic
+            )
+
+            # If a context is provided, we automatically close the file
+            # at the end of the context execution (or flush out).  If a
+            # context does not exist, it's the caller's responsibility to
+[?2004h[01;32magent@ac03ab3b87bd[00m:[01;34m/app[00m$ grep -n 'atomic\|class AtomicFile\|def open_stream' src/click/_compat.py
+[?2004l374:def open_stream(
+379:    atomic: bool = False,
+385:    # atomic flag. Use fsdecode to handle Path("-").
+395:    # Non-atomic writes directly go out through the regular open functions.
+396:    if not atomic:
+399:    # Some usability stuff for atomic writes
+415:    # atomic file that moves the file over on close.
+432:            f".__atomic-write{random.randrange(1 << 32):08x}",
+[?2004h[01;32magent@ac03ab3b87bd[00m:[01;34m/app[00m$ sed -n 370,460p src/click/_compat.py
+[?2004l
+    return open(file, mode, encoding=encoding, errors=errors)
+
+
+def open_stream(
+    filename: str | os.PathLike[str],
+    mode: str = "r",
+    encoding: str | None = None,
+    errors: str | None = "strict",
+    atomic: bool = False,
+) -> tuple[t.IO[t.Any], bool]:
+    binary = "b" in mode
+    filename = os.fspath(filename)
+
+    # Standard streams first. These are simple because they ignore the
+    # atomic flag. Use fsdecode to handle Path("-").
+    if os.fsdecode(filename) == "-":
+        if any(m in mode for m in ["w", "a", "x"]):
+            if binary:
+                return get_binary_stdout(), False
+            return get_text_stdout(encoding=encoding, errors=errors), False
+        if binary:
+            return get_binary_stdin(), False
+        return get_text_stdin(encoding=encoding, errors=errors), False
+
+    # Non-atomic writes directly go out through the regular open functions.
+    if not atomic:
+        return _wrap_io_open(filename, mode, encoding, errors), True
+
+    # Some usability stuff for atomic writes
+    if "a" in mode:
+        raise ValueError(
+            "Appending to an existing file is not supported, because that"
+            " would involve an expensive `copy`-operation to a temporary"
+            " file. Open the file in normal `w`-mode and copy explicitly"
+            " if that's what you're after."
+        )
+    if "x" in mode:
+        raise ValueError("Use the `overwrite`-parameter instead.")
+    if "w" not in mode:
+        raise ValueError("Atomic writes only make sense with `w`-mode.")
+
+    # Atomic writes are more complicated.  They work by opening a file
+    # as a proxy in the same folder and then using the fdopen
+    # functionality to wrap it in a Python file.  Then we wrap it in an
+    # atomic file that moves the file over on close.
+    import errno
+    import random
+
+    try:
+        perm: int | None = os.stat(filename).st_mode
+    except OSError:
+        perm = None
+
+    flags = os.O_RDWR | os.O_CREAT | os.O_EXCL
+
+    if binary:
+        flags |= getattr(os, "O_BINARY", 0)
+
+    while True:
+        tmp_filename = os.path.join(
+            os.path.dirname(filename),
+            f".__atomic-write{random.randrange(1 << 32):08x}",
+        )
+        try:
+            fd = os.open(tmp_filename, flags, 0o666 if perm is None else perm)
+            break
+        except OSError as e:
+            if e.errno == errno.EEXIST or (
+                os.name == "nt"
+                and e.errno == errno.EACCES
+                and os.path.isdir(e.filename)
+                and os.access(e.filename, os.W_OK)
+            ):
+                continue
+            raise
+
+    if perm is not None:
+        os.chmod(tmp_filename, perm)  # in case perm includes bits in umask
+
+    f = _wrap_io_open(fd, mode, encoding, errors)
+    af = _AtomicFile(f, tmp_filename, os.path.realpath(filename))
+    return t.cast(t.IO[t.Any], af), True
+
+
+class _AtomicFile:
+    def __init__(self, f: t.IO[t.Any], tmp_filename: str, real_filename: str) -> None:
+        self._f = f
+        self._tmp_filename = tmp_filename
+        self._real_filename = real_filename
+        self.closed = False
+[?2004h[01;32magent@ac03ab3b87bd[00m:[01;34m/app[00m$ sed -n 1010,1030p src/click/types.py
+[?2004l            # If a context is provided, we automatically close the file
+            # at the end of the context execution (or flush out).  If a
+            # context does not exist, it's the caller's responsibility to
+            # properly close the file.  This for instance happens when the
+            # type is used with prompts.
+            if ctx is not None:
+                if should_close:
+                    ctx.call_on_close(_safecall(f.close))
+                else:
+                    ctx.call_on_close(_safecall(f.flush))
+
+            return f
+        except OSError as e:
+            self.fail(
+                f"'{format_filename(value)}': {e.strerror}",
+                param,
+                ctx,
+            )
+
+    def shell_complete(
+        self, ctx: Context, param: Parameter, incomplete: str
+[?2004h[01;32magent@ac03ab3b87bd[00m:[01;34m/app[00m$ python3 - <<'EOF'
+[?2004l[?2004h> def patch(path, old, new, count=1):
+[?2004l[?2004h>     s = open(path).read()
+[?2004l[?2004h>     n = s.count(old)
+[?2004l[?2004h>     assert n == count, (path, n, old[:80])
+[?2004l[?2004h>     open(path, 'w').write(s.replace(old, new))
+[?2004l[?2004h> 
+[?2004l[?2004h> C = 'src/click/_compat.py'
+[?2004l[?2004h> U = 'src/click/utils.py'
+[?2004l[?2004h> T = 'src/click/types.py'
+[?2004l[?2004h> 
+[?2004l[?2004h> patch(C, '''    atomic: bool = False,
+[?2004l[?2004h> ) -> tuple[t.IO[t.Any], bool]:
+[?2004l[?2004h>     binary = "b" in mode
+[?2004l[?2004h>     filename = os.fspath(filename)
+[?2004l[?2004h> ''', '''    atomic: bool = False,
+[?2004l[?2004h>     skip_unchanged: bool = False,
+[?2004l[?2004h> ) -> tuple[t.IO[t.Any], bool]:
+[?2004l[?2004h>     binary = "b" in mode
+[?2004l[?2004h>     filename = os.fspath(filename)
+[?2004l[?2004h> 
+[?2004l[?2004h>     if skip_unchanged and "w" not in mode:
+[?2004l[?2004h>         raise ValueError(
+[?2004l[?2004h>             f"skip_unchanged requires a mode containing 'w', got {mode!r}"
+[?2004l[?2004h>         )
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> patch(C, '''    # Non-atomic writes directly go out through the regular open functions.
+[?2004l[?2004h> ''', '''    if skip_unchanged:
+[?2004l[?2004h>         return _open_skip_unchanged(filename, mode, encoding, errors), True
+[?2004l[?2004h> 
+[?2004l[?2004h>     # Non-atomic writes directly go out through the regular open functions.
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> patch(U, '''    atomic: bool
+[?2004l[?2004h>     _f: t.IO[t.Any] | None
+[?2004l[?2004h> ''', '''    atomic: bool
+[?2004l[?2004h>     skip_unchanged: bool
+[?2004l[?2004h>     _f: t.IO[t.Any] | None
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> patch(U, '''        atomic: bool = False,
+[?2004l[?2004h>     ) -> None:
+[?2004l[?2004h>         self.name = os.fspath(filename)
+[?2004l[?2004h>         self.mode = mode
+[?2004l[?2004h>         self.encoding = encoding
+[?2004l[?2004h>         self.errors = errors
+[?2004l[?2004h>         self.atomic = atomic
+[?2004l[?2004h> ''', '''        atomic: bool = False,
+[?2004l[?2004h>         skip_unchanged: bool = False,
+[?2004l[?2004h>     ) -> None:
+[?2004l[?2004h>         if skip_unchanged and "w" not in mode:
+[?2004l[?2004h>             raise ValueError(
+[?2004l[?2004h>                 f"skip_unchanged requires a mode containing 'w', got {mode!r}"
+[?2004l[?2004h>             )
+[?2004l[?2004h>         self.name = os.fspath(filename)
+[?2004l[?2004h>         self.mode = mode
+[?2004l[?2004h>         self.encoding = encoding
+[?2004l[?2004h>         self.errors = errors
+[?2004l[?2004h>         self.atomic = atomic
+[?2004l[?2004h>         self.skip_unchanged = skip_unchanged
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> patch(U, '''self.errors, atomic=self.atomic
+[?2004l[?2004h> ''', '''self.errors, atomic=self.atomic, skip_unchanged=self.skip_unchanged
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> patch(U, '''    lazy: bool = False,
+[?2004l[?2004h>     atomic: bool = False,
+[?2004l[?2004h> ) -> t.IO[t.Any]:
+[?2004l[?2004h> ''', '''    lazy: bool = False,
+[?2004l[?2004h>     atomic: bool = False,
+[?2004l[?2004h>     skip_unchanged: bool = False,
+[?2004l[?2004h> ) -> t.IO[t.Any]:
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> patch(U, '''    if lazy:
+[?2004l[?2004h>         return t.cast(
+[?2004l[?2004h>             "t.IO[t.Any]", _LazyFile(filename, mode, encoding, errors, atomic=atomic)
+[?2004l[?2004h>         )
+[?2004l[?2004h> 
+[?2004l[?2004h>     f, should_close = open_stream(filename, mode, encoding, errors, atomic=atomic)
+[?2004l[?2004h> ''', '''    if skip_unchanged and "w" not in mode:
+[?2004l[?2004h>         raise ValueError(
+[?2004l[?2004h>             f"skip_unchanged requires a mode containing 'w', got {mode!r}"
+[?2004l[?2004h>         )
+[?2004l[?2004h> 
+[?2004l[?2004h>     if lazy:
+[?2004l[?2004h>         return t.cast(
+[?2004l[?2004h>             "t.IO[t.Any]",
+[?2004l[?2004h>             _LazyFile(
+[?2004l[?2004h>                 filename,
+[?2004l[?2004h>                 mode,
+[?2004l[?2004h>                 encoding,
+[?2004l[?2004h>                 errors,
+[?2004l[?2004h>                 atomic=atomic,
+[?2004l[?2004h>                 skip_unchanged=skip_unchanged,
+[?2004l[?2004h>             ),
+[?2004l[?2004h>         )
+[?2004l[?2004h> 
+[?2004l[?2004h>     f, should_close = open_stream(
+[?2004l[?2004h>         filename, mode, encoding, errors, atomic=atomic, skip_unchanged=skip_unchanged
+[?2004l[?2004h>     )
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> patch(T, '''    atomic: bool
+[?2004l[?2004h> 
+[?2004l[?2004h>     def __init__(''', '''    atomic: bool
+[?2004l[?2004h>     skip_unchanged: bool
+[?2004l[?2004h> 
+[?2004l[?2004h>     def __init__(''')
+[?2004l[?2004h> 
+[?2004l[?2004h> patch(T, '''        atomic: bool = False,
+[?2004l[?2004h>     ) -> None:
+[?2004l[?2004h>         self.mode = mode
+[?2004l[?2004h>         self.encoding = encoding
+[?2004l[?2004h>         self.errors = errors
+[?2004l[?2004h>         self.lazy = lazy
+[?2004l[?2004h>         self.atomic = atomic
+[?2004l[?2004h> ''', '''        atomic: bool = False,
+[?2004l[?2004h>         skip_unchanged: bool = False,
+[?2004l[?2004h>     ) -> None:
+[?2004l[?2004h>         if skip_unchanged and "w" not in mode:
+[?2004l[?2004h>             raise ValueError(
+[?2004l[?2004h>                 f"skip_unchanged requires a mode containing 'w', got {mode!r}"
+[?2004l[?2004h>             )
+[?2004l[?2004h>         self.mode = mode
+[?2004l[?2004h>         self.encoding = encoding
+[?2004l[?2004h>         self.errors = errors
+[?2004l[?2004h>         self.lazy = lazy
+[?2004l[?2004h>         self.atomic = atomic
+[?2004l[?2004h>         self.skip_unchanged = skip_unchanged
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> patch(T, '''self.errors, atomic=self.atomic
+[?2004l[?2004h> ''', '''self.errors, atomic=self.atomic, skip_unchanged=self.skip_unchanged
+[?2004l[?2004h> ''', count=2)
+[?2004l[?2004h> print('patched')
+[?2004l[?2004h> EOF
+[?2004lpatched
+[?2004h[01;32magent@ac03ab3b87bd[00m:[01;34m/app[00m$ cat >> src/click/_compat.py << 'EOF'
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def _open_skip_unchanged(
+[?2004l[?2004h>     filename: str | os.PathLike[str],
+[?2004l[?2004h>     mode: str,
+[?2004l[?2004h>     encoding: str | None,
+[?2004l[?2004h>     errors: str | None,
+[?2004l[?2004h> ) -> t.IO[t.Any]:
+[?2004l[?2004h>     import errno
+[?2004l[?2004h>     import random
+[?2004l[?2004h> 
+[?2004l[?2004h>     filename = os.fspath(filename)
+[?2004l[?2004h>     directory = os.path.dirname(os.path.abspath(filename))
+[?2004l[?2004h> 
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         perm: int | None = os.stat(filename).st_mode
+[?2004l[?2004h>     except OSError:
+[?2004l[?2004h>         perm = None
+[?2004l[?2004h> 
+[?2004l[?2004h>     flags = os.O_RDWR | os.O_CREAT | os.O_EXCL
+[?2004l[?2004h> 
+[?2004l[?2004h>     if "b" in mode:
+[?2004l[?2004h>         flags |= getattr(os, "O_BINARY", 0)
+[?2004l[?2004h> 
+[?2004l[?2004h>     while True:
+[?2004l[?2004h>         tmp_filename = os.path.join(
+[?2004l[?2004h>             directory,
+[?2004l[?2004h>             f".__skip-unchanged{random.randrange(1 << 32):08x}",
+[?2004l[?2004h>         )
+[?2004l[?2004h>         try:
+[?2004l[?2004h>             fd = os.open(tmp_filename, flags, 0o666 if perm is None else perm)
+[?2004l[?2004h>             break
+[?2004l[?2004h>         except OSError as e:
+[?2004l[?2004h>             if e.errno == errno.EEXIST:
+[?2004l[?2004h>                 continue
+[?2004l[?2004h>             raise
+[?2004l[?2004h> 
+[?2004l[?2004h>     if perm is not None:
+[?2004l[?2004h>         os.chmod(tmp_filename, perm)
+[?2004l[?2004h> 
+[?2004l[?2004h>     f = _wrap_io_open(fd, mode, encoding, errors)
+[?2004l[?2004h>     return t.cast(t.IO[t.Any], _SkipUnchangedFile(f, tmp_filename, filename))
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def _same_file_bytes(staged: str, target: str) -> bool:
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         if os.path.getsize(staged) != os.path.getsize(target):
+[?2004l[?2004h>             return False
+[?2004l[?2004h>         with open(staged, "rb") as s, open(target, "rb") as o:
+[?2004l[?2004h>             while True:
+[?2004l[?2004h>                 a = s.read(65536)
+[?2004l[?2004h>                 b = o.read(65536)
+[?2004l[?2004h>                 if a != b:
+[?2004l[?2004h>                     return False
+[?2004l[?2004h>                 if not a:
+[?2004l[?2004h>                     return True
+[?2004l[?2004h>     except OSError:
+[?2004l[?2004h>         return False
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> class _SkipUnchangedFile:
+[?2004l[?2004h>     def __init__(self, f: t.IO[t.Any], tmp_filename: str, real_filename: str) -> None:
+[?2004l[?2004h>         self._f = f
+[?2004l[?2004h>         self._tmp_filename = tmp_filename
+[?2004l[?2004h>         self._real_filename = real_filename
+[?2004l[?2004h>         self.closed = False
+[?2004l[?2004h> 
+[?2004l[?2004h>     def __getattr__(self, name: str) -> t.Any:
+[?2004l[?2004h>         return getattr(self._f, name)
+[?2004l[?2004h> 
+[?2004l[?2004h>     def __enter__(self) -> _SkipUnchangedFile:
+[?2004l[?2004h>         return self
+[?2004l[?2004h> 
+[?2004l[?2004h>     def __exit__(self, exc_type: t.Any, exc_value: t.Any, tb: t.Any) -> None:
+[?2004l[?2004h>         self.close()
+[?2004l[?2004h> 
+[?2004l[?2004h>     def __repr__(self) -> str:
+[?2004l[?2004h>         return repr(self._f)
+[?2004l[?2004h> 
+[?2004l[?2004h>     def close(self) -> None:
+[?2004l[?2004h>         if self.closed:
+[?2004l[?2004h>             return
+[?2004l[?2004h>         self.closed = True
+[?2004l[?2004h>         self._f.close()
+[?2004l[?2004h>         try:
+[?2004l[?2004h>             if _same_file_bytes(self._tmp_filename, self._real_filename):
+[?2004l[?2004h>                 os.unlink(self._tmp_filename)
+[?2004l[?2004h>             else:
+[?2004l[?2004h>                 os.replace(self._tmp_filename, self._real_filename)
+[?2004l[?2004h> except BaseException:
+[?2004l[?2004h>             try:
+[?2004l[?2004h>                 os.unlink(self._tmp_filename)
+[?2004l[?2004h>             except OSError:
+[?2004l[?2004h>                 pass
+[?2004l[?2004h>             raise
+[?2004l[?2004h> EOF
+[?2004l[?2004h[01;32magent@ac03ab3b87bd[00m:[01;34m/app[00m$ python3 -m pytest -q tests 2>&1 | tail -5
+[?2004lsrc/click/types.py:15: in <module>
+    from ._compat import _get_argv_encoding
+E     File "/app/src/click/_compat.py", line 689
+E       except BaseException:
+E   SyntaxError: expected 'except' or 'finally' block
+[?2004h[01;32magent@ac03ab3b87bd[00m:[01;34m/app[00m$ sed -i 's/^except BaseException:$/        except BaseException:/' src/click/_compat.py && python3 -m py_compile src/click/_compat.py && echo COMPILED_OK
+[?2004lCOMPILED_OK
+[?2004h[01;32magent@ac03ab3b87bd[00m:[01;34m/app[00m$ python3 -m pytest -q tests 2>&1 | tail -5
+[?2004l........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 19.22s
+[?2004h[01;32magent@ac03ab3b87bd[00m:[01;34m/app[00m$ cd /tmp && rm -rf smk && mkdir smk && cd smk && cat > smoke.py << 'EOF'
+[?2004l[?2004h> import os, time, click
+[?2004l[?2004h> from click.utils import open_file
+[?2004l[?2004h> 
+[?2004l[?2004h> def expect_err(mode):
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         click.File(mode, skip_unchanged=True)
+[?2004l[?2004h>     except ValueError as e:
+[?2004l[?2004h>         print('R2 ok:', e)
+[?2004l[?2004h>     else:
+[?2004l[?2004h>         print('R2 FAIL', mode)
+[?2004l[?2004h> 
+[?2004l[?2004h> for m in ['a', 'rb', 'x']:
+[?2004l[?2004h>     expect_err(m)
+[?2004l[?2004h> 
+[?2004l[?2004h> print('to_info_dict same:', click.File('w').to_info_dict())
+[?2004l[?2004h> 
+[?2004l[?2004h> # R4
+[?2004l[?2004h> f = open_file('out.txt', 'w', skip_unchanged=True); f.write('hi\n'); f.close()
+[?2004l[?2004h> assert open('out.txt', 'rb').read() == b'hi\n', 'R4'
+[?2004l[?2004h> T = os.stat('out.txt').st_mtime_ns
+[?2004l[?2004h> os.utime('out.txt', ns=(T - 10**9, T - 10**9)); T = os.stat('out.txt').st_mtime_ns
+[?2004l[?2004h> ino = os.stat('out.txt').st_ino
+[?2004l[?2004h> 
+[?2004l[?2004h> # R5
+[?2004l[?2004h> f = open_file('out.txt', 'w', skip_unchanged=True); f.write('hi\n'); f.close()
+[?2004l[?2004h> assert os.stat('out.txt').st_mtime_ns == T, 'R5 mtime'
+[?2004l[?2004h> assert os.stat('out.txt').st_ino == ino, 'R5 ino'
+[?2004l[?2004h> assert not [x for x in os.listdir('.') if 'skip-unchanged' in x], 'R5 leftover'
+[?2004l[?2004h> print('R5 ok')
+[?2004l[?2004h> 
+[?2004l[?2004h> # R7
+[?2004l[?2004h> f = open_file('out.txt', 'w', skip_unchanged=True); f.write('new\n')
+[?2004l[?2004h> assert open('out.txt', 'rb').read() == b'hi\n', 'R7 before close'
+[?2004l[?2004h> f.close()
+[?2004l[?2004h> assert open('out.txt', 'rb').read() == b'new\n', 'R6'
+[?2004l[?2004h> print('R6/R7 ok')
+[?2004l[?2004h> 
+[?2004l[?2004h> # R9
+[?2004l[?2004h> try:
+[?2004l[?2004h>     with open_file('out.txt', 'w', skip_unchanged=True) as f:
+[?2004l[?2004h>         f.write('x\n')
+[?2004l[?2004h>         raise RuntimeError('boom')
+[?2004l[?2004h> except RuntimeError:
+[?2004l[?2004h>     pass
+[?2004l[?2004h> assert open('out.txt', 'rb').read() == b'x\n', 'R9'
+[?2004l[?2004h> print('R9 ok')
+[?2004l[?2004h> 
+[?2004l[?2004h> # R8 empty
+[?2004l[?2004h> open_file('new.txt', 'w', skip_unchanged=True).close()
+[?2004l[?2004h> assert os.path.getsize('new.txt') == 0, 'R8'
+[?2004l[?2004h> print('R8 ok')
+[?2004l[?2004h> 
+[?2004l[?2004h> # R11 atomic + skip
+[?2004l[?2004h> open('at.txt', 'wb').write(b'hi\n')
+[?2004l[?2004h> os.utime('at.txt', ns=(T - 10**9, T - 10**9)); T2 = os.stat('at.txt').st_mtime_ns
+[?2004l[?2004h> f = open_file('at.txt', 'w', atomic=True, skip_unchanged=True); f.write('hi\n'); f.close()
+[?2004l[?2004h> assert os.stat('at.txt').st_mtime_ns == T2, 'R11'
+[?2004l[?2004h> print('R11 ok')
+[?2004l[?2004h> 
+[?2004l[?2004h> # R12 encoding
+[?2004l[?2004h> open('enc.txt', 'wb').write(b'caf\xc3\xa9\n')
+[?2004l[?2004h> f = open_file('enc.txt', 'w', encoding='latin-1', skip_unchanged=True); f.write('caf\u00e9\n'); f.close()
+[?2004l[?2004h> assert open('enc.txt', 'rb').read() == b'caf\xe9\n', 'R12'
+[?2004l[?2004h> print('R12 ok')
+[?2004l[?2004h> 
+[?2004l[?2004h> # R10 lazy never touched
+[?2004l[?2004h> open('lz.txt', 'wb').write(b'a\n')
+[?2004l[?2004h> os.utime('lz.txt', ns=(T2 - 10**9, T2 - 10**9)); T3 = os.stat('lz.txt').st_mtime_ns
+[?2004l[?2004h> lf = click.File('w', lazy=True, skip_unchanged=True).convert('lz.txt', None, None)
+[?2004l[?2004h> lf.close_intelligently()
+[?2004l[?2004h> assert os.stat('lz.txt').st_mtime_ns == T3, 'R10'
+[?2004l[?2004h> print('R10 ok')
+[?2004l[?2004h> 
+[?2004l[?2004h> # R3 stdout
+[?2004l[?2004h> import sys
+[?2004l[?2004h> print('R3 stdout is', click.File('w', skip_unchanged=True).convert('-', None, None) is sys.stdout)
+[?2004l[?2004h> print('ALL DONE')
+[?2004l[?2004h> EOF
+[?2004l[?2004h[01;32magent@ac03ab3b87bd[00m:[01;34m/tmp/smk[00m$ python3 smoke.py; cd /app
+[?2004lR2 ok: skip_unchanged requires a mode containing 'w', got 'a'
+R2 ok: skip_unchanged requires a mode containing 'w', got 'rb'
+R2 ok: skip_unchanged requires a mode containing 'w', got 'x'
+to_info_dict same: {'mode': 'w', 'encoding': None, 'param_type': 'File', 'name': 'filename'}
+R5 ok
+R6/R7 ok
+R9 ok
+R8 ok
+R11 ok
+R12 ok
+R10 ok
+R3 stdout is False
+ALL DONE
+[?2004h[01;32magent@ac03ab3b87bd[00m:[01;34m/app[00m$ cd /tmp/smk && python3 -c "import sys, os, click; a=click.File('w').convert('-',None,None); b=click.File('w',skip_unchanged=True).convert('-',None,None); print(type(a), type(b), a is sys.stdout, b is sys.stdout, a is b); b.write('x\n'); b.flush(); print('files:', [f for f in os.listdir('.') if 'skip' in f])"; cd /app
+[?2004l<class 'click._compat._NonClosingTextIOWrapper'> <class 'click._compat._NonClosingTextIOWrapper'> False False False
+x
+files: []
+[?2004h[01;32magent@ac03ab3b87bd[00m:[01;34m/app[00m$ (ruff check src/click && ruff format --check src/click) 2>&1 | tail -5; (mypy src/click 2>&1 | tail -3) || true
+[?2004lbash: ruff: command not found
+bash: mypy: command not found
+[?2004h[01;32magent@ac03ab3b87bd[00m:[01;34m/app[00m$ git status --short && git diff --stat && python3 -m py_compile src/click/_compat.py src/click/utils.py src/click/types.py && echo COMPILE_OK && ls -a | grep -i skip-unchanged; echo done
+[?2004l [31mM[m src/click/_compat.py
+ [31mM[m src/click/types.py
+ [31mM[m src/click/utils.py
+[?1h= src/click/_compat.py | 104 [32m++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++[m[m
+ src/click/types.py   |  11 [32m+++++++++[m[31m--[m[m
+ src/click/utils.py   |  29 [32m++++++++++++++++++++++++++[m[31m---[m[m
+ 3 files changed, 139 insertions(+), 5 deletions(-)[m
+[K[?1l>COMPILE_OK
+done
+[?2004h[01;32magent@ac03ab3b87bd[00m:[01;34m/app[00m$ 

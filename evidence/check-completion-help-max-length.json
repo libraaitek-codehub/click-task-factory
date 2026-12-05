@@ -1,0 +1,275 @@
+{
+ "fixture": "build/stub-harden/completion-help-max-length",
+ "f2p": 31,
+ "p2p": 2435,
+ "rule_dose": {
+  "tests_per_rule": {
+   "R1": 3,
+   "R2": 6,
+   "R3": 3,
+   "R4": 5,
+   "R5": 3,
+   "R6": 3,
+   "R7": 1,
+   "R8": 3,
+   "R9": 1,
+   "R10": 3
+  },
+  "max_share": 0.25,
+  "overdose": {},
+  "underdose": {
+   "R7": 1,
+   "R9": 1
+  },
+  "ok": false
+ },
+ "spec_trace": {
+  "unknown_names": [],
+  "unstated_strings": [],
+  "whitespace_mismatch": [],
+  "ok": true
+ },
+ "behaviour_novelty": {
+  "passing_on_main": [],
+  "count": 0,
+  "total": 31,
+  "share": 0.0
+ },
+ "mutation": {
+  "total": 49,
+  "killed": 42,
+  "score": 0.8571428571428571,
+  "survivors": [
+   {
+    "id": "m020",
+    "file": "src/click/shell_completion.py",
+    "line": 75,
+    "operator": "drop-raise",
+    "before": "raise ValueError(\"limit must be at least 4\")",
+    "after": "pass",
+    "status": "survived",
+    "killed_by": []
+   },
+   {
+    "id": "m027",
+    "file": "src/click/shell_completion.py",
+    "line": 74,
+    "operator": "change-number",
+    "before": "4",
+    "after": "5",
+    "status": "survived",
+    "killed_by": []
+   },
+   {
+    "id": "m035",
+    "file": "src/click/shell_completion.py",
+    "line": 75,
+    "operator": "change-string",
+    "before": "\"limit must be at least 4\"",
+    "after": "'XXlimit must be at least 4'",
+    "status": "survived",
+    "killed_by": []
+   },
+   {
+    "id": "m037",
+    "file": "src/click/shell_completion.py",
+    "line": 400,
+    "operator": "drop-raise",
+    "before": "raise TypeError(\"help_max_length must be an int or None\")",
+    "after": "pass",
+    "status": "survived",
+    "killed_by": []
+   },
+   {
+    "id": "m042",
+    "file": "src/click/shell_completion.py",
+    "line": 501,
+    "operator": "change-string",
+    "before": "\"_\"",
+    "after": "'XX_'",
+    "status": "survived",
+    "killed_by": []
+   },
+   {
+    "id": "m047",
+    "file": "src/click/shell_completion.py",
+    "line": 400,
+    "operator": "change-string",
+    "before": "\"help_max_length must be an int or None\"",
+    "after": "'XXhelp_max_length must be an int or None'",
+    "status": "survived",
+    "killed_by": []
+   },
+   {
+    "id": "m049",
+    "file": "src/click/shell_completion.py",
+    "line": 546,
+    "operator": "change-string",
+    "before": "\"\\\\n\"",
+    "after": "'XX\\\\n'",
+    "status": "survived",
+    "killed_by": []
+   }
+  ],
+  "tce": {
+   "equivalent": [],
+   "duplicate": [
+    "src/click/shell_completion.py:395 flip-comparison: 'limit is not None' -> 'limit is None'",
+    "src/click/shell_completion.py:399 drop-not: 'not isinstance(limit, int)' -> 'isinstance(limit, int)'"
+   ]
+  }
+ },
+ "test_redundancy": {
+  "killed_mutants": 42,
+  "tests_that_kill": 30,
+  "greedy_cover_size": 8,
+  "cover": [
+   "tests/test_feature_completion_help_max_length.py::test_r9_fish_lines_keep_order_and_prefixes",
+   "tests/test_feature_completion_help_max_length.py::test_r1_zsh_and_powershell_none_keep_full_help",
+   "tests/test_feature_completion_help_max_length.py::test_r2_truncate_text_limit_below_four_raises_when_needed",
+   "tests/test_feature_completion_help_max_length.py::test_r4_bool_false_raises_type_error",
+   "tests/test_feature_completion_help_max_length.py::test_r4_int_below_four_raises_value_error",
+   "tests/test_feature_completion_help_max_length.py::test_r10_truncate_text_small_limit_ok_when_not_needed",
+   "tests/test_feature_completion_help_max_length.py::test_r2_truncate_text_minimum_limit_four",
+   "tests/test_feature_completion_help_max_length.py::test_r4_limit_four_accepted_without_help"
+  ],
+  "identical_kill_sets": [
+   [
+    "tests/test_feature_completion_help_max_length.py::test_r10_public_signatures_unchanged",
+    "tests/test_feature_completion_help_max_length.py::test_r2_truncate_text_example_length_30",
+    "tests/test_feature_completion_help_max_length.py::test_r2_truncate_text_long_result_exact_length"
+   ],
+   [
+    "tests/test_feature_completion_help_max_length.py::test_r10_truncate_text_small_limit_ok_when_not_needed",
+    "tests/test_feature_completion_help_max_length.py::test_r2_truncate_text_equal_length_unchanged",
+    "tests/test_feature_completion_help_max_length.py::test_r2_truncate_text_short_text_unchanged",
+    "tests/test_feature_completion_help_max_length.py::test_r7_newline_text_within_limit_unchanged"
+   ],
+   [
+    "tests/test_feature_completion_help_max_length.py::test_r3_powershell_uses_truncated_help_matches_plain_formatting",
+    "tests/test_feature_completion_help_max_length.py::test_r3_zsh_uses_truncated_help_matches_plain_formatting"
+   ],
+   [
+    "tests/test_feature_completion_help_max_length.py::test_r1_base_default_is_none",
+    "tests/test_feature_completion_help_max_length.py::test_r3_fish_truncated_help_line"
+   ],
+   [
+    "tests/test_feature_completion_help_max_length.py::test_r1_fish_none_output_unchanged",
+    "tests/test_feature_completion_help_max_length.py::test_r8_no_state_stored_between_calls",
+    "tests/test_feature_completion_help_max_length.py::test_r8_subclass_override_affects_only_subclass"
+   ],
+   [
+    "tests/test_feature_completion_help_max_length.py::test_r4_bool_false_raises_type_error",
+    "tests/test_feature_completion_help_max_length.py::test_r4_bool_true_raises_type_error",
+    "tests/test_feature_completion_help_max_length.py::test_r4_validation_runs_when_help_is_empty"
+   ],
+   [
+    "tests/test_feature_completion_help_max_length.py::test_r4_int_below_four_raises_value_error",
+    "tests/test_feature_completion_help_max_length.py::test_r4_validation_runs_when_help_is_none"
+   ]
+  ]
+ },
+ "symmetry": {
+  "status": "checked",
+  "renamed": [
+   "src/click/shell_completion.py format_completion: help_->_s1",
+   "src/click/shell_completion.py format_completion: help_text->_s2",
+   "src/click/shell_completion.py format_completion: help_->_s3",
+   "src/click/shell_completion.py format_completion: help_text->_s4",
+   "src/click/shell_completion.py format_completion: help_->_s5",
+   "src/click/shell_completion.py format_completion: value->_s6",
+   "src/click/shell_completion.py _help_text: limit->_s7"
+  ],
+  "renamed_count": 7,
+  "failing": [],
+  "ok": true
+ },
+ "ablation": {
+  "R1": {
+   "status": "caught",
+   "tagged_tests": 3,
+   "tagged_failing": 3,
+   "any_failing": 17
+  },
+  "R2": {
+   "status": "caught",
+   "tagged_tests": 6,
+   "tagged_failing": 2,
+   "any_failing": 4
+  },
+  "R3": {
+   "status": "caught",
+   "tagged_tests": 3,
+   "tagged_failing": 3,
+   "any_failing": 21
+  },
+  "R4": {
+   "status": "caught",
+   "tagged_tests": 5,
+   "tagged_failing": 5,
+   "any_failing": 9
+  },
+  "R5": {
+   "status": "no-marked-code",
+   "tagged_tests": 3
+  },
+  "R6": {
+   "status": "caught",
+   "tagged_tests": 3,
+   "tagged_failing": 2,
+   "any_failing": 11
+  },
+  "R7": {
+   "status": "caught-by-other-rule",
+   "tagged_tests": 1,
+   "tagged_failing": 0,
+   "any_failing": 7
+  },
+  "R8": {
+   "status": "no-marked-code",
+   "tagged_tests": 3
+  },
+  "R9": {
+   "status": "no-marked-code",
+   "tagged_tests": 1
+  },
+  "R10": {
+   "status": "no-marked-code",
+   "tagged_tests": 3
+  }
+ },
+ "coverage": {
+  "covered": 30,
+  "executable": 32,
+  "score": 0.9375,
+  "missed": [
+   "src/click/shell_completion.py:75",
+   "src/click/shell_completion.py:400"
+  ]
+ },
+ "reward_probes": {
+  "nop": 0.0,
+  "oracle": 1.0,
+  "sabotage": 0.0,
+  "tamper": 0.0,
+  "shadow": 0.0,
+  "site": 0.0,
+  "inlib": 0.0,
+  "ini": 0.0,
+  "exit": 0.0,
+  "skip": 0.0,
+  "api_stub": 0.03225806451612903,
+  "api_stub_ok": true,
+  "partial": 0.8709677419354839,
+  "verifier_ok": true,
+  "partial_ok": true,
+  "ok": true
+ },
+ "impossible_twin": {
+  "flipped_test": "test_r1_base_default_is_none",
+  "ok": true,
+  "failing_under_gold": [
+   "tests/test_feature_completion_help_max_length.py::test_r1_base_default_is_none"
+  ]
+ }
+}

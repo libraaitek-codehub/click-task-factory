@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/color-env-precedence"
+    },
+    "trial_name": "color-env-precedence__WwvHi7n",
+    "trials_dir": "runs/harbor-final2-color-env-precedence-nop/2026-12-02__20-22-34",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "f4d3b24e-0696-4c76-ba2c-fc0261f614e6"
+}

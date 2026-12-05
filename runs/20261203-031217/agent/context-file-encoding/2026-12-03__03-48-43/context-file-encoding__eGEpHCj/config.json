@@ -1,0 +1,20 @@
+{
+    "task": {
+        "path": "build/hard-batch/context-file-encoding"
+    },
+    "trial_name": "context-file-encoding__eGEpHCj",
+    "trials_dir": "runs/20261203-031217/agent/context-file-encoding/2026-12-03__03-48-43",
+    "agent": {
+        "name": "terminus-2",
+        "model_name": "anthropic/claude-haiku-5-5",
+        "kwargs": {
+            "max_turns": 50,
+            "disable_web_search": true
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "d85fe1d5-9474-4592-a43e-ab44f22d5d00"
+}

@@ -1,0 +1,12 @@
+applied agent patch (132 lines)
+=========================== short test summary info ============================
+FAILED tests/test_feature_context_error_callbacks_evo.py::test_r7_handler_registered_after_failure_point_is_never_called
+1 failed, 2476 passed, 24 skipped, 31000 deselected, 1 xfailed in 38.65s
+{
+  "reward": 0.9767441860465116,
+  "feature_tests_passed": 42,
+  "feature_tests_total": 43,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2434,
+  "broken_examples": []
+}

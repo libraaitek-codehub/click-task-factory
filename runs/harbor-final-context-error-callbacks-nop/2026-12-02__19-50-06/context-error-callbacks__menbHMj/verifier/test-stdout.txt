@@ -1,0 +1,12 @@
+no agent changes found
+FAILED tests/test_feature_context_error_callbacks.py::test_r11_success_output_unchanged
+FAILED tests/test_feature_context_error_callbacks.py::test_r11_close_callbacks_timing_unchanged_without_handlers
+35 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 21.52s
+{
+  "reward": 0.0,
+  "feature_tests_passed": 0,
+  "feature_tests_total": 35,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2434,
+  "broken_examples": []
+}

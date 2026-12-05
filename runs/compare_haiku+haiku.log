@@ -1,0 +1,67 @@
+  pre-registered run plan, sha256 ca4908ba8431c76c...
+
+=== candidate 1: types x rendering ===
+  [FAIL] option-repeat-marker :: propose (hidden_paths_leaked) - the task text names hidden paths: ['src/click/core.py::Parameter.make_metavar', 'src/click/core.py::Option.to_info_dict', 'src/click/core.py::Option.get_help_re
+  [FAIL] option-repeat-marker :: propose (hidden_paths_leaked) - the task text names hidden paths: ['src/click/core.py::Option.__init__', 'src/click/core.py::Option.to_info_dict']
+  [FAIL] choice-metavar-max-length :: propose (hidden_paths_leaked) - the task text names hidden paths: ['src/click/core.py::Parameter.make_metavar', 'src/click/core.py::Argument.make_metavar', 'src/click/types.py::Choice.get_meta
+  [FAIL] choice-metavar-max-length :: REJECTED (proposal) - no acceptable proposal
+
+=== candidate 2: testing x stateful ===
+  [FAIL] cli-runner-invocation-history :: propose (not_novel) - already in click: base=['Invocation'] main=['Invocation']
+  [FAIL] cli-runner-bounded-history :: propose (hidden_paths_leaked) - the task text names hidden paths: ['src/click/testing.py::Result.__init__']
+  [FAIL] cli-runner-invocation-limit :: propose (not_novel) - already in click: base=['reset'] main=['reset']
+  [FAIL] cli-runner-invocation-limit :: REJECTED (proposal) - no acceptable proposal
+
+=== candidate 3: parser x grammar ===
+  [PASS] negative-number-positionals :: propose
+  [PASS] negative-number-positionals :: gold
+  [PASS] negative-number-positionals :: tests-static
+  [PASS] negative-number-positionals :: spec-trace
+  [FAIL] negative-number-positionals :: red-green-regression (gold_fails_tests) - 8 feature tests fail with gold (smoke run)
+  [PASS] negative-number-positionals :: arbiter (gold_wrong)
+  [PASS] negative-number-positionals :: gold
+  [FAIL] negative-number-positionals :: red-green-regression (gold_fails_tests) - 2 feature tests fail with gold (smoke run)
+  [PASS] negative-number-positionals :: arbiter (tests_wrong)
+  [PASS] negative-number-positionals :: tests-static
+  [PASS] negative-number-positionals :: spec-trace
+  [FAIL] negative-number-positionals :: red-green-regression (gold_fails_tests) - 1 feature tests fail with gold (smoke run)
+  [PASS] negative-number-positionals :: arbiter (spec_unclear)
+  [PASS] negative-number-positionals :: red-green-regression
+  [PASS] negative-number-positionals :: mutation-round-0
+  [PASS] negative-number-positionals :: api-stub
+  [PASS] negative-number-positionals :: capture-recapture
+  [PASS] negative-number-positionals :: inter-rater
+  [PASS] negative-number-positionals :: spec-audit
+  [PASS] negative-number-positionals :: blind-solver
+  [FAIL] negative-number-positionals :: majority-vote (gold_outvoted) - consensus with gold 0.982, outvoted on 1 inputs, voters ['checker', 'gold', 'writer2']
+  [PASS] negative-number-positionals :: rule-coverage
+  [PASS] negative-number-positionals :: hygiene
+  [PASS] negative-number-positionals :: stability
+  [PASS] negative-number-positionals :: three-state
+  [PASS] negative-number-positionals :: novelty-upstream
+  [PASS] negative-number-positionals :: symmetry
+  [PASS] negative-number-positionals :: ablation
+  [PASS] negative-number-positionals :: coverage
+  [PASS] negative-number-positionals :: harbor-lint
+  [PASS] negative-number-positionals :: reward-probes
+  [PASS] negative-number-positionals :: quality-tier
+  [FAIL] negative-number-positionals :: agent-zone (too_easy_for_agent) - terminus-2 rewards [0.96, 1.0] mean 0.98 -> medium ($0.0307)
+  [FAIL] negative-number-positionals :: REJECTED (too_easy_for_agent) - agent mean reward 0.98 > 0.9
+
+=== candidate 4: help x api ===
+  [FAIL] show-multiple-help-marker :: propose (hidden_paths_leaked) - the task text names hidden paths: ['src/click/core.py::Option.to_info_dict']
+  [PASS] help-repeat-marker :: propose
+  [FAIL] help-repeat-marker :: gold (too_small) - gold adds 17 lines in 2 files (need 35 lines, 2 files)
+  [PASS] help-repeat-marker :: grow-spec
+  [FAIL] help-repeat-marker :: gold (too_small) - gold adds 30 lines in 2 files (need 35 lines, 2 files)
+  [FAIL] help-repeat-marker :: REJECTED (too_small) - gold adds 30 lines in 2 files (need 35 lines, 2 files) (even after growing the spec once)
+
+=== candidate 5: termui x precedence ===
+  [PASS] prompt-answer-envvar :: propose
+  [FAIL] prompt-answer-envvar :: gold (too_small) - gold adds 40 lines in 1 files (need 35 lines, 2 files)
+  [PASS] prompt-answer-envvar :: grow-spec
+  [FAIL] prompt-answer-envvar :: gold (too_small) - gold adds 56 lines in 1 files (need 35 lines, 2 files)
+  [FAIL] prompt-answer-envvar :: REJECTED (too_small) - gold adds 56 lines in 1 files (need 35 lines, 2 files) (even after growing the spec once)
+
+run 20261203-203944: 0 task(s) accepted -> []
+report: evidence/REPORT.md

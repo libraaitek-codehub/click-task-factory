@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="token" content="__TOKEN__">
+<title>Task Factory · step by step</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/walk.css">
+</head>
+<body class="walk">
+<header class="top">
+  <div class="brand"><span class="logo">⚙</span> Task Factory <small>step by step · one real task</small></div>
+  <nav><a id="backlink" href="/">← Full website</a></nav>
+</header>
+
+<main class="wlk">
+  <!-- START: the input, the draw, then pick a task -->
+  <section id="start">
+    <span class="kicker">Watch one task being made</span>
+    <h1 class="wlk-h1">From a seed number to a certified task</h1>
+    <p class="lead">A run starts with one number, the <b>seed</b>. The seed decides which kinds of task the factory tries
+      (the cells). Pick a real example below, or choose one of our real runs, press <b>Draw cells</b>, and see what
+      happened to every cell. Either way you follow one task through all 11 steps. Everything is <b>replayed from saved evidence</b>; nothing is
+      run now, so it is instant and costs nothing.</p>
+
+    <div class="examples-block">
+      <h3>Real examples: tasks our factory really made <span class="hint">(click one)</span></h3>
+      <div id="examples" class="ex-grid"></div>
+      <p class="hint">Start with the simple one (no key), then any of the 8 shipped tasks. Picking one fills in the input
+        below with the run that made it; press <b>Draw cells</b> to see that run.</p>
+    </div>
+
+    <h2 class="or">The input of that run</h2>
+    <div class="setup">
+      <h3><span class="num">1</span> Input</h3>
+      <div class="runs" id="runs"></div>
+      <div class="inrow">
+        <label>Seed <input id="seed" type="number" min="1" max="30" value="7" disabled></label>
+        <label>Candidates (tries) <input id="cand" type="number" min="1" max="12" value="10" disabled></label>
+        <button id="draw" class="btn primary big">Draw cells ▶</button>
+        <label class="auto"><input type="checkbox" id="free"> try another seed (1 to 30, preview only)</label>
+      </div>
+      <p class="cmd">Same as running: <code id="cmd"></code></p>
+    </div>
+
+    <div id="drawn" hidden>
+      <h3><span class="num">2</span> The factory draws the cells, then tries them in order</h3>
+      <p id="drawnote" class="drawnote"></p>
+      <div id="cells" class="cell-grid"></div>
+      <h3><span class="num">3</span> Pick a task that came out <span class="hint">(click a green card)</span></h3>
+      <div class="go-row">
+        <button id="go" class="btn primary big" disabled>Make this task ▶</button>
+        <label class="auto"><input type="checkbox" id="auto"> Auto-play (moves to the next step by itself, for recording)</label>
+        <label class="auto">every <select id="speed"><option value="12" selected>12 s</option><option value="18">18 s</option><option value="25">25 s</option></select></label>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- THE WALK -->
+  <section id="walk" hidden>
+    <div class="replay-note" id="replaynote"></div>
+    <ol id="line" class="line" aria-label="The 11 steps"></ol>
+    <div id="legend" class="legend wlk-legend"></div>
+    <article id="step" class="wstep" aria-live="polite"></article>
+    <div class="nav-row">
+      <button id="prev" class="btn">◀ Back</button>
+      <span id="count" class="count"></span>
+      <button id="next" class="btn primary">Next step ▶</button>
+    </div>
+    <p class="wkeys">Keys: ← → move between steps · Space plays or pauses · Esc goes back to the examples</p>
+  </section>
+</main>
+<script src="/static/walk.js"></script>
+</body>
+</html>

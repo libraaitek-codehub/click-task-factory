@@ -1,0 +1,14 @@
+applied agent patch (120 lines)
+FAILED tests/test_feature_cli_runner_env_scope.py::test_r1_name_group_121c12
+FAILED tests/test_feature_cli_runner_env_scope.py::test_r1_prefix_order_a0031a
+3 failed, 2471 passed, 24 skipped, 31000 deselected, 1 xfailed in 20.46s
+{
+  "reward": 1.0,
+  "feature_tests_passed": 37,
+  "feature_tests_total": 37,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2434,
+  "broken_examples": [],
+  "tripwires": 3,
+  "tripwires_tripped": 0
+}

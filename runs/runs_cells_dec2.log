@@ -1,0 +1,84 @@
+  pre-registered run plan, sha256 c0ce7e1fec3185e0...
+
+=== candidate 1: files x grammar ===
+  [PASS] file-spec-atomic-if-changed :: propose
+  [PASS] file-spec-atomic-if-changed :: gold
+  [PASS] file-spec-atomic-if-changed :: tests-static
+  [PASS] file-spec-atomic-if-changed :: spec-trace
+  [FAIL] file-spec-atomic-if-changed :: red-green-regression (tests_broken) - no feature tests collected:
+
+==================================== ERRORS ====================================
+______ ERROR collecting tests/test_feature_file_sp
+  [PASS] file-spec-atomic-if-changed :: tests-static
+  [PASS] file-spec-atomic-if-changed :: spec-trace
+  [FAIL] file-spec-atomic-if-changed :: red-green-regression (gold_fails_tests) - 3 feature tests fail with gold (smoke run)
+  [PASS] file-spec-atomic-if-changed :: arbiter (tests_wrong)
+  [PASS] file-spec-atomic-if-changed :: red-green-regression
+  [FAIL] file-spec-atomic-if-changed :: mutation-round-0 (mutants_survive) - 80/112 killed
+  [PASS] file-spec-atomic-if-changed :: red-green-regression
+  [FAIL] file-spec-atomic-if-changed :: mutation-round-1 (mutants_survive) - 84/112 killed
+  [PASS] file-spec-atomic-if-changed :: red-green-regression
+  [FAIL] file-spec-atomic-if-changed :: mutation-round-2 (mutants_survive) - 88/112 killed
+  [PASS] file-spec-atomic-if-changed :: capture-recapture
+  [PASS] file-spec-atomic-if-changed :: inter-rater
+  [FAIL] file-spec-atomic-if-changed :: spec-audit (unclear_spec) - 3 tests not justified by the spec
+  [PASS] file-spec-atomic-if-changed :: red-green-regression
+  [PASS] file-spec-atomic-if-changed :: blind-solver
+  [FAIL] file-spec-atomic-if-changed :: majority-vote (gold_outvoted) - consensus with gold 0.783, outvoted on 2 inputs, voters ['checker', 'gold', 'writer2']
+  [PASS] file-spec-atomic-if-changed :: hygiene
+  [PASS] file-spec-atomic-if-changed :: stability
+  [PASS] file-spec-atomic-if-changed :: three-state
+  [PASS] file-spec-atomic-if-changed :: symmetry
+  [PASS] file-spec-atomic-if-changed :: ablation
+  [PASS] file-spec-atomic-if-changed :: coverage
+  [PASS] file-spec-atomic-if-changed :: harbor-lint
+  [PASS] file-spec-atomic-if-changed :: reward-probes
+  [PASS] file-spec-atomic-if-changed :: quality-tier
+
+=== candidate 2: types x api ===
+  [PASS] path-must-not-exist :: propose
+  [FAIL] path-must-not-exist :: gold (too_small) - gold adds 23 lines in 2 files (need 35 lines, 2 files)
+  [PASS] path-must-not-exist :: grow-spec
+  [PASS] path-must-not-exist :: gold
+  [PASS] path-must-not-exist :: tests-static
+  [PASS] path-must-not-exist :: spec-trace
+  [FAIL] path-must-not-exist :: red-green-regression (gold_fails_tests) - 2 feature tests fail with gold (smoke run)
+  [PASS] path-must-not-exist :: arbiter (tests_wrong)
+  [FAIL] path-must-not-exist :: red-green-regression (regression_broken) - gold breaks 1 existing tests: ['tests/test_info_dict.py::test_parameter[Path ParamType]']
+  [PASS] path-must-not-exist :: gold
+  [FAIL] path-must-not-exist :: red-green-regression (gold_fails_tests) - 1 feature tests fail with gold (smoke run)
+  [PASS] path-must-not-exist :: arbiter (gold_wrong)
+  [FAIL] path-must-not-exist :: gold (too_small) - gold adds 2 lines in 1 files (need 35 lines, 2 files)
+  [FAIL] path-must-not-exist :: REJECTED (too_small) - gold adds 2 lines in 1 files (need 35 lines, 2 files) (even after growing the spec once)
+
+=== candidate 3: testing x precedence ===
+  [PASS] cli-runner-env-scope :: propose
+  [PASS] cli-runner-env-scope :: gold
+  [PASS] cli-runner-env-scope :: tests-static
+  [PASS] cli-runner-env-scope :: spec-trace
+  [PASS] cli-runner-env-scope :: red-green-regression
+  [PASS] cli-runner-env-scope :: mutation-round-0
+  [PASS] cli-runner-env-scope :: capture-recapture
+  [PASS] cli-runner-env-scope :: inter-rater
+  [PASS] cli-runner-env-scope :: spec-audit
+  [PASS] cli-runner-env-scope :: blind-solver
+  [PASS] cli-runner-env-scope :: majority-vote
+  [PASS] cli-runner-env-scope :: hygiene
+  [PASS] cli-runner-env-scope :: stability
+  [PASS] cli-runner-env-scope :: three-state
+  [PASS] cli-runner-env-scope :: symmetry
+  [PASS] cli-runner-env-scope :: ablation
+  [PASS] cli-runner-env-scope :: coverage
+  [PASS] cli-runner-env-scope :: harbor-lint
+  [PASS] cli-runner-env-scope :: reward-probes
+  [PASS] cli-runner-env-scope :: quality-tier
+
+=== candidate 4: parser x precedence ===
+  [PASS] option-source-order :: propose
+  [FAIL] option-source-order :: gold (too_small) - gold adds 70 lines in 1 files (need 35 lines, 2 files)
+  [PASS] option-source-order :: grow-spec
+  [FAIL] option-source-order :: gold (too_small) - gold adds 79 lines in 1 files (need 35 lines, 2 files)
+  [FAIL] option-source-order :: REJECTED (too_small) - gold adds 79 lines in 1 files (need 35 lines, 2 files) (even after growing the spec once)
+
+run 20261202-171603: 2 task(s) accepted -> ['file-spec-atomic-if-changed', 'cli-runner-env-scope']
+report: evidence/REPORT.md

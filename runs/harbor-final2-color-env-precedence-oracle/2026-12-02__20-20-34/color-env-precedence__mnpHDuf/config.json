@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/color-env-precedence"
+    },
+    "trial_name": "color-env-precedence__mnpHDuf",
+    "trials_dir": "runs/harbor-final2-color-env-precedence-oracle/2026-12-02__20-20-34",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "194ace9b-99ad-469b-b45d-d1834d1b8ba6"
+}

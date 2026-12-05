@@ -1,0 +1,134 @@
+{
+ "name": "click",
+ "repo_url": "https://github.com/pallets/click",
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "base_tag": "8.5.1",
+ "package": "click",
+ "src": "src/click",
+ "tests_dir": "tests",
+ "install": "pip install --no-cache-dir -q -e . \"pytest==8.4.1\" \"coverage==7.6.10\"",
+ "license": "BSD-3-Clause",
+ "areas": {
+  "parser": "command-line parsing (src/click/parser.py, Parameter.process_value in core.py)",
+  "types": "parameter types and value conversion (src/click/types.py)",
+  "core": "commands, groups, contexts and invocation (src/click/core.py)",
+  "help": "help-page formatting (src/click/formatting.py, Command.format_* in core.py)",
+  "termui": "terminal interaction: prompts, confirm, progress bars, styling (src/click/termui.py)",
+  "completion": "shell completion (src/click/shell_completion.py)",
+  "testing": "the CliRunner test harness (src/click/testing.py)",
+  "files": "file and stream helpers: File type, LazyFile, open_file, get_text_stream (types.py, utils.py)"
+ },
+ "area_files": {
+  "parser": [
+   "core.py",
+   "parser.py"
+  ],
+  "types": [
+   "types.py"
+  ],
+  "core": [
+   "core.py",
+   "decorators.py"
+  ],
+  "help": [
+   "core.py",
+   "formatting.py"
+  ],
+  "termui": [
+   "_termui_impl.py",
+   "globals.py",
+   "termui.py"
+  ],
+  "completion": [
+   "shell_completion.py"
+  ],
+  "testing": [
+   "testing.py"
+  ],
+  "files": [
+   "_compat.py",
+   "types.py",
+   "utils.py"
+  ]
+ },
+ "banned_ideas": [
+  "mutually exclusive / requires / conflicts_with options or option groups",
+  "command aliases or prefix matching for subcommands",
+  "a Duration / timedelta parameter type",
+  "a --dry-run flag or dry-run context state",
+  "loading defaults from a config file (default_map loaders)",
+  "echo_json or JSON output helpers",
+  "exporting the CLI as a JSON schema",
+  "CliRunner assertion helpers",
+  "before/after/teardown lifecycle hooks on subcommands",
+  "showing the value source (env/default/config) in help",
+  "shorthand option expansion (-x expands to several options)",
+  "numbered choice prompts",
+  "a step= argument for IntRange or FloatRange",
+  "case-insensitive Choice"
+ ],
+ "issues": [
+  {
+   "url": "https://github.com/pallets/click/issues/3652",
+   "area": "help",
+   "title": "show '...' in the metavar of options with multiple=True"
+  },
+  {
+   "url": "https://github.com/pallets/click/issues/3022",
+   "area": "termui",
+   "title": "respect FORCE_COLOR / NO_COLOR environment variables"
+  },
+  {
+   "url": "https://github.com/pallets/click/issues/2992",
+   "area": "core",
+   "title": "include the usage line in to_info_dict()"
+  },
+  {
+   "url": "https://github.com/pallets/click/issues/2881",
+   "area": "help",
+   "title": "allow an epilog without indentation"
+  },
+  {
+   "url": "https://github.com/pallets/click/issues/2679",
+   "area": "help",
+   "title": "option to hide IntRange/FloatRange bounds in help"
+  },
+  {
+   "url": "https://github.com/pallets/click/issues/2676",
+   "area": "parser",
+   "title": "parse negative numbers as arguments instead of options"
+  },
+  {
+   "url": "https://github.com/pallets/click/issues/1428",
+   "area": "types",
+   "title": "Path type that requires the path to NOT exist"
+  },
+  {
+   "url": "https://github.com/pallets/click/issues/1378",
+   "area": "files",
+   "title": "atomic file output that is only replaced if the content changed"
+  },
+  {
+   "url": "https://github.com/pallets/click/issues/2683",
+   "area": "help",
+   "title": "substitute the command path into help text and epilog"
+  },
+  {
+   "url": "https://github.com/pallets/click/issues/2740",
+   "area": "core",
+   "title": "show exception __notes__ in error output"
+  },
+  {
+   "url": "https://github.com/pallets/click/issues/2778",
+   "area": "help",
+   "title": "mark options that can be given multiple times in help"
+  }
+ ],
+ "sabotage": {
+  "file": "src/click/formatting.py",
+  "find": "prefix = \"{usage} \".format(usage=_(\"Usage:\"))",
+  "replace": "prefix = \"{usage}  \".format(usage=_(\"Usage:\"))",
+  "why": "dozens of existing click tests check the exact usage line"
+ },
+ "apt_packages": "git ca-certificates less"
+}

@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-02__21-58-54",
+    "jobs_dir": "runs/nonroot-check-oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/cli-runner-env-scope"
+        }
+    ]
+}

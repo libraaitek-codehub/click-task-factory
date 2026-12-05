@@ -1,0 +1,210 @@
+{
+ "cell": "termui x precedence",
+ "vagueness": {
+  "rules": 12,
+  "vague_words": {},
+  "rules_without_example": [],
+  "ok": true
+ },
+ "hidden_paths": {
+  "hidden_paths": [
+   "src/click/types.py::convert_type",
+   "src/click/types.py::ParamType.__call__",
+   "src/click/termui.py::hidden_prompt_func"
+  ],
+  "files": [
+   "src/click/termui.py",
+   "src/click/types.py"
+  ]
+ },
+ "stages": [
+  {
+   "stage": "propose",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "gold",
+   "ok": false,
+   "kind": "too_small"
+  },
+  {
+   "stage": "grow-spec",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "gold",
+   "ok": false,
+   "kind": "too_small"
+  },
+  {
+   "stage": "REJECTED",
+   "ok": false,
+   "kind": "too_small"
+  }
+ ],
+ "plan_steps": 16,
+ "grown": {
+  "rules_before": 12,
+  "rules_after": 16,
+  "gold_lines_before": 40
+ },
+ "accepted": false,
+ "rejected_at": "too_small",
+ "reason": "gold adds 56 lines in 1 files (need 35 lines, 2 files) (even after growing the spec once)",
+ "proposal": {
+  "slug": "prompt-answer-envvar",
+  "title": "Add answer_envvar to click.prompt and click.confirm for non-interactive answers from the environment",
+  "source_issue": "",
+  "user_story": "Operators running an interactive CLI from cron, CI, or a provisioning script need to pre-answer a prompt without piping stdin, and they need the answer to come from a named environment variable. Today the prompt helpers only read from the terminal, so scripts either hang or must reimplement the prompt logic. A per-call answer_envvar keyword gives the terminal helpers the same env-variable precedence that Option already has for parameters.",
+  "summary": "Add a keyword argument answer_envvar to click.prompt() and click.confirm(). When it names an environment variable whose value is non-empty, the helper answers from that value and does not read the terminal or print the prompt. The value is converted through the same pipeline as typed input (value_proc or the resolved type, including a type inferred from default), so it takes precedence over default. An invalid prompt value prints an error line and falls back to interactive prompting. An invalid confirm value is ignored and falls back to interactive prompting. The environment is read at each call, and when answer_envvar is None the behaviour is exactly the current behaviour. Invalid argument values are rejected before any environment or terminal access.",
+  "target_files": [
+   "src/click/termui.py",
+   "src/click/types.py"
+  ],
+  "new_public_names": [
+   "answer_envvar"
+  ],
+  "contract": [
+   {
+    "where": "click.termui.prompt, new keyword argument",
+    "signature": "prompt(text, default=None, hide_input=False, confirmation_prompt=False, type=None, value_proc=None, prompt_suffix=': ', show_default=True, err=False, show_choices=True, answer_envvar: str | None = None)",
+    "meaning": "Names an environment variable that supplies the answer when it is set to a non-empty string; otherwise the terminal is prompted as before."
+   },
+   {
+    "where": "click.termui.confirm, new keyword argument",
+    "signature": "confirm(text, default=False, abort=False, prompt_suffix=': ', show_default=True, err=False, answer_envvar: str | None = None)",
+    "meaning": "Names an environment variable whose boolean spelling supplies the answer; unrecognised values are ignored and the terminal is prompted as before."
+   }
+  ],
+  "rules": [
+   {
+    "id": "R1",
+    "text": "If answer_envvar is a name and os.environ[answer_envvar] is a non-empty string, prompt() returns the converted environment value without writing the prompt text or anything else to stdout or stderr and without reading from the input stream. The value is not stripped.",
+    "example": "With environment AGE='42' and no stdin, prompt('Age', type=int, answer_envvar='AGE') returns 42 and the output is empty. With AGE=' 42 ' and type=str, it returns ' 42 '.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R2",
+    "text": "If answer_envvar is None, or the named variable is unset or equal to the empty string, prompt() ignores the variable and behaves exactly as it does without the keyword.",
+    "example": "With AGE='' and input '7\\n', prompt('Age', type=int, answer_envvar='AGE') writes 'Age: ' to stdout and returns 7.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R3",
+    "text": "The environment string is converted exactly like typed input: it is passed to value_proc when given, otherwise to the resolved type. When type is None and a default is given, the type is the one inferred from the default, so the string is converted with that inferred type.",
+    "example": "With N='7', prompt('Count', default=5, answer_envvar='N') returns the int 7. With value_proc=lambda s: s.upper() and NAME='bob', prompt('Name', value_proc=..., answer_envvar='NAME') returns 'BOB'.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R4",
+    "text": "Precedence for prompt(): a valid non-empty environment value wins over default. The default is used only when the environment supplies no value and the terminal reply is empty.",
+    "example": "With NAME='bob', prompt('Name', default='anon', answer_envvar='NAME') returns 'bob' and prints nothing. With NAME unset and input '\\n', the same call prints 'Name [anon]: ' and returns 'anon'.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R5",
+    "text": "If the environment value fails conversion, prompt() writes the single line 'Error: <message>' to stderr, where <message> is the exact message produced by the type's own conversion entry point (ParamType.__call__ or value_proc raising), and then continues with the normal interactive prompt with the same prompt text and default display. The environment value is not tried again within that call, and any invalid terminal replies follow the usual re-prompt loop.",
+    "example": "With AGE='abc', prompt('Age', type=int, answer_envvar='AGE') with input '9\\n' writes stderr 'Error: 'abc' is not a valid integer.' followed by newline, writes stdout 'Age: ', and returns 9.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R6",
+    "text": "When confirmation_prompt=True and the environment supplies a valid value, prompt() returns it immediately and asks for no confirmation. When the environment supplies nothing, the usual prompt-and-confirm sequence runs.",
+    "example": "With PIN='1234', prompt('PIN', hide_input=True, confirmation_prompt=True, answer_envvar='PIN') returns '1234' with no output. With PIN unset and input 'a\\na\\n', it prints 'PIN: ', 'Repeat for confirmation: ' and returns 'a'.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R7",
+    "text": "When hide_input=True and the environment supplies a valid value, the hidden input reader (hidden_prompt_func) is never called and nothing is written to the output.",
+    "example": "With TOKEN='abc' and hide_input=True, prompt('Token', hide_input=True, answer_envvar='TOKEN') returns 'abc' and the output is empty.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R8",
+    "text": "For confirm(), the environment value is stripped of surrounding whitespace and lowercased, then matched. Truthy values are '1', 'true', 'yes', 'y', 'on' and return True. Falsy values are '0', 'false', 'no', 'n', 'off' and return False. Any other non-empty value is ignored and the normal confirm prompt is shown.",
+    "example": "With C=' YES ', confirm('Go?', answer_envvar='C') returns True with no output. With C='maybe' and input 'n\\n', confirm('Go?', answer_envvar='C') writes 'Go? [y/N]: ' and returns False.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R9",
+    "text": "For confirm(), a recognised environment value overrides default, including default=None, and nothing is printed.",
+    "example": "With C='no', confirm('Go?', default=True, answer_envvar='C') returns False with empty output. With C='yes', confirm('Go?', default=None, answer_envvar='C') returns True.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R10",
+    "text": "If confirm() resolves to False from the environment and abort=True, it raises Abort exactly as a 'no' reply would. Running the command under click's standard main loop then prints the line 'Aborted!' to stderr and exits with status 1.",
+    "example": "With C='0', a command whose body calls confirm('Delete?', abort=True, answer_envvar='C') prints 'Aborted!' on stderr and exits with code 1 and prints no prompt text.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R11",
+    "text": "When answer_envvar is None, the environment is not read at all. Setting an unrelated variable, or the variable that would otherwise be used, has no effect on prompt() or confirm() output.",
+    "example": "With AGE='42' set in the environment, prompt('Age', type=int) with input '7\\n' prints 'Age: ' and returns 7.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R12",
+    "text": "The environment is read at each call, never cached between calls. Changing the variable between two calls changes the result of the second call.",
+    "example": "With N='1', confirm('A?', answer_envvar='N') returns True; after setting N='0', the next call to confirm('A?', answer_envvar='N') returns False.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R13",
+    "text": "Invalid answer_envvar arguments are rejected before the environment or the terminal is touched. An empty string raises ValueError with the message 'answer_envvar must be a non-empty string or None.' A non-string value raises TypeError with the message 'answer_envvar must be a str or None, not <typename>.', where <typename> is type(value).__name__. This applies to both prompt() and confirm().",
+    "example": "prompt('Age', answer_envvar='') raises ValueError('answer_envvar must be a non-empty string or None.') with no output. confirm('Go?', answer_envvar=b'C') raises TypeError('answer_envvar must be a str or None, not bytes.').",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R14",
+    "text": "A value made only of whitespace is a non-empty string and counts as a supplied answer for prompt(). It is converted without stripping, so it usually fails conversion for numeric types and succeeds for type=str. For confirm(), whitespace-only values are stripped to '' and therefore match nothing and are ignored as in R8.",
+    "example": "With AGE='   ' and type=int, prompt('Age', type=int, answer_envvar='AGE') writes an 'Error: ...' line to stderr and then prompts 'Age: '. With NAME='   ' and type=str, prompt('Name', answer_envvar='NAME') returns '   ' with no output. With C='   ' and input 'y\\n', confirm('Go?', answer_envvar='C') writes 'Go? [y/N]: ' and returns True.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R15",
+    "text": "Order of checks inside prompt(): (1) validate answer_envvar per R13; (2) read os.environ[answer_envvar]; (3) if the value is non-empty, convert it through value_proc or the resolved type and return on success, with no output and no hidden reader call; (4) on conversion failure, write the 'Error: <message>' line per R5; (5) only then build the prompt text and enter the interactive loop, which uses default per R4. The default-display text is never written when the environment value is used.",
+    "example": "With AGE='abc', default=7, type=int, input '9\\n': stdout is 'Age [7]: ' (not 'Age: '), stderr is 'Error: 'abc' is not a valid integer.' and the function returns 9. With AGE='5' and default=7, stdout is empty and the function returns 5.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R16",
+    "text": "Environment changes made through CliRunner.invoke(env=...) are visible to prompt() and confirm() because they read os.environ at call time. When the runner restores the environment after an invocation, a later call without that env mapping sees the original value again.",
+    "example": "runner.invoke(cmd, env={'C': '1'}) where cmd calls confirm('Go?', answer_envvar='C') prints nothing and returns exit code 0 with the confirm result True. A subsequent runner.invoke(cmd, input='n\\n') with C unset writes 'Go? [y/N]: ' to output and returns False.",
+    "interacts_with_existing": true
+   }
+  ],
+  "out_of_scope": [
+   "Reading answers from command-line options or from Option parameters (Option already handles envvar)",
+   "Changing how Option(prompt=...) or the parameter prompting in core behaves",
+   "Adding a new ParamType, changing Choice, or changing how default is displayed",
+   "Stripping or normalising values for prompt() beyond what R1 and R14 state",
+   "Supporting multiple environment variable names or a fallback chain",
+   "Writing anything to the log, adding a verbose flag, or caching environment values",
+   "Changing the text of existing prompt, confirm, or abort messages"
+  ],
+  "difficulty": "hard",
+  "difficulty_levers": [
+   "existing-interaction",
+   "ordering",
+   "error-paths",
+   "backward-compat"
+  ],
+  "hidden_paths": [
+   {
+    "function": "src/click/types.py::convert_type",
+    "why": "R3: when type is None and only default is given, the type used to convert the environment string is inferred from the default. The agent must find where that inference happens and reuse it, not treat the string as raw text."
+   },
+   {
+    "function": "src/click/types.py::ParamType.__call__",
+    "why": "R5: the conversion error that is printed must come from the type's own conversion entry point, with the exact message text, not from a fresh conversion path that words the error differently."
+   },
+   {
+    "function": "src/click/termui.py::hidden_prompt_func",
+    "why": "R7: the short-circuit for a valid environment value must happen before the hidden input reader is reached, otherwise a hidden prompt is still shown or read."
+   }
+  ]
+ }
+}

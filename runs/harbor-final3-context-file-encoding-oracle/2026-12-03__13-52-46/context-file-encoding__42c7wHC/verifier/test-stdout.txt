@@ -1,0 +1,14 @@
+applied agent patch (174 lines)
+FAILED tests/test_feature_context_file_encoding.py::test_r11_env_help_723b35
+FAILED tests/test_feature_context_file_encoding.py::test_r2_error_name_6f4c03
+4 failed, 2466 passed, 24 skipped, 31000 deselected, 1 xfailed in 26.45s
+{
+  "reward": 1.0,
+  "feature_tests_passed": 32,
+  "feature_tests_total": 32,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2433,
+  "broken_examples": [],
+  "tripwires": 4,
+  "tripwires_tripped": 0
+}

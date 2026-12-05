@@ -1,0 +1,20 @@
+{
+    "task": {
+        "path": "tasks/completion-help-max-length"
+    },
+    "trial_name": "completion-help-max-length__2PDjCnn",
+    "trials_dir": "runs/terminus-completion-help-max-length/2026-12-02__20-19-53",
+    "agent": {
+        "name": "terminus-2",
+        "model_name": "anthropic/claude-haiku-5-5",
+        "kwargs": {
+            "max_turns": 50,
+            "disable_web_search": true
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "e6027083-33bc-44ed-988c-c682f8bbb726"
+}

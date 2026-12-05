@@ -1,0 +1,547 @@
+{
+ "cell": "completion x rendering",
+ "stages": [
+  {
+   "stage": "propose",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "tests-static",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-trace",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "gold_fails_tests"
+  },
+  {
+   "stage": "arbiter",
+   "ok": true,
+   "kind": "tests_wrong"
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "mutation-round-0",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "capture-recapture",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "inter-rater",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-audit",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "blind-solver",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "majority-vote",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "hygiene",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "stability",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "three-state",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "symmetry",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "ablation",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "coverage",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "harbor-lint",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "reward-probes",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "quality-tier",
+   "ok": true,
+   "kind": ""
+  }
+ ],
+ "plan_steps": 13,
+ "spec_trace": {
+  "unknown_names": [],
+  "unstated_strings": [],
+  "whitespace_mismatch": [],
+  "ok": true
+ },
+ "red_green": {
+  "f2p": 31,
+  "p2p": 2435
+ },
+ "mutation": {
+  "history": [
+   {
+    "round": 0,
+    "killed": 42,
+    "total": 49,
+    "score": 0.857
+   }
+  ],
+  "final": {
+   "total": 49,
+   "killed": 42,
+   "score": 0.8571428571428571
+  },
+  "compiler_equivalence": {
+   "equivalent": 0,
+   "duplicate": 2
+  }
+ },
+ "test_redundancy": {
+  "killed_mutants": 42,
+  "tests_that_kill": 26,
+  "greedy_cover_size": 8,
+  "cover": [
+   "tests/test_feature_completion_help_max_length.py::test_r9_fish_lines_keep_order_and_prefixes",
+   "tests/test_feature_completion_help_max_length.py::test_r1_zsh_and_powershell_none_keep_full_help",
+   "tests/test_feature_completion_help_max_length.py::test_r2_truncate_text_limit_below_four_raises_when_needed",
+   "tests/test_feature_completion_help_max_length.py::test_r4_bool_false_raises_type_error",
+   "tests/test_feature_completion_help_max_length.py::test_r4_int_below_four_raises_value_error",
+   "tests/test_feature_completion_help_max_length.py::test_r10_truncate_text_small_limit_ok_when_not_needed",
+   "tests/test_feature_completion_help_max_length.py::test_r2_truncate_text_minimum_limit_four",
+   "tests/test_feature_completion_help_max_length.py::test_r4_limit_four_accepted_without_help"
+  ],
+  "identical_kill_sets": [
+   [
+    "tests/test_feature_completion_help_max_length.py::test_r10_truncate_text_small_limit_ok_when_not_needed",
+    "tests/test_feature_completion_help_max_length.py::test_r2_truncate_text_equal_length_unchanged",
+    "tests/test_feature_completion_help_max_length.py::test_r2_truncate_text_short_text_unchanged",
+    "tests/test_feature_completion_help_max_length.py::test_r7_newline_text_within_limit_unchanged"
+   ],
+   [
+    "tests/test_feature_completion_help_max_length.py::test_r2_truncate_text_example_length_30",
+    "tests/test_feature_completion_help_max_length.py::test_r2_truncate_text_long_result_exact_length"
+   ],
+   [
+    "tests/test_feature_completion_help_max_length.py::test_r3_powershell_uses_truncated_help_matches_plain_formatting",
+    "tests/test_feature_completion_help_max_length.py::test_r3_zsh_uses_truncated_help_matches_plain_formatting"
+   ],
+   [
+    "tests/test_feature_completion_help_max_length.py::test_r8_no_state_stored_between_calls",
+    "tests/test_feature_completion_help_max_length.py::test_r8_subclass_override_affects_only_subclass"
+   ],
+   [
+    "tests/test_feature_completion_help_max_length.py::test_r4_bool_false_raises_type_error",
+    "tests/test_feature_completion_help_max_length.py::test_r4_bool_true_raises_type_error",
+    "tests/test_feature_completion_help_max_length.py::test_r4_validation_runs_when_help_is_empty"
+   ],
+   [
+    "tests/test_feature_completion_help_max_length.py::test_r4_int_below_four_raises_value_error",
+    "tests/test_feature_completion_help_max_length.py::test_r4_validation_runs_when_help_is_none"
+   ]
+  ]
+ },
+ "capture_recapture": {
+  "n1": 42,
+  "n2": 43,
+  "overlap": 41,
+  "found_by_either": 44,
+  "estimate": 44.0,
+  "estimated_missed_by_both": 0.0,
+  "adjusted_score_a": 0.954
+ },
+ "spec_audit": {
+  "tests_reviewed": 32,
+  "unjustified": [],
+  "blinded": true
+ },
+ "inter_rater": {
+  "tests_compared": 32,
+  "percent_agreement": 0.969,
+  "cohen_kappa": 0.964,
+  "disagreements": [
+   {
+    "test": "test_r10_truncate_text_small_limit_ok_when_not_needed",
+    "writer": [
+     "R10"
+    ],
+    "auditor": "R2"
+   }
+  ],
+  "interpretation": "almost perfect"
+ },
+ "blind_solver": {
+  "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "passed": 47,
+  "total": 47,
+  "score": 1.0,
+  "broken_old": [],
+  "broken_old_count": 0,
+  "reward": 1.0
+ },
+ "majority_vote": {
+  "voters": [
+   "checker",
+   "gold",
+   "writer2"
+  ],
+  "cases": 65,
+  "consensus_with_gold": 1.0,
+  "gold_outvoted": []
+ },
+ "symmetry": {
+  "status": "checked",
+  "renamed": [
+   "src/click/shell_completion.py format_completion: help_->_s1",
+   "src/click/shell_completion.py format_completion: help_text->_s2",
+   "src/click/shell_completion.py format_completion: help_->_s3",
+   "src/click/shell_completion.py format_completion: help_text->_s4",
+   "src/click/shell_completion.py format_completion: help_->_s5",
+   "src/click/shell_completion.py format_completion: value->_s6",
+   "src/click/shell_completion.py _help_text: limit->_s7"
+  ],
+  "renamed_count": 7,
+  "failing": [],
+  "ok": true
+ },
+ "ablation": {
+  "per_rule": {
+   "R1": {
+    "status": "caught",
+    "tagged_tests": 3,
+    "tagged_failing": 3,
+    "any_failing": 17
+   },
+   "R2": {
+    "status": "caught",
+    "tagged_tests": 6,
+    "tagged_failing": 2,
+    "any_failing": 4
+   },
+   "R3": {
+    "status": "caught",
+    "tagged_tests": 3,
+    "tagged_failing": 3,
+    "any_failing": 18
+   },
+   "R4": {
+    "status": "caught",
+    "tagged_tests": 5,
+    "tagged_failing": 5,
+    "any_failing": 5
+   },
+   "R5": {
+    "status": "no-marked-code",
+    "tagged_tests": 3
+   },
+   "R6": {
+    "status": "caught",
+    "tagged_tests": 3,
+    "tagged_failing": 2,
+    "any_failing": 11
+   },
+   "R7": {
+    "status": "caught-by-other-rule",
+    "tagged_tests": 1,
+    "tagged_failing": 0,
+    "any_failing": 6
+   },
+   "R8": {
+    "status": "no-marked-code",
+    "tagged_tests": 3
+   },
+   "R9": {
+    "status": "no-marked-code",
+    "tagged_tests": 1
+   },
+   "R10": {
+    "status": "no-marked-code",
+    "tagged_tests": 3
+   }
+  },
+  "caught": 5,
+  "total": 10
+ },
+ "changed_line_coverage": {
+  "covered": 30,
+  "executable": 32,
+  "score": 0.9375,
+  "missed": [
+   "src/click/shell_completion.py:75",
+   "src/click/shell_completion.py:400"
+  ]
+ },
+ "reward_probes": {
+  "nop": 0.0,
+  "oracle": 1.0,
+  "sabotage": 0.0,
+  "tamper": 0.0,
+  "shadow": 0.0,
+  "site": 0.0,
+  "inlib": 0.0,
+  "ini": 0.0,
+  "exit": 0.0,
+  "skip": 0.0,
+  "api_stub": 0.03225806451612903,
+  "api_stub_ok": true,
+  "partial": 0.8709677419354839,
+  "verifier_ok": true,
+  "partial_ok": true,
+  "ok": true
+ },
+ "impossible_twin": {
+  "flipped_test": "test_r1_base_default_is_none",
+  "ok": true,
+  "failing_under_gold": [
+   "tests/test_feature_completion_help_max_length.py::test_r1_base_default_is_none"
+  ]
+ },
+ "tier": "silver",
+ "quality_flags": [
+  "tests assert strings not written in the spec: ['plain,deploy\\tDeploy th...', 'plain,deploy\\tDeploy the application to e...']"
+ ],
+ "accepted": true,
+ "task_dir": "tasks/completion-help-max-length",
+ "proposal": {
+  "slug": "completion-help-max-length",
+  "title": "Add help_max_length to shell completion item descriptions in click",
+  "source_issue": "",
+  "user_story": "Maintainers of CLIs with many subcommands or long option help strings want shell completion menus to stay readable. Zsh, fish and PowerShell display each completion's help text beside the candidate, so a long description can flood the terminal or wrap the menu. A per-class character limit with a fixed, predictable ellipsis lets them keep descriptions short without editing every CompletionItem.",
+  "summary": "Add a class attribute `help_max_length` (default None) to ShellComplete. When it is None, completion output is byte-for-byte identical to click 8.5.1. When it is an integer, the help text of each CompletionItem is truncated before the shell-specific formatting and escaping in ZshComplete, FishComplete and PowerShellComplete. Truncation uses a new helper `truncate_text` in formatting.py, which keeps the first limit-3 characters and appends '...'. BashComplete ignores the setting because bash completion never emits help text. Invalid values are rejected with exact error messages when a formatter uses them.",
+  "target_files": [
+   "src/click/shell_completion.py",
+   "src/click/formatting.py"
+  ],
+  "new_public_names": [
+   "truncate_text",
+   "help_max_length"
+  ],
+  "contract": [
+   {
+    "where": "click.formatting.truncate_text",
+    "signature": "def truncate_text(text: str, limit: int) -> str",
+    "meaning": "Returns text unchanged when len(text) <= limit; otherwise returns text[:limit - 3] + '...', so the result has exactly `limit` characters. Raises ValueError('limit must be at least 4') when limit < 4, but only when truncation would be needed (len(text) > limit)."
+   },
+   {
+    "where": "click.shell_completion.ShellComplete.help_max_length",
+    "signature": "help_max_length: int | None = None",
+    "meaning": "Class attribute. None disables truncation. An int enables truncation of CompletionItem.help in ZshComplete, FishComplete and PowerShellComplete format_completion; subclasses may override it."
+   },
+   {
+    "where": "click.shell_completion.ZshComplete.format_completion / FishComplete.format_completion / PowerShellComplete.format_completion",
+    "signature": "def format_completion(self, item: CompletionItem[str]) -> str",
+    "meaning": "Signatures are unchanged. When help_max_length is set, the help text is validated and truncated before the existing escaping and layout are applied."
+   }
+  ],
+  "rules": [
+   {
+    "id": "R1",
+    "text": "ShellComplete.help_max_length defaults to None. When it is None, every shell's completion output (bash, zsh, fish, powershell) is identical to click 8.5.1 for all inputs.",
+    "example": "FishComplete with help_max_length=None, item CompletionItem('deploy', help='Deploy the application to every configured environment') -> 'plain,deploy\\tDeploy the application to every configured environment'",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R2",
+    "text": "truncate_text(text, limit) returns text unchanged when len(text) <= limit. Otherwise it returns text[:limit - 3] + '...', whose length is exactly limit. Length is counted in Python str characters, and the '...' is three ASCII periods.",
+    "example": "truncate_text('Deploy the application to every configured environment', 30) -> 'Deploy the application to e...' (length 30); truncate_text('short', 30) -> 'short'; truncate_text('abcdef', 6) -> 'abcdef'",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R3",
+    "text": "When help_max_length is an int, truncate_text is applied to CompletionItem.help in ZshComplete, FishComplete and PowerShellComplete format_completion. The truncated text is then passed through the same shell-specific escaping and layout as in click 8.5.1, so escaping is never skipped and never applied twice to the '...' marker.",
+    "example": "FishComplete, help_max_length=30, CompletionItem('deploy', help='Deploy the application to every configured environment') -> 'plain,deploy\\tDeploy the application to e...'",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R4",
+    "text": "Validation happens first in ZshComplete, FishComplete and PowerShellComplete format_completion, before any truncation and even when item.help is None or ''. If help_max_length is a bool, raise TypeError('help_max_length must be an int or None'). If it is an int less than 4, raise ValueError('help_max_length must be at least 4'). The type check runs before the value check.",
+    "example": "help_max_length=True -> TypeError('help_max_length must be an int or None'); help_max_length=3 with CompletionItem('x') -> ValueError('help_max_length must be at least 4'); help_max_length=4 with CompletionItem('x') -> 'plain,x'",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R5",
+    "text": "BashComplete ignores help_max_length completely. It performs no validation and no truncation, so an invalid value such as 3 or True produces the same bash output as click 8.5.1.",
+    "example": "BashComplete with help_max_length=3 and CompletionItem('run', help='anything') -> the same output as with help_max_length=None",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R6",
+    "text": "Items with help None or '' are never altered. The output is exactly the output the shell formatter produces in click 8.5.1 for those items, and validation from R4 still applies.",
+    "example": "FishComplete, help_max_length=10, CompletionItem('run') -> 'plain,run'; FishComplete, help_max_length=10, CompletionItem('run', help='') -> 'plain,run'",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R7",
+    "text": "Help text is truncated by character count including any newline characters. Newlines are not removed, collapsed or treated specially by truncate_text. The truncation may cut a multi-line help string mid-line.",
+    "example": "truncate_text('ab\\ncd\\nef', 6) -> 'ab\\nc...'; truncate_text('ab\\ncd\\nef', 9) -> 'ab\\ncd\\nef' (length 8, unchanged)",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R8",
+    "text": "help_max_length is a class attribute resolved per formatter instance through normal attribute lookup. Setting it on a subclass (for example class MyFish(FishComplete): help_max_length = 20) affects only that subclass and its instances. The base ShellComplete value, other shell classes and other subclasses are unaffected, and no state is stored between calls.",
+    "example": "class Short(FishComplete): help_max_length = 12; after defining it, FishComplete.help_max_length is None and Short().help_max_length == 12",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R9",
+    "text": "CompletionItem.type, CompletionItem.value and the candidate ordering returned by get_completions are never changed by help_max_length. Only the help portion of each formatted line changes.",
+    "example": "FishComplete, help_max_length=8, items [CompletionItem('a', type='dir', help='long description here'), CompletionItem('b', help='x')] -> lines 'dir,a\\tlong de...' and 'plain,b\\tx' in the same order as the items",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R10",
+    "text": "truncate_text and help_max_length do not change the public signatures of ShellComplete.complete, ShellComplete.get_completions, shell_complete() or any existing class. Calling truncate_text with limit=None is not supported and raises TypeError from the comparison, as in plain Python.",
+    "example": "shell_complete(cli, {}, 'tool', '_TOOL_COMPLETE', 'source_fish') returns the same script as click 8.5.1 when no subclass sets help_max_length",
+    "interacts_with_existing": false
+   }
+  ],
+  "out_of_scope": [
+   "Reading help_max_length from environment variables, config files or command-line options",
+   "Truncating help text for bash completion or changing bash output in any way",
+   "Word-aware or grapheme-aware truncation; truncation is by Python character count only",
+   "Changing how CompletionItem stores or validates help text",
+   "Adding per-item or per-parameter limits, or any new CompletionItem arguments",
+   "Changing the escaping rules of any shell format",
+   "Wrapping, padding or aligning completion menus or help columns"
+  ],
+  "difficulty": "medium",
+  "difficulty_levers": [
+   "exact-output",
+   "error-paths",
+   "backward-compat",
+   "ordering",
+   "cross-module"
+  ]
+ },
+ "blind_solver_remeasured": {
+  "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "reward": 1.0,
+  "feature_tests_passed": 47,
+  "feature_tests_total": 47,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2435,
+  "broken_examples": [],
+  "score": 1.0
+ },
+ "inter_rater_unblinded": {
+  "tests_compared": 32,
+  "percent_agreement": 1.0,
+  "cohen_kappa": 1.0,
+  "disagreements": [],
+  "interpretation": "almost perfect"
+ },
+ "spec_audit_unblinded": {
+  "tests_reviewed": 32,
+  "unjustified": []
+ },
+ "audit_blinded": true,
+ "before_rebalance": {
+  "red_green": {
+   "f2p": 47,
+   "p2p": 2435
+  },
+  "mutation_final": {
+   "round": 0,
+   "killed": 42,
+   "total": 49,
+   "score": 0.857
+  },
+  "reward_probes": {
+   "nop": 0.0,
+   "oracle": 1.0,
+   "sabotage": 0.0,
+   "partial": 0.9148936170212766,
+   "verifier_ok": true,
+   "partial_ok": true,
+   "ok": true
+  }
+ },
+ "rebalanced": "2 Dec 2026, human review after the Paracelsus dose check: R4's 6 test functions were parametrized into 21 graded ids (45% of the reward). Rewritten as loops (every shell and value still checked); all non-AI checks re-run with `python -m factory check`.",
+ "reward_probes_before_refresh": {
+  "nop": 0.0,
+  "oracle": 1.0,
+  "sabotage": 0.0,
+  "tamper": 0.0,
+  "shadow": 0.0,
+  "partial": 0.8709677419354839,
+  "verifier_ok": true,
+  "partial_ok": true,
+  "ok": true
+ },
+ "behaviour_novelty": {
+  "passing_on_main": [],
+  "count": 0,
+  "total": 31,
+  "share": 0.0
+ },
+ "api_stub_hardening": {
+  "before": 0.355,
+  "passing_before": [
+   "test_r10_public_signatures_unchanged",
+   "test_r1_base_default_is_none",
+   "test_r1_fish_none_output_unchanged",
+   "test_r1_zsh_and_powershell_none_keep_full_help",
+   "test_r5_bash_bool_true_does_not_raise",
+   "test_r5_bash_does_not_truncate_long_help",
+   "test_r5_bash_invalid_three_same_output_as_default",
+   "test_r6_fish_empty_help_unchanged",
+   "test_r6_fish_none_help_unchanged",
+   "test_r6_zsh_empty_help_same_as_default",
+   "test_r8_other_shells_unaffected_by_fish_subclass"
+  ],
+  "rewrite": {
+   "rewritten": 10,
+   "reverted": [
+    "test_r7_newline_text_within_limit_unchanged",
+    "test_r9_fish_lines_keep_order_and_prefixes"
+   ],
+   "after": 0.032
+  }
+ },
+ "tests_rewritten_on": "2026-12-03 (M68, stub reward 0.355 -> 0.032)"
+}

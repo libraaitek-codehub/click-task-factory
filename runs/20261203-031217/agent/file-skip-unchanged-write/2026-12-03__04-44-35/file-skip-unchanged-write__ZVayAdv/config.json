@@ -1,0 +1,20 @@
+{
+    "task": {
+        "path": "build/hard-batch/file-skip-unchanged-write"
+    },
+    "trial_name": "file-skip-unchanged-write__ZVayAdv",
+    "trials_dir": "runs/20261203-031217/agent/file-skip-unchanged-write/2026-12-03__04-44-35",
+    "agent": {
+        "name": "terminus-2",
+        "model_name": "anthropic/claude-haiku-5-5",
+        "kwargs": {
+            "max_turns": 50,
+            "disable_web_search": true
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "30e7e49c-0ef6-40b4-8ff4-0d22ecc8e8af"
+}

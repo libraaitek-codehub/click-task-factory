@@ -1,0 +1,1 @@
+{"backend": "anthropic", "model": "claude-haiku-5-5", "purpose": "gold-file:color-env-precedence:src/click/__init__.py:1", "text": "{\"edits\": []}"}

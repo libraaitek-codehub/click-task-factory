@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-01__22-38-22",
+    "jobs_dir": "runs/harbor-verify/intrange-step--path-must-not-exist-oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/intrange-step--path-must-not-exist"
+        }
+    ]
+}

@@ -1,0 +1,1 @@
+{"backend": "anthropic", "model": "claude-haiku-5-5", "purpose": "gold-file:negative-number-positionals:src/click/__init__.py:1", "text": "```json\n{\"edits\": []}\n```"}

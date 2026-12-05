@@ -1,0 +1,16 @@
+cli-runner-env-scope nop reward=0.0
+cli-runner-env-scope oracle reward=1.0
+color-env-precedence nop reward=0.0
+color-env-precedence oracle reward=1.0
+completion-help-max-length nop reward=0.0
+completion-help-max-length oracle reward=1.0
+context-error-callbacks nop reward=0.0
+context-error-callbacks oracle reward=1.0
+context-file-encoding nop reward=0.0
+context-file-encoding oracle reward=1.0
+help-variables-command-path nop reward=0.0
+help-variables-command-path oracle reward=1.0
+max-occurrences-option-limit nop reward=0.0
+max-occurrences-option-limit oracle reward=1.0
+style-spec-grammar nop reward=0.0
+style-spec-grammar oracle reward=1.0

@@ -1,0 +1,159 @@
+{
+ "cell": "types x rendering",
+ "vagueness": {
+  "rules": 9,
+  "vague_words": {},
+  "rules_without_example": [],
+  "ok": true
+ },
+ "stages": [
+  {
+   "stage": "propose",
+   "ok": false,
+   "kind": "hidden_paths_leaked"
+  },
+  {
+   "stage": "propose",
+   "ok": false,
+   "kind": "hidden_paths_leaked"
+  },
+  {
+   "stage": "propose",
+   "ok": false,
+   "kind": "hidden_paths_leaked"
+  },
+  {
+   "stage": "REJECTED",
+   "ok": false,
+   "kind": "proposal"
+  }
+ ],
+ "accepted": false,
+ "rejected_at": "proposal",
+ "reason": "no acceptable proposal",
+ "proposal": {
+  "slug": "choice-metavar-max-length",
+  "title": "Add max_metavar_length to click.Choice for truncated metavars with an ellipsis",
+  "source_issue": "https://github.com/pallets/click/issues/3652",
+  "user_story": "A CLI author has a Choice parameter with many or long choices, such as a list of 30 regions or log levels. The auto-generated metavar such as [us-east-1|us-east-2|...] floods the usage line and makes the help table unreadable. The author wants a deterministic, byte-exact way to cap the rendered metavar with a trailing ellipsis while the full list still appears in validation errors.",
+  "summary": "Choice gets an optional keyword max_metavar_length. When it is None, behaviour is exactly as before. When it is an integer, the metavar that Choice contributes to usage lines and help records is capped at that many characters: the leading choices that fit are kept, followed by '|...' and the closing bracket. The truncation is computed from the rendered text only, so the choice values, validation, and error messages are unchanged. An explicit metavar= on the parameter still takes precedence over the choice metavar. The new key is added to the type's info dictionary only when it is set.",
+  "target_files": [
+   "src/click/types.py",
+   "src/click/core.py"
+  ],
+  "new_public_names": [
+   "max_metavar_length"
+  ],
+  "contract": [
+   {
+    "where": "click.types.Choice.__init__",
+    "signature": "Choice(choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True, max_metavar_length: int | None = None)",
+    "meaning": "When max_metavar_length is an int, the metavar rendered for this choice is capped at that many characters with a trailing '...' element; when None (default), rendering is unchanged."
+   },
+   {
+    "where": "click.types.Choice.get_metavar (via click.core.Parameter.make_metavar)",
+    "signature": "get_metavar(self, param: Parameter, ctx: Context) -> str | None",
+    "meaning": "Returns the truncated bracketed choice list used by usage lines and help records when max_metavar_length is set."
+   },
+   {
+    "where": "click.types.Choice.to_info_dict",
+    "signature": "to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]",
+    "meaning": "Includes the key 'max_metavar_length' only when the option was set."
+   }
+  ],
+  "rules": [
+   {
+    "id": "R1",
+    "text": "Choice(choices, max_metavar_length=N) is accepted only when N is None or an int that is not a bool and is at least 1. Any other value raises ValueError with the exact message 'max_metavar_length must be a positive integer.' The check happens in the constructor, before any other attribute is set.",
+    "example": "Choice(['a', 'b'], max_metavar_length=0) -> ValueError: max_metavar_length must be a positive integer.  Choice(['a'], max_metavar_length=True) -> ValueError: max_metavar_length must be a positive integer.  Choice(['a'], max_metavar_length=1) is accepted.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R2",
+    "text": "When max_metavar_length is None, the metavar of a Choice is exactly what click produced before this feature existed. Existing Choice objects, their info dictionaries, and their help output must not change.",
+    "example": "Choice(['red', 'green']) with no new keyword renders the usage metavar [red|green] and its info dictionary has no 'max_metavar_length' key.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R3",
+    "text": "Let full = '[' + '|'.join(str(c) for c in choices in declaration order) + ']'. If max_metavar_length is set and len(full) <= max_metavar_length, the metavar is full. Otherwise let k be the largest count, from 0 up to len(choices) - 1, such that len('[' + '|'.join(first k items) + '|...]') is <= max_metavar_length, where for k = 0 the string is '[...]'. The metavar is '[' + '|'.join(first k items) + '|...]' for k >= 1 and '[...]' for k = 0. If no k satisfies the length limit, k = 0 is used even though it exceeds the limit. Strings are compared with len() in characters.",
+    "example": "Choice(['red', 'green', 'blue', 'yellow'], max_metavar_length=20) -> '[red|green|blue|...]' (length 20). With max_metavar_length=9 -> '[red|...]'. With max_metavar_length=4 -> '[...]'. With max_metavar_length=23 -> '[red|green|blue|yellow]'.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R4",
+    "text": "The truncated metavar appears in every place the choice metavar is already shown: the usage line of the command and the left column of the option or argument help record. The text in those places is exactly the string from R3, with no added spacing or quotes.",
+    "example": "A command with an option --level of Choice(['debug', 'info', 'warning', 'error'], max_metavar_length=16) shows the help row '  --level [debug|...]  ...' where the left column text is '--level [debug|...]' (the row is produced by the normal help table layout).",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R5",
+    "text": "An explicit metavar= given to the parameter takes precedence over the choice metavar, both in the usage line and in the help record. The explicit string is shown verbatim and is never truncated by max_metavar_length.",
+    "example": "Option '--level' with type=Choice(['debug','info'], max_metavar_length=5) and metavar='LVL' shows '--level LVL' in the help record and the usage line shows [LVL].",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R6",
+    "text": "max_metavar_length has no effect on validation, conversion, the choice list, case handling, or the text of error messages. Invalid input still produces the existing 'Invalid value for ...: ... is not one of ...' message listing every choice in declaration order, and the missing-value message is unchanged.",
+    "example": "Choice(['debug','info','warning','error'], max_metavar_length=10) given input 'trace' fails with the message: Invalid value for '--level': 'trace' is not one of 'debug', 'info', 'warning', 'error'.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R7",
+    "text": "When max_metavar_length is set, the info dictionary returned for the choice type contains the key 'max_metavar_length' with the integer value. The key is absent when the option is None. The other keys and values are unchanged.",
+    "example": "Choice(['a','b'], max_metavar_length=7).to_info_dict()['max_metavar_length'] == 7, and Choice(['a','b']).to_info_dict() has no key 'max_metavar_length'.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R8",
+    "text": "The choices are stringified with str() only for the metavar. If a choice is not a string, its str() value is used in the metavar, while validation and conversion still use the original choice objects.",
+    "example": "Choice([1, 22, 333], max_metavar_length=8) -> full is '[1|22|333]' (length 10 > 8); k=1 gives '[1|...]' (length 7), k=2 gives '[1|22|...]' (length 10 > 8), so the metavar is '[1|...]'. Input '4' is still rejected with the full list.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R9",
+    "text": "Argument help and usage use the same truncated metavar as options. When an argument has type Choice with max_metavar_length, the usage line shows the truncated metavar in place of the argument name only when the argument has no explicit metavar, following the same precedence as R5.",
+    "example": "Argument 'MODE' with type=Choice(['fast','slow','balanced'], max_metavar_length=9) and no metavar renders the usage element '[fast|...]'; with metavar='MODE' it renders 'MODE'.",
+    "interacts_with_existing": true
+   }
+  ],
+  "out_of_scope": [
+   "Truncating or abbreviating the explicit metavar= string.",
+   "Changing the text of 'Invalid value' or missing-value error messages.",
+   "Changing shell completion candidates or their order.",
+   "Adding a max-length option to other parameter types such as Path, File or IntRange.",
+   "Wrapping or re-flowing help text, or changing column widths of the help table.",
+   "Reading any environment variable or configuration to set the limit."
+  ],
+  "difficulty": "hard",
+  "difficulty_levers": [
+   "exact-output",
+   "existing-interaction",
+   "ordering",
+   "backward-compat",
+   "cross-module"
+  ],
+  "hidden_paths": [
+   {
+    "function": "src/click/core.py::Parameter.make_metavar",
+    "why": "R4 and R5: usage lines and help records get the metavar through this method, which asks the type for its metavar only when no explicit metavar= is set; the agent must not truncate an explicit metavar and must see the type's truncated string."
+   },
+   {
+    "function": "src/click/core.py::Argument.make_metavar",
+    "why": "R9: arguments build their usage metavar through their own override, which must also defer to the type and honour an explicit metavar."
+   },
+   {
+    "function": "src/click/core.py::Option.get_help_record",
+    "why": "R4: the option help row is built here from the metavar, so the truncated text must appear in the left column exactly as produced, with the normal table layout."
+   },
+   {
+    "function": "src/click/types.py::Choice.get_metavar",
+    "why": "R3 and R8: the truncation algorithm and the str() conversion of non-string choices live here; the agent must not change the validation path that shares the same choice list."
+   },
+   {
+    "function": "src/click/types.py::Choice.to_info_dict",
+    "why": "R7: the info dictionary must gain the new key only when the option is set, leaving the existing dictionary byte-identical otherwise."
+   }
+  ]
+ }
+}

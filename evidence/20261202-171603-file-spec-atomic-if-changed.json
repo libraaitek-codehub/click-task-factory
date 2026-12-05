@@ -1,0 +1,609 @@
+{
+ "cell": "files x grammar",
+ "stages": [
+  {
+   "stage": "propose",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "tests-static",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-trace",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "tests_broken"
+  },
+  {
+   "stage": "tests-static",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-trace",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "gold_fails_tests"
+  },
+  {
+   "stage": "arbiter",
+   "ok": true,
+   "kind": "tests_wrong"
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "mutation-round-0",
+   "ok": false,
+   "kind": "mutants_survive"
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "mutation-round-1",
+   "ok": false,
+   "kind": "mutants_survive"
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "mutation-round-2",
+   "ok": false,
+   "kind": "mutants_survive"
+  },
+  {
+   "stage": "capture-recapture",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "inter-rater",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-audit",
+   "ok": false,
+   "kind": "unclear_spec"
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "blind-solver",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "majority-vote",
+   "ok": false,
+   "kind": "gold_outvoted"
+  },
+  {
+   "stage": "hygiene",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "stability",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "three-state",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "symmetry",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "ablation",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "coverage",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "harbor-lint",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "reward-probes",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "quality-tier",
+   "ok": true,
+   "kind": ""
+  }
+ ],
+ "plan_steps": 16,
+ "spec_trace": {
+  "unknown_names": [],
+  "unstated_strings": [
+   "--out FILESPEC",
+   "duplicate flag 'if-changed'",
+   "duplicate flag 'lazy'",
+   "if-changed,if-changed:x",
+   "if-changed:-"
+  ],
+  "whitespace_mismatch": [],
+  "ok": true
+ },
+ "red_green": {
+  "f2p": 51,
+  "p2p": 2436
+ },
+ "mutation": {
+  "history": [
+   {
+    "round": 0,
+    "killed": 80,
+    "total": 112,
+    "score": 0.714
+   },
+   {
+    "round": 1,
+    "killed": 84,
+    "total": 112,
+    "score": 0.75
+   },
+   {
+    "round": 2,
+    "killed": 88,
+    "total": 112,
+    "score": 0.786
+   }
+  ],
+  "final": {
+   "round": 2,
+   "killed": 88,
+   "total": 112,
+   "score": 0.786
+  },
+  "compiler_equivalence": {
+   "equivalent": 0,
+   "duplicate": 4
+  }
+ },
+ "test_redundancy": {
+  "killed_mutants": 88,
+  "tests_that_kill": 56,
+  "greedy_cover_size": 18,
+  "cover": [
+   "tests/test_feature_file_spec_atomic_if_changed.py::test_r2_cli_option_different_bytes_replace_target",
+   "tests/test_feature_file_spec_atomic_if_changed.py::test_r2_binary_identical_bytes_keep_inode",
+   "tests/test_feature_file_spec_atomic_if_changed.py::test_r6_atomic_rejects_mode_without_write_letters",
+   "tests/test_feature_file_spec_atomic_if_changed.py::test_r1_file_default_replaces_target_inode",
+   "tests/test_feature_file_spec_atomic_if_changed.py::test_r4_lazy_close_without_writes_empties_nonempty_target",
+   "tests/test_feature_file_spec_atomic_if_changed.py::test_r6_if_changed_rule_before_read_mode_rule",
+   "tests/test_feature_file_spec_atomic_if_changed.py::test_r6_missing_path_checked_before_if_changed_rule",
+   "tests/test_feature_file_spec_atomic_if_changed.py::test_r8_absent_lazy_flag_keeps_file_default_for_append",
+   "tests/test_feature_file_spec_atomic_if_changed.py::test_r1_file_atomic_false_if_changed_true_raises",
+   "tests/test_feature_file_spec_atomic_if_changed.py::test_r6_dash_with_flags_checked_before_if_changed_rule",
+   "tests/test_feature_file_spec_atomic_if_changed.py::test_r6_duplicate_checked_before_if_changed_rule",
+   "tests/test_feature_file_spec_atomic_if_changed.py::test_r11_help_metavar_is_default_for_name",
+   "tests/test_feature_file_spec_atomic_if_changed.py::test_r1_open_file_default_replaces_target_inode",
+   "tests/test_feature_file_spec_atomic_if_changed.py::test_r2_cli_spec_replace_without_explicit_close",
+   "tests/test_feature_file_spec_atomic_if_changed.py::test_r5_accepts_pathlike",
+   "tests/test_feature_file_spec_atomic_if_changed.py::test_r5_flags_prefix_applied_with_if_changed",
+   "tests/test_feature_file_spec_atomic_if_changed.py::test_r8_lazy_flag_defers_open",
+   "tests/test_feature_file_spec_atomic_if_changed.py::test_r9_default_open_file_object_returned_unchanged"
+  ],
+  "identical_kill_sets": [
+   [
+    "tests/test_feature_file_spec_atomic_if_changed.py::test_r10_no_temp_left_after_skipped_replace",
+    "tests/test_feature_file_spec_atomic_if_changed.py::test_r3_r5_missing_target_is_created"
+   ],
+   [
+    "tests/test_feature_file_spec_atomic_if_changed.py::test_r2_different_bytes_change_inode",
+    "tests/test_feature_file_spec_atomic_if_changed.py::test_r2_different_bytes_replace_target_content",
+    "tests/test_feature_file_spec_atomic_if_changed.py::test_r3_nonempty_write_to_empty_target_replaces",
+    "tests/test_feature_file_spec_atomic_if_changed.py::test_r4_lazy_write_different_content_replaces"
+   ],
+   [
+    "tests/test_feature_file_spec_atomic_if_changed.py::test_r2_identical_bytes_keep_inode_and_mtime",
+    "tests/test_feature_file_spec_atomic_if_changed.py::test_r3_empty_write_to_empty_target_untouched",
+    "tests/test_feature_file_spec_atomic_if_changed.py::test_r4_lazy_defers_open_until_write"
+   ],
+   [
+    "tests/test_feature_file_spec_atomic_if_changed.py::test_r5_accepts_pathlike",
+    "tests/test_feature_file_spec_atomic_if_changed.py::test_r8_filespec_default_errors_is_strict",
+    "tests/test_feature_file_spec_atomic_if_changed.py::test_r8_plain_spec_matches_file_write"
+   ],
+   [
+    "tests/test_feature_file_spec_atomic_if_changed.py::test_r5_empty_flag_item_is_part_of_path",
+    "tests/test_feature_file_spec_atomic_if_changed.py::test_r5_space_after_comma_is_part_of_path",
+    "tests/test_feature_file_spec_atomic_if_changed.py::test_r5_unrecognised_prefix_is_part_of_path"
+   ],
+   [
+    "tests/test_feature_file_spec_atomic_if_changed.py::test_r5_empty_prefix_colon_is_part_of_path",
+    "tests/test_feature_file_spec_atomic_if_changed.py::test_r5_flag_names_are_case_sensitive",
+    "tests/test_feature_file_spec_atomic_if_changed.py::test_r5_windows_style_path_has_no_flags"
+   ],
+   [
+    "tests/test_feature_file_spec_atomic_if_changed.py::test_r11_help_metavar_is_default_for_name",
+    "tests/test_feature_file_spec_atomic_if_changed.py::test_r11_name_is_filespec"
+   ],
+   [
+    "tests/test_feature_file_spec_atomic_if_changed.py::test_r6_atomic_rejects_read_binary_mode",
+    "tests/test_feature_file_spec_atomic_if_changed.py::test_r6_atomic_rejects_read_update_mode",
+    "tests/test_feature_file_spec_atomic_if_changed.py::test_r6_atomic_requires_write_mode_message"
+   ],
+   [
+    "tests/test_feature_file_spec_atomic_if_changed.py::test_r6_duplicate_flag_message",
+    "tests/test_feature_file_spec_atomic_if_changed.py::test_r6_duplicate_reports_first_repeated_name"
+   ],
+   [
+    "tests/test_feature_file_spec_atomic_if_changed.py::test_r6_if_changed_rule_before_read_mode_rule",
+    "tests/test_feature_file_spec_atomic_if_changed.py::test_r6_if_changed_without_atomic_message"
+   ]
+  ]
+ },
+ "capture_recapture": {
+  "n1": 88,
+  "n2": 82,
+  "overlap": 80,
+  "found_by_either": 90,
+  "estimate": 90.2,
+  "estimated_missed_by_both": 0.2,
+  "adjusted_score_a": 0.976
+ },
+ "spec_audit": {
+  "tests_reviewed": 56,
+  "unjustified": [
+   {
+    "name": "test_r8_filespec_default_errors_is_strict",
+    "rule": "R8",
+    "justified": false,
+    "missing_from_spec": "The spec does not mention the default value for 'errors' parameter in FileSpec.__init__ or how it should be passed to File. R8 says 'when absent, lazy=None is passed so that File's own default resolution applies' but doesn't specify the default for 'errors'."
+   },
+   {
+    "name": "test_r6_atomic_accepts_exclusive_mode_as_write",
+    "rule": "R6",
+    "justified": false,
+    "missing_from_spec": "The spec says 'atomic with a mode containing none of 'w', 'a', 'x' fails' - mode 'x' contains 'x' so it should be accepted as a write mode. However, the test expects it to be accepted but File itself may reject atomic exclusive mode. The spec says 'that is delegated behaviour' but doesn't clarify if FileSpec should accept 'x' as a write mode for the flag validation."
+   },
+   {
+    "name": "test_r8_absent_lazy_flag_keeps_file_default_for_append",
+    "rule": "R8",
+    "justified": false,
+    "missing_from_spec": "The spec doesn't specify what happens when FileSpec('a') is used with 'atomic:x.txt' - R6 says atomic requires write mode (w, a, x), and 'a' contains 'a' so it should be a write mode. But the test expects ValueError. The spec doesn't mention File's own validation for atomic with append mode."
+   }
+  ]
+ },
+ "inter_rater": {
+  "tests_compared": 56,
+  "percent_agreement": 1.0,
+  "cohen_kappa": 1.0,
+  "disagreements": [],
+  "interpretation": "almost perfect"
+ },
+ "blind_solver": {
+  "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "passed": 33,
+  "total": 51,
+  "score": 0.647,
+  "broken_old": [],
+  "broken_old_count": 0,
+  "reward": 0.647
+ },
+ "majority_vote": {
+  "voters": [
+   "checker",
+   "gold",
+   "writer2"
+  ],
+  "cases": 60,
+  "consensus_with_gold": 0.783,
+  "gold_outvoted": [
+   {
+    "case": "ident_spec_ic_nonempty_no_writes",
+    "gold": {
+     "value": "(False, b'', ['out.txt'])"
+    },
+    "others": {
+     "value": "(True, b'a\\n', ['out.txt'])"
+    }
+   },
+   {
+    "case": "open_if_changed_no_truncate",
+    "gold": {
+     "value": "(b'a\\n', b'')"
+    },
+    "others": {
+     "value": "(b'a\\n', b'a\\n')"
+    }
+   }
+  ]
+ },
+ "symmetry": {
+  "status": "checked",
+  "renamed": [
+   "src/click/types.py convert: c->_s1",
+   "src/click/types.py convert: flags->_s2",
+   "src/click/types.py convert: item->_s3",
+   "src/click/types.py convert: items->_s4",
+   "src/click/types.py convert: name->_s5",
+   "src/click/types.py convert: path->_s6",
+   "src/click/types.py convert: prefix->_s7",
+   "src/click/types.py convert: rest->_s8",
+   "src/click/types.py convert: seen->_s9",
+   "src/click/types.py convert: sep->_s10",
+   "src/click/types.py convert: text->_s11",
+   "src/click/types.py convert: extra->_s12",
+   "src/click/types.py convert: extra_eager->_s13",
+   "src/click/types.py convert: f->_s14",
+   "src/click/types.py convert: lazy->_s15",
+   "src/click/types.py convert: lf->_s16",
+   "src/click/types.py convert: should_close->_s17",
+   "src/click/utils.py open_file: f->_s1",
+   "src/click/utils.py open_file: should_close->_s2",
+   "src/click/utils.py open: rv->_s3"
+  ],
+  "renamed_count": 28,
+  "failing": [],
+  "ok": true
+ },
+ "ablation": {
+  "per_rule": {
+   "R1": {
+    "status": "caught",
+    "tagged_tests": 1,
+    "tagged_failing": 1,
+    "any_failing": 37
+   },
+   "R2": {
+    "status": "caught",
+    "tagged_tests": 7,
+    "tagged_failing": 7,
+    "any_failing": 21
+   },
+   "R3": {
+    "status": "no-marked-code",
+    "tagged_tests": 3
+   },
+   "R4": {
+    "status": "caught",
+    "tagged_tests": 6,
+    "tagged_failing": 1,
+    "any_failing": 1
+   },
+   "R5": {
+    "status": "caught",
+    "tagged_tests": 10,
+    "tagged_failing": 9,
+    "any_failing": 31
+   },
+   "R6": {
+    "status": "caught",
+    "tagged_tests": 13,
+    "tagged_failing": 13,
+    "any_failing": 21
+   },
+   "R7": {
+    "status": "no-marked-code",
+    "tagged_tests": 0
+   },
+   "R8": {
+    "status": "missed",
+    "tagged_tests": 5,
+    "tagged_failing": 0,
+    "any_failing": 0
+   },
+   "R9": {
+    "status": "caught",
+    "tagged_tests": 2,
+    "tagged_failing": 1,
+    "any_failing": 1
+   },
+   "R10": {
+    "status": "no-marked-code",
+    "tagged_tests": 3
+   },
+   "R11": {
+    "status": "no-marked-code",
+    "tagged_tests": 2
+   }
+  },
+  "caught": 6,
+  "total": 11
+ },
+ "changed_line_coverage": {
+  "covered": 103,
+  "executable": 108,
+  "score": 0.9537037037037037,
+  "missed": [
+   "src/click/types.py:1021",
+   "src/click/utils.py:158",
+   "src/click/utils.py:164",
+   "src/click/utils.py:167",
+   "src/click/utils.py:175"
+  ]
+ },
+ "reward_probes": {
+  "nop": 0.0,
+  "oracle": 1.0,
+  "sabotage": 0.0,
+  "partial": 0.9803921568627451,
+  "verifier_ok": true,
+  "partial_ok": true,
+  "ok": true
+ },
+ "impossible_twin": {
+  "flipped_test": "test_r1_file_atomic_false_if_changed_true_raises",
+  "ok": true,
+  "failing_under_gold": [
+   "tests/test_feature_file_spec_atomic_if_changed.py::test_r1_file_atomic_false_if_changed_true_raises"
+  ]
+ },
+ "tier": "silver",
+ "quality_flags": [
+  "mutation score 0.786 < 0.8",
+  "gold outvoted by independent versions on some inputs",
+  "checker found tests not clearly justified by the spec",
+  "tests assert strings not written in the spec: ['--out FILESPEC', \"duplicate flag 'if-changed'\", \"duplicate flag 'lazy'\"]",
+  "rules not caught by ablation: ['R8']"
+ ],
+ "accepted": true,
+ "task_dir": "tasks/file-spec-atomic-if-changed",
+ "proposal": {
+  "slug": "file-spec-atomic-if-changed",
+  "title": "Add FileSpec type with flag prefixes and if_changed atomic writes to click",
+  "source_issue": "https://github.com/pallets/click/issues/1378",
+  "user_story": "Build tools and code generators that write output files need to avoid touching a file when its content has not changed, so that downstream watchers and make-style rebuilds are not triggered. Today a CLI user can request atomic writes with File(atomic=True), but every close replaces the target, and the flags must be spelled out as separate Python arguments, which makes them awkward to expose through a single option value such as --out.",
+  "summary": "Add an if_changed keyword to File and open_file. When atomic=True and if_changed=True, closing a write-mode file replaces the target only if the new bytes differ from the existing target's bytes; otherwise the temporary file is deleted and the target is left alone. Add a new ParamType named FileSpec that accepts a single string of the form [flags:]path, where flags is a comma-separated list drawn from atomic, if-changed and lazy. The flag prefix is recognised only when every comma-separated item is a known flag name, so ordinary paths such as C:\\x.txt keep working. FileSpec validates flag combinations in a fixed order and delegates to File for the actual opening.",
+  "target_files": [
+   "src/click/utils.py",
+   "src/click/types.py"
+  ],
+  "new_public_names": [
+   "FileSpec",
+   "if_changed"
+  ],
+  "contract": [
+   {
+    "where": "click.types.File.__init__",
+    "signature": "def __init__(self, mode: str='r', encoding: str | None=None, errors: str | None='strict', lazy: bool | None=None, atomic: bool=False, if_changed: bool=False) -> None",
+    "meaning": "if_changed defaults to False; when True it requires atomic=True, otherwise ValueError('if_changed requires atomic=True') is raised at construction."
+   },
+   {
+    "where": "click.utils.open_file",
+    "signature": "def open_file(filename: str | os.PathLike[str], mode: str='r', encoding: str | None=None, errors: str | None='strict', lazy: bool=False, atomic: bool=False, if_changed: bool=False) -> t.IO[t.Any]",
+    "meaning": "Passes if_changed through to the lazy or eager file object; the comparison against the existing target is performed when an atomic write is closed."
+   },
+   {
+    "where": "click.types.FileSpec.__init__",
+    "signature": "def __init__(self, mode: str='r', encoding: str | None=None, errors: str | None='strict') -> None",
+    "meaning": "A ParamType whose convert() parses an optional flag prefix from a string and then opens the path as File(mode, encoding, errors, ...) would."
+   },
+   {
+    "where": "click.types.FileSpec.convert",
+    "signature": "def convert(self, value: str | os.PathLike[str] | t.IO[t.Any], param: Parameter | None, ctx: Context | None) -> t.IO[t.Any]",
+    "meaning": "Parses the [flags:]path grammar, runs the validation rules in their fixed order, and returns the file object produced by File.convert."
+   }
+  ],
+  "rules": [
+   {
+    "id": "R1",
+    "text": "File and open_file gain a keyword argument if_changed: bool = False. When it is False, atomic writes behave exactly as in click 8.5.1: the temporary file always replaces the target on close. File(atomic=False, if_changed=True) raises ValueError('if_changed requires atomic=True') from File.__init__ before any file is touched.",
+    "example": "File('w', atomic=False, if_changed=True) -> ValueError: if_changed requires atomic=True; File('w', atomic=True).convert('a.txt', None, None) closes by replacing a.txt unconditionally",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R2",
+    "text": "When atomic=True and if_changed=True and the file is opened in a write mode, closing the file compares the bytes written to the temporary file with the current bytes of the target. If the target exists, can be read as bytes, and the bytes are identical, the temporary file is deleted and the target is not replaced (its inode and mtime are unchanged). Otherwise the temporary file replaces the target as with plain atomic writes.",
+    "example": "target 'out.txt' contains b'a\\n'; writing 'a\\n' with if_changed=True and closing -> out.txt keeps its inode and mtime; writing 'b\\n' -> out.txt now contains b'b\\n'",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R3",
+    "text": "If the target does not exist, or exists but cannot be read as bytes (OSError), the write proceeds with os.replace as in R1. Two empty contents compare as identical: an empty write to an existing empty target leaves it untouched.",
+    "example": "no 'new.txt' exists, if_changed write of 'x' -> new.txt created with 'x'; existing empty 'e.txt', if_changed write of '' -> e.txt untouched",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R4",
+    "text": "The comparison happens only at close time. Opening a file in write mode with if_changed=True does not modify or truncate the target before close, and a lazy File (lazy=True) defers both the open and the comparison until the first write or the close, as lazy files already do.",
+    "example": "open_file('out.txt', 'w', atomic=True, if_changed=True) followed by no writes and no close -> out.txt bytes unchanged; after close with no writes -> out.txt is replaced with empty content only if it was not already empty",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R5",
+    "text": "FileSpec.convert accepts a str or os.PathLike. Its grammar is spec := [flags ':'] path, where flags := name (',' name)* and name is one of exactly atomic, if-changed, lazy (case-sensitive, no spaces). The flags prefix is the text before the first ':'; it is recognised only if splitting it on ',' yields items that are all known names. If the prefix is not recognised, the whole string is the path, including any colons.",
+    "example": "'atomic,if-changed:out.txt' -> flags {atomic, if-changed}, path 'out.txt'; 'C:\\\\x.txt' -> no flags, path 'C:\\\\x.txt'; 'lazy,foo:x' -> no flags, path 'lazy,foo:x'; 'atomic,:x' -> no flags, path 'atomic,:x'",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R6",
+    "text": "The checks run in this fixed order and the first failing check determines the error: (1) duplicate flag, (2) missing path, (3) '-' combined with flags, (4) if-changed without atomic, (5) atomic with a read-only mode. Duplicate flags fail with the message \"duplicate flag '<name>'\" for the first repeated name; a path that is empty after the flags fails with \"missing path after flags\"; a path of '-' with any flag fails with \"flags cannot be used with '-'\"; if-changed without atomic fails with \"flag 'if-changed' requires 'atomic'\"; atomic with a mode containing none of 'w', 'a', 'x' fails with \"flag 'atomic' requires a write mode\".",
+    "example": "'atomic,atomic:x' -> duplicate flag 'atomic'; 'atomic:' -> missing path after flags; 'lazy,atomic:-' -> flags cannot be used with '-'; 'if-changed:x' -> flag 'if-changed' requires 'atomic'; FileSpec('r').convert('atomic:x') -> flag 'atomic' requires a write mode",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R7",
+    "text": "All failures in R6 are raised through self.fail, so click shows them as a usage error for the parameter: the line is 'Invalid value for <param hint>: <message>' and the exit code is 2. The param hint is the usual one for the parameter, for example '--out' for an option declared as click.option('--out', type=FileSpec('w')).",
+    "example": "option '--out' with type FileSpec('w') and argv ['--out', 'if-changed:x.txt'] -> stderr line \"Invalid value for '--out': flag 'if-changed' requires 'atomic'\" and exit code 2",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R8",
+    "text": "When the spec has no recognised flag prefix, FileSpec.convert returns exactly what File(mode, encoding, errors).convert returns for the same string, including the '-' stdin/stdout special case. The lazy flag, when present, sets lazy=True; when absent, lazy=None is passed so that File's own default resolution applies.",
+    "example": "FileSpec('w').convert('-', None, None) returns the same stdout wrapper as File('w').convert('-', None, None); FileSpec('w').convert('lazy:out.txt') returns a lazy file whose open is deferred",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R9",
+    "text": "Default values are passed through FileSpec in the usual way: a default string such as 'atomic,if-changed:out.txt' is converted by the same grammar when the default is used, and a default that is already an open file object is returned unchanged.",
+    "example": "click.option('--out', type=FileSpec('w'), default='atomic,if-changed:out.txt') with no --out on the command line -> the value is the file opened with the atomic, if_changed settings",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R10",
+    "text": "After a successful close, or after an if_changed close that skips the replacement, no file other than the target remains in the target's directory: the temporary file is always removed or renamed.",
+    "example": "after writing 'a' to 'out.txt' twice with atomic,if-changed, os.listdir(dir) == ['out.txt']",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R11",
+    "text": "FileSpec.name is the string 'filespec'. FileSpec does not change the help output for the option beyond what click already prints for a ParamType with that name, and to_info_dict is not extended for FileSpec.",
+    "example": "FileSpec('w').name == 'filespec'",
+    "interacts_with_existing": false
+   }
+  ],
+  "out_of_scope": [
+   "Adding flags beyond atomic, if-changed and lazy",
+   "Comparing by hash, mtime, or size instead of byte equality",
+   "Changing non-atomic File writes or the default of atomic",
+   "Changing Path, get_text_stream, LazyFile's public methods, or echo",
+   "Shell completion of flag names",
+   "Help text or metavar changes for FileSpec",
+   "Reporting unknown flag names as errors (unknown prefixes are treated as paths by R5)",
+   "Creating parent directories"
+  ],
+  "difficulty": "hard",
+  "difficulty_levers": [
+   "grammar",
+   "ordering",
+   "error-paths",
+   "existing-interaction",
+   "resource-lifecycle",
+   "backward-compat"
+  ]
+ }
+}

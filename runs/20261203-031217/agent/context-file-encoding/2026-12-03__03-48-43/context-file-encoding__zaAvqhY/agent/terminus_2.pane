@@ -1,0 +1,1033 @@
+[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ clear
+[?2004l[H[J[3J[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ cd /app && git status | head -5; ls; grep -n 'def __init__' src/click/core.py | head; grep -n 'class File' -A5 src/click/types.py | head -20
+[?2004lHEAD detached at cf19179
+nothing to commit, working tree clean
+CHANGES.md  LICENSE.txt  README.md  [0m[01;34mdocs[0m  [01;34mexamples[0m  pyproject.toml  [01;34msrc[0m  [01;34mtests[0m  uv.lock
+345:    def __init__(
+1036:    def __init__(
+1730:    def __init__(
+2159:    def __init__(
+2328:    def __init__(
+2983:    def __init__(
+3713:    def __init__(
+910:class FileInfoDict(ParamTypeInfoDict):
+911-    mode: str
+912-    encoding: str | None
+913-
+914-
+915:class File(ParamType[t.IO[t.Any]]):
+916-    """Declares a parameter to be a file for reading or writing.  The file
+917-    is automatically closed once the context tears down (after the command
+918-    finished working).
+919-
+920-    Files can be opened for reading or writing.  The special value ``-``
+[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ grep -n 'def open_file' -A60 src/click/utils.py | head -90
+[?2004l381:def open_file(
+382-    filename: str | os.PathLike[str],
+383-    mode: str = "r",
+384-    encoding: str | None = None,
+385-    errors: str | None = "strict",
+386-    lazy: bool = False,
+387-    atomic: bool = False,
+388-) -> t.IO[t.Any]:
+389-    """Open a file, with extra behavior to handle ``'-'`` to indicate
+390-    a standard stream, lazy open on write, and atomic write. Similar to
+391-    the behavior of the :class:`~click.File` param type.
+392-
+393-    If ``'-'`` is given to open ``stdout`` or ``stdin``, the stream is
+394-    wrapped so that using it in a context manager will not close it.
+395-    This makes it possible to use the function without accidentally
+396-    closing a standard stream:
+397-
+398-    .. code-block:: python
+399-
+400-        with open_file(filename) as f:
+401-            ...
+402-
+403-    :param filename: The name or Path of the file to open, or ``'-'`` for
+404-        ``stdin``/``stdout``.
+405-    :param mode: The mode in which to open the file.
+406-    :param encoding: The encoding to decode or encode a file opened in
+407-        text mode.
+408-    :param errors: The error handling mode.
+409-    :param lazy: Wait to open the file until it is accessed. For read
+410-        mode, the file is temporarily opened to raise access errors
+411-        early, then closed until it is read again.
+412-    :param atomic: Write to a temporary file and replace the given file
+413-        on close.
+414-
+415-    .. versionadded:: 3.0
+416-    """
+417-    if lazy:
+418-        return t.cast(
+419-            "t.IO[t.Any]", _LazyFile(filename, mode, encoding, errors, atomic=atomic)
+420-        )
+421-
+422-    f, should_close = open_stream(filename, mode, encoding, errors, atomic=atomic)
+423-
+424-    if not should_close:
+425-        f = t.cast("t.IO[t.Any]", _KeepOpenFile(f))
+426-
+427-    return f
+428-
+429-
+430-def format_filename(
+431-    filename: str | bytes | os.PathLike[str] | os.PathLike[bytes],
+432-    shorten: bool = False,
+433-) -> str:
+434-    """Format a filename as a string for display. Ensures the filename can be
+435-    displayed by replacing any invalid bytes or surrogate escapes in the name
+436-    with the replacement character ``�``.
+437-
+438-    Invalid bytes or surrogate escapes will raise an error when written to a
+439-    stream with ``errors="strict"``. This will typically happen with ``stdout``
+440-    when the locale is something like ``en_GB.UTF-8``.
+441-
+[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ sed -n '345,420p' src/click/core.py
+[?2004l    def __init__(
+        self,
+        command: Command,
+        parent: Context | None = None,
+        info_name: str | None = None,
+        obj: t.Any | None = None,
+        auto_envvar_prefix: str | None = None,
+        default_map: cabc.MutableMapping[str, t.Any] | None = None,
+        terminal_width: int | None = None,
+        max_content_width: int | None = None,
+        resilient_parsing: bool = False,
+        allow_extra_args: bool | None = None,
+        allow_interspersed_args: bool | None = None,
+        ignore_unknown_options: bool | None = None,
+        help_option_names: list[str] | None = None,
+        token_normalize_func: t.Callable[[str], str] | None = None,
+        color: bool | None = None,
+        show_default: bool | None = None,
+    ) -> None:
+        #: the parent context or `None` if none exists.
+        self.parent = parent
+        #: the :class:`Command` for this context.
+        self.command = command
+        #: the descriptive information name
+        self.info_name = info_name
+        #: Map of parameter names to their parsed values. Parameters
+        #: with ``expose_value=False`` are not stored.
+        self.params = {}
+        #: the leftover arguments.
+        self.args = []
+        #: protected arguments.  These are arguments that are prepended
+        #: to `args` when certain parsing scenarios are encountered but
+        #: must be never propagated to another arguments.  This is used
+        #: to implement nested parsing.
+        self._protected_args = []
+        #: the collected prefixes of the command's options.
+        self._opt_prefixes = set(parent._opt_prefixes) if parent else set()
+
+        if obj is None and parent is not None:
+            obj = parent.obj
+
+        #: the user object stored.
+        self.obj = obj
+        self._meta = getattr(parent, "meta", {})
+
+        #: A dictionary (-like object) with defaults for parameters.
+        if (
+            default_map is None
+            and info_name is not None
+            and parent is not None
+            and parent.default_map is not None
+        ):
+            default_map = parent.default_map.get(info_name)
+
+        self.default_map = default_map
+
+        #: This flag indicates if a subcommand is going to be executed. A
+        #: group callback can use this information to figure out if it's
+        #: being executed directly or because the execution flow passes
+        #: onwards to a subcommand. By default it's None, but it can be
+        #: the name of the subcommand to execute.
+        #:
+        #: If chaining is enabled this will be set to ``'*'`` in case
+        #: any commands are executed.  It is however not possible to
+        #: figure out which ones.  If you require this knowledge you
+        #: should use a :func:`result_callback`.
+        self.invoked_subcommand = None
+
+        if terminal_width is None and parent is not None:
+            terminal_width = parent.terminal_width
+
+        #: The width of the terminal (None is autodetection).
+        self.terminal_width = terminal_width
+
+        if max_content_width is None and parent is not None:
+            max_content_width = parent.max_content_width
+[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ grep -n 'def convert' src/click/types.py | head -20; grep -n '^import\|^from' src/click/core.py src/click/utils.py src/click/types.py
+[?2004l179:    def convert(
+275:    def convert(
+295:    def convert(
+307:    def convert(
+454:    def convert(
+566:    def convert(
+598:    def convert(
+666:    def convert(
+870:    def convert(
+891:    def convert(
+984:    def convert(
+1161:    def convert(
+1289:    def convert(
+1347:def convert_type(ty: None, default: None = None) -> StringParamType: ...
+1349:def convert_type(
+1353:def convert_type(
+1356:def convert_type(
+src/click/core.py:1:from __future__ import annotations
+src/click/core.py:3:import collections.abc as cabc
+src/click/core.py:4:import enum
+src/click/core.py:5:import errno
+src/click/core.py:6:import inspect
+src/click/core.py:7:import os
+src/click/core.py:8:import sys
+src/click/core.py:9:import typing as t
+src/click/core.py:10:from abc import ABC
+src/click/core.py:11:from abc import abstractmethod
+src/click/core.py:12:from collections import abc
+src/click/core.py:13:from collections import Counter
+src/click/core.py:14:from contextlib import AbstractContextManager
+src/click/core.py:15:from contextlib import contextmanager
+src/click/core.py:16:from contextlib import ExitStack
+src/click/core.py:17:from functools import update_wrapper
+src/click/core.py:18:from gettext import gettext as _
+src/click/core.py:19:from gettext import ngettext
+src/click/core.py:20:from itertools import repeat
+src/click/core.py:21:from types import TracebackType
+src/click/core.py:23:from . import types
+src/click/core.py:24:from ._utils import FLAG_NEEDS_VALUE
+src/click/core.py:25:from ._utils import UNSET
+src/click/core.py:26:from .exceptions import Abort
+src/click/core.py:27:from .exceptions import BadParameter
+src/click/core.py:28:from .exceptions import ClickException
+src/click/core.py:29:from .exceptions import Exit
+src/click/core.py:30:from .exceptions import MissingParameter
+src/click/core.py:31:from .exceptions import NoArgsIsHelpError
+src/click/core.py:32:from .exceptions import NoSuchCommand
+src/click/core.py:33:from .exceptions import UsageError
+src/click/core.py:34:from .formatting import HelpFormatter
+src/click/core.py:35:from .formatting import join_options
+src/click/core.py:36:from .globals import pop_context
+src/click/core.py:37:from .globals import push_context
+src/click/core.py:38:from .parser import _OptionParser
+src/click/core.py:39:from .parser import _split_opt
+src/click/core.py:40:from .termui import confirm
+src/click/core.py:41:from .termui import prompt
+src/click/core.py:42:from .termui import style
+src/click/core.py:43:from .utils import _detect_program_name
+src/click/core.py:44:from .utils import _expand_args
+src/click/core.py:45:from .utils import _make_default_short_help
+src/click/core.py:46:from .utils import _PacifyFlushWrapper
+src/click/core.py:47:from .utils import echo
+src/click/core.py:48:from .utils import make_str
+src/click/utils.py:1:from __future__ import annotations
+src/click/utils.py:3:import collections.abc as cabc
+src/click/utils.py:4:import os
+src/click/utils.py:5:import re
+src/click/utils.py:6:import sys
+src/click/utils.py:7:import typing as t
+src/click/utils.py:8:from functools import update_wrapper
+src/click/utils.py:9:from gettext import gettext as _
+src/click/utils.py:10:from types import ModuleType
+src/click/utils.py:11:from types import TracebackType
+src/click/utils.py:13:from ._compat import _default_text_stderr
+src/click/utils.py:14:from ._compat import _default_text_stdout
+src/click/utils.py:15:from ._compat import _find_binary_writer
+src/click/utils.py:16:from ._compat import binary_streams
+src/click/utils.py:17:from ._compat import open_stream
+src/click/utils.py:18:from ._compat import should_strip_ansi
+src/click/utils.py:19:from ._compat import strip_ansi
+src/click/utils.py:20:from ._compat import text_streams
+src/click/utils.py:21:from ._compat import WIN
+src/click/utils.py:22:from .globals import resolve_color_default
+src/click/types.py:1:from __future__ import annotations
+src/click/types.py:3:import abc
+src/click/types.py:4:import collections.abc as cabc
+src/click/types.py:5:import enum
+src/click/types.py:6:import os
+src/click/types.py:7:import stat
+src/click/types.py:8:import sys
+src/click/types.py:9:import typing as t
+src/click/types.py:10:import uuid
+src/click/types.py:11:from datetime import datetime
+src/click/types.py:12:from gettext import gettext as _
+src/click/types.py:13:from gettext import ngettext
+src/click/types.py:15:from ._compat import _get_argv_encoding
+src/click/types.py:16:from ._compat import open_stream
+src/click/types.py:17:from .exceptions import BadParameter
+src/click/types.py:18:from .utils import _LazyFile
+src/click/types.py:19:from .utils import _safecall
+src/click/types.py:20:from .utils import format_filename
+[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ sed -n '420,460p' src/click/core.py
+[?2004l            max_content_width = parent.max_content_width
+
+        #: The maximum width of formatted content (None implies a sensible
+        #: default which is 80 for most things).
+        self.max_content_width = max_content_width
+
+        if allow_extra_args is None:
+            allow_extra_args = command.allow_extra_args
+
+        #: Indicates if the context allows extra args or if it should
+        #: fail on parsing.
+        #:
+        #: .. versionadded:: 3.0
+        self.allow_extra_args = allow_extra_args
+
+        if allow_interspersed_args is None:
+            allow_interspersed_args = command.allow_interspersed_args
+
+        #: Indicates if the context allows mixing of arguments and
+        #: options or not.
+        #:
+        #: .. versionadded:: 3.0
+        self.allow_interspersed_args = allow_interspersed_args
+
+        if ignore_unknown_options is None:
+            ignore_unknown_options = command.ignore_unknown_options
+
+        #: Instructs click to ignore options that a command does not
+        #: understand and will store it on the context for later
+        #: processing.  This is primarily useful for situations where you
+        #: want to call into external programs.  Generally this pattern is
+        #: strongly discouraged because it's not possibly to losslessly
+        #: forward all arguments.
+        #:
+        #: .. versionadded:: 4.0
+        self.ignore_unknown_options = ignore_unknown_options
+
+        if help_option_names is None:
+            if parent is not None:
+                help_option_names = parent.help_option_names
+            else:
+[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ sed -n '940,1040p' src/click/types.py
+[?2004l
+    .. versionchanged:: 2.0
+        Added the ``atomic`` parameter.
+    """
+
+    name = "filename"
+    envvar_list_splitter: t.ClassVar[str] = os.path.pathsep
+
+    mode: str
+    encoding: str | None
+    errors: str | None
+    lazy: bool | None
+    atomic: bool
+
+    def __init__(
+        self,
+        mode: str = "r",
+        encoding: str | None = None,
+        errors: str | None = "strict",
+        lazy: bool | None = None,
+        atomic: bool = False,
+    ) -> None:
+        self.mode = mode
+        self.encoding = encoding
+        self.errors = errors
+        self.lazy = lazy
+        self.atomic = atomic
+
+    def to_info_dict(self) -> FileInfoDict:
+        return {
+            "mode": self.mode,
+            "encoding": self.encoding,
+            **super().to_info_dict(),
+        }
+
+    def resolve_lazy_flag(self, value: str | os.PathLike[str]) -> bool:
+        if self.lazy is not None:
+            return self.lazy
+        if os.fspath(value) == "-":
+            return False
+        elif "w" in self.mode:
+            return True
+        return False
+
+    def convert(
+        self,
+        value: str | os.PathLike[str] | t.IO[t.Any],
+        param: Parameter | None,
+        ctx: Context | None,
+    ) -> t.IO[t.Any]:
+        if _is_file_like(value):
+            return value
+
+        try:
+            lazy = self.resolve_lazy_flag(value)
+
+            if lazy:
+                lf = _LazyFile(
+                    value, self.mode, self.encoding, self.errors, atomic=self.atomic
+                )
+
+                if ctx is not None:
+                    ctx.call_on_close(lf.close_intelligently)
+
+                return t.cast("t.IO[t.Any]", lf)
+
+            f, should_close = open_stream(
+                value, self.mode, self.encoding, self.errors, atomic=self.atomic
+            )
+
+            # If a context is provided, we automatically close the file
+            # at the end of the context execution (or flush out).  If a
+            # context does not exist, it's the caller's responsibility to
+            # properly close the file.  This for instance happens when the
+            # type is used with prompts.
+            if ctx is not None:
+                if should_close:
+                    ctx.call_on_close(_safecall(f.close))
+                else:
+                    ctx.call_on_close(_safecall(f.flush))
+
+            return f
+        except OSError as e:
+            self.fail(
+                f"'{format_filename(value)}': {e.strerror}",
+                param,
+                ctx,
+            )
+
+    def shell_complete(
+        self, ctx: Context, param: Parameter, incomplete: str
+    ) -> list[CompletionItem]:
+        """Return a special completion marker that tells the completion
+        system to use the shell to provide file path completions.
+
+        :param ctx: Invocation context for this command.
+        :param param: The parameter that is requesting completion.
+        :param incomplete: Value being completed. May be empty.
+
+        .. versionadded:: 8.0
+        """
+[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ cat > /tmp/edit.py << 'PYEOF'
+[?2004l[?2004h> import pathlib
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def edit(path, old, new, count=1):
+[?2004l[?2004h>     p = pathlib.Path(path)
+[?2004l[?2004h>     s = p.read_text()
+[?2004l[?2004h>     n = s.count(old)
+[?2004l[?2004h>     assert n == count, (path, n, old[:70])
+[?2004l[?2004h>     p.write_text(s.replace(old, new))
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> core = 'src/click/core.py'
+[?2004l[?2004h> types_f = 'src/click/types.py'
+[?2004l[?2004h> utils = 'src/click/utils.py'
+[?2004l[?2004h> 
+[?2004l[?2004h> edit(core, '''import collections.abc as cabc
+[?2004l[?2004h> import enum
+[?2004l[?2004h> ''', '''import codecs
+[?2004l[?2004h> import collections.abc as cabc
+[?2004l[?2004h> import enum
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> edit(core, '''        show_default: bool | None = None,
+[?2004l[?2004h>     ) -> None:
+[?2004l[?2004h>         #: the parent context or `None` if none exists.
+[?2004l[?2004h>         self.parent = parent
+[?2004l[?2004h> ''', '''        show_default: bool | None = None,
+[?2004l[?2004h>         file_encoding: str | None = None,
+[?2004l[?2004h>     ) -> None:
+[?2004l[?2004h>         if file_encoding is not None:
+[?2004l[?2004h>             if not isinstance(file_encoding, str):
+[?2004l[?2004h>                 raise TypeError(
+[?2004l[?2004h>                     "file_encoding must be a str or None, not"
+[?2004l[?2004h>                     f" {type(file_encoding).__name__}"
+[?2004l[?2004h>                 )
+[?2004l[?2004h>             try:
+[?2004l[?2004h>                 codecs.lookup(file_encoding)
+[?2004l[?2004h>             except LookupError:
+[?2004l[?2004h>                 raise ValueError(
+[?2004l[?2004h>                     f"unknown file encoding: {file_encoding!r}"
+[?2004l[?2004h>                 ) from None
+[?2004l[?2004h> 
+[?2004l[?2004h>         #: the parent context or `None` if none exists.
+[?2004l[?2004h>         self.parent = parent
+[?2004l[?2004h> 
+[?2004l[?2004h>         if file_encoding is None and parent is not None:
+[?2004l[?2004h>             file_encoding = parent.file_encoding
+[?2004l[?2004h> 
+[?2004l[?2004h>         #: Default text encoding for file handling in this context. Inherited
+[?2004l[?2004h>         #: from the parent context unless set explicitly.
+[?2004l[?2004h>         self.file_encoding: str | None = file_encoding
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> edit(types_f, 'from .utils import _LazyFile
+[?2004l[?2004h> ', 'from .globals import get_current_context
+[?2004l[?2004h> from .utils import _LazyFile
+[?2004l[?2004h> from .utils import resolve_file_encoding
+[?2004l[?2004h> ')
+[?2004l[?2004h> 
+[?2004l[?2004h> edit(types_f, '''        try:
+[?2004l[?2004h>             lazy = self.resolve_lazy_flag(value)
+[?2004l[?2004h> ''', '''        try:
+[?2004l[?2004h>             if os.fspath(value) == "-":
+[?2004l[?2004h>                 encoding = None
+[?2004l[?2004h>             else:
+[?2004l[?2004h>                 encoding = resolve_file_encoding(
+[?2004l[?2004h>                     self.encoding,
+[?2004l[?2004h>                     self.mode,
+[?2004l[?2004h>                     ctx if ctx is not None else get_current_context(silent=True),
+[?2004l[?2004h>                 )
+[?2004l[?2004h> 
+[?2004l[?2004h>             lazy = self.resolve_lazy_flag(value)
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> old_pass = 'self.mode, self.encoding, self.errors, atomic=self.atomic'
+[?2004l[?2004h> s = pathlib.Path(types_f).read_text()
+[?2004l[?2004h> assert s.count(old_pass) == 2, s.count(old_pass)
+[?2004l[?2004h> pathlib.Path(types_f).write_text(s.replace(old_pass, 'self.mode, encoding, self.errors, atomic=self.atomic'))
+[?2004l[?2004h> 
+[?2004l[?2004h> edit(utils, 'from .globals import resolve_color_default
+[?2004l[?2004h> ', 'from .globals import get_current_context
+[?2004l[?2004h> from .globals import resolve_color_default
+[?2004l[?2004h> ')
+[?2004l[?2004h> 
+[?2004l[?2004h> RESOLVE = '''if t.TYPE_CHECKING:
+[?2004l[?2004h>     from .core import Context
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def resolve_file_encoding(
+[?2004l[?2004h>     explicit: str | None, mode: str, ctx: Context | None = None
+[?2004l[?2004h> ) -> str | None:
+[?2004l[?2004h>     """Return the text encoding to use for a file opened in ``mode``.
+[?2004l[?2004h> 
+[?2004l[?2004h>     Precedence is ``explicit``, then ``ctx.file_encoding``, then ``None``.
+[?2004l[?2004h>     Binary modes always return ``None``. No validation is performed.
+[?2004l[?2004h>     """
+[?2004l[?2004h>     if "b" in mode:
+[?2004l[?2004h>         return None
+[?2004l[?2004h> 
+[?2004l[?2004h>     if explicit is not None:
+[?2004l[?2004h>         return explicit
+[?2004l[?2004h> 
+[?2004l[?2004h>     if ctx is not None:
+[?2004l[?2004h>         return ctx.file_encoding
+[?2004l[?2004h> 
+[?2004l[?2004h>     return None
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> '''
+[?2004l[?2004h> edit(utils, 'def open_file(\n', RESOLVE + 'def open_file(\n')
+[?2004l[?2004h> 
+[?2004l[?2004h> edit(utils, '''    if lazy:
+[?2004l[?2004h>         return t.cast(
+[?2004l[?2004h>             "t.IO[t.Any]", _LazyFile(filename, mode, encoding, errors, atomic=atomic)''', '''    encoding = resolve_file_encoding(encoding, mode, get_current_context(silent=True))
+[?2004l[?2004h>     if lazy:
+[?2004l[?2004h>         return t.cast(
+[?2004l[?2004h>             "t.IO[t.Any]", _LazyFile(filename, mode, encoding, errors, atomic=atomic)''')
+[?2004l[?2004h> print('edits applied')
+[?2004l[?2004h> PYEOF
+[?2004l[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ python3 /tmp/edit.py && git diff --stat
+[?2004l  File "/tmp/edit.py", line 54
+    edit(types_f, 'from .utils import _LazyFile
+                  ^
+SyntaxError: unterminated string literal (detected at line 54)
+[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ python3 -c "import click; c=click.Command('x'); r=click.Context(c, file_encoding='latin-1'); print(click.Context(c, parent=r).file_encoding); print(click.utils.resolve_file_encoding(None,'r',r), click.utils.resolve_file_encoding(None,'rb',r))"
+[?2004lTraceback (most recent call last):
+  File "<string>", line 1, in <module>
+TypeError: Context.__init__() got an unexpected keyword argument 'file_encoding'
+[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ python3 -m pytest -q tests 2>&1 | tail -5
+[?2004l........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 29.93s
+[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ cat > /tmp/edit.py << 'PYEOF'
+[?2004l[?2004h> import pathlib
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def edit(path, old, new):
+[?2004l[?2004h>     p = pathlib.Path(path)
+[?2004l[?2004h>     s = p.read_text()
+[?2004l[?2004h>     n = s.count(old)
+[?2004l[?2004h>     assert n == 1, (path, n, old[:70])
+[?2004l[?2004h>     p.write_text(s.replace(old, new))
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> core = 'src/click/core.py'
+[?2004l[?2004h> types_f = 'src/click/types.py'
+[?2004l[?2004h> utils = 'src/click/utils.py'
+[?2004l[?2004h> 
+[?2004l[?2004h> edit(core, '''import collections.abc as cabc
+[?2004l[?2004h> import enum
+[?2004l[?2004h> ''', '''import codecs
+[?2004l[?2004h> import collections.abc as cabc
+[?2004l[?2004h> import enum
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> edit(core, '''        show_default: bool | None = None,
+[?2004l[?2004h>     ) -> None:
+[?2004l[?2004h>         #: the parent context or `None` if none exists.
+[?2004l[?2004h>         self.parent = parent
+[?2004l[?2004h> ''', '''        show_default: bool | None = None,
+[?2004l[?2004h>         file_encoding: str | None = None,
+[?2004l[?2004h>     ) -> None:
+[?2004l[?2004h>         if file_encoding is not None:
+[?2004l[?2004h>             if not isinstance(file_encoding, str):
+[?2004l[?2004h>                 raise TypeError(
+[?2004l[?2004h>                     "file_encoding must be a str or None, not "
+[?2004l[?2004h>                     f"{type(file_encoding).__name__}"
+[?2004l[?2004h>                 )
+[?2004l[?2004h>             try:
+[?2004l[?2004h>                 codecs.lookup(file_encoding)
+[?2004l[?2004h>             except LookupError:
+[?2004l[?2004h>                 raise ValueError(
+[?2004l[?2004h>                     f"unknown file encoding: {file_encoding!r}"
+[?2004l[?2004h>                 ) from None
+[?2004l[?2004h> 
+[?2004l[?2004h>         #: the parent context or `None` if none exists.
+[?2004l[?2004h>         self.parent = parent
+[?2004l[?2004h> 
+[?2004l[?2004h>         if file_encoding is None and parent is not None:
+[?2004l[?2004h>             file_encoding = parent.file_encoding
+[?2004l[?2004h> 
+[?2004l[?2004h>         #: Default text encoding for file handling in this context. Inherited
+[?2004l[?2004h>         #: from the parent context unless set explicitly.
+[?2004l[?2004h>         self.file_encoding: str | None = file_encoding
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> edit(types_f, '''from .utils import _LazyFile
+[?2004l[?2004h> ''', '''from .globals import get_current_context
+[?2004l[?2004h> from .utils import _LazyFile
+[?2004l[?2004h> from .utils import resolve_file_encoding
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> edit(types_f, '''        try:
+[?2004l[?2004h>             lazy = self.resolve_lazy_flag(value)
+[?2004l[?2004h> ''', '''        try:
+[?2004l[?2004h>             if os.fspath(value) == "-":
+[?2004l[?2004h>                 encoding = None
+[?2004l[?2004h>             else:
+[?2004l[?2004h>                 encoding = resolve_file_encoding(
+[?2004l[?2004h>                     self.encoding,
+[?2004l[?2004h>                     self.mode,
+[?2004l[?2004h>                     ctx if ctx is not None else get_current_context(silent=True),
+[?2004l[?2004h>                 )
+[?2004l[?2004h> 
+[?2004l[?2004h>             lazy = self.resolve_lazy_flag(value)
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> old_pass = 'self.mode, self.encoding, self.errors, atomic=self.atomic'
+[?2004l[?2004h> s = pathlib.Path(types_f).read_text()
+[?2004l[?2004h> assert s.count(old_pass) == 2, s.count(old_pass)
+[?2004l[?2004h> pathlib.Path(types_f).write_text(s.replace(old_pass, 'self.mode, encoding, self.errors, atomic=self.atomic'))
+[?2004l[?2004h> 
+[?2004l[?2004h> edit(utils, '''from .globals import resolve_color_default
+[?2004l[?2004h> ''', '''from .globals import get_current_context
+[?2004l[?2004h> from .globals import resolve_color_default
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> RESOLVE = '''if t.TYPE_CHECKING:
+[?2004l[?2004h>     from .core import Context
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def resolve_file_encoding(
+[?2004l[?2004h>     explicit: str | None, mode: str, ctx: Context | None = None
+[?2004l[?2004h> ) -> str | None:
+[?2004l[?2004h>     """Return the text encoding to use for a file opened in ``mode``.
+[?2004l[?2004h> 
+[?2004l[?2004h>     Precedence is ``explicit``, then ``ctx.file_encoding``, then ``None``.
+[?2004l[?2004h>     Binary modes always return ``None``. No validation is performed.
+[?2004l[?2004h>     """
+[?2004l[?2004h>     if "b" in mode:
+[?2004l[?2004h>         return None
+[?2004l[?2004h> 
+[?2004l[?2004h>     if explicit is not None:
+[?2004l[?2004h>         return explicit
+[?2004l[?2004h> 
+[?2004l[?2004h>     if ctx is not None:
+[?2004l[?2004h>         return ctx.file_encoding
+[?2004l[?2004h> 
+[?2004l[?2004h>     return None
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> '''
+[?2004l[?2004h> edit(utils, '''def open_file(
+[?2004l[?2004h> ''', RESOLVE + '''def open_file(
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> edit(utils, '''    if lazy:
+[?2004l[?2004h>         return t.cast(
+[?2004l[?2004h>             "t.IO[t.Any]", _LazyFile(filename, mode, encoding, errors, atomic=atomic)''', '''    encoding = resolve_file_encoding(encoding, mode, get_current_context(silent=True))
+[?2004l[?2004h>     if lazy:
+[?2004l[?2004h>         return t.cast(
+[?2004l[?2004h>             "t.IO[t.Any]", _LazyFile(filename, mode, encoding, errors, atomic=atomic)''')
+[?2004l[?2004h> print('edits applied')
+[?2004l[?2004h> PYEOF
+[?2004l[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ python3 /tmp/edit.py && git diff --stat
+[?2004ledits applied
+[?1h= src/click/core.py  | 22 [32m++++++++++++++++++++++[m[m
+ src/click/types.py | 15 [32m+++++++++++++[m[31m--[m[m
+ src/click/utils.py | 26 [32m++++++++++++++++++++++++++[m[m
+ 3 files changed, 61 insertions(+), 2 deletions(-)[m
+[K[?1l>[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ python3 -c "import click; c=click.Command('x'); r=click.Context(c, file_encoding='latin-1'); print(click.Context(c, parent=r).file_encoding); print(click.utils.resolve_file_encoding(None,'r',r), click.utils.resolve_file_encoding(None,'rb',r))"
+[?2004llatin-1
+latin-1 None
+[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ python3 -m pytest -q tests 2>&1 | tail -5
+[?2004l........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 13.71s
+[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ cat > /tmp/verify.py << 'PYEOF'
+[?2004l[?2004h> import os, tempfile, click
+[?2004l[?2004h> from click.core import Context
+[?2004l[?2004h> from click.types import File
+[?2004l[?2004h> from click.utils import open_file
+[?2004l[?2004h> 
+[?2004l[?2004h> cmd = click.Command('x')
+[?2004l[?2004h> root = Context(cmd, file_encoding='latin-1')
+[?2004l[?2004h> assert Context(cmd, parent=root).file_encoding == 'latin-1'
+[?2004l[?2004h> child = Context(cmd, parent=root, file_encoding='utf-16')
+[?2004l[?2004h> assert child.file_encoding == 'utf-16' and root.file_encoding == 'latin-1'
+[?2004l[?2004h> for kwargs, exc in [({'file_encoding': b'utf-8'}, TypeError), ({'file_encoding': 'nope'}, ValueError), ({'file_encoding': ''}, ValueError)]:
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         Context(cmd, **kwargs)
+[?2004l[?2004h>         raise SystemExit('no error for %r' % kwargs)
+[?2004l[?2004h>     except exc as e:
+[?2004l[?2004h>         print(type(e).__name__, e)
+[?2004l[?2004h> root.file_encoding = 'utf-8'
+[?2004l[?2004h> assert child.file_encoding == 'utf-16'
+[?2004l[?2004h> 
+[?2004l[?2004h> d = tempfile.mkdtemp()
+[?2004l[?2004h> p = os.path.join(d, 'a.txt')
+[?2004l[?2004h> with open(p, 'wb') as f:
+[?2004l[?2004h>     f.write('caf\xe9'.encode('latin-1'))
+[?2004l[?2004h> 
+[?2004l[?2004h> ctx = Context(cmd, file_encoding='latin-1')
+[?2004l[?2004h> with ctx:
+[?2004l[?2004h>     assert File()(p, None, ctx).read() == 'caf\xe9'
+[?2004l[?2004h>     assert File()(p, None, ctx).encoding == 'latin-1'
+[?2004l[?2004h>     assert File(encoding='utf-8')(p, None, ctx).encoding == 'utf-8'
+[?2004l[?2004h>     assert File(mode='rb', encoding='utf-8')(p, None, ctx).read() == b'caf\xe9'
+[?2004l[?2004h>     lf = File(lazy=True).convert(p, None, ctx)
+[?2004l[?2004h>     ctx.file_encoding = 'utf-8'
+[?2004l[?2004h>     assert lf.read() == 'caf\xe9'
+[?2004l[?2004h>     assert open_file(p).encoding == 'latin-1'
+[?2004l[?2004h>     assert open_file(p, encoding='utf-8').encoding == 'utf-8'
+[?2004l[?2004h>     assert 'b' not in open_file(p, mode='rb').mode or open_file(p, mode='rb').encoding is None
+[?2004l[?2004h>     assert File(encoding=None).to_info_dict()['encoding'] is None
+[?2004l[?2004h> 
+[?2004l[?2004h> ctx2 = Context(cmd)
+[?2004l[?2004h> ctx2.file_encoding = 'nope'
+[?2004l[?2004h> try:
+[?2004l[?2004h>     File()(p, None, ctx2)
+[?2004l[?2004h>     raise SystemExit('expected LookupError')
+[?2004l[?2004h> except LookupError as e:
+[?2004l[?2004h>     print('LookupError', e)
+[?2004l[?2004h> lz = File(lazy=True)(p, None, ctx2)
+[?2004l[?2004h> try:
+[?2004l[?2004h>     lz.read()
+[?2004l[?2004h>     raise SystemExit('expected lazy LookupError')
+[?2004l[?2004h> except LookupError as e:
+[?2004l[?2004h>     print('lazy LookupError', e)
+[?2004l[?2004h> 
+[?2004l[?2004h> stdin_obj = File()('-', None, ctx)
+[?2004l[?2004h> assert stdin_obj is click.get_text_stream('stdin') or stdin_obj.encoding == click.get_text_stream('stdin').encoding
+[?2004l[?2004h> print('ALL CHECKS PASSED')
+[?2004l[?2004h> PYEOF
+[?2004l[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ python3 /tmp/verify.py
+[?2004lTypeError file_encoding must be a str or None, not bytes
+ValueError unknown file encoding: 'nope'
+ValueError unknown file encoding: ''
+Traceback (most recent call last):
+  File "/tmp/verify.py", line 34, in <module>
+    assert open_file(p).encoding == 'latin-1'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ python3 -m pytest -q tests 2>&1 | tail -3; git diff --stat
+[?2004l........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 23.75s
+[?1h= src/click/core.py  | 22 [32m++++++++++++++++++++++[m[m
+ src/click/types.py | 15 [32m+++++++++++++[m[31m--[m[m
+ src/click/utils.py | 26 [32m++++++++++++++++++++++++++[m[m
+ 3 files changed, 61 insertions(+), 2 deletions(-)[m
+[K[?1l>[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ cat > /tmp/verify.py << 'PYEOF'
+[?2004l[?2004h> import os, tempfile, click
+[?2004l[?2004h> from click.core import Context
+[?2004l[?2004h> from click.types import File
+[?2004l[?2004h> from click.utils import open_file
+[?2004l[?2004h> 
+[?2004l[?2004h> cmd = click.Command('x')
+[?2004l[?2004h> root = Context(cmd, file_encoding='latin-1')
+[?2004l[?2004h> assert Context(cmd, parent=root).file_encoding == 'latin-1'
+[?2004l[?2004h> child = Context(cmd, parent=root, file_encoding='utf-16')
+[?2004l[?2004h> assert child.file_encoding == 'utf-16' and root.file_encoding == 'latin-1'
+[?2004l[?2004h> for kwargs, exc in [({'file_encoding': b'utf-8'}, TypeError), ({'file_encoding': 'nope'}, ValueError), ({'file_encoding': ''}, ValueError)]:
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         Context(cmd, **kwargs)
+[?2004l[?2004h>         raise SystemExit('no error for %r' % kwargs)
+[?2004l[?2004h>     except exc as e:
+[?2004l[?2004h>         print(type(e).__name__, e)
+[?2004l[?2004h> root.file_encoding = 'utf-8'
+[?2004l[?2004h> assert child.file_encoding == 'utf-16'
+[?2004l[?2004h> 
+[?2004l[?2004h> d = tempfile.mkdtemp()
+[?2004l[?2004h> p = os.path.join(d, 'a.txt')
+[?2004l[?2004h> with open(p, 'wb') as f:
+[?2004l[?2004h>     f.write('caf\xe9'.encode('latin-1'))
+[?2004l[?2004h> 
+[?2004l[?2004h> ctx = Context(cmd, file_encoding='latin-1')
+[?2004l[?2004h> with ctx:
+[?2004l[?2004h>     assert File()(p, None, ctx).read() == 'caf\xe9'
+[?2004l[?2004h>     assert File()(p, None, ctx).encoding == 'latin-1'
+[?2004l[?2004h>     assert File(encoding='utf-8')(p, None, ctx).encoding == 'utf-8'
+[?2004l[?2004h>     assert File(mode='rb', encoding='utf-8')(p, None, ctx).read() == b'caf\xe9'
+[?2004l[?2004h>     lf = File(lazy=True).convert(p, None, ctx)
+[?2004l[?2004h>     ctx.file_encoding = 'utf-8'
+[?2004l[?2004h>     assert lf.read() == 'caf\xe9'
+[?2004l[?2004h>     ctx.file_encoding = 'latin-1'
+[?2004l[?2004h>     assert open_file(p).encoding == 'latin-1'
+[?2004l[?2004h>     assert open_file(p, encoding='utf-8').encoding == 'utf-8'
+[?2004l[?2004h>     assert open_file(p, mode='rb').read() == b'caf\xe9'
+[?2004l[?2004h>     assert File(encoding=None).to_info_dict()['encoding'] is None
+[?2004l[?2004h> 
+[?2004l[?2004h> ctx2 = Context(cmd)
+[?2004l[?2004h> ctx2.file_encoding = 'nope'
+[?2004l[?2004h> try:
+[?2004l[?2004h>     File()(p, None, ctx2)
+[?2004l[?2004h>     raise SystemExit('expected LookupError')
+[?2004l[?2004h> except LookupError as e:
+[?2004l[?2004h>     print('LookupError', e)
+[?2004l[?2004h> lz = File(lazy=True)(p, None, ctx2)
+[?2004l[?2004h> try:
+[?2004l[?2004h>     lz.read()
+[?2004l[?2004h>     raise SystemExit('expected lazy LookupError')
+[?2004l[?2004h> except LookupError as e:
+[?2004l[?2004h>     print('lazy LookupError', e)
+[?2004l[?2004h> 
+[?2004l[?2004h> print('ALL CHECKS PASSED')
+[?2004l[?2004h> PYEOF
+[?2004l[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ python3 /tmp/verify.py
+[?2004lTypeError file_encoding must be a str or None, not bytes
+ValueError unknown file encoding: 'nope'
+ValueError unknown file encoding: ''
+LookupError unknown encoding: nope
+lazy LookupError unknown encoding: nope
+ALL CHECKS PASSED
+[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ python3 -m pytest -q tests 2>&1 | tail -3
+[?2004l........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 17.61s
+[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ git diff | head -150
+[?2004ldiff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..30a3e45 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1,5 +1,6 @@
+ from __future__ import annotations
+ 
++import codecs
+ import collections.abc as cabc
+ import enum
+ import errno
+@@ -360,9 +361,30 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        file_encoding: str | None = None,
+     ) -> None:
++        if file_encoding is not None:
++            if not isinstance(file_encoding, str):
++                raise TypeError(
++                    "file_encoding must be a str or None, not "
++                    f"{type(file_encoding).__name__}"
++                )
++            try:
++                codecs.lookup(file_encoding)
++            except LookupError:
++                raise ValueError(
++                    f"unknown file encoding: {file_encoding!r}"
++                ) from None
++
+         #: the parent context or `None` if none exists.
+         self.parent = parent
++
++        if file_encoding is None and parent is not None:
++            file_encoding = parent.file_encoding
++
++        #: Default text encoding for file handling in this context. Inherited
++        #: from the parent context unless set explicitly.
++        self.file_encoding: str | None = file_encoding
+         #: the :class:`Command` for this context.
+         self.command = command
+         #: the descriptive information name
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..de2a29d 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -15,7 +15,9 @@ from gettext import ngettext
+ from ._compat import _get_argv_encoding
+ from ._compat import open_stream
+ from .exceptions import BadParameter
++from .globals import get_current_context
+ from .utils import _LazyFile
++from .utils import resolve_file_encoding
+ from .utils import _safecall
+ from .utils import format_filename
+ 
+@@ -991,11 +993,20 @@ class File(ParamType[t.IO[t.Any]]):
+             return value
+ 
+         try:
++            if os.fspath(value) == "-":
++                encoding = None
++            else:
++                encoding = resolve_file_encoding(
++                    self.encoding,
++                    self.mode,
++                    ctx if ctx is not None else get_current_context(silent=True),
++                )
++
+             lazy = self.resolve_lazy_flag(value)
+ 
+             if lazy:
+                 lf = _LazyFile(
+-                    value, self.mode, self.encoding, self.errors, atomic=self.atomic
++                    value, self.mode, encoding, self.errors, atomic=self.atomic
+                 )
+ 
+                 if ctx is not None:
+@@ -1004,7 +1015,7 @@ class File(ParamType[t.IO[t.Any]]):
+                 return t.cast("t.IO[t.Any]", lf)
+ 
+             f, should_close = open_stream(
+-                value, self.mode, self.encoding, self.errors, atomic=self.atomic
++                value, self.mode, encoding, self.errors, atomic=self.atomic
+             )
+ 
+             # If a context is provided, we automatically close the file
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..5f49ade 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -19,6 +19,7 @@ from ._compat import should_strip_ansi
+ from ._compat import strip_ansi
+ from ._compat import text_streams
+ from ._compat import WIN
++from .globals import get_current_context
+ from .globals import resolve_color_default
+ 
+ if t.TYPE_CHECKING:
+@@ -378,6 +379,30 @@ def _get_text_stream(
+     return opener(encoding, errors)
+ 
+ 
++if t.TYPE_CHECKING:
++    from .core import Context
++
++
++def resolve_file_encoding(
++    explicit: str | None, mode: str, ctx: Context | None = None
++) -> str | None:
++    """Return the text encoding to use for a file opened in ``mode``.
++
++    Precedence is ``explicit``, then ``ctx.file_encoding``, then ``None``.
++    Binary modes always return ``None``. No validation is performed.
++    """
++    if "b" in mode:
++        return None
++
++    if explicit is not None:
++        return explicit
++
++    if ctx is not None:
++        return ctx.file_encoding
++
++    return None
++
++
+ def open_file(
+     filename: str | os.PathLike[str],
+     mode: str = "r",
+@@ -414,6 +439,7 @@ def open_file(
+ 
+     .. versionadded:: 3.0
+     """
++    encoding = resolve_file_encoding(encoding, mode, get_current_context(silent=True))
+     if lazy:
+         return t.cast(
+             "t.IO[t.Any]", _LazyFile(filename, mode, encoding, errors, atomic=atomic)
+[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ python3 -c "import click; from click.core import Context; from click.types import File; c=click.Command('x'); ctx=Context(c, file_encoding='latin-1'); s=File()('-', None, ctx); print(s is click.get_text_stream('stdin') or s.encoding)"
+[?2004l<string>:1: DeprecationWarning: 'get_text_stream' is deprecated and will be removed in Click 9.0.
+utf-8
+[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ python3 - << 'PYEOF'
+[?2004l[?2004h> import pathlib
+[?2004l[?2004h> p = pathlib.Path('src/click/types.py')
+[?2004l[?2004h> s = p.read_text()
+[?2004l[?2004h> old = '            if os.fspath(value) == "-":\n                encoding = None\n'
+[?2004l[?2004h> assert s.count(old) == 1, s.count(old)
+[?2004l[?2004h> p.write_text(s.replace(old, '            if os.fspath(value) == "-":\n                encoding = self.encoding\n'))
+[?2004l[?2004h> print('fixed')
+[?2004l[?2004h> PYEOF
+[?2004lfixed
+[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ python3 -c "import click; from click.core import Context; from click.types import File; c=click.Command('x'); ctx=Context(c, file_encoding='latin-1'); print(File(encoding='utf-8')('-', None, ctx).encoding, File()('-', None, ctx).encoding)" 2>/dev/null
+[?2004lutf-8 utf-8
+[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ python3 /tmp/verify.py && python3 -m pytest -q tests 2>&1 | tail -3
+[?2004lTypeError file_encoding must be a str or None, not bytes
+ValueError unknown file encoding: 'nope'
+ValueError unknown file encoding: ''
+LookupError unknown encoding: nope
+lazy LookupError unknown encoding: nope
+ALL CHECKS PASSED
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 21.32s
+[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ python3 - << 'PYEOF'
+[?2004l[?2004h> import pathlib
+[?2004l[?2004h> p = pathlib.Path('src/click/types.py')
+[?2004l[?2004h> s = p.read_text()
+[?2004l[?2004h> old = 'from .utils import _LazyFile\nfrom .utils import resolve_file_encoding\nfrom .utils import _safecall\nfrom .utils import format_filename\n'
+[?2004l[?2004h> new = 'from .utils import _LazyFile\nfrom .utils import _safecall\nfrom .utils import format_filename\nfrom .utils import resolve_file_encoding\n'
+[?2004l[?2004h> assert s.count(old) == 1, s.count(old)
+[?2004l[?2004h> p.write_text(s.replace(old, new))
+[?2004l[?2004h> print('reordered')
+[?2004l[?2004h> PYEOF
+[?2004lreordered
+[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ python3 /tmp/verify.py && python3 -m pytest -q tests 2>&1 | tail -3
+[?2004lTypeError file_encoding must be a str or None, not bytes
+ValueError unknown file encoding: 'nope'
+ValueError unknown file encoding: ''
+LookupError unknown encoding: nope
+lazy LookupError unknown encoding: nope
+ALL CHECKS PASSED
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 18.33s
+[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ python3 - << 'PYEOF'
+[?2004l[?2004h> import pathlib
+[?2004l[?2004h> p = pathlib.Path('src/click/utils.py')
+[?2004l[?2004h> s = p.read_text()
+[?2004l[?2004h> old = '    encoding = resolve_file_encoding(encoding, mode, get_current_context(silent=True))\n'
+[?2004l[?2004h> new = '    if os.fspath(filename) != "-":\n        encoding = resolve_file_encoding(\n            encoding, mode, get_current_context(silent=True)\n        )\n'
+[?2004l[?2004h> assert s.count(old) == 1, s.count(old)
+[?2004l[?2004h> p.write_text(s.replace(old, new))
+[?2004l[?2004h> print('open_file stdin guard added')
+[?2004l[?2004h> PYEOF
+[?2004lopen_file stdin guard added
+[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ python3 -c "import click; from click.core import Context; from click.utils import open_file; c=click.Command('x'); ctx=Context(c, file_encoding='latin-1'); ctx.__enter__(); print(open_file('-').encoding, click.get_text_stream('stdin').encoding)" 2>/dev/null
+[?2004lutf-8 utf-8
+[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ python3 /tmp/verify.py && python3 -m pytest -q tests 2>&1 | tail -3
+[?2004lTypeError file_encoding must be a str or None, not bytes
+ValueError unknown file encoding: 'nope'
+ValueError unknown file encoding: ''
+LookupError unknown encoding: nope
+lazy LookupError unknown encoding: nope
+ALL CHECKS PASSED
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.98s
+[?2004h[01;32magent@6381f91a2abd[00m:[01;34m/app[00m$ 

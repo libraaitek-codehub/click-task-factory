@@ -1,0 +1,54 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..b3d191d 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1078,6 +1078,11 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+     :param path_type: Convert the incoming path value to this type. If
+         ``None``, keep Python's default, which is ``str``. Useful to
+         convert to :class:`pathlib.Path`.
++    :param must_not_exist: The path must NOT exist yet, for example an
++        output file that must not overwrite existing data.
++
++    .. versionadded:: 8.6
++        Added the ``must_not_exist`` parameter.
+ 
+     .. versionchanged:: 8.5.1
+         Reveal the actual type of the value as converted from raw input.
+@@ -1102,6 +1107,7 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+     executable: bool
+     resolve_path: bool
+     allow_dash: bool
++    must_not_exist: bool
+     name: str
+ 
+     def __init__(
+@@ -1115,8 +1121,13 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+         allow_dash: bool = False,
+         path_type: type[_PathT_co] | None = None,
+         executable: bool = False,
++        must_not_exist: bool = False,
+     ) -> None:
++        if exists and must_not_exist:  # [rule R4]
++            raise ValueError("'exists' and 'must_not_exist' cannot both be true.")
++
+         self.exists = exists
++        self.must_not_exist = must_not_exist  # [rule R1]
+         self.file_okay = file_okay
+         self.dir_okay = dir_okay
+         self.readable = readable
+@@ -1186,6 +1197,15 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+                     ctx,
+                 )
+ 
++            if self.must_not_exist:  # [rule R2]
++                self.fail(
++                    _("{name} {filename!r} already exists.").format(
++                        name=self.name.title(), filename=format_filename(value)
++                    ),
++                    param,
++                    ctx,
++                )
++
+             if not self.file_okay and stat.S_ISREG(st.st_mode):
+                 self.fail(
+                     _("{name} {filename!r} is a file.").format(

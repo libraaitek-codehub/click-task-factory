@@ -1,0 +1,20 @@
+{
+    "task": {
+        "path": "build/compare/haiku+nemotron/negative-number-positionals"
+    },
+    "trial_name": "negative-number-positionals__ubvxAbX",
+    "trials_dir": "runs/20261203-194621/agent/negative-number-positionals/2026-12-03__20-21-52",
+    "agent": {
+        "name": "terminus-2",
+        "model_name": "anthropic/claude-haiku-5-5",
+        "kwargs": {
+            "max_turns": 50,
+            "disable_web_search": true
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "842e40f5-2468-4977-ba19-95f75253e799"
+}

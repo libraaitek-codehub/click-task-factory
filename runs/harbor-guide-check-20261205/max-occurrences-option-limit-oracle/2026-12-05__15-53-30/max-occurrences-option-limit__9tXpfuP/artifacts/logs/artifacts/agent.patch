@@ -1,0 +1,146 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..85dca3f 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -515,6 +515,8 @@ class Context:
+         # tie-break feature-switch groups where multiple options share a parameter name
+         # and both fall back to their default value.
+         self._param_default_explicit = {}
++        # [rule R8] Per-parse occurrence counts, keyed by parameter name.
++        self._option_occurrences: dict[str, int] = {}
+         self._exit_stack = ExitStack()
+ 
+     @property
+@@ -956,6 +958,20 @@ class Context:
+         """
+         return self._parameter_source.get(name)
+ 
++    def get_option_occurrences(self, name: str) -> int:
++        """Return how many times the parameter with ``Parameter.name == name``
++        appeared on the command line during the most recent parse of this
++        context. Returns ``0`` if it did not appear or no parse has happened.
++
++        Only options declared with ``max_occurrences`` are counted.
++
++        :param name: The name of the parameter.
++
++        .. versionadded:: 8.5.2
++        """
++        # [rule R8]
++        return self._option_occurrences.get(name, 0)
++
+ 
+ class Command:
+     """Commands are the basic building block of command line interfaces in
+@@ -1368,8 +1384,12 @@ class Command:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+             raise NoArgsIsHelpError(ctx)
+ 
++        # [rule R8] Each parse replaces the previous occurrence counts.
++        ctx._option_occurrences = {}
++
+         parser = self.make_parser(ctx)
+         opts, args, param_order = parser.parse_args(args=args)
++        ctx._option_occurrences = dict(parser.last_occurrences)
+ 
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
+@@ -2999,8 +3019,19 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        max_occurrences: int | None = None,
+         **attrs: t.Any,
+     ) -> None:
++        # [rule R1] Validate before any other attribute processing.
++        if max_occurrences is not None:
++            if isinstance(max_occurrences, bool) or not isinstance(
++                max_occurrences, int
++            ):
++                raise TypeError("max_occurrences must be an integer.")
++            if max_occurrences < 1:
++                raise ValueError("max_occurrences must be at least 1.")
++        self.max_occurrences = max_occurrences
++
+         super().__init__(
+             param_decls,
+             type=type,
+@@ -3717,6 +3748,11 @@ class Argument(Parameter):
+         help: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
++        # [rule R2] Arguments do not support occurrence limits. Checked by key
++        # presence so an explicit None is still rejected.
++        if "max_occurrences" in attrs:
++            raise TypeError("Argument does not support max_occurrences.")
++
+         # Auto-detect the requirement status of the argument if not explicitly set.
+         if required is None:
+             # The argument gets automatically required if it has no explicit default
+diff --git a/src/click/parser.py b/src/click/parser.py
+index 4fcbf7c..f9dbb3a 100644
+--- a/src/click/parser.py
++++ b/src/click/parser.py
+@@ -161,12 +161,26 @@ class _Option:
+         self.nargs = nargs
+         self.const = const
+         self.obj = obj
++        # [rule R3] copy the limit and the declared names (declaration order) from the core option
++        self.max_occurrences: int | None = getattr(obj, "max_occurrences", None)
++        self.opts: list[str] = list(getattr(obj, "opts", None) or opts)
+ 
+     @property
+     def takes_value(self) -> bool:
+         return self.action in ("store", "append")
+ 
+     def process(self, value: t.Any, state: _ParsingState) -> None:
++        # [rule R3] every occurrence is counted before any value handling
++        state.occurrences[self.dest] = state.occurrences.get(self.dest, 0) + 1  # type: ignore
++        # [rule R4] the limit is checked right after counting; only when set [rule R10]
++        if self.max_occurrences is not None and state.occurrences[self.dest] > self.max_occurrences:  # type: ignore
++            raise BadOptionUsage(
++                self.opts[0],
++                _("Option '{name}' may be given at most {limit} times.").format(
++                    name=self.opts[0], limit=self.max_occurrences
++                ),
++                ctx=state.ctx,
++            )
+         if self.action == "store":
+             state.opts[self.dest] = value  # type: ignore
+         elif self.action == "store_const":
+@@ -214,11 +228,14 @@ class _Argument:
+ 
+ 
+ class _ParsingState:
+-    def __init__(self, rargs: list[str]) -> None:
++    def __init__(self, rargs: list[str], ctx: Context | None = None) -> None:
+         self.opts: dict[str, t.Any] = {}
+         self.largs: list[str] = []
+         self.rargs = rargs
+         self.order: list[CoreParameter] = []
++        # [rule R7] per-parse occurrence counts keyed by parameter name
++        self.occurrences: dict[str, int] = {}
++        self.ctx = ctx
+ 
+ 
+ class _OptionParser:
+@@ -261,6 +278,8 @@ class _OptionParser:
+         self._long_opt: dict[str, _Option] = {}
+         self._opt_prefixes = {"-", "--"}
+         self._args: list[_Argument] = []
++        # [rule R7] counts from the most recent parse_args call
++        self.last_occurrences: dict[str, int] = {}
+ 
+     def add_option(
+         self,
+@@ -304,7 +323,9 @@ class _OptionParser:
+         appear on the command line.  If arguments appear multiple times they
+         will be memorized multiple times as well.
+         """
+-        state = _ParsingState(args)
++        # [rule R7] a fresh state, and therefore fresh counts, for every parse
++        state = _ParsingState(args, ctx=self.ctx)
++        self.last_occurrences = state.occurrences
+         try:
+             self._process_args_for_options(state)
+             self._process_args_for_args(state)

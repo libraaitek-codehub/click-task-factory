@@ -1,0 +1,26 @@
+{"time": "2026-12-02 21:13:02", "candidate": "context-error-callbacks-evo", "stage": "evolve-propose", "ok": true, "kind": "", "attempt": 0, "detail": ""}
+{"time": "2026-12-02 21:13:02", "candidate": "context-error-callbacks-evo", "stage": "evolve-propose", "ok": true, "kind": "", "attempt": 0, "detail": ""}
+{"time": "2026-12-02 21:14:21", "candidate": "context-error-callbacks-evo", "stage": "gold", "ok": true, "kind": "", "attempt": 1, "detail": ""}
+{"time": "2026-12-02 21:16:12", "candidate": "context-error-callbacks-evo", "stage": "tests-static", "ok": true, "kind": "", "attempt": 1, "detail": ""}
+{"time": "2026-12-02 21:16:13", "candidate": "context-error-callbacks-evo", "stage": "spec-trace", "ok": true, "kind": "", "attempt": 1, "detail": "0 asserted strings not in spec, 0 whitespace mismatches"}
+{"time": "2026-12-02 21:17:18", "candidate": "context-error-callbacks-evo", "stage": "red-green-regression", "ok": true, "kind": "", "attempt": 1, "detail": ""}
+{"time": "2026-12-02 21:20:45", "candidate": "context-error-callbacks-evo", "stage": "mutation-round-0", "ok": false, "kind": "mutants_survive", "attempt": 0, "detail": "24/34 killed"}
+{"time": "2026-12-02 21:24:33", "candidate": "context-error-callbacks-evo", "stage": "red-green-regression", "ok": true, "kind": "", "attempt": 1, "detail": ""}
+{"time": "2026-12-02 21:27:13", "candidate": "context-error-callbacks-evo", "stage": "mutation-round-1", "ok": false, "kind": "mutants_survive", "attempt": 0, "detail": "26/34 killed"}
+{"time": "2026-12-02 21:31:52", "candidate": "context-error-callbacks-evo", "stage": "red-green-regression", "ok": true, "kind": "", "attempt": 1, "detail": ""}
+{"time": "2026-12-02 21:34:53", "candidate": "context-error-callbacks-evo", "stage": "mutation-round-2", "ok": true, "kind": "", "attempt": 0, "detail": "29/34 killed"}
+{"time": "2026-12-02 21:35:31", "candidate": "context-error-callbacks-evo", "stage": "capture-recapture", "ok": true, "kind": "", "attempt": 0, "detail": "{\"n1\": 29, \"n2\": 26, \"overlap\": 25, \"found_by_either\": 30, \"estimate\": 30.2, \"estimated_missed_by_both\": 0.2, \"adjusted_score_a\": 0.962}"}
+{"time": "2026-12-02 21:36:07", "candidate": "context-error-callbacks-evo", "stage": "inter-rater", "ok": true, "kind": "", "attempt": 0, "detail": "kappa=0.975 (almost perfect) over 43 tests"}
+{"time": "2026-12-02 21:36:07", "candidate": "context-error-callbacks-evo", "stage": "spec-audit", "ok": true, "kind": "", "attempt": 0, "detail": "0 tests not justified by the spec"}
+{"time": "2026-12-02 21:54:04", "candidate": "context-error-callbacks-evo", "stage": "blind-solver", "ok": true, "kind": "", "attempt": 0, "detail": "8/43 feature tests, 0 old tests broken, reward 0.186"}
+{"time": "2026-12-02 21:55:21", "candidate": "context-error-callbacks-evo", "stage": "majority-vote", "ok": true, "kind": "", "attempt": 0, "detail": "consensus with gold None, outvoted on 0 inputs, voters ['checker', 'gold']"}
+{"time": "2026-12-02 21:55:23", "candidate": "context-error-callbacks-evo", "stage": "hygiene", "ok": true, "kind": "", "attempt": 0, "detail": ""}
+{"time": "2026-12-02 21:57:17", "candidate": "context-error-callbacks-evo", "stage": "stability", "ok": true, "kind": "", "attempt": 0, "detail": ""}
+{"time": "2026-12-02 21:57:29", "candidate": "context-error-callbacks-evo", "stage": "three-state", "ok": true, "kind": "", "attempt": 0, "detail": ""}
+{"time": "2026-12-02 21:57:35", "candidate": "context-error-callbacks-evo", "stage": "symmetry", "ok": true, "kind": "", "attempt": 0, "detail": "checked: 10 locals renamed, failing []"}
+{"time": "2026-12-02 21:59:08", "candidate": "context-error-callbacks-evo", "stage": "ablation", "ok": true, "kind": "", "attempt": 0, "detail": "10/14 rules caught"}
+{"time": "2026-12-02 21:59:26", "candidate": "context-error-callbacks-evo", "stage": "coverage", "ok": true, "kind": "", "attempt": 0, "detail": "42/44 new lines run by tests"}
+{"time": "2026-12-02 21:59:32", "candidate": "context-error-callbacks-evo", "stage": "harbor-lint", "ok": true, "kind": "", "attempt": 0, "detail": ""}
+{"time": "2026-12-02 22:03:05", "candidate": "context-error-callbacks-evo", "stage": "reward-probes", "ok": true, "kind": "", "attempt": 0, "detail": "{\"nop\": 0.0, \"oracle\": 1.0, \"sabotage\": 0.0, \"tamper\": 0.0, \"shadow\": 0.0, \"partial\": 0.9534883720930233, \"verifier_ok\": true, \"partial_ok\": true, \"ok\": true}"}
+{"time": "2026-12-02 22:03:10", "candidate": "context-error-callbacks-evo", "stage": "quality-tier", "ok": true, "kind": "", "attempt": 0, "detail": "silver: [\"rules not caught by ablation: ['R11']\"]"}
+{"time": "2026-12-02 22:16:54", "candidate": "context-error-callbacks-evo", "stage": "selection", "ok": true, "kind": "", "attempt": 0, "detail": "terminus-2 reward parent 1.0 -> offspring 0.9883720930232558 ([1.0, 0.9767441860465116], $0.0545)"}

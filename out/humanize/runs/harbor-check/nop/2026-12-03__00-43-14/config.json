@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-03__00-43-14",
+    "jobs_dir": "out/humanize/runs/harbor-check/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "out/humanize/tasks/scoped-separators-context"
+        }
+    ]
+}

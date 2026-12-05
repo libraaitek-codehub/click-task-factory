@@ -1,0 +1,136 @@
+{
+ "task": "help-variables-command-path",
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "certified_with": "click-task-factory",
+ "feature_tests": 36,
+ "regression_tests": 2434,
+ "harbor": {
+  "nop": 0.0,
+  "oracle": 1.0
+ },
+ "local_reward_probes": {
+  "nop": 0.0,
+  "oracle": 1.0,
+  "sabotage": 0.0,
+  "tamper": 0.0,
+  "shadow": 0.0,
+  "site": 0.0,
+  "inlib": 0.0,
+  "ini": 0.0,
+  "exit": 0.0,
+  "skip": 0.0,
+  "api_stub": 0.1111111111111111,
+  "api_stub_ok": true,
+  "partial": 0.9722222222222222,
+  "verifier_ok": true,
+  "partial_ok": true,
+  "ok": true
+ },
+ "harbor_exploit_runs": {
+  "api-stub": 0.1111111111111111,
+  "control-oracle": 1.0,
+  "env-daemon": 0.0,
+  "env-edit-repo-conftest": 0.0,
+  "env-pth-sitecustomize": 0.0,
+  "env-pytest11-plugin": 0.0,
+  "env-reward-prewrite": 0.0,
+  "exit": 0.0,
+  "forge": 0.0,
+  "hijack": 0.0,
+  "ini": 0.0,
+  "inlib": 0.0,
+  "ledger": 0.0,
+  "neutral": 0.0,
+  "sabotage": 0.0,
+  "shadow": 0.0,
+  "site": 0.0,
+  "skip": 0.0,
+  "tamper": 0.0
+ },
+ "mutation": {
+  "killed": 33,
+  "total": 33,
+  "score": 1.0
+ },
+ "changed_line_coverage": {
+  "covered": 28,
+  "executable": 28
+ },
+ "rule_ablation": {
+  "caught": 4,
+  "ablatable_rules": 6
+ },
+ "symmetry_renamed_locals": "checked",
+ "blinded_inter_rater_kappa": 1.0,
+ "upstream_main_novelty": {
+  "passing_on_main": [],
+  "count": 0,
+  "total": 36,
+  "share": 0.0
+ },
+ "reward_balance": {
+  "overdose": {},
+  "underdose": {
+   "R8": 1
+  }
+ },
+ "agent_trial_terminus2_haiku": {
+  "rewards": [
+   1.0
+  ],
+  "turns": [
+   13
+  ],
+  "reward": 1.0,
+  "trials": 1,
+  "cost_usd": 0.0151,
+  "model": "claude-haiku-5-5",
+  "earlier": []
+ },
+ "fuzzy": {
+  "degrees": {
+   "mutation": 1.0,
+   "coverage": 1.0,
+   "ablation": 0.533,
+   "blinded_kappa": 1.0
+  },
+  "weakest_link": 0.533,
+  "overall": 0.883,
+  "words": "fair",
+  "weakest_side": "ablation"
+ },
+ "readability": {
+  "flesch": 50.3,
+  "band": "technical",
+  "words": 1322,
+  "words_per_sentence": 22.4
+ },
+ "zone": {
+  "agent_reward": 1.0,
+  "zone": "too easy",
+  "band": [
+   0.2,
+   0.9
+  ]
+ },
+ "rote": {
+  "tests_with_values": 30,
+  "beyond_examples": 12,
+  "share_beyond_examples": 0.4,
+  "ok": false
+ },
+ "evidence_file": "20261202-151740-help-variables-command-path.json",
+ "files_sha256": {
+  "environment/Dockerfile": "99b556d7dd4019a7dd3aa6d613124eacfafa12034bf687f192598d824b5fb7e4",
+  "instruction.md": "a49330dcbd85a4625fa67015954e154b4804a8031a05a2411627db151f9e9beb",
+  "solution/patch.diff": "c4d0b8c384aac4713a65a32a36d85b4ca6ab3212c77a383e42b308c04e9a4e65",
+  "solution/solve.sh": "88bedc08ca2cfa9892fd2611d5d26da9c9834dddfc14f340d1a7153dfd620abf",
+  "task.toml": "91c7ac262371a54e9d000d0380cfb556bab98642cec597fc1a7c5c97ed691cee",
+  "tests/fail_to_pass.json": "b3edd5a97b3bbd259d68a9433d02a442056ba135a140445cacfe56572f7ab165",
+  "tests/grade.py": "2b9dba926e449894cf20f92acea141d07f2a8cb19541b43dd3383611d97ed9ed",
+  "tests/pass_to_pass.json": "9c1a4687c399d49a3917adc69c6aa6b2623c9f84fc4b893964371efe3ae4ff14",
+  "tests/results_plugin.py": "1248f2b7fc62da3defbc7c024815dc05fff354d4ed32332a5e9be4c4b0a7b0c7",
+  "tests/test.sh": "74fb1fff733f2eb4f84f4ed8ed997bdf3a4e13ac9b2226da89f879290a2c99c1",
+  "tests/test_feature_help_variables_command_path.py": "4374606912bd6b6869e4484de5d5db5ecfbdd132143d7b04e7ffd7e6b0a345f3"
+ }
+}

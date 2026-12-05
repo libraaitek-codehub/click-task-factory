@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/harbor-final2-cli-runner-env-scope-oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/cli-runner-env-scope"
+        }
+    ]
+}

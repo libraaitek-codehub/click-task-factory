@@ -1,0 +1,532 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 25%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.FFFFFFF.FFFF............................. [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 51%]
+........................................................................ [ 54%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+........................................................................ [ 63%]
+.......sssssssssssssssssssss..................ss........................ [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+..................................................s..................... [ 74%]
+........................................................................ [ 77%]
+........................................................................ [ 80%]
+........................................................................ [ 83%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 97%]
+......................................................                   [100%]
+=================================== FAILURES ===================================
+__________________ test_r3_accepts_values_on_step_from_min[0] __________________
+
+value = '0'
+
+    @pytest.mark.parametrize("value", ["0", "5", "50", "100"])
+    def test_r3_accepts_values_on_step_from_min(value):
+>       result = _run(click.IntRange(0, 100, step=5), ["--n", value])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature_intrange_step__path_must_not_exist_a.py:23: TypeError
+__________________ test_r3_accepts_values_on_step_from_min[5] __________________
+
+value = '5'
+
+    @pytest.mark.parametrize("value", ["0", "5", "50", "100"])
+    def test_r3_accepts_values_on_step_from_min(value):
+>       result = _run(click.IntRange(0, 100, step=5), ["--n", value])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature_intrange_step__path_must_not_exist_a.py:23: TypeError
+_________________ test_r3_accepts_values_on_step_from_min[50] __________________
+
+value = '50'
+
+    @pytest.mark.parametrize("value", ["0", "5", "50", "100"])
+    def test_r3_accepts_values_on_step_from_min(value):
+>       result = _run(click.IntRange(0, 100, step=5), ["--n", value])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature_intrange_step__path_must_not_exist_a.py:23: TypeError
+_________________ test_r3_accepts_values_on_step_from_min[100] _________________
+
+value = '100'
+
+    @pytest.mark.parametrize("value", ["0", "5", "50", "100"])
+    def test_r3_accepts_values_on_step_from_min(value):
+>       result = _run(click.IntRange(0, 100, step=5), ["--n", value])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature_intrange_step__path_must_not_exist_a.py:23: TypeError
+____________________ test_r3_r6_rejects_values_off_step[1] _____________________
+
+value = '1'
+
+    @pytest.mark.parametrize("value", ["1", "7", "99"])
+    def test_r3_r6_rejects_values_off_step(value):
+>       result = _run(click.IntRange(0, 100, step=5), ["--n", value])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature_intrange_step__path_must_not_exist_a.py:30: TypeError
+____________________ test_r3_r6_rejects_values_off_step[7] _____________________
+
+value = '7'
+
+    @pytest.mark.parametrize("value", ["1", "7", "99"])
+    def test_r3_r6_rejects_values_off_step(value):
+>       result = _run(click.IntRange(0, 100, step=5), ["--n", value])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature_intrange_step__path_must_not_exist_a.py:30: TypeError
+____________________ test_r3_r6_rejects_values_off_step[99] ____________________
+
+value = '99'
+
+    @pytest.mark.parametrize("value", ["1", "7", "99"])
+    def test_r3_r6_rejects_values_off_step(value):
+>       result = _run(click.IntRange(0, 100, step=5), ["--n", value])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature_intrange_step__path_must_not_exist_a.py:30: TypeError
+_______________________ test_r3_step_is_counted_from_min _______________________
+
+    def test_r3_step_is_counted_from_min():
+>       type_ = click.IntRange(3, 30, step=4)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature_intrange_step__path_must_not_exist_a.py:36: TypeError
+__________________ test_r3_step_without_min_counts_from_zero ___________________
+
+    def test_r3_step_without_min_counts_from_zero():
+>       type_ = click.IntRange(max=50, step=10)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature_intrange_step__path_must_not_exist_a.py:45: TypeError
+________________ test_r4_range_error_still_reported_before_step ________________
+
+    def test_r4_range_error_still_reported_before_step():
+>       result = _run(click.IntRange(0, 100, step=5), ["--n", "105"])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature_intrange_step__path_must_not_exist_a.py:54: TypeError
+_______________________ test_r5_step_checked_after_clamp _______________________
+
+    def test_r5_step_checked_after_clamp():
+        # 200 is clamped to 100, which is on the step, so it is accepted.
+>       result = _run(click.IntRange(0, 100, clamp=True, step=5), ["--n", "200"])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature_intrange_step__path_must_not_exist_a.py:61: TypeError
+____________________ test_r1_r2_step_attribute_and_default _____________________
+
+    def test_r1_r2_step_attribute_and_default():
+>       assert click.IntRange(0, 10).step is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'IntRange' object has no attribute 'step'
+
+tests/test_feature_intrange_step__path_must_not_exist_a.py:71: AttributeError
+_________________ test_r3_step_one_accepts_everything_in_range _________________
+
+    def test_r3_step_one_accepts_everything_in_range():
+>       type_ = click.IntRange(0, 10, step=1)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature_intrange_step__path_must_not_exist_a.py:78: TypeError
+__________________ test_r7_invalid_step_raises_value_error[0] __________________
+
+bad = 0
+
+    @pytest.mark.parametrize("bad", [0, -3, 2.5, "5", True])
+    def test_r7_invalid_step_raises_value_error(bad):
+        with pytest.raises(ValueError, match="'step' must be a positive integer."):
+>           click.IntRange(0, 10, step=bad)
+E           TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature_intrange_step__path_must_not_exist_a.py:86: TypeError
+_________________ test_r7_invalid_step_raises_value_error[-3] __________________
+
+bad = -3
+
+    @pytest.mark.parametrize("bad", [0, -3, 2.5, "5", True])
+    def test_r7_invalid_step_raises_value_error(bad):
+        with pytest.raises(ValueError, match="'step' must be a positive integer."):
+>           click.IntRange(0, 10, step=bad)
+E           TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature_intrange_step__path_must_not_exist_a.py:86: TypeError
+_________________ test_r7_invalid_step_raises_value_error[2.5] _________________
+
+bad = 2.5
+
+    @pytest.mark.parametrize("bad", [0, -3, 2.5, "5", True])
+    def test_r7_invalid_step_raises_value_error(bad):
+        with pytest.raises(ValueError, match="'step' must be a positive integer."):
+>           click.IntRange(0, 10, step=bad)
+E           TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature_intrange_step__path_must_not_exist_a.py:86: TypeError
+__________________ test_r7_invalid_step_raises_value_error[5] __________________
+
+bad = '5'
+
+    @pytest.mark.parametrize("bad", [0, -3, 2.5, "5", True])
+    def test_r7_invalid_step_raises_value_error(bad):
+        with pytest.raises(ValueError, match="'step' must be a positive integer."):
+>           click.IntRange(0, 10, step=bad)
+E           TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature_intrange_step__path_must_not_exist_a.py:86: TypeError
+________________ test_r7_invalid_step_raises_value_error[True] _________________
+
+bad = True
+
+    @pytest.mark.parametrize("bad", [0, -3, 2.5, "5", True])
+    def test_r7_invalid_step_raises_value_error(bad):
+        with pytest.raises(ValueError, match="'step' must be a positive integer."):
+>           click.IntRange(0, 10, step=bad)
+E           TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature_intrange_step__path_must_not_exist_a.py:86: TypeError
+________________ test_r8_step_larger_than_range_raises[kwargs0] ________________
+
+kwargs = {'max': 10, 'min': 0, 'step': 20}
+
+    @pytest.mark.parametrize(
+        "kwargs",
+        [
+            dict(min=0, max=10, step=20),
+            dict(min=0, max=10, step=11),
+            dict(min=-5, max=5, step=11),
+            dict(min=0, max=10, max_open=True, min_open=True, step=11),
+        ],
+    )
+    def test_r8_step_larger_than_range_raises(kwargs):
+        with pytest.raises(ValueError, match=STEP_TOO_LARGE):
+>           click.IntRange(**kwargs)
+E           TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature_intrange_step__path_must_not_exist_a.py:103: TypeError
+________________ test_r8_step_larger_than_range_raises[kwargs1] ________________
+
+kwargs = {'max': 10, 'min': 0, 'step': 11}
+
+    @pytest.mark.parametrize(
+        "kwargs",
+        [
+            dict(min=0, max=10, step=20),
+            dict(min=0, max=10, step=11),
+            dict(min=-5, max=5, step=11),
+            dict(min=0, max=10, max_open=True, min_open=True, step=11),
+        ],
+    )
+    def test_r8_step_larger_than_range_raises(kwargs):
+        with pytest.raises(ValueError, match=STEP_TOO_LARGE):
+>           click.IntRange(**kwargs)
+E           TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature_intrange_step__path_must_not_exist_a.py:103: TypeError
+________________ test_r8_step_larger_than_range_raises[kwargs2] ________________
+
+kwargs = {'max': 5, 'min': -5, 'step': 11}
+
+    @pytest.mark.parametrize(
+        "kwargs",
+        [
+            dict(min=0, max=10, step=20),
+            dict(min=0, max=10, step=11),
+            dict(min=-5, max=5, step=11),
+            dict(min=0, max=10, max_open=True, min_open=True, step=11),
+        ],
+    )
+    def test_r8_step_larger_than_range_raises(kwargs):
+        with pytest.raises(ValueError, match=STEP_TOO_LARGE):
+>           click.IntRange(**kwargs)
+E           TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature_intrange_step__path_must_not_exist_a.py:103: TypeError
+________________ test_r8_step_larger_than_range_raises[kwargs3] ________________
+
+kwargs = {'max': 10, 'max_open': True, 'min': 0, 'min_open': True, ...}
+
+    @pytest.mark.parametrize(
+        "kwargs",
+        [
+            dict(min=0, max=10, step=20),
+            dict(min=0, max=10, step=11),
+            dict(min=-5, max=5, step=11),
+            dict(min=0, max=10, max_open=True, min_open=True, step=11),
+        ],
+    )
+    def test_r8_step_larger_than_range_raises(kwargs):
+        with pytest.raises(ValueError, match=STEP_TOO_LARGE):
+>           click.IntRange(**kwargs)
+E           TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature_intrange_step__path_must_not_exist_a.py:103: TypeError
+____________________ test_r8_step_equal_to_range_is_allowed ____________________
+
+    def test_r8_step_equal_to_range_is_allowed():
+>       type_ = click.IntRange(0, 10, step=10)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature_intrange_step__path_must_not_exist_a.py:107: TypeError
+_________________ test_r8_open_bounds_do_not_change_size_check _________________
+
+    def test_r8_open_bounds_do_not_change_size_check():
+        # max - min == 10, so step=10 is allowed even though max is excluded.
+>       type_ = click.IntRange(0, 10, max_open=True, step=10)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature_intrange_step__path_must_not_exist_a.py:117: TypeError
+______________ test_r8_no_size_limit_without_both_bounds[kwargs0] ______________
+
+kwargs = {'min': 0, 'step': 1000}
+
+    @pytest.mark.parametrize(
+        "kwargs", [dict(min=0, step=1000), dict(max=10, step=1000), dict(step=1000)]
+    )
+    def test_r8_no_size_limit_without_both_bounds(kwargs):
+>       assert click.IntRange(**kwargs).step == 1000
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature_intrange_step__path_must_not_exist_a.py:126: TypeError
+______________ test_r8_no_size_limit_without_both_bounds[kwargs1] ______________
+
+kwargs = {'max': 10, 'step': 1000}
+
+    @pytest.mark.parametrize(
+        "kwargs", [dict(min=0, step=1000), dict(max=10, step=1000), dict(step=1000)]
+    )
+    def test_r8_no_size_limit_without_both_bounds(kwargs):
+>       assert click.IntRange(**kwargs).step == 1000
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature_intrange_step__path_must_not_exist_a.py:126: TypeError
+______________ test_r8_no_size_limit_without_both_bounds[kwargs2] ______________
+
+kwargs = {'step': 1000}
+
+    @pytest.mark.parametrize(
+        "kwargs", [dict(min=0, step=1000), dict(max=10, step=1000), dict(step=1000)]
+    )
+    def test_r8_no_size_limit_without_both_bounds(kwargs):
+>       assert click.IntRange(**kwargs).step == 1000
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature_intrange_step__path_must_not_exist_a.py:126: TypeError
+___________ test_r7_r8_positive_integer_check_runs_before_size_check ___________
+
+    def test_r7_r8_positive_integer_check_runs_before_size_check():
+        with pytest.raises(ValueError, match="'step' must be a positive integer."):
+>           click.IntRange(0, 10, step=0)
+E           TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_feature_intrange_step__path_must_not_exist_a.py:131: TypeError
+___________________________ test_r9_default_is_false ___________________________
+
+    def test_r9_default_is_false():
+>       assert click.Path().must_not_exist is False
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Path' object has no attribute 'must_not_exist'
+
+tests/test_feature_intrange_step__path_must_not_exist_b.py:24: AttributeError
+_______________________ test_r9_attribute_set_when_true ________________________
+
+    def test_r9_attribute_set_when_true():
+>       assert click.Path(must_not_exist=True).must_not_exist is True
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'must_not_exist'
+
+tests/test_feature_intrange_step__path_must_not_exist_b.py:28: TypeError
+________________ test_r10_existing_file_rejected_with_path_word ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_r10_existing_file_rejecte0')
+
+    def test_r10_existing_file_rejected_with_path_word(tmp_path):
+        (tmp_path / "a.txt").write_text("x")
+>       result = _run(click.Path(must_not_exist=True), ["a.txt"], tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'must_not_exist'
+
+tests/test_feature_intrange_step__path_must_not_exist_b.py:40: TypeError
+___________________ test_r10_file_word_when_dirs_not_allowed ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_r10_file_word_when_dirs_n0')
+
+    def test_r10_file_word_when_dirs_not_allowed(tmp_path):
+        (tmp_path / "a.txt").write_text("x")
+>       result = _run(click.Path(must_not_exist=True, dir_okay=False), ["a.txt"], tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'must_not_exist'
+
+tests/test_feature_intrange_step__path_must_not_exist_b.py:47: TypeError
+________________ test_r10_directory_word_when_files_not_allowed ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_r10_directory_word_when_f0')
+
+    def test_r10_directory_word_when_files_not_allowed(tmp_path):
+        (tmp_path / "d").mkdir()
+>       result = _run(click.Path(must_not_exist=True, file_okay=False), ["d"], tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'must_not_exist'
+
+tests/test_feature_intrange_step__path_must_not_exist_b.py:54: TypeError
+_____________________ test_r10_existing_directory_rejected _____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_r10_existing_directory_re0')
+
+    def test_r10_existing_directory_rejected(tmp_path):
+        (tmp_path / "d").mkdir()
+>       result = _run(click.Path(must_not_exist=True), ["d"], tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'must_not_exist'
+
+tests/test_feature_intrange_step__path_must_not_exist_b.py:61: TypeError
+__________________________ test_r11_new_name_accepted __________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_r11_new_name_accepted0')
+
+    def test_r11_new_name_accepted(tmp_path):
+>       result = _run(click.Path(must_not_exist=True), ["new.txt"], tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'must_not_exist'
+
+tests/test_feature_intrange_step__path_must_not_exist_b.py:67: TypeError
+_________________ test_r11_path_type_conversion_still_applies __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_r11_path_type_conversion_0')
+
+    def test_r11_path_type_conversion_still_applies(tmp_path):
+>       result = _run(click.Path(must_not_exist=True, path_type=pathlib.Path), ["out.txt"], tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'must_not_exist'
+
+tests/test_feature_intrange_step__path_must_not_exist_b.py:73: TypeError
+_________________ test_r12_exists_and_must_not_exist_conflict __________________
+
+    def test_r12_exists_and_must_not_exist_conflict():
+        with pytest.raises(ValueError) as excinfo:
+>           click.Path(exists=True, must_not_exist=True)
+E           TypeError: Path.__init__() got an unexpected keyword argument 'must_not_exist'
+
+tests/test_feature_intrange_step__path_must_not_exist_b.py:80: TypeError
+____________________ test_r13_dash_accepted_with_allow_dash ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_r13_dash_accepted_with_al0')
+
+    def test_r13_dash_accepted_with_allow_dash(tmp_path):
+>       result = _run(click.Path(must_not_exist=True, allow_dash=True), ["-"], tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'must_not_exist'
+
+tests/test_feature_intrange_step__path_must_not_exist_b.py:89: TypeError
+_____________ test_r14_resolved_spelling_of_existing_file_rejected _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_r14_resolved_spelling_of_0')
+
+    def test_r14_resolved_spelling_of_existing_file_rejected(tmp_path):
+        (tmp_path / "a.txt").write_text("x")
+        (tmp_path / "sub").mkdir()
+>       result = _run(click.Path(must_not_exist=True, resolve_path=True), ["./sub/../a.txt"], tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'must_not_exist'
+
+tests/test_feature_intrange_step__path_must_not_exist_b.py:97: TypeError
+______________ test_r15_exists_message_beats_directory_kind_check ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_r15_exists_message_beats_0')
+
+    def test_r15_exists_message_beats_directory_kind_check(tmp_path):
+        (tmp_path / "d").mkdir()
+>       result = _run(click.Path(must_not_exist=True, dir_okay=False), ["d"], tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'must_not_exist'
+
+tests/test_feature_intrange_step__path_must_not_exist_b.py:105: TypeError
+________________ test_r15_exists_message_beats_file_kind_check _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_r15_exists_message_beats_1')
+
+    def test_r15_exists_message_beats_file_kind_check(tmp_path):
+        (tmp_path / "a.txt").write_text("x")
+>       result = _run(click.Path(must_not_exist=True, file_okay=False), ["a.txt"], tmp_path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'must_not_exist'
+
+tests/test_feature_intrange_step__path_must_not_exist_b.py:113: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_intrange_step__path_must_not_exist_a.py::test_r3_accepts_values_on_step_from_min[0]
+FAILED tests/test_feature_intrange_step__path_must_not_exist_a.py::test_r3_accepts_values_on_step_from_min[5]
+FAILED tests/test_feature_intrange_step__path_must_not_exist_a.py::test_r3_accepts_values_on_step_from_min[50]
+FAILED tests/test_feature_intrange_step__path_must_not_exist_a.py::test_r3_accepts_values_on_step_from_min[100]
+FAILED tests/test_feature_intrange_step__path_must_not_exist_a.py::test_r3_r6_rejects_values_off_step[1]
+FAILED tests/test_feature_intrange_step__path_must_not_exist_a.py::test_r3_r6_rejects_values_off_step[7]
+FAILED tests/test_feature_intrange_step__path_must_not_exist_a.py::test_r3_r6_rejects_values_off_step[99]
+FAILED tests/test_feature_intrange_step__path_must_not_exist_a.py::test_r3_step_is_counted_from_min
+FAILED tests/test_feature_intrange_step__path_must_not_exist_a.py::test_r3_step_without_min_counts_from_zero
+FAILED tests/test_feature_intrange_step__path_must_not_exist_a.py::test_r4_range_error_still_reported_before_step
+FAILED tests/test_feature_intrange_step__path_must_not_exist_a.py::test_r5_step_checked_after_clamp
+FAILED tests/test_feature_intrange_step__path_must_not_exist_a.py::test_r1_r2_step_attribute_and_default
+FAILED tests/test_feature_intrange_step__path_must_not_exist_a.py::test_r3_step_one_accepts_everything_in_range
+FAILED tests/test_feature_intrange_step__path_must_not_exist_a.py::test_r7_invalid_step_raises_value_error[0]
+FAILED tests/test_feature_intrange_step__path_must_not_exist_a.py::test_r7_invalid_step_raises_value_error[-3]
+FAILED tests/test_feature_intrange_step__path_must_not_exist_a.py::test_r7_invalid_step_raises_value_error[2.5]
+FAILED tests/test_feature_intrange_step__path_must_not_exist_a.py::test_r7_invalid_step_raises_value_error[5]
+FAILED tests/test_feature_intrange_step__path_must_not_exist_a.py::test_r7_invalid_step_raises_value_error[True]
+FAILED tests/test_feature_intrange_step__path_must_not_exist_a.py::test_r8_step_larger_than_range_raises[kwargs0]
+FAILED tests/test_feature_intrange_step__path_must_not_exist_a.py::test_r8_step_larger_than_range_raises[kwargs1]
+FAILED tests/test_feature_intrange_step__path_must_not_exist_a.py::test_r8_step_larger_than_range_raises[kwargs2]
+FAILED tests/test_feature_intrange_step__path_must_not_exist_a.py::test_r8_step_larger_than_range_raises[kwargs3]
+FAILED tests/test_feature_intrange_step__path_must_not_exist_a.py::test_r8_step_equal_to_range_is_allowed
+FAILED tests/test_feature_intrange_step__path_must_not_exist_a.py::test_r8_open_bounds_do_not_change_size_check
+FAILED tests/test_feature_intrange_step__path_must_not_exist_a.py::test_r8_no_size_limit_without_both_bounds[kwargs0]
+FAILED tests/test_feature_intrange_step__path_must_not_exist_a.py::test_r8_no_size_limit_without_both_bounds[kwargs1]
+FAILED tests/test_feature_intrange_step__path_must_not_exist_a.py::test_r8_no_size_limit_without_both_bounds[kwargs2]
+FAILED tests/test_feature_intrange_step__path_must_not_exist_a.py::test_r7_r8_positive_integer_check_runs_before_size_check
+FAILED tests/test_feature_intrange_step__path_must_not_exist_b.py::test_r9_default_is_false
+FAILED tests/test_feature_intrange_step__path_must_not_exist_b.py::test_r9_attribute_set_when_true
+FAILED tests/test_feature_intrange_step__path_must_not_exist_b.py::test_r10_existing_file_rejected_with_path_word
+FAILED tests/test_feature_intrange_step__path_must_not_exist_b.py::test_r10_file_word_when_dirs_not_allowed
+FAILED tests/test_feature_intrange_step__path_must_not_exist_b.py::test_r10_directory_word_when_files_not_allowed
+FAILED tests/test_feature_intrange_step__path_must_not_exist_b.py::test_r10_existing_directory_rejected
+FAILED tests/test_feature_intrange_step__path_must_not_exist_b.py::test_r11_new_name_accepted
+FAILED tests/test_feature_intrange_step__path_must_not_exist_b.py::test_r11_path_type_conversion_still_applies
+FAILED tests/test_feature_intrange_step__path_must_not_exist_b.py::test_r12_exists_and_must_not_exist_conflict
+FAILED tests/test_feature_intrange_step__path_must_not_exist_b.py::test_r13_dash_accepted_with_allow_dash
+FAILED tests/test_feature_intrange_step__path_must_not_exist_b.py::test_r14_resolved_spelling_of_existing_file_rejected
+FAILED tests/test_feature_intrange_step__path_must_not_exist_b.py::test_r15_exists_message_beats_directory_kind_check
+FAILED tests/test_feature_intrange_step__path_must_not_exist_b.py::test_r15_exists_message_beats_file_kind_check
+41 failed, 2436 passed, 24 skipped, 31000 deselected, 1 xfailed in 31.19s

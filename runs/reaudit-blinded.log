@@ -1,0 +1,5 @@
+context-error-callbacks: kappa 1.0 (unblinded) -> 0.968 blinded (almost perfect), 35 tests compared, 0 not justified by the spec
+cli-runner-env-scope: kappa 1.0 (unblinded) -> 1.0 blinded (almost perfect), 37 tests compared, 0 not justified by the spec
+help-variables-command-path: kappa 1.0 (unblinded) -> 1.0 blinded (almost perfect), 36 tests compared, 0 not justified by the spec
+completion-help-max-length: kappa 1.0 (unblinded) -> 0.964 blinded (almost perfect), 32 tests compared, 0 not justified by the spec
+color-env-precedence: kappa 1.0 (unblinded) -> 1.0 blinded (almost perfect), 43 tests compared, 0 not justified by the spec

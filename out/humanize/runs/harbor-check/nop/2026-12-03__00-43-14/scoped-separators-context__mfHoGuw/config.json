@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "out/humanize/tasks/scoped-separators-context"
+    },
+    "trial_name": "scoped-separators-context__mfHoGuw",
+    "trials_dir": "out/humanize/runs/harbor-check/nop/2026-12-03__00-43-14",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "2a178375-9a6c-4637-a4c0-b40931abcc77"
+}

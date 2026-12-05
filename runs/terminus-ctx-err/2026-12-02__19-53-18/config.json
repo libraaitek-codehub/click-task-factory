@@ -1,0 +1,23 @@
+{
+    "job_name": "2026-12-02__19-53-18",
+    "jobs_dir": "runs/terminus-ctx-err",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "terminus-2",
+            "model_name": "anthropic/claude-haiku-5-5",
+            "kwargs": {
+                "max_turns": 50,
+                "disable_web_search": true
+            }
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/context-error-callbacks"
+        }
+    ]
+}

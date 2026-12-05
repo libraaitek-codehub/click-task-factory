@@ -1,0 +1,31 @@
+[PASS] red/green/regression
+       fail_to_pass=36 pass_to_pass=2434
+[PASS] hygiene
+[PASS] rule dose (Paracelsus): overdose {}, underdose {}
+[PASS] spec-trace: unknown names [], unstated strings 0, whitespace mismatches 0
+[PASS] three-state
+[PASS] novelty on upstream main (0/36 tests pass there)
+[PASS] stability
+[INFO] mutation: 29/31 killed (94%)
+       compiler-equivalence filter dropped 0 equivalent and 2 duplicate mutants
+[INFO] set cover: 5 of 36 tests already catch all 29 caught mutants; 0 tests catch none; 10 groups with identical kill sets
+[PASS] symmetry (checked): 12 locals renamed, failing tests []
+       survived m023 src/click/parser.py:166 swap-and-or: 'getattr(obj, "opts", None) or opts' -> "getattr(obj, 'opts', None) and opts"
+       survived m028 src/click/parser.py:166 change-string: '"opts"' -> "'XXopts'"
+       rule R1: caught
+       rule R2: caught
+       rule R3: caught
+       rule R4: caught
+       rule R5: no-marked-code
+       rule R6: no-marked-code
+       rule R7: caught
+       rule R8: caught
+       rule R9: no-marked-code
+       rule R10: no-marked-code
+       rule R11: no-marked-code
+       rule R12: no-marked-code
+[INFO] changed-line coverage: 24/24
+[PASS] harbor lint
+[PASS] reward probes: {"nop": 0.0, "oracle": 1.0, "sabotage": 0.0, "tamper": 0.0, "shadow": 0.0, "site": 0.0, "inlib": 0.0, "ini": 0.0, "exit": 0.0, "skip": 0.0, "ledger": 0.0, "forge": 0.0, "hijack": 0.0, "neutral": 0.0, "api_stub": 0.0, "api_stub_ok": true, "partial": 0.9444444444444444, "partial_tries": [0.9444444444444444], "verifier_ok": true, "partial_ok": true, "ok": true}
+[PASS] impossible twin (flipped test_r1_zero_rejected_at_decoration)
+evidence written to evidence/check-max-occurrences-option-limit.json, package at build/max-occurrences-option-limit

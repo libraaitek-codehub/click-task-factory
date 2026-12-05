@@ -1,0 +1,2 @@
+{"time": "2026-12-02 13:45:04", "candidate": "color-standard-support", "stage": "propose", "ok": false, "kind": "not_novel", "attempt": 1, "detail": "proposal lists no new public names"}
+{"time": "2026-12-02 13:45:04", "candidate": "color-system-env-vars", "stage": "propose", "ok": true, "kind": "", "attempt": 2, "detail": ""}

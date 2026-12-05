@@ -1,0 +1,15 @@
+=== case haiku+haiku: writer anthropic:claude-haiku-5-5, solver anthropic:claude-haiku-5-5, 5 candidates, seed 11 ===
+  exit 0 ; log runs/compare_haiku+haiku.log
+  === candidate 1: types x rendering ===
+    [FAIL] choice-metavar-max-length :: REJECTED (proposal) - no acceptable proposal
+  === candidate 2: testing x stateful ===
+    [FAIL] cli-runner-invocation-limit :: REJECTED (proposal) - no acceptable proposal
+  === candidate 3: parser x grammar ===
+    [FAIL] negative-number-positionals :: agent-zone (too_easy_for_agent) - terminus-2 rewards [0.96, 1.0] mean 0.98 -> medium ($0.0307)
+    [FAIL] negative-number-positionals :: REJECTED (too_easy_for_agent) - agent mean reward 0.98 > 0.9
+  === candidate 4: help x api ===
+    [FAIL] help-repeat-marker :: REJECTED (too_small) - gold adds 30 lines in 2 files (need 35 lines, 2 files) (even after growing the spec once)
+  === candidate 5: termui x precedence ===
+    [FAIL] prompt-answer-envvar :: REJECTED (too_small) - gold adds 56 lines in 1 files (need 35 lines, 2 files) (even after growing the spec once)
+  run 20261203-203944: 0 task(s) accepted -> []
+{"total_usd": 2.584941, "calls": 508}

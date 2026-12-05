@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/intrange-step-demo"
+    },
+    "trial_name": "intrange-step-demo__3XfULnm",
+    "trials_dir": "runs/harbor-verify/intrange-step-demo-nop/2026-12-01__22-40-11",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "e4e9284f-af82-47a2-a776-f61c0aa1247a"
+}

@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-05__15-46-49",
+    "jobs_dir": "runs/harbor-guide-check-20261205/context-file-encoding-oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/context-file-encoding"
+        }
+    ]
+}

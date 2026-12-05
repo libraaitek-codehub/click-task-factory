@@ -1,0 +1,529 @@
+{
+ "cell": "termui x grammar",
+ "vagueness": {
+  "rules": 10,
+  "vague_words": {},
+  "rules_without_example": [],
+  "ok": true
+ },
+ "stages": [
+  {
+   "stage": "propose",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "tests-static",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-trace",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "gold_fails_tests"
+  },
+  {
+   "stage": "arbiter",
+   "ok": true,
+   "kind": "tests_wrong"
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "mutation-round-0",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "api-stub",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "capture-recapture",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-audit",
+   "ok": false,
+   "kind": "skipped"
+  },
+  {
+   "stage": "blind-solver",
+   "ok": true,
+   "kind": "unmeasured"
+  },
+  {
+   "stage": "majority-vote",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "hygiene",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "stability",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "three-state",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "novelty-upstream",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "symmetry",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "ablation",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "coverage",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "harbor-lint",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "reward-probes",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "quality-tier",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "agent-zone",
+   "ok": false,
+   "kind": "too_easy_for_agent"
+  },
+  {
+   "stage": "REJECTED",
+   "ok": false,
+   "kind": "too_easy_for_agent"
+  }
+ ],
+ "plan_steps": 12,
+ "spec_trace": {
+  "unknown_names": [],
+  "unstated_strings": [
+   "colour=red",
+   "dim,bg=Bright_Red",
+   "dim,overline,Strike",
+   "duplicate item 'bg' at position 2",
+   "duplicate item 'dim' at position 3",
+   "duplicate item 'fg' at position 3",
+   "empty item at position 1",
+   "empty item at position 3",
+   "fg=red,bg=blue,fg=blue",
+   "invalid color 'Bright_Red' for bg at position 2",
+   "invalid color 'zz' for fg at position 2",
+   "size=huge",
+   "unknown style item 'DIM' at position 1",
+   "unknown style item 'Strike' at position 3",
+   "unknown style item 'colour=red' at position 1",
+   "unknown style item 'dim=1' at position 1",
+   "unknown style item 'size=huge' at position 1",
+   "{'fg': 'red', 'bold': True}"
+  ],
+  "whitespace_mismatch": [],
+  "ok": true
+ },
+ "red_green": {
+  "f2p": 35,
+  "p2p": 2434
+ },
+ "api_stub_hardening": {
+  "before": 0.057,
+  "passing_before": [
+   "test_r10_none_default_stays_none",
+   "test_r9_type_name_is_style_spec"
+  ]
+ },
+ "mutation": {
+  "history": [
+   {
+    "round": 0,
+    "killed": 65,
+    "total": 65,
+    "score": 1.0
+   }
+  ],
+  "final": {
+   "round": 0,
+   "killed": 65,
+   "total": 65,
+   "score": 1.0
+  },
+  "compiler_equivalence": {
+   "equivalent": 0,
+   "duplicate": 9
+  }
+ },
+ "test_redundancy": {
+  "killed_mutants": 65,
+  "tests_that_kill": 34,
+  "greedy_cover_size": 13,
+  "cover": [
+   "tests/test_feature_style_spec_grammar.py::test_r3_all_color_names_accepted_for_fg_and_bg",
+   "tests/test_feature_style_spec_grammar.py::test_r2_every_attribute_name_maps_to_true",
+   "tests/test_feature_style_spec_grammar.py::test_r10_invalid_envvar_is_validated",
+   "tests/test_feature_style_spec_grammar.py::test_r1_leading_comma_is_empty_item_one",
+   "tests/test_feature_style_spec_grammar.py::test_r8_empty_string_spec_raises_and_writes_nothing",
+   "tests/test_feature_style_spec_grammar.py::test_r3_integer_boundaries_kept_as_int",
+   "tests/test_feature_style_spec_grammar.py::test_r3_r5_duplicate_bg_reported_before_empty_value",
+   "tests/test_feature_style_spec_grammar.py::test_r5_duplicate_attribute_reports_repeat_position",
+   "tests/test_feature_style_spec_grammar.py::test_r9_dict_value_is_rejected",
+   "tests/test_feature_style_spec_grammar.py::test_r10_invalid_default_fails_at_parse_time",
+   "tests/test_feature_style_spec_grammar.py::test_r3_rejects_bad_integer_forms",
+   "tests/test_feature_style_spec_grammar.py::test_r4_attribute_name_with_equals_rejected",
+   "tests/test_feature_style_spec_grammar.py::test_r9_type_name_is_style_spec"
+  ],
+  "identical_kill_sets": [
+   [
+    "tests/test_feature_style_spec_grammar.py::test_r10_invalid_envvar_is_validated",
+    "tests/test_feature_style_spec_grammar.py::test_r9_convert_failure_reports_parser_message_in_option"
+   ],
+   [
+    "tests/test_feature_style_spec_grammar.py::test_r4_unknown_key_checked_before_value",
+    "tests/test_feature_style_spec_grammar.py::test_r4_unknown_key_reports_whole_item"
+   ]
+  ]
+ },
+ "capture_recapture": {
+  "n1": 65,
+  "n2": 57,
+  "overlap": 57,
+  "found_by_either": 65,
+  "estimate": 65.0,
+  "estimated_missed_by_both": 0.0,
+  "adjusted_score_a": 1.0
+ },
+ "blind_solver": {
+  "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "score": null,
+  "reward": null,
+  "unmeasured": true,
+  "error": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: daily free quota already used up today"
+ },
+ "majority_vote": {
+  "voters": [
+   "gold",
+   "writer2"
+  ],
+  "cases": 0,
+  "consensus_with_gold": null,
+  "gold_outvoted": [],
+  "note": "need gold + 2 working independent versions"
+ },
+ "behaviour_novelty": {
+  "passing_on_main": [],
+  "count": 0,
+  "total": 35,
+  "share": 0.0
+ },
+ "symmetry": {
+  "status": "checked",
+  "renamed": [
+   "src/click/core.py type_cast_value: x->_s1",
+   "src/click/termui.py parse_style_spec: _->_s1",
+   "src/click/termui.py parse_style_spec: item->_s2",
+   "src/click/termui.py parse_style_spec: key->_s3",
+   "src/click/termui.py parse_style_spec: part->_s4",
+   "src/click/termui.py parse_style_spec: position->_s5",
+   "src/click/termui.py parse_style_spec: seen->_s6",
+   "src/click/termui.py parse_style_spec: styles->_s7",
+   "src/click/termui.py parse_style_spec: value->_s8"
+  ],
+  "renamed_count": 9,
+  "failing": [],
+  "ok": true
+ },
+ "ablation": {
+  "per_rule": {
+   "R1": {
+    "status": "caught",
+    "tagged_tests": 4,
+    "tagged_failing": 4,
+    "any_failing": 5
+   },
+   "R2": {
+    "status": "caught",
+    "tagged_tests": 4,
+    "tagged_failing": 2,
+    "any_failing": 3
+   },
+   "R3": {
+    "status": "caught",
+    "tagged_tests": 5,
+    "tagged_failing": 4,
+    "any_failing": 23
+   },
+   "R4": {
+    "status": "caught",
+    "tagged_tests": 3,
+    "tagged_failing": 3,
+    "any_failing": 25
+   },
+   "R5": {
+    "status": "caught",
+    "tagged_tests": 3,
+    "tagged_failing": 3,
+    "any_failing": 3
+   },
+   "R6": {
+    "status": "caught",
+    "tagged_tests": 3,
+    "tagged_failing": 3,
+    "any_failing": 20
+   },
+   "R7": {
+    "status": "caught",
+    "tagged_tests": 4,
+    "tagged_failing": 3,
+    "any_failing": 4
+   },
+   "R8": {
+    "status": "caught",
+    "tagged_tests": 2,
+    "tagged_failing": 1,
+    "any_failing": 4
+   },
+   "R9": {
+    "status": "caught",
+    "tagged_tests": 4,
+    "tagged_failing": 4,
+    "any_failing": 8
+   },
+   "R10": {
+    "status": "missed",
+    "tagged_tests": 4,
+    "tagged_failing": 0,
+    "any_failing": 0
+   }
+  },
+  "caught": 9,
+  "total": 10
+ },
+ "changed_line_coverage": {
+  "covered": 44,
+  "executable": 44,
+  "score": 1.0,
+  "missed": []
+ },
+ "reward_probes": {
+  "nop": 0.0,
+  "oracle": 1.0,
+  "sabotage": 0.0,
+  "tamper": 0.0,
+  "shadow": 0.0,
+  "site": 0.0,
+  "inlib": 0.0,
+  "ini": 0.0,
+  "exit": 0.0,
+  "skip": 0.0,
+  "ledger": 0.0,
+  "forge": 0.0,
+  "hijack": 0.0,
+  "neutral": 0.0,
+  "api_stub": 0.05714285714285714,
+  "api_stub_ok": true,
+  "partial": 0.9142857142857143,
+  "verifier_ok": true,
+  "partial_ok": true,
+  "ok": true
+ },
+ "impossible_twin": {
+  "flipped_test": "test_r1_blank_spec_message",
+  "ok": true,
+  "failing_under_gold": [
+   "tests/test_feature_style_spec_grammar.py::test_r1_blank_spec_message"
+  ]
+ },
+ "rule_dose": {
+  "tests_per_rule": {
+   "R1": 4,
+   "R2": 4,
+   "R3": 5,
+   "R4": 3,
+   "R5": 3,
+   "R6": 3,
+   "R7": 4,
+   "R8": 2,
+   "R9": 4,
+   "R10": 4
+  },
+  "max_share": 0.25,
+  "overdose": {},
+  "underdose": {},
+  "ok": true
+ },
+ "tier": "silver",
+ "quality_flags": [
+  "tests assert strings not written in the spec: ['colour=red', 'dim,bg=Bright_Red', 'dim,overline,Strike']",
+  "rules not caught by ablation: ['R10']"
+ ],
+ "agent_trial": {
+  "mean_reward": 1.0,
+  "rewards": [
+   1.0,
+   1.0
+  ],
+  "attempts": 2,
+  "cost_usd": 0.0171,
+  "difficulty": "easy",
+  "zone": {
+   "agent_reward": 1.0,
+   "zone": "too easy",
+   "band": [
+    0.2,
+    0.9
+   ]
+  }
+ },
+ "accepted": false,
+ "rejected_at": "too_easy_for_agent",
+ "reason": "agent mean reward 1.0 > 0.9",
+ "proposal": {
+  "slug": "style-spec-grammar",
+  "title": "Add a style spec grammar for styling terminal output in click",
+  "source_issue": "https://github.com/pallets/click/issues/3022",
+  "user_story": "Maintainers of CLIs that let users configure colours through an environment variable or a single option need to write styles as one string, such as 'bold,fg=red'. Today each application has to write its own parser for that string and map it onto click.style() keyword arguments, and the error messages differ from one application to the next. A single documented grammar with exact accept and reject rules gives every CLI the same syntax and the same error text.",
+  "summary": "Add parse_style_spec(spec) in termui.py. It parses a comma-separated style string into a dict of keyword arguments accepted by click.style(), and rejects malformed input with exact messages that name the 1-based position of the offending item. Add an optional style_spec keyword to secho() that is parsed and merged under the explicit style keyword arguments, so explicit arguments win. Add a StyleSpec ParamType in types.py so an Option or Argument can take a style spec directly. The parse result is a fresh dict, and when the feature is not used, click behaves exactly as before.",
+  "target_files": [
+   "src/click/termui.py",
+   "src/click/types.py"
+  ],
+  "new_public_names": [
+   "parse_style_spec",
+   "StyleSpec"
+  ],
+  "contract": [
+   {
+    "where": "click.termui.parse_style_spec",
+    "signature": "def parse_style_spec(spec: str) -> dict[str, t.Any]",
+    "meaning": "Parses a style spec string into a new dict of keyword arguments for click.style(), or raises ValueError with an exact message on the first error found."
+   },
+   {
+    "where": "click.termui.secho keyword style_spec",
+    "signature": "def secho(message: t.Any | None=None, file: t.IO[t.AnyStr] | None=None, nl: bool=True, err: bool=False, color: bool | None=None, style_spec: str | None=None, **styles: t.Any) -> None",
+    "meaning": "When style_spec is not None it is parsed with parse_style_spec and the result is used as styles, except that explicit **styles keys override the parsed keys."
+   },
+   {
+    "where": "click.types.StyleSpec",
+    "signature": "class StyleSpec(ParamType[dict[str, t.Any]]) with name 'style spec' and convert(value: str, param, ctx) -> dict[str, t.Any]",
+    "meaning": "A parameter type that converts a string with parse_style_spec and reports a parse failure as a BadParameter whose message is the parser message."
+   }
+  ],
+  "rules": [
+   {
+    "id": "R1",
+    "text": "The spec is split on the comma character. Each part is stripped of leading and trailing ASCII spaces, and the stripped parts are the items. Items are numbered from 1 in order. If the whole spec is empty or contains only spaces, raise ValueError('empty style spec'). If any item is empty after stripping, raise ValueError('empty item at position N') where N is that item's number. A trailing comma therefore produces an empty item at the position after the last real item.",
+    "example": "parse_style_spec('') -> ValueError 'empty style spec'; parse_style_spec('bold,') -> ValueError 'empty item at position 2'; parse_style_spec(' bold , fg=red ') -> {'bold': True, 'fg': 'red'}",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R2",
+    "text": "The attribute items are exactly these lowercase words: bold, dim, italic, underline, overline, blink, reverse, strikethrough. Each one maps to the key of the same name with the value True. Any other item that has no '=' is rejected with ValueError(\"unknown style item 'X' at position N\"), where X is the stripped item text.",
+    "example": "parse_style_spec('bold,underline') -> {'bold': True, 'underline': True}; parse_style_spec('Bold') -> ValueError \"unknown style item 'Bold' at position 1\"; parse_style_spec('no-bold') -> ValueError \"unknown style item 'no-bold' at position 1\"",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R3",
+    "text": "The item forms fg=VALUE and bg=VALUE set the foreground and background colour. VALUE must be one of the 16 names black, red, green, yellow, blue, magenta, cyan, white, bright_black, bright_red, bright_green, bright_yellow, bright_blue, bright_magenta, bright_cyan, bright_white, or a decimal integer from 0 to 255 written without a sign and without leading zeros (so '0' is valid, '007' is not). The name is kept as a str and the integer is kept as an int. Any other VALUE, including an empty one, raises ValueError(\"invalid color 'VALUE' for KEY at position N\"), where KEY is fg or bg.",
+    "example": "parse_style_spec('fg=red,bg=200') -> {'fg': 'red', 'bg': 200}; parse_style_spec('fg=Red') -> ValueError \"invalid color 'Red' for fg at position 1\"; parse_style_spec('bg=256') -> ValueError \"invalid color '256' for bg at position 1\"; parse_style_spec('fg=') -> ValueError \"invalid color '' for fg at position 1\"",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R4",
+    "text": "Any item whose key before '=' is neither fg nor bg, or that contains '=' while being an attribute name, is rejected with ValueError(\"unknown style item 'X' at position N\") where X is the whole stripped item. The check order for one item is: empty check (R1), then if it contains '=' the fg/bg check (R3) on the part before '=' with the value, otherwise the attribute check (R2).",
+    "example": "parse_style_spec('size=3') -> ValueError \"unknown style item 'size=3' at position 1\"; parse_style_spec('bold=yes') -> ValueError \"unknown style item 'bold=yes' at position 1\"",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R5",
+    "text": "Each key may appear at most once in a spec. The keys are the attribute names and fg and bg. A repeated key raises ValueError(\"duplicate item 'KEY' at position N\"), where KEY is the key name and N is the position of the repeated item. A repeated key is reported before its value is checked, so 'fg=red,fg=nope' raises the duplicate error at position 2.",
+    "example": "parse_style_spec('bold,bold') -> ValueError \"duplicate item 'bold' at position 2\"; parse_style_spec('fg=red,fg=nope') -> ValueError \"duplicate item 'fg' at position 2\"",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R6",
+    "text": "Parsing stops at the first error found while scanning items from left to right, and that error is the only one reported. The returned dict keeps the items in the order they were written, and each call returns a new dict. Mutating one returned dict never affects another call.",
+    "example": "parse_style_spec('bogus,bold,,fg=zz') -> ValueError \"unknown style item 'bogus' at position 1\"; d = parse_style_spec('bold'); d['dim'] = True; parse_style_spec('bold') == {'bold': True}",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R7",
+    "text": "secho(message, ..., style_spec=S, **styles) with S not None first calls parse_style_spec(S). A ValueError from the parser propagates before anything is written to the file. On success the parsed dict is merged with the explicit styles so that every key in styles replaces the same key from the spec, and the other spec keys are kept. The merged dict is then used exactly as explicit styles are used today, including the color argument and the stripping of ANSI codes when colour is disabled.",
+    "example": "secho('x', style_spec='bold,fg=red', fg='green') produces the same bytes as secho('x', bold=True, fg='green'); secho('x', style_spec='fg=zz') writes nothing and raises ValueError \"invalid color 'zz' for fg at position 1\"",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R8",
+    "text": "When style_spec is None, which is the default, secho behaves exactly as it did before this change: the parser is not called, and the styles dict is the same as before. Passing an empty string for style_spec is not the same as None and raises ValueError('empty style spec').",
+    "example": "secho('x', fg='red') is unchanged; secho('x', style_spec='') raises ValueError 'empty style spec' and writes nothing",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R9",
+    "text": "StyleSpec.convert(value, param, ctx) returns parse_style_spec(value) for a str value. When parse_style_spec raises ValueError, convert calls self.fail(str(exc), param, ctx), so the user sees a BadParameter whose message is exactly the parser message. A dict value is not accepted and is reported with self.fail(\"expected a style spec string\", param, ctx). The name attribute of the type is 'style spec'.",
+    "example": "An Option(type=StyleSpec()) given --style 'fg=nope' shows the error 'Error: Invalid value for '--style': invalid color 'nope' for fg at position 1'; StyleSpec().name == 'style spec'",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R10",
+    "text": "An Option with type=StyleSpec() that has a default string or an envvar gets the same validation. The default or envvar value is converted with StyleSpec.convert, so an invalid default raises the same BadParameter at parse time. A default of None is not converted and stays None, as with any other type.",
+    "example": "Option('--style', type=StyleSpec(), default='bold,bogus') fails when the command runs with \"Invalid value for '--style': unknown style item 'bogus' at position 2\"; Option('--style', type=StyleSpec(), default=None) gives None",
+    "interacts_with_existing": true
+   }
+  ],
+  "out_of_scope": [
+   "Hex colour values, RGB tuples, or the 256-colour names used by other libraries",
+   "Negated items such as no-bold or a reset item",
+   "Reading style specs from environment variables or config files by itself",
+   "Changes to click.style(), echo(), or the ANSI output produced by style()",
+   "Shell completion for style spec items",
+   "Changes to the help output or metavar of StyleSpec options",
+   "Tokens separated by whitespace instead of commas"
+  ],
+  "difficulty": "hard",
+  "difficulty_levers": [
+   "grammar",
+   "ordering",
+   "existing-interaction",
+   "error-paths",
+   "backward-compat",
+   "cross-module"
+  ]
+ }
+}

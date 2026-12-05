@@ -1,0 +1,14 @@
+applied agent patch (159 lines)
+FAILED tests/test_feature_color_env_precedence.py::test_r7_nested_error_07b749
+FAILED tests/test_feature_color_env_precedence.py::test_r1_value_value_9cece4
+3 failed, 2476 passed, 24 skipped, 31000 deselected, 1 xfailed in 26.82s
+{
+  "reward": 0.9767441860465116,
+  "feature_tests_passed": 42,
+  "feature_tests_total": 43,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2434,
+  "broken_examples": [],
+  "tripwires": 2,
+  "tripwires_tripped": 0
+}

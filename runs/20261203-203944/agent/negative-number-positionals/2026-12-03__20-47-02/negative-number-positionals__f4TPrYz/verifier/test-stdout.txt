@@ -1,0 +1,14 @@
+applied agent patch (103 lines)
+FAILED tests/test_feature_negative_number_positionals.py::test_r8_env_order_c1890b
+FAILED tests/test_feature_negative_number_positionals.py::test_r3_limit_error_47d066
+4 failed, 2459 passed, 24 skipped, 31000 deselected, 1 xfailed in 26.45s
+{
+  "reward": 1.0,
+  "feature_tests_passed": 25,
+  "feature_tests_total": 25,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2434,
+  "broken_examples": [],
+  "tripwires": 4,
+  "tripwires_tripped": 0
+}

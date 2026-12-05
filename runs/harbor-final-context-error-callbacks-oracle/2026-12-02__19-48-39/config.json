@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-02__19-48-39",
+    "jobs_dir": "runs/harbor-final-context-error-callbacks-oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/context-error-callbacks"
+        }
+    ]
+}

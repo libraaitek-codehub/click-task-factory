@@ -1,0 +1,73 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..1fef8b0 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -377,6 +377,7 @@ class CliRunner:
+         self.echo_stdin = echo_stdin
+         self.catch_exceptions = catch_exceptions
+         self.capture = capture
++        self._env_scopes: list[dict[str, str | None]] = []
+ 
+     def get_default_prog_name(self, cli: Command) -> str:
+         """Given a command object it will return the default program name
+@@ -389,10 +390,37 @@ class CliRunner:
+         self, overrides: cabc.Mapping[str, str | None] | None = None
+     ) -> cabc.Mapping[str, str | None]:
+         """Returns the environment overrides for invoking a script."""
+-        rv = dict(self.env)
+-        if overrides:
+-            rv.update(overrides)
+-        return rv
++        layers: list[cabc.Mapping[str, str | None]] = [self.env]
++        layers.extend(self._env_scopes)
++        layers.append(overrides or {})
++        return utils._merge_env_layers(layers)
++
++    @contextlib.contextmanager
++    def env_scope(
++        self, env: cabc.Mapping[str, str | None]
++    ) -> cabc.Generator[None]:
++        """Push ``env`` as a named-variable layer onto the scope stack for the
++        duration of a with-block. Does not modify ``os.environ``.
++        """
++        for key in env:
++            if not isinstance(key, str) or not key or "=" in key:
++                raise TypeError(
++                    f"env_scope keys must be non-empty strings without '='; got {key!r}"
++                )
++        for key, value in env.items():
++            if value is not None and not isinstance(value, str):
++                raise TypeError(
++                    f"env_scope value for {key!r} must be str or None, "
++                    f"got {type(value).__name__}"
++                )
++        layer: dict[str, str | None] = dict(env)
++        self._env_scopes.append(layer)
++        try:
++            yield
++        finally:
++            if not self._env_scopes or self._env_scopes[-1] is not layer:
++                raise RuntimeError("env_scope exited out of order")
++            self._env_scopes.pop()
+ 
+     @contextlib.contextmanager
+     def isolation(
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..0ab1a8a 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -674,3 +674,14 @@ def __getattr__(name: str) -> object:
+         return globals()[f"_{name}"]
+ 
+     raise AttributeError(name)
++
++
++def _merge_env_layers(layers):
++    """Merge environment layers ordered lowest to highest priority. Later
++    layers override earlier ones per key. None is kept as an unset marker.
++    Returns a new dict and never mutates the inputs.
++    """
++    result = {}
++    for layer in layers:
++        result.update(layer)
++    return result

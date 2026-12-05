@@ -1,0 +1,32 @@
+  pre-registered run plan, sha256 6806c20b7143672e...
+
+=== candidate 1: termui x api ===
+  [FAIL] color-standard-support :: propose (not_novel) - proposal lists no new public names
+  [PASS] color-system-env-vars :: propose
+  [FAIL] color-system-env-vars :: gold (too_small) - gold adds 41 lines in 3 files (need 60 lines, 2 files)
+  [PASS] color-system-env-vars :: grow-spec
+  [PASS] color-system-env-vars :: gold
+  [FAIL] color-system-env-vars :: tests-static (rule_not_covered) - rules with < 2 tests named test_r<N>_: ['R8']
+  [FAIL] color-system-env-vars :: tests-static (syntax_error) - tests line 1: invalid syntax
+  [PASS] color-system-env-vars :: tests-static
+  [PASS] color-system-env-vars :: spec-trace
+  [FAIL] color-system-env-vars :: red-green-regression (regression_broken) - gold breaks 1 existing tests: ['tests/test_info_dict.py::test_context']
+  ! gemini:gemini-3-flash-preview: daily free quota used up; skipping it for the rest of this run
+  ! gemini:gemini-3-flash-preview failed (HTTP 429 daily quota: {
+  "error": {
+    "code": 429,
+    "message": "You exceed); switching to backup gemini:gemini-3.6-flash
+  ! gemini:gemini-3-flash-preview failed (gemini:gemini-3-flash-preview: daily free quota already used up today); switching to backup gemini:gemini-3.6-flash
+  ! gemini:gemini-3-flash-preview failed (gemini:gemini-3-flash-preview: daily free quota already used up today); switching to backup gemini:gemini-3.6-flash
+  ! gemini:gemini-3-flash-preview failed (gemini:gemini-3-flash-preview: daily free quota already used up today); switching to backup gemini:gemini-3.6-flash
+  [PASS] color-system-env-vars :: gold
+  [FAIL] color-system-env-vars :: red-green-regression (too_few_tests) - 22 fail_to_pass tests, need 25
+  ! gemini:gemini-3-flash-preview failed (gemini:gemini-3-flash-preview: daily free quota already used up today); switching to backup gemini:gemini-3.6-flash
+  [PASS] color-system-env-vars :: tests-static
+  [PASS] color-system-env-vars :: spec-trace
+  [PASS] color-system-env-vars :: red-green-regression
+  ! gemini:gemini-3-flash-preview failed (gemini:gemini-3-flash-preview: daily free quota already used up today); switching to backup gemini:gemini-3.6-flash
+  [FAIL] color-system-env-vars :: mutation-round-0 (mutants_survive) - 49/65 killed
+  ! gemini:gemini-3-flash-preview failed (gemini:gemini-3-flash-preview: daily free quota already used up today); switching to backup gemini:gemini-3.6-flash
+  [PASS] color-system-env-vars :: red-green-regression
+  [PASS] color-system-env-vars :: mutation-round-1

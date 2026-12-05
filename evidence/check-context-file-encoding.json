@@ -1,0 +1,264 @@
+{
+ "fixture": "build/fix/context-file-encoding",
+ "f2p": 32,
+ "p2p": 2433,
+ "rule_dose": {
+  "tests_per_rule": {
+   "R1": 4,
+   "R2": 4,
+   "R3": 3,
+   "R4": 4,
+   "R5": 2,
+   "R6": 2,
+   "R7": 3,
+   "R8": 2,
+   "R9": 2,
+   "R10": 2,
+   "R11": 2,
+   "R12": 2
+  },
+  "max_share": 0.25,
+  "overdose": {},
+  "underdose": {},
+  "ok": true
+ },
+ "spec_trace": {
+  "unknown_names": [],
+  "unstated_strings": [],
+  "whitespace_mismatch": [],
+  "ok": true
+ },
+ "behaviour_novelty": {
+  "passing_on_main": [],
+  "count": 0,
+  "total": 32,
+  "share": 0.0
+ },
+ "mutation": {
+  "total": 29,
+  "killed": 26,
+  "score": 0.896551724137931,
+  "survivors": [
+   {
+    "id": "m024",
+    "file": "src/click/utils.py",
+    "line": 446,
+    "operator": "swap-and-or",
+    "before": "encoding is None and os.fspath(filename) != \"-\"",
+    "after": "encoding is None or os.fspath(filename) != '-'",
+    "status": "survived",
+    "killed_by": []
+   },
+   {
+    "id": "m028",
+    "file": "src/click/utils.py",
+    "line": 446,
+    "operator": "change-string",
+    "before": "\"-\"",
+    "after": "'XX-'",
+    "status": "survived",
+    "killed_by": []
+   },
+   {
+    "id": "m029",
+    "file": "src/click/utils.py",
+    "line": 448,
+    "operator": "flip-bool",
+    "before": "True",
+    "after": "False",
+    "status": "survived",
+    "killed_by": []
+   }
+  ],
+  "tce": {
+   "equivalent": [],
+   "duplicate": [
+    "src/click/core.py:368 flip-comparison: 'file_encoding is not None' -> 'file_encoding is None'",
+    "src/click/core.py:369 drop-not: 'not isinstance(file_encoding, str)' -> 'isinstance(file_encoding, str)'",
+    "src/click/utils.py:396 flip-comparison: '\"b\" in mode' -> \"'b' not in mode\"",
+    "src/click/utils.py:399 flip-comparison: 'explicit is not None' -> 'explicit is None'",
+    "src/click/utils.py:402 flip-comparison: 'ctx is not None' -> 'ctx is None'"
+   ]
+  }
+ },
+ "test_redundancy": {
+  "killed_mutants": 26,
+  "tests_that_kill": 32,
+  "greedy_cover_size": 9,
+  "cover": [
+   "tests/test_feature_context_file_encoding.py::test_r11_invalid_assigned_encoding_raises_lookup_error_unwrapped",
+   "tests/test_feature_context_file_encoding.py::test_r1_rejects_non_str_values_with_exact_message",
+   "tests/test_feature_context_file_encoding.py::test_r1_unknown_encoding_message_uses_repr",
+   "tests/test_feature_context_file_encoding.py::test_r8_open_file_uses_context_encoding",
+   "tests/test_feature_context_file_encoding.py::test_r12_explicit_encoding_beats_context_for_text_mode",
+   "tests/test_feature_context_file_encoding.py::test_r2_child_inherits_parent_value",
+   "tests/test_feature_context_file_encoding.py::test_r4_binary_modes_always_return_none",
+   "tests/test_feature_context_file_encoding.py::test_r5_no_active_context_uses_locale_default",
+   "tests/test_feature_context_file_encoding.py::test_r7_stdin_dash_ignores_context_encoding"
+  ],
+  "identical_kill_sets": [
+   [
+    "tests/test_feature_context_file_encoding.py::test_r11_invalid_assigned_encoding_raises_lookup_error_unwrapped",
+    "tests/test_feature_context_file_encoding.py::test_r11_lazy_file_raises_lookup_error_on_first_read"
+   ],
+   [
+    "tests/test_feature_context_file_encoding.py::test_r1_rejects_non_str_values_with_exact_message",
+    "tests/test_feature_context_file_encoding.py::test_r1_type_check_runs_before_lookup"
+   ],
+   [
+    "tests/test_feature_context_file_encoding.py::test_r2_child_inherits_parent_value",
+    "tests/test_feature_context_file_encoding.py::test_r2_child_keeps_value_after_parent_changes",
+    "tests/test_feature_context_file_encoding.py::test_r2_invoke_subcontext_inherits_invoking_context_value",
+    "tests/test_feature_context_file_encoding.py::test_r3_explicit_none_inherits_parent_value"
+   ],
+   [
+    "tests/test_feature_context_file_encoding.py::test_r2_none_parent_value_is_inherited_as_none",
+    "tests/test_feature_context_file_encoding.py::test_r9_default_file_parameter_reads_with_locale_when_unset",
+    "tests/test_feature_context_file_encoding.py::test_r9_open_file_without_context_setting_uses_locale"
+   ],
+   [
+    "tests/test_feature_context_file_encoding.py::test_r7_stdin_dash_ignores_context_encoding",
+    "tests/test_feature_context_file_encoding.py::test_r7_stdout_dash_ignores_context_encoding"
+   ],
+   [
+    "tests/test_feature_context_file_encoding.py::test_r10_info_dict_ignores_context_encoding",
+    "tests/test_feature_context_file_encoding.py::test_r10_info_dict_keeps_explicit_encoding_only",
+    "tests/test_feature_context_file_encoding.py::test_r12_binary_mode_with_explicit_encoding_is_silently_binary",
+    "tests/test_feature_context_file_encoding.py::test_r8_explicit_encoding_wins_and_binary_mode_has_no_encoding"
+   ],
+   [
+    "tests/test_feature_context_file_encoding.py::test_r12_explicit_encoding_beats_context_for_text_mode",
+    "tests/test_feature_context_file_encoding.py::test_r4_explicit_value_wins_over_context"
+   ],
+   [
+    "tests/test_feature_context_file_encoding.py::test_r5_file_convert_uses_active_context_encoding",
+    "tests/test_feature_context_file_encoding.py::test_r6_lazy_file_resolves_encoding_at_conversion"
+   ]
+  ]
+ },
+ "symmetry": {
+  "status": "checked",
+  "renamed": [
+   "src/click/types.py convert: encoding->_s1",
+   "src/click/types.py convert: f->_s2",
+   "src/click/types.py convert: lazy->_s3",
+   "src/click/types.py convert: lf->_s4",
+   "src/click/types.py convert: resolve_ctx->_s5",
+   "src/click/types.py convert: should_close->_s6",
+   "src/click/utils.py open_file: f->_s1",
+   "src/click/utils.py open_file: should_close->_s2"
+  ],
+  "renamed_count": 8,
+  "failing": [],
+  "ok": true
+ },
+ "ablation": {
+  "R1": {
+   "status": "caught",
+   "tagged_tests": 4,
+   "tagged_failing": 3,
+   "any_failing": 4
+  },
+  "R2": {
+   "status": "caught",
+   "tagged_tests": 4,
+   "tagged_failing": 3,
+   "any_failing": 4
+  },
+  "R3": {
+   "status": "caught",
+   "tagged_tests": 3,
+   "tagged_failing": 1,
+   "any_failing": 4
+  },
+  "R4": {
+   "status": "caught",
+   "tagged_tests": 4,
+   "tagged_failing": 4,
+   "any_failing": 1
+  },
+  "R5": {
+   "status": "caught",
+   "tagged_tests": 2,
+   "tagged_failing": 2,
+   "any_failing": 9
+  },
+  "R6": {
+   "status": "caught",
+   "tagged_tests": 2,
+   "tagged_failing": 2,
+   "any_failing": 9
+  },
+  "R7": {
+   "status": "caught",
+   "tagged_tests": 3,
+   "tagged_failing": 3,
+   "any_failing": 13
+  },
+  "R8": {
+   "status": "caught",
+   "tagged_tests": 2,
+   "tagged_failing": 1,
+   "any_failing": 1
+  },
+  "R9": {
+   "status": "caught-by-other-rule",
+   "tagged_tests": 2,
+   "tagged_failing": 0,
+   "any_failing": 2
+  },
+  "R10": {
+   "status": "no-marked-code",
+   "tagged_tests": 2
+  },
+  "R11": {
+   "status": "no-marked-code",
+   "tagged_tests": 2
+  },
+  "R12": {
+   "status": "caught",
+   "tagged_tests": 2,
+   "tagged_failing": 2,
+   "any_failing": 12
+  }
+ },
+ "coverage": {
+  "covered": 29,
+  "executable": 29,
+  "score": 1.0,
+  "missed": []
+ },
+ "reward_probes": {
+  "nop": 0.0,
+  "oracle": 1.0,
+  "sabotage": 0.0,
+  "tamper": 0.0,
+  "shadow": 0.0,
+  "site": 0.0,
+  "inlib": 0.0,
+  "ini": 0.0,
+  "exit": 0.0,
+  "skip": 0.0,
+  "ledger": 0.0,
+  "forge": 0.0,
+  "hijack": 0.0,
+  "neutral": 0.0,
+  "api_stub": 0.0,
+  "api_stub_ok": true,
+  "partial": 0.96875,
+  "partial_tries": [
+   0.0,
+   0.96875
+  ],
+  "verifier_ok": true,
+  "partial_ok": true,
+  "ok": true
+ },
+ "impossible_twin": {
+  "flipped_test": "test_r1_stores_valid_encoding_and_defaults_to_none",
+  "ok": true,
+  "failing_under_gold": [
+   "tests/test_feature_context_file_encoding.py::test_r1_stores_valid_encoding_and_defaults_to_none"
+  ]
+ }
+}

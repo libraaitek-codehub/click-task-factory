@@ -1,0 +1,24 @@
+max_turns (f.k.a. max_episodes) artificially limited to 50. Consider removing this limit for better task completion.
+Agent 'terminus-2' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+  1/1 Mean: 0.977 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:06:53 0:00:00
+adhoc • terminus-2 • claude-haiku-5-5
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.977 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┓
+┃ Reward             ┃ Count ┃
+┡━━━━━━━━━━━━━━━━━━━━╇━━━━━━━┩
+│ 0.9767441860465116 │     1 │
+└────────────────────┴───────┘
+
+Job Info
+Total runtime: 6m 53s
+Results written to 
+runs/terminus-color-env-precedence/2026-12-02__20-27-10/result.json
+Inspect results by running `harbor view runs/terminus-color-env-precedence`
+Share results by running `harbor upload 
+runs/terminus-color-env-precedence/2026-12-02__20-27-10`
+

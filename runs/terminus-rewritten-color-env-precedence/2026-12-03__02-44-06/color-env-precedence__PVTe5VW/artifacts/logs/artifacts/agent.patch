@@ -1,0 +1,159 @@
+diff --git a/src/click/globals.py b/src/click/globals.py
+index a2f9172..64da3d5 100644
+--- a/src/click/globals.py
++++ b/src/click/globals.py
+@@ -1,9 +1,12 @@
+ from __future__ import annotations
+ 
++import os
+ import typing as t
+ from threading import local
+ 
+ if t.TYPE_CHECKING:
++    import collections.abc as cabc
++
+     from .core import Context
+ 
+ _local = local()
+@@ -51,10 +54,58 @@ def pop_context() -> None:
+     _local.stack.pop()
+ 
+ 
+-def resolve_color_default(color: bool | None = None) -> bool | None:
+-    """Internal helper to get the default value of the color flag.  If a
+-    value is passed it's returned unchanged, otherwise it's looked up from
+-    the current context.
++def _environment_value(environ: cabc.Mapping[str, str], key: str) -> str | None:
++    """Return the value of *key* from *environ*, or None if absent.
++
++    Raises TypeError if the value is present but is not a str.
++    """
++    if key not in environ:
++        return None
++
++    value = environ[key]
++
++    if not isinstance(value, str):
++        raise TypeError(
++            f"color_from_environment: environment value for {key!r} must be str,"
++            f" not {type(value).__name__}"
++        )
++
++    return value
++
++
++def color_from_environment(
++    environ: cabc.Mapping[str, str] | None = None,
++) -> bool | None:
++    """Decide the colour setting from the ``NO_COLOR`` and ``FORCE_COLOR``
++    environment variables.
++
++    ``NO_COLOR`` set to any non-empty string returns ``False``. Otherwise,
++    ``FORCE_COLOR`` set to a non-empty string other than ``"0"`` returns
++    ``True``. In every other case this returns ``None``, meaning the
++    environment does not decide.
++
++    :param environ: the mapping to read. Defaults to :data:`os.environ`,
++                    which is read at call time.
++    :raises TypeError: if either variable is present with a non-str value.
++    """
++    if environ is None:
++        environ = os.environ
++
++    no_color = _environment_value(environ, "NO_COLOR")
++    force_color = _environment_value(environ, "FORCE_COLOR")
++
++    if no_color:
++        return False
++
++    if force_color and force_color != "0":
++        return True
++
++    return None
++
++
++def _resolve_context_color(color: bool | None = None) -> bool | None:
++    """Like :func:`resolve_color_default` but never consults the environment.
++    Used by prompts and progress bars, which keep their existing behaviour.
+     """
+     if color is not None:
+         return color
+@@ -65,3 +116,22 @@ def resolve_color_default(color: bool | None = None) -> bool | None:
+         return ctx.color
+ 
+     return None
++
++
++def resolve_color_default(color: bool | None = None) -> bool | None:
++    """Internal helper to get the default value of the color flag.
++
++    The precedence is: an explicit ``color`` value, then the current
++    context's ``color`` when it is not None, then
++    :func:`color_from_environment`. If all of those are unset, None is
++    returned so that the caller falls back to the isatty check.
++    """
++    if color is not None:
++        return color
++
++    ctx = get_current_context(silent=True)
++
++    if ctx is not None and ctx.color is not None:
++        return ctx.color
++
++    return color_from_environment()
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..e97704a 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -17,6 +17,7 @@ from ._compat import isatty
+ from ._compat import strip_ansi
+ from .exceptions import Abort
+ from .exceptions import UsageError
++from .globals import _resolve_context_color
+ from .globals import resolve_color_default
+ from .types import Choice
+ from .types import convert_type
+@@ -96,7 +97,7 @@ def _readline_prompt(func: t.Callable[[str], str], text: str, err: bool) -> str:
+ 
+     # Look up ``should_strip_ansi`` on the module so that ``CliRunner``,
+     # which patches it there during test isolation, is honored.
+-    if _compat.should_strip_ansi(stream, resolve_color_default()):
++    if _compat.should_strip_ansi(stream, _resolve_context_color()):
+         text = strip_ansi(text)
+ 
+     if err:
+@@ -578,7 +579,7 @@ def progressbar(
+     """
+     from ._termui_impl import ProgressBar
+ 
+-    color = resolve_color_default(color)
++    color = _resolve_context_color(color)
+     return ProgressBar(
+         iterable=iterable,
+         length=length,
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..3831500 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -560,6 +560,13 @@ class CliRunner:
+ 
+         pdb.Pdb.__init__ = _patched_pdb_init  # type: ignore[assignment]
+ 
++        from . import globals as _click_globals
++
++        old_color_from_environment = _click_globals.color_from_environment
++        # Colour is decided by the runner's should_strip_ansi override (driven by
++        # ``color``), so the environment is never consulted during isolation.
++        _click_globals.color_from_environment = lambda environ=None: None
++
+         old_env = {}
+         try:
+             for key, value in env.items():
+@@ -591,6 +598,7 @@ class CliRunner:
+             _compat.should_strip_ansi = old__compat_should_strip_ansi
+             formatting.FORCED_WIDTH = old_forced_width
+             pdb.Pdb.__init__ = old_pdb_init  # type: ignore[method-assign]
++            _click_globals.color_from_environment = old_color_from_environment
+ 
+     def invoke(
+         self,

@@ -1,0 +1,129 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..71eb4df 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import collections.abc as cabc
++import re
+ import enum
+ import errno
+ import inspect
+@@ -20,6 +21,7 @@ from gettext import ngettext
+ from itertools import repeat
+ from types import TracebackType
+ 
++from .formatting import substitute_help_vars as _substitute_help_vars
+ from . import types
+ from ._utils import FLAG_NEEDS_VALUE
+ from ._utils import UNSET
+@@ -360,6 +362,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        help_vars: cabc.Mapping[str, str] | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +510,15 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        #: User-defined help variables for ``{name}`` substitution in help
++        #: text and epilogs. ``None`` means help variables are disabled.
++        if help_vars is not None:
++            self._help_vars = dict(help_vars)
++        elif parent is not None and parent._help_vars is not None:
++            self._help_vars = dict(parent._help_vars)
++        else:
++            self._help_vars = None
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+@@ -715,6 +727,27 @@ class Context:
+ 
+         return exit_result
+ 
++    def set_help_var(self, name: str, value: str) -> None:
++        """Set a help variable for ``{name}`` substitution in help text and
++        epilogs. Enables help variables on this context if needed.
++        """
++        if name == "command_path" or re.fullmatch("[a-z_][a-z0-9_]*", name) is None:
++            raise ValueError(f"invalid help variable name '{name}'")
++
++        if self._help_vars is None:
++            self._help_vars = {}
++
++        if name not in self._help_vars and len(self._help_vars) >= 16:
++            raise RuntimeError("too many help variables (limit is 16)")
++
++        self._help_vars[name] = value
++
++    def reset_help_vars(self) -> None:
++        """Disable help variable substitution for this context and discard
++        all user-defined variables. The parent and children are unaffected.
++        """
++        self._help_vars = None
++
+     @property
+     def command_path(self) -> str:
+         """The computed command path.  This is used for the ``usage``
+@@ -1279,7 +1312,8 @@ class Command:
+         """Writes the help text to the formatter if it exists."""
+         if self.help is not None:
+             # truncate the help text to the first form feed
+-            text = inspect.cleandoc(self.help).partition("\f")[0]
++            text = _substitute_help_vars(self.help, ctx.command_path, ctx._help_vars)
++            text = inspect.cleandoc(text).partition("\f")[0]
+         else:
+             text = ""
+ 
+@@ -1321,7 +1355,8 @@ class Command:
+     def format_epilog(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes the epilog into the formatter if it exists."""
+         if self.epilog:
+-            epilog = inspect.cleandoc(self.epilog)
++            epilog = _substitute_help_vars(self.epilog, ctx.command_path, ctx._help_vars)
++            epilog = inspect.cleandoc(epilog)
+             formatter.write_paragraph()
+ 
+             with formatter.indentation():
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..053dd62 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import collections.abc as cabc
++import re
+ from contextlib import contextmanager
+ from gettext import gettext as _
+ 
+@@ -318,3 +319,24 @@ def join_options(options: cabc.Iterable[str]) -> tuple[str, bool]:
+ 
+     rv.sort(key=lambda x: x[0])
+     return ", ".join(x[1] for x in rv), any_prefix_is_slash
++
++
++def substitute_help_vars(
++    text: str, command_path: str, variables: cabc.Mapping[str, str] | None
++) -> str:
++    """Replace exact ``{command_path}`` and ``{name}`` tokens in ``text``.
++
++    Replacement is a single left-to-right pass, so substituted values are
++    never scanned again. Unknown tokens and other braces are left untouched.
++    When ``variables`` is None the text is returned unchanged.
++    """
++    if variables is None:
++        return text
++
++    values = dict(variables)
++    values["command_path"] = command_path
++
++    def _replace(match: re.Match[str]) -> str:
++        return values.get(match.group(1), match.group(0))
++
++    return re.sub("{([a-z_][a-z0-9_]*)}", _replace, text)

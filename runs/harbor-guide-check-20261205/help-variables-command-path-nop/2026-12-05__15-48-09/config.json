@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "runs/harbor-guide-check-20261205/help-variables-command-path-nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/help-variables-command-path"
+        }
+    ]
+}

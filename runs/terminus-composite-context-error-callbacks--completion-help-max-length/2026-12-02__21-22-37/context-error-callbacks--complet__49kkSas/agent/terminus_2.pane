@@ -1,0 +1,1210 @@
+[?2004hroot@864989b9492a:/app# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@864989b9492a:/app# clear
+[?2004l[H[J[3J[?2004hroot@864989b9492a:/app# cd /app && git status | head -5 && ls && ls src/click && wc -l src/click/core.py src/click/shell_completion.py src/click/formatting.py src/click/decorators.py
+[?2004lHEAD detached at cf19179
+nothing to commit, working tree clean
+CHANGES.md  LICENSE.txt  README.md  docs  examples  pyproject.toml  src  tests	uv.lock
+__init__.py  _termui_impl.py  _utils.py       core.py	     exceptions.py  globals.py	py.typed	     termui.py	 types.py
+_compat.py   _textwrap.py     _winconsole.py  decorators.py  formatting.py  parser.py	shell_completion.py  testing.py  utils.py
+  3825 src/click/core.py
+   796 src/click/shell_completion.py
+   320 src/click/formatting.py
+   625 src/click/decorators.py
+  5566 total
+[?2004hroot@864989b9492a:/app# grep -n 'def scope\|def close\|def make_context\|def invoke\|def main\|_close_callbacks\|def call_on_close\|def __init__\|def parse_args\|_exit_stack' src/click/core.py | head -80
+[?2004l339:    _close_callbacks: list[t.Callable[[], t.Any]]
+343:    _exit_stack: ExitStack
+345:    def __init__(
+510:        self._close_callbacks = []
+518:        self._exit_stack = ExitStack()
+573:    def scope(self, cleanup: bool = True) -> cabc.Generator[Context]:
+679:        return self._exit_stack.enter_context(context_manager)
+681:    def call_on_close(self, f: t.Callable[..., t.Any]) -> t.Callable[..., t.Any]:
+691:        return self._exit_stack.callback(f)
+693:    def close(self) -> None:
+712:        exit_result = self._exit_stack.__exit__(exc_type, exc_value, tb)
+714:        self._exit_stack = ExitStack()
+854:    def invoke(
+859:    def invoke(self, callback: Command, /, *args: t.Any, **kwargs: t.Any) -> t.Any: ...
+861:    def invoke(
+1036:    def __init__(
+1330:    def make_context(
+1367:    def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+1400:    def invoke(self, ctx: Context) -> t.Any:
+1464:    def main(
+1474:    def main(
+1483:    def main(
+1730:    def __init__(
+2006:    def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+2020:    def invoke(self, ctx: Context) -> t.Any:
+2159:    def __init__(
+2328:    def __init__(
+2983:    def __init__(
+3713:    def __init__(
+[?2004hroot@864989b9492a:/app# sed -n 505,530p src/click/core.py && echo ---- && sed -n 570,600p src/click/core.py && echo ---- && sed -n 676,720p src/click/core.py
+[?2004l            show_default = parent.show_default
+
+        #: Show option default values when formatting help text.
+        self.show_default = show_default
+
+        self._close_callbacks = []
+        self._depth = 0
+        self._parameter_source = {}
+        # Tracks whether the option that currently owns each parameter slot in
+        # :attr:`params` had its ``default`` set explicitly by the user. Used to
+        # tie-break feature-switch groups where multiple options share a parameter name
+        # and both fall back to their default value.
+        self._param_default_explicit = {}
+        self._exit_stack = ExitStack()
+
+    @property
+    def protected_args(self) -> list[str]:
+        import warnings
+
+        warnings.warn(
+            "'protected_args' is deprecated and will be removed in Click 9.0."
+            " 'args' will contain remaining unparsed tokens.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        return self._protected_args
+----
+        return exit_result
+
+    @contextmanager
+    def scope(self, cleanup: bool = True) -> cabc.Generator[Context]:
+        """This helper method can be used with the context object to promote
+        it to the current thread local (see :func:`get_current_context`).
+        The default behavior of this is to invoke the cleanup functions which
+        can be disabled by setting `cleanup` to `False`.  The cleanup
+        functions are typically used for things such as closing file handles.
+
+        If the cleanup is intended the context object can also be directly
+        used as a context manager.
+
+        Example usage::
+
+            with ctx.scope():
+                assert get_current_context() is ctx
+
+        This is equivalent::
+
+            with ctx:
+                assert get_current_context() is ctx
+
+        .. versionadded:: 5.0
+
+        :param cleanup: controls if the cleanup functions should be run or
+                        not.  The default is to run these functions.  In
+                        some situations the context only wants to be
+                        temporarily pushed in which case this can be disabled.
+                        Nested pushes automatically defer the cleanup.
+        """
+----
+
+        .. versionadded:: 8.0
+        """
+        return self._exit_stack.enter_context(context_manager)
+
+    def call_on_close(self, f: t.Callable[..., t.Any]) -> t.Callable[..., t.Any]:
+        """Register a function to be called when the context tears down.
+
+        This can be used to close resources opened during the script
+        execution. Resources that support Python's context manager
+        protocol which would be used in a ``with`` statement should be
+        registered with :meth:`with_resource` instead.
+
+        :param f: The function to execute on teardown.
+        """
+        return self._exit_stack.callback(f)
+
+    def close(self) -> None:
+        """Invoke all close callbacks registered with
+        :meth:`call_on_close`, and exit all context managers entered
+        with :meth:`with_resource`.
+        """
+        self._close_with_exception_info(None, None, None)
+
+    def _close_with_exception_info(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        tb: TracebackType | None,
+    ) -> bool | None:
+        """Unwind the exit stack by calling its :meth:`__exit__` providing the exception
+        information to allow for exception handling by the various resources registered
+        using :meth;`with_resource`
+
+        :return: Whatever ``exit_stack.__exit__()`` returns.
+        """
+        exit_result = self._exit_stack.__exit__(exc_type, exc_value, tb)
+        # In case the context is reused, create a new exit stack.
+        self._exit_stack = ExitStack()
+
+        return exit_result
+
+    @property
+    def command_path(self) -> str:
+        """The computed command path.  This is used for the ``usage``
+[?2004hroot@864989b9492a:/app# sed -n 1330,1366p src/click/core.py && echo ---- && sed -n 1400,1420p src/click/core.py
+[?2004l    def make_context(
+        self,
+        info_name: str | None,
+        args: list[str],
+        parent: Context | None = None,
+        **extra: t.Any,
+    ) -> Context:
+        """This function when given an info name and arguments will kick
+        off the parsing and create a new :class:`Context`.  It does not
+        invoke the actual command callback though.
+
+        To quickly customize the context class used without overriding
+        this method, set the :attr:`context_class` attribute.
+
+        :param info_name: the info name for this invocation.  Generally this
+                          is the most descriptive name for the script or
+                          command.  For the toplevel script it's usually
+                          the name of the script, for commands below it's
+                          the name of the command.
+        :param args: the arguments to parse as list of strings.
+        :param parent: the parent context if available.
+        :param extra: extra keyword arguments forwarded to the context
+                      constructor.
+
+        .. versionchanged:: 8.0
+            Added the :attr:`context_class` attribute.
+        """
+        for key, value in self.context_settings.items():
+            if key not in extra:
+                extra[key] = value
+
+        ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+
+        with ctx.scope(cleanup=False):
+            self.parse_args(ctx, args)
+        return ctx
+
+----
+    def invoke(self, ctx: Context) -> t.Any:
+        """Given a context, this invokes the attached callback (if it exists)
+        in the right way.
+        """
+        if self.deprecated:
+            message = _(
+                "DeprecationWarning: The command {name!r} is deprecated.{extra_message}"
+            ).format(
+                name=self.name,
+                extra_message=_format_deprecated_suffix(self.deprecated),
+            )
+            echo(style(message, fg="red"), err=True)
+
+        if self.callback is not None:
+            return ctx.invoke(self.callback, **ctx.params)
+
+    def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:
+        """Return a list of completions for the incomplete value. Looks
+        at the names of options and chained multi-commands.
+
+        Any command could be part of a chained multi-command, so sibling
+[?2004hroot@864989b9492a:/app# sed -n 1420,1465p src/click/core.py && echo ---- && sed -n 1483,1500p src/click/core.py
+[?2004l        Any command could be part of a chained multi-command, so sibling
+        commands are valid at any point during command completion.
+
+        :param ctx: Invocation context for this command.
+        :param incomplete: Value being completed. May be empty.
+
+        .. versionadded:: 8.0
+        """
+        from click.shell_completion import CompletionItem
+
+        results: list[CompletionItem] = []
+
+        if incomplete and not incomplete[0].isalnum():
+            for param in self.get_params(ctx):
+                if (
+                    not isinstance(param, Option)
+                    or param.hidden
+                    or (
+                        not param.multiple
+                        and ctx.get_parameter_source(param.name)
+                        is ParameterSource.COMMANDLINE
+                    )
+                ):
+                    continue
+
+                results.extend(
+                    CompletionItem(name, help=param.help)
+                    for name in [*param.opts, *param.secondary_opts]
+                    if name.startswith(incomplete)
+                )
+
+        while ctx.parent is not None:
+            ctx = ctx.parent
+
+            if isinstance(ctx.command, Group) and ctx.command.chain:
+                results.extend(
+                    CompletionItem(name, help=command.get_short_help_str())
+                    for name, command in _complete_visible_commands(ctx, incomplete)
+                    if name not in ctx._protected_args
+                )
+
+        return results
+
+    @t.overload
+    def main(
+        self,
+----
+    def main(
+        self,
+        args: cabc.Sequence[str] | None = None,
+        prog_name: str | None = None,
+        complete_var: str | None = None,
+        standalone_mode: bool = True,
+        windows_expand_args: bool = True,
+        **extra: t.Any,
+    ) -> t.Any:
+        """This is the way to invoke a script with all the bells and
+        whistles as a command line application.  This will always terminate
+        the application after a call.  If this is not wanted, ``SystemExit``
+        needs to be caught.
+
+        This method is also available by directly calling the instance of
+        a :class:`Command`.
+
+        :param args: the arguments that should be used for parsing.  If not
+[?2004hroot@864989b9492a:/app# sed -n 600,625p src/click/core.py && echo ---- && sed -n 655,676p src/click/core.py && echo ---- && sed -n 861,880p src/click/core.py
+[?2004l        """
+        if not cleanup:
+            self._depth += 1
+        try:
+            with self as rv:
+                yield rv
+        finally:
+            if not cleanup:
+                self._depth -= 1
+
+    @property
+    def meta(self) -> dict[str, t.Any]:
+        """This is a dictionary which is shared with all the contexts
+        that are nested.  It exists so that click utilities can store some
+        state here if they need to.  It is however the responsibility of
+        that code to manage this dictionary well.
+
+        The keys are supposed to be unique dotted strings.  For instance
+        module paths are a good choice for it.  What is stored in there is
+        irrelevant for the operation of click.  However what is important is
+        that code that places data here adheres to the general semantics of
+        the system.
+
+        Example usage::
+
+            LANG_KEY = f'{__name__}.lang'
+----
+        popped.
+
+        Uses :meth:`contextlib.ExitStack.enter_context`. It calls the
+        resource's ``__enter__()`` method and returns the result. When
+        the context is popped, it closes the stack, which calls the
+        resource's ``__exit__()`` method.
+
+        To register a cleanup function for something that isn't a
+        context manager, use :meth:`call_on_close`. Or use something
+        from :mod:`contextlib` to turn it into a context manager first.
+
+        .. code-block:: python
+
+            @click.group()
+            @click.option("--name")
+            @click.pass_context
+            def cli(ctx):
+                ctx.obj = ctx.with_resource(connect_db(name))
+
+        :param context_manager: The context manager to enter.
+        :return: Whatever ``context_manager.__enter__()`` returns.
+
+----
+    def invoke(
+        self, callback: Command | t.Callable[..., V], /, *args: t.Any, **kwargs: t.Any
+    ) -> t.Any | V:
+        """Invokes a command callback in exactly the way it expects.  There
+        are two ways to invoke this method:
+
+        1.  the first argument can be a callback and all other arguments and
+            keyword arguments are forwarded directly to the function.
+        2.  the first argument is a click command object.  In that case all
+            arguments are forwarded as well but proper click parameters
+            (options and click arguments) must be keyword arguments and Click
+            will fill in defaults.
+
+        .. versionchanged:: 8.0
+            All ``kwargs`` are tracked in :attr:`params` so they will be
+            passed if :meth:`forward` is called at multiple levels.
+
+        .. versionchanged:: 3.2
+            A new context is created, and missing arguments use default values.
+        """
+[?2004hroot@864989b9492a:/app# grep -n 'except\|try:' src/click/core.py | sed -n '1,200p' | awk -F: '$1>1500 && $1<1720'
+[?2004l1511:                                handle exceptions and convert them into
+1557:        try:
+1558:            try:
+1571:            except Exit as e:
+1584:            except Abort:
+1589:            except (EOFError, KeyboardInterrupt) as e:
+1597:            except ClickException as e:
+1602:            except OSError as e:
+1613:        except (EOFError, KeyboardInterrupt):
+[?2004hroot@864989b9492a:/app# grep -n 'def __enter__\|def __exit__' src/click/core.py | head -4
+[?2004l553:    def __enter__(self) -> Self:
+558:    def __exit__(
+[?2004hroot@864989b9492a:/app# sed -n 1545,1625p src/click/core.py
+[?2004l        # Process shell completion requests and exit early.
+        self._main_shell_completion(extra, prog_name, complete_var)
+
+        # Every handler below takes the same two steps: propagate when
+        # standalone mode is disabled, otherwise collect the message and the
+        # exit code, and leave both to the teardown after the ``try``. The
+        # teardown writes the message and exits, and the outermost handler
+        # holds one policy for every interrupt arriving that late: the
+        # message may be lost, the intended exit code still wins.
+        report: cabc.Callable[[], None] | None = None
+        exit_code = 1
+
+        try:
+            try:
+                with self.make_context(prog_name, args, **extra) as ctx:
+                    rv = self.invoke(ctx)
+                    if not standalone_mode:
+                        return rv
+                    # it's not safe to `ctx.exit(rv)` here!
+                    # note that `rv` may actually contain data like "1" which
+                    # has obvious effects
+                    # more subtle case: `rv=[None, None]` can come out of
+                    # chained commands which all returned `None` -- so it's not
+                    # even always obvious that `rv` indicates success/failure
+                    # by its truthiness/falsiness
+                    ctx.exit()
+            except Exit as e:
+                if not standalone_mode:
+                    # in non-standalone mode, return the exit code
+                    # note that this is only reached if `self.invoke` above raises
+                    # an Exit explicitly -- thus bypassing the check there which
+                    # would return its result
+                    # the results of non-standalone execution may therefore be
+                    # somewhat ambiguous: if there are codepaths which lead to
+                    # `ctx.exit(1)` and to `return 1`, the caller won't be able to
+                    # tell the difference between the two
+                    return e.exit_code
+
+                exit_code = e.exit_code
+            except Abort:
+                if not standalone_mode:
+                    raise
+
+                report = _echo_aborted
+            except (EOFError, KeyboardInterrupt) as e:
+                # The blank line closes the terminal's ``^C`` echo.
+                echo(file=sys.stderr)
+
+                if not standalone_mode:
+                    raise Abort() from e
+
+                report = _echo_aborted
+            except ClickException as e:
+                if not standalone_mode:
+                    raise
+
+                report, exit_code = e.show, e.exit_code
+            except OSError as e:
+                if e.errno != errno.EPIPE:
+                    raise
+
+                sys.stdout = t.cast(t.TextIO, _PacifyFlushWrapper(sys.stdout))
+                sys.stderr = t.cast(t.TextIO, _PacifyFlushWrapper(sys.stderr))
+
+            if report is not None:
+                report()
+
+            sys.exit(exit_code)
+        except (EOFError, KeyboardInterrupt):
+            if not standalone_mode:
+                raise
+
+            sys.exit(exit_code)
+
+    def _main_shell_completion(
+        self,
+        ctx_args: cabc.MutableMapping[str, t.Any],
+        prog_name: str,
+        complete_var: str | None = None,
+    ) -> None:
+        """Check if the shell is asking for tab completion, process
+[?2004hroot@864989b9492a:/app# sed -n 880,900p src/click/core.py
+[?2004l        """
+        if isinstance(callback, Command):
+            other_cmd = callback
+
+            if other_cmd.callback is None:
+                raise TypeError(
+                    "The given command does not have a callback that can be invoked."
+                )
+            else:
+                callback = t.cast("t.Callable[..., V]", other_cmd.callback)
+
+            ctx = self._make_sub_context(other_cmd)
+
+            for param in other_cmd.params:
+                if param.name not in kwargs and param.expose_value:
+                    default_value = param.get_default(ctx)
+                    # We explicitly hide the :attr:`UNSET` value to the user, as we
+                    # choose to make it an implementation detail. And because ``invoke``
+                    # has been designed as part of Click public API, we return ``None``
+                    # instead.
+                    if default_value is UNSET:
+[?2004hroot@864989b9492a:/app# sed -n 540,572p src/click/core.py
+[?2004l                info = ctx.to_info_dict()
+
+        .. versionadded:: 8.0
+        """
+        return {
+            "command": self.command.to_info_dict(self),
+            "info_name": self.info_name,
+            "allow_extra_args": self.allow_extra_args,
+            "allow_interspersed_args": self.allow_interspersed_args,
+            "ignore_unknown_options": self.ignore_unknown_options,
+            "auto_envvar_prefix": self.auto_envvar_prefix,
+        }
+
+    def __enter__(self) -> Self:
+        self._depth += 1
+        push_context(self)
+        return self
+
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        tb: TracebackType | None,
+    ) -> bool | None:
+        self._depth -= 1
+        exit_result: bool | None = None
+        if self._depth == 0:
+            exit_result = self._close_with_exception_info(exc_type, exc_value, tb)
+        pop_context()
+
+        return exit_result
+
+    @contextmanager
+[?2004hroot@864989b9492a:/app# python3 - <<'PY'
+[?2004l[?2004h> p='src/click/core.py'
+[?2004l[?2004h> s=open(p).read()
+[?2004l[?2004h> def rep(old,new):
+[?2004l[?2004h>     global s
+[?2004l[?2004h>     assert s.count(old)==1, old[:80]
+[?2004l[?2004h>     s=s.replace(old,new)
+[?2004l[?2004h> rep('''        self._close_callbacks = []
+[?2004l[?2004h>         self._depth = 0
+[?2004l[?2004h> ''','''        self._close_callbacks = []
+[?2004l[?2004h>         self._error_handlers: list[t.Callable[[BaseException], t.Any]] = []
+[?2004l[?2004h>         self._depth = 0
+[?2004l[?2004h> ''')
+[?2004l[?2004h> rep('''        self._depth -= 1
+[?2004l[?2004h>         exit_result: bool | None = None
+[?2004l[?2004h>         if self._depth == 0:
+[?2004l[?2004h>             exit_result = self._close_with_exception_info(exc_type, exc_value, tb)
+[?2004l[?2004h>         pop_context()
+[?2004l[?2004h> 
+[?2004l[?2004h>         return exit_result
+[?2004l[?2004h> ''','''        self._depth -= 1
+[?2004l[?2004h>         exit_result: bool | None = None
+[?2004l[?2004h>         propagating = exc_value
+[?2004l[?2004h>         if exc_value is not None and self._error_handlers and not isinstance(exc_value, Exit):
+[?2004l[?2004h>             propagating = self._run_error_handlers(exc_value)
+[?2004l[?2004h>         if self._depth == 0:
+[?2004l[?2004h>             exit_result = self._close_with_exception_info(exc_type, exc_value, tb)
+[?2004l[?2004h>         pop_context()
+[?2004l[?2004h> 
+[?2004l[?2004h>         if propagating is not exc_value and propagating is not None:
+[?2004l[?2004h>             raise propagating
+[?2004l[?2004h>         return exit_result
+[?2004l[?2004h> ''')
+[?2004l[?2004h> rep('''    def call_on_close(self, f: t.Callable[..., t.Any]) -> t.Callable[..., t.Any]:
+[?2004l[?2004h> ''','''    def call_on_error(
+[?2004l[?2004h>         self, f: t.Callable[[BaseException], t.Any]
+[?2004l[?2004h>     ) -> t.Callable[[BaseException], t.Any]:
+[?2004l[?2004h>         self._error_handlers.append(f)
+[?2004l[?2004h>         return f
+[?2004l[?2004h> 
+[?2004l[?2004h>     def _run_error_handlers(self, exc_value: BaseException) -> BaseException:
+[?2004l[?2004h>         propagating = exc_value
+[?2004l[?2004h>         handlers = self._error_handlers
+[?2004l[?2004h>         self._error_handlers = []
+[?2004l[?2004h>         for handler in reversed(handlers):
+[?2004l[?2004h>             try:
+[?2004l[?2004h>                 handler(exc_value)
+[?2004l[?2004h>             except BaseException as e:
+[?2004l[?2004h>                 if e.__context__ is None and e is not exc_value:
+[?2004l[?2004h>                     e.__context__ = exc_value
+[?2004l[?2004h>                 propagating = e
+[?2004l[?2004h>         return propagating
+[?2004l[?2004h> 
+[?2004l[?2004h>     def call_on_close(self, f: t.Callable[..., t.Any]) -> t.Callable[..., t.Any]:
+[?2004l[?2004h> ''')
+[?2004l[?2004h> rep('''        exit_result = self._exit_stack.__exit__(exc_type, exc_value, tb)
+[?2004l[?2004h> ''','''        self._error_handlers = []
+[?2004l[?2004h>         exit_result = self._exit_stack.__exit__(exc_type, exc_value, tb)
+[?2004l[?2004h> ''')
+[?2004l[?2004h> rep('''        if self.callback is not None:
+[?2004l[?2004h>             return ctx.invoke(self.callback, **ctx.params)
+[?2004l[?2004h> ''','''        if self.callback is not None:
+[?2004l[?2004h>             for handler in getattr(self.callback, '__click_on_error__', []):
+[?2004l[?2004h>                 ctx.call_on_error(handler)
+[?2004l[?2004h>             return ctx.invoke(self.callback, **ctx.params)
+[?2004l[?2004h> ''')
+[?2004l[?2004h> open(p,'w').write(s)
+[?2004l[?2004h> print('core patched')
+[?2004l[?2004h> PY
+[?2004lcore patched
+[?2004hroot@864989b9492a:/app# python3 - <<'PY'
+[?2004l[?2004h> p='src/click/decorators.py'
+[?2004l[?2004h> s=open(p).read()
+[?2004l[?2004h> assert 'FC = ' in s and 'import typing as t' in s or 'import typing as t' in s
+[?2004l[?2004h> s=s.rstrip('\n')+'''
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def on_error(handler: t.Callable[[BaseException], t.Any]) -> t.Callable[[FC], FC]:
+[?2004l[?2004h>     def decorator(f: FC) -> FC:
+[?2004l[?2004h>         handlers = getattr(f, '__click_on_error__', None)
+[?2004l[?2004h>         if handlers is None:
+[?2004l[?2004h>             handlers = []
+[?2004l[?2004h>             f.__click_on_error__ = handlers  # type: ignore[attr-defined]
+[?2004l[?2004h>         handlers.insert(0, handler)
+[?2004l[?2004h>         return f
+[?2004l[?2004h> 
+[?2004l[?2004h>     return decorator
+[?2004l[?2004h> '''
+[?2004l[?2004h> open(p,'w').write(s)
+[?2004l[?2004h> print('decorators patched')
+[?2004l[?2004h> PY
+[?2004ldecorators patched
+[?2004hroot@864989b9492a:/app# grep -n 'decorators import\|__all__' src/click/__init__.py | head -20
+[?2004l18:from .decorators import argument as argument
+19:from .decorators import command as command
+20:from .decorators import confirmation_option as confirmation_option
+21:from .decorators import custom_version_option as custom_version_option
+22:from .decorators import group as group
+23:from .decorators import help_option as help_option
+24:from .decorators import make_pass_decorator as make_pass_decorator
+25:from .decorators import option as option
+26:from .decorators import pass_context as pass_context
+27:from .decorators import pass_obj as pass_obj
+28:from .decorators import password_option as password_option
+29:from .decorators import version_option as version_option
+[?2004hroot@864989b9492a:/app# python3 -c 'import click; from click.decorators import on_error; print(click.__version__)' && cat > /tmp/t_err.py <<'PY'
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.core import Context
+[?2004l[?2004h> from click.decorators import on_error
+[?2004l[?2004h> from click.exceptions import Exit
+[?2004l[?2004h> log = []
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.group()
+[?2004l[?2004h> @click.pass_context
+[?2004l[?2004h> def app(ctx):
+[?2004l[?2004h>     ctx.call_on_error(lambda e: log.append('G1'))
+[?2004l[?2004h>     ctx.call_on_error(lambda e: log.append('G2'))
+[?2004l[?2004h> 
+[?2004l[?2004h> @app.command()
+[?2004l[?2004h> @on_error(lambda e: log.append('a'))
+[?2004l[?2004h> @on_error(lambda e: log.append('b'))
+[?2004l[?2004h> def sub():
+[?2004l[?2004h>     log.append('body')
+[?2004l[?2004h>     raise RuntimeError('x')
+[?2004l[?2004h> 
+[?2004l[?2004h> try:
+[?2004l[?2004h>     app(['sub'], standalone_mode=False)
+[?2004l[?2004h> except RuntimeError as e:
+[?2004l[?2004h>     print('propagated', e)
+[?2004l[?2004h> print(log)
+[?2004l[?2004h> 
+[?2004l[?2004h> log.clear()
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.option('--count', type=int)
+[?2004l[?2004h> @on_error(lambda e: log.append(('h', type(e).__name__)))
+[?2004l[?2004h> def c(count):
+[?2004l[?2004h>     pass
+[?2004l[?2004h> c(['--count', 'abc'], standalone_mode=False) if False else None
+[?2004l[?2004h> try:
+[?2004l[?2004h>     c(['--count', 'abc'], standalone_mode=False)
+[?2004l[?2004h> except click.BadParameter:
+[?2004l[?2004h>     pass
+[?2004l[?2004h> print(log)
+[?2004l[?2004h> log.clear()
+[?2004l[?2004h> c(['--help'], standalone_mode=False)
+[?2004l[?2004h> print(log)
+[?2004l[?2004h> PY
+[?2004l<string>:1: DeprecationWarning: The '__version__' attribute is deprecated and will be removed in Click 9.1. Use feature detection or 'importlib.metadata.version("click")' instead.
+8.5.1
+[?2004hroot@864989b9492a:/app# python3 /tmp/t_err.py
+[?2004lpropagated x
+['body', 'b', 'a', 'G2', 'G1']
+[]
+Usage: t_err.py [OPTIONS]
+
+Options:
+  --count INTEGER
+  --help           Show this message and exit.
+[]
+[?2004hroot@864989b9492a:/app# grep -n 'FC = \|^import typing\|^from .exceptions\|Exit' src/click/decorators.py src/click/core.py | head -20
+[?2004lsrc/click/decorators.py:4:import typing as t
+src/click/decorators.py:25:FC = t.TypeVar("FC", bound="_AnyCallable | Command")
+src/click/core.py:9:import typing as t
+src/click/core.py:16:from contextlib import ExitStack
+src/click/core.py:26:from .exceptions import Abort
+src/click/core.py:27:from .exceptions import BadParameter
+src/click/core.py:28:from .exceptions import ClickException
+src/click/core.py:29:from .exceptions import Exit
+src/click/core.py:30:from .exceptions import MissingParameter
+src/click/core.py:31:from .exceptions import NoArgsIsHelpError
+src/click/core.py:32:from .exceptions import NoSuchCommand
+src/click/core.py:33:from .exceptions import UsageError
+src/click/core.py:343:    _exit_stack: ExitStack
+src/click/core.py:519:        self._exit_stack = ExitStack()
+src/click/core.py:568:        if exc_value is not None and self._error_handlers and not isinstance(exc_value, Exit):
+src/click/core.py:663:        Uses :meth:`contextlib.ExitStack.enter_context`. It calls the
+src/click/core.py:740:        self._exit_stack = ExitStack()
+src/click/core.py:850:        """Exits the application with a given exit code.
+src/click/core.py:857:        raise Exit(code)
+src/click/core.py:1522:        the application after a call.  If this is not wanted, ``SystemExit``
+[?2004hroot@864989b9492a:/app# grep -n 'class \|def format_completion\|help' src/click/shell_completion.py | head -80
+[?2004l67:class CompletionItem(t.Generic[_ValueT_co]):
+70:    and ``help`` if a shell supports showing a help string next to the
+80:    :param help: String shown next to the value if supported.
+86:    __slots__ = ("value", "type", "help", "_info")
+92:        help: str | None = None,
+97:        self.help: str | None = help
+271:class _SourceVarsDict(t.TypedDict):
+277:class ShellComplete:
+278:    """Base class for providing shell completion support. A subclass for
+367:    def format_completion(self, item: CompletionItem[str]) -> str:
+388:class BashComplete(ShellComplete):
+443:    def format_completion(self, item: CompletionItem[t.Any]) -> str:
+447:class ZshComplete(ShellComplete):
+465:    def format_completion(self, item: CompletionItem[str]) -> str:
+466:        help_ = item.help or "_"
+467:        # The zsh completion script uses `_describe` on items with help texts (which
+468:        # splits the item help from the item value at the first unescaped colon) and
+469:        # `compadd` on items without help text (which uses the item value as-is and does
+471:        # the item help is not the sentinel "_" value, as used by the completion script.
+475:        value = item.value.replace(":", r"\:") if help_ != "_" else item.value
+476:        return f"{item.type}\n{value}\n{help_}"
+479:class FishComplete(ShellComplete):
+499:    def format_completion(self, item: CompletionItem[str]) -> str:
+502:            Escape newlines and replace tabs with spaces in the help text to
+503:            fix completion errors with multi-line help strings.
+509:        if item.help:
+510:            help_ = item.help.replace("\n", "\\n").replace("\t", " ")
+511:            return f"{item.type},{item.value}\t{help_}"
+516:class PowerShellComplete(ShellComplete):
+537:    def format_completion(self, item: CompletionItem[str]) -> str:
+539:        # consuming three lines per completion (type, value, help).
+540:        # Multi-line help text would break that framing, so collapse
+542:        # sentinel matches what ZshComplete uses for "no help text".
+543:        if item.help:
+544:            help_ = item.help.replace("\r", " ").replace("\n", " ")
+546:            help_ = "_"
+547:        return f"{item.type}\n{item.value}\n{help_}"
+563:    """Register a :class:`ShellComplete` subclass under the given name.
+567:    :param cls: The completion class that will handle completion for the
+569:    :param name: Name to register the class under. Defaults to the
+589:    """Look up a registered :class:`ShellComplete` subclass by the name
+593:    :param shell: Name the class is registered under.
+[?2004hroot@864989b9492a:/app# python3 -m pytest -q -p no:cacheprovider 2>&1 | tail -15
+[?2004l....................................sssssssssssssssssssss............... [ 64%]
+...ss................................................................... [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+.......s................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 52.81s
+[?2004hroot@864989b9492a:/app# sed -n 277,300p src/click/shell_completion.py && echo ---- && sed -n 360,390p src/click/shell_completion.py && echo ---- && sed -n 440,550p src/click/shell_completion.py
+[?2004lclass ShellComplete:
+    """Base class for providing shell completion support. A subclass for
+    a given shell will override attributes and methods to implement the
+    completion instructions (``source`` and ``complete``).
+
+    :param cli: Command being called.
+    :param prog_name: Name of the executable in the shell.
+    :param complete_var: Name of the environment variable that holds
+        the completion instruction.
+
+    .. versionadded:: 8.0
+    """
+
+    name: t.ClassVar[str]
+    """Name to register the shell as with :func:`add_completion_class`.
+    This is used in completion instructions (``{name}_source`` and
+    ``{name}_complete``).
+    """
+
+    source_template: t.ClassVar[str]
+    """Completion script template formatted by :meth:`source`. This must
+    be provided by subclasses.
+    """
+
+----
+        :param args: List of complete args before the incomplete value.
+        :param incomplete: Value being completed. May be empty.
+        """
+        ctx = _resolve_context(self.cli, self.ctx_args, self.prog_name, args)
+        obj, incomplete = _resolve_incomplete(ctx, args, incomplete)
+        return obj.shell_complete(ctx, incomplete)
+
+    def format_completion(self, item: CompletionItem[str]) -> str:
+        """Format a completion item into the form recognized by the
+        shell script. This must be implemented by subclasses.
+
+        :param item: Completion item to format.
+        """
+        raise NotImplementedError
+
+    def complete(self) -> str:
+        """Produce the completion data to send back to the shell.
+
+        By default this calls :meth:`get_completion_args`, gets the
+        completions, then calls :meth:`format_completion` for each
+        completion.
+        """
+        args, incomplete = self.get_completion_args()
+        completions = self.get_completions(args, incomplete)
+        out = [self.format_completion(item) for item in completions]
+        return "\n".join(out)
+
+
+class BashComplete(ShellComplete):
+    """Shell completion for Bash."""
+
+----
+
+        return args, incomplete
+
+    def format_completion(self, item: CompletionItem[t.Any]) -> str:
+        return f"{item.type},{item.value}"
+
+
+class ZshComplete(ShellComplete):
+    """Shell completion for Zsh."""
+
+    name: t.ClassVar[str] = "zsh"
+    source_template: t.ClassVar[str] = _SOURCE_ZSH
+
+    def get_completion_args(self) -> tuple[list[str], str]:
+        cwords = split_arg_string(os.environ["COMP_WORDS"])
+        cword = int(os.environ["COMP_CWORD"])
+        args = cwords[1:cword]
+
+        try:
+            incomplete = cwords[cword]
+        except IndexError:
+            incomplete = ""
+
+        return args, incomplete
+
+    def format_completion(self, item: CompletionItem[str]) -> str:
+        help_ = item.help or "_"
+        # The zsh completion script uses `_describe` on items with help texts (which
+        # splits the item help from the item value at the first unescaped colon) and
+        # `compadd` on items without help text (which uses the item value as-is and does
+        # not support colon escaping). So escape colons in the item value if and only if
+        # the item help is not the sentinel "_" value, as used by the completion script.
+        #
+        # (The zsh completion script is potentially widely deployed, and thus harder to
+        # fix than this method.)
+        value = item.value.replace(":", r"\:") if help_ != "_" else item.value
+        return f"{item.type}\n{value}\n{help_}"
+
+
+class FishComplete(ShellComplete):
+    """Shell completion for Fish."""
+
+    name: t.ClassVar[str] = "fish"
+    source_template: t.ClassVar[str] = _SOURCE_FISH
+
+    def get_completion_args(self) -> tuple[list[str], str]:
+        cwords = split_arg_string(os.environ["COMP_WORDS"])
+        incomplete = os.environ["COMP_CWORD"]
+        if incomplete:
+            incomplete = split_arg_string(incomplete)[0]
+        args = cwords[1:]
+
+        # Fish stores the partial word in both COMP_WORDS and
+        # COMP_CWORD, remove it from complete args.
+        if incomplete and args and args[-1] == incomplete:
+            args.pop()
+
+        return args, incomplete
+
+    def format_completion(self, item: CompletionItem[str]) -> str:
+        """
+        .. versionchanged:: 8.4.2
+            Escape newlines and replace tabs with spaces in the help text to
+            fix completion errors with multi-line help strings.
+        """
+        # According to https://fishshell.com/docs/current/cmds/complete.html
+        # Command substitutions found in ARGUMENTS should return a newline-
+        # separated list of arguments, and each argument may optionally have a tab
+        # character followed by the argument description.
+        if item.help:
+            help_ = item.help.replace("\n", "\\n").replace("\t", " ")
+            return f"{item.type},{item.value}\t{help_}"
+
+        return f"{item.type},{item.value}"
+
+
+class PowerShellComplete(ShellComplete):
+    """Shell completion for PowerShell (Windows PowerShell 5.1+ and pwsh 7+).
+
+    .. versionadded:: 8.5.0
+    """
+
+    name: t.ClassVar[str] = "powershell"
+    source_template: t.ClassVar[str] = _SOURCE_POWERSHELL
+
+    def get_completion_args(self) -> tuple[list[str], str]:
+        cwords = split_arg_string(os.environ["COMP_WORDS"])
+        cword = int(os.environ["COMP_CWORD"])
+        args = cwords[1:cword]
+
+        try:
+            incomplete = cwords[cword]
+        except IndexError:
+            incomplete = ""
+
+        return args, incomplete
+
+    def format_completion(self, item: CompletionItem[str]) -> str:
+        # PowerShell parses the response by splitting on newlines and
+        # consuming three lines per completion (type, value, help).
+        # Multi-line help text would break that framing, so collapse
+        # newlines and carriage returns to spaces. The literal "_"
+        # sentinel matches what ZshComplete uses for "no help text".
+        if item.help:
+            help_ = item.help.replace("\r", " ").replace("\n", " ")
+        else:
+            help_ = "_"
+        return f"{item.type}\n{item.value}\n{help_}"
+
+
+_available_shells: t.Final[dict[str, type[ShellComplete]]] = {
+[?2004hroot@864989b9492a:/app# tail -20 src/click/formatting.py && grep -n '^import\|^from' src/click/shell_completion.py src/click/formatting.py
+[?2004l
+def join_options(options: cabc.Iterable[str]) -> tuple[str, bool]:
+    """Given a list of option strings this joins them in the most appropriate
+    way and returns them in the form ``(formatted_string,
+    any_prefix_is_slash)`` where the second item in the tuple is a flag that
+    indicates if any of the option prefixes was a slash.
+    """
+    rv = []
+    any_prefix_is_slash = False
+
+    for opt in options:
+        prefix = _split_opt(opt)[0]
+
+        if prefix == "/":
+            any_prefix_is_slash = True
+
+        rv.append((len(prefix), opt))
+
+    rv.sort(key=lambda x: x[0])
+    return ", ".join(x[1] for x in rv), any_prefix_is_slash
+src/click/shell_completion.py:1:from __future__ import annotations
+src/click/shell_completion.py:3:import collections.abc as cabc
+src/click/shell_completion.py:4:import os
+src/click/shell_completion.py:5:import re
+src/click/shell_completion.py:6:import typing as t
+src/click/shell_completion.py:7:from gettext import gettext as _
+src/click/shell_completion.py:9:from .core import Argument
+src/click/shell_completion.py:10:from .core import Command
+src/click/shell_completion.py:11:from .core import Context
+src/click/shell_completion.py:12:from .core import Group
+src/click/shell_completion.py:13:from .core import Option
+src/click/shell_completion.py:14:from .core import Parameter
+src/click/shell_completion.py:15:from .core import ParameterSource
+src/click/shell_completion.py:16:from .utils import echo
+src/click/formatting.py:1:from __future__ import annotations
+src/click/formatting.py:3:import collections.abc as cabc
+src/click/formatting.py:4:from contextlib import contextmanager
+src/click/formatting.py:5:from gettext import gettext as _
+src/click/formatting.py:7:from ._compat import term_len
+src/click/formatting.py:8:from .parser import _split_opt
+[?2004hroot@864989b9492a:/app# python3 - <<'PY'
+[?2004l[?2004h> import re
+[?2004l[?2004h> 
+[?2004l[?2004h> def patch(p, pairs):
+[?2004l[?2004h>     s = open(p).read()
+[?2004l[?2004h>     for old, new in pairs:
+[?2004l[?2004h>         assert s.count(old) == 1, (p, old[:70])
+[?2004l[?2004h>         s = s.replace(old, new)
+[?2004l[?2004h>     open(p, 'w').write(s)
+[?2004l[?2004h> 
+[?2004l[?2004h> patch('src/click/formatting.py', [(r'''def join_options(options''', r'''def truncate_text(text: str, limit: int) -> str:
+[?2004l[?2004h>     """Truncate ``text`` to at most ``limit`` characters, ending a truncated
+[?2004l[?2004h>     result with ``...``. Text that already fits is returned unchanged.
+[?2004l[?2004h> 
+[?2004l[?2004h>     :raises ValueError: if truncation is needed and ``limit`` is below 4.
+[?2004l[?2004h>     """
+[?2004l[?2004h>     if len(text) <= limit:
+[?2004l[?2004h>         return text
+[?2004l[?2004h> 
+[?2004l[?2004h>     if limit < 4:
+[?2004l[?2004h>         raise ValueError('limit must be at least 4')
+[?2004l[?2004h> 
+[?2004l[?2004h>     return text[: limit - 3] + '...'
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def join_options(options''')])
+[?2004l[?2004h> 
+[?2004l[?2004h> patch('src/click/shell_completion.py', [
+[?2004l[?2004h>     ('from .utils import echo\n', 'from .formatting import truncate_text\nfrom .utils import echo\n'),
+[?2004l[?2004h>     (r'''    def format_completion(self, item: CompletionItem[str]) -> str:
+[?2004l[?2004h>         """Format a completion item into the form recognized by the''', r'''    help_max_length: int | None = None
+[?2004l[?2004h>     """Maximum number of characters of a completion's help text shown by
+[?2004l[?2004h>     shells that display help text (zsh, fish, PowerShell). ``None`` disables
+[?2004l[?2004h>     truncation. Bash never displays help text and ignores this setting.
+[?2004l[?2004h>     """
+[?2004l[?2004h> 
+[?2004l[?2004h>     def _truncate_help(self, help_: str | None) -> str | None:
+[?2004l[?2004h>         limit = self.help_max_length
+[?2004l[?2004h> 
+[?2004l[?2004h>         if limit is None:
+[?2004l[?2004h>             return help_
+[?2004l[?2004h> 
+[?2004l[?2004h>         if isinstance(limit, bool) or not isinstance(limit, int):
+[?2004l[?2004h>             raise TypeError("help_max_length must be an int or None")
+[?2004l[?2004h> 
+[?2004l[?2004h>         if limit < 4:
+[?2004l[?2004h>             raise ValueError("help_max_length must be at least 4")
+[?2004l[?2004h> 
+[?2004l[?2004h>         if not help_:
+[?2004l[?2004h>             return help_
+[?2004l[?2004h> 
+[?2004l[?2004h>         return truncate_text(help_, limit)
+[?2004l[?2004h> 
+[?2004l[?2004h>     def format_completion(self, item: CompletionItem[str]) -> str:
+[?2004l[?2004h>         """Format a completion item into the form recognized by the'''),
+[?2004l[?2004h>     ('        help_ = item.help or "_"\n', '        help_ = self._truncate_help(item.help) or "_"\n'),
+[?2004l[?2004h>     ('        if item.help:\n            help_ = item.help.replace("\\n", "\\\\n")', '        help_text = self._truncate_help(item.help)\n        if help_text:\n            help_ = help_text.replace("\\n", "\\\\n")'),
+[?2004l[?2004h>     ('        if item.help:\n            help_ = item.help.replace("\\r"', '        help_text = self._truncate_help(item.help)\n        if help_text:\n            help_ = help_text.replace("\\r"'),
+[?2004l[?2004h> ])
+[?2004l[?2004h> 
+[?2004l[?2004h> patch('src/click/core.py', [(
+[?2004l[?2004h>  '        if exc_value is not None and self._error_handlers and not isinstance(exc_value, Exit):\n',
+[?2004l[?2004h>  '        if (\n            exc_value is not None\n            and self._error_handlers\n            and not isinstance(exc_value, Exit)\n        ):\n')])
+[?2004l[?2004h> print('part B patched')
+[?2004l[?2004h> PY
+[?2004lpart B patched
+[?2004hroot@864989b9492a:/app# python3 - <<'PY'
+[?2004l[?2004h> from click.formatting import truncate_text
+[?2004l[?2004h> from click.shell_completion import FishComplete, ZshComplete, PowerShellComplete, BashComplete, CompletionItem
+[?2004l[?2004h> print(repr(truncate_text('Deploy the application to every configured environment', 30)))
+[?2004l[?2004h> print(repr(truncate_text('ab\ncd\nef', 6)), repr(truncate_text('ab\ncd\nef', 9)))
+[?2004l[?2004h> class F(FishComplete): help_max_length = 30
+[?2004l[?2004h> print(F().format_completion(CompletionItem('deploy', help='Deploy the application to every configured environment')))
+[?2004l[?2004h> class F4(FishComplete): help_max_length = 4
+[?2004l[?2004h> print(repr(F4().format_completion(CompletionItem('x'))))
+[?2004l[?2004h> class F10(FishComplete): help_max_length = 10
+[?2004l[?2004h> print(repr(F10().format_completion(CompletionItem('run', help=''))))
+[?2004l[?2004h> for v in (True, 3):
+[?2004l[?2004h>     class X(FishComplete): help_max_length = v
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         X().format_completion(CompletionItem('x'))
+[?2004l[?2004h>     except Exception as e:
+[?2004l[?2004h>         print(type(e).__name__, e)
+[?2004l[?2004h> class B(BashComplete): help_max_length = 3
+[?2004l[?2004h> print(repr(B().format_completion(CompletionItem('run', help='anything'))))
+[?2004l[?2004h> print(FishComplete.help_max_length)
+[?2004l[?2004h> PY
+[?2004l'Deploy the application to e...'
+'ab\n...' 'ab\ncd\nef'
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+TypeError: ShellComplete.__init__() missing 4 required positional arguments: 'cli', 'ctx_args', 'prog_name', and 'complete_var'
+[?2004hroot@864989b9492a:/app# python3 -m pytest -q -p no:cacheprovider tests/test_shell_completion.py tests/test_context.py tests/test_commands.py 2>&1 | tail -3
+[?2004l........................................................................ [ 75%]
+................................................                         [100%]
+192 passed in 1.92s
+[?2004hroot@864989b9492a:/app# python3 - <<'PY'
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.shell_completion import FishComplete, ZshComplete, PowerShellComplete, BashComplete, CompletionItem
+[?2004l[?2004h> cli = click.Command('tool')
+[?2004l[?2004h> def mk(cls, **kw):
+[?2004l[?2004h>     o = cls(cli, {}, 'tool', '_TOOL_COMPLETE')
+[?2004l[?2004h>     for k, v in kw.items(): setattr(o, k, v)
+[?2004l[?2004h>     return o
+[?2004l[?2004h> long = 'Deploy the application to every configured environment'
+[?2004l[?2004h> print(repr(mk(FishComplete, help_max_length=30).format_completion(CompletionItem('deploy', help=long))))
+[?2004l[?2004h> print(repr(mk(FishComplete, help_max_length=4).format_completion(CompletionItem('x'))))
+[?2004l[?2004h> print(repr(mk(FishComplete, help_max_length=10).format_completion(CompletionItem('run', help=''))))
+[?2004l[?2004h> print(repr(mk(FishComplete, help_max_length=10).format_completion(CompletionItem('run'))))
+[?2004l[?2004h> for v in (True, 3):
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         mk(FishComplete, help_max_length=v).format_completion(CompletionItem('x'))
+[?2004l[?2004h>     except Exception as e:
+[?2004l[?2004h>         print(type(e).__name__, e)
+[?2004l[?2004h> print(repr(mk(BashComplete, help_max_length=3).format_completion(CompletionItem('run', help='anything'))))
+[?2004l[?2004h> print(repr(mk(ZshComplete, help_max_length=8).format_completion(CompletionItem('a:b', help='long description here'))))
+[?2004l[?2004h> print(repr(mk(PowerShellComplete, help_max_length=8).format_completion(CompletionItem('a', help='long description here'))))
+[?2004l[?2004h> print(FishComplete.help_max_length)
+[?2004l[?2004h> PY
+[?2004l'plain,deploy\tDeploy the application to e...'
+'plain,x'
+'plain,run'
+'plain,run'
+TypeError help_max_length must be an int or None
+ValueError help_max_length must be at least 4
+'plain,run'
+'plain\na\\:b\nlong ...'
+'plain\na\nlong ...'
+None
+[?2004hroot@864989b9492a:/app# python3 -m pytest -q -p no:cacheprovider 2>&1 | tail -3
+[?2004l........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 32.06s
+[?2004hroot@864989b9492a:/app# cat > /tmp/t2.py <<'PY'
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> log = []
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.pass_context
+[?2004l[?2004h> def cmd(ctx):
+[?2004l[?2004h>     ctx.call_on_close(lambda: log.append('c1'))
+[?2004l[?2004h>     ctx.call_on_error(lambda e: log.append(('h1', repr(e))))
+[?2004l[?2004h>     def hb(e):
+[?2004l[?2004h>         log.append(('hB', repr(e)))
+[?2004l[?2004h>         raise KeyError('k')
+[?2004l[?2004h>     ctx.call_on_error(hb)
+[?2004l[?2004h>     ctx.call_on_close(lambda: log.append('c2'))
+[?2004l[?2004h>     raise ValueError('v')
+[?2004l[?2004h> 
+[?2004l[?2004h> try:
+[?2004l[?2004h>     cmd([], standalone_mode=False)
+[?2004l[?2004h> except KeyError as e:
+[?2004l[?2004h>     print('final', repr(e), repr(e.__context__))
+[?2004l[?2004h> print(log)
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.pass_context
+[?2004l[?2004h> def u(ctx):
+[?2004l[?2004h>     ctx.call_on_error(lambda e: click.echo('rolled back'))
+[?2004l[?2004h>     raise click.UsageError('bad')
+[?2004l[?2004h> r = CliRunner().invoke(u, [])
+[?2004l[?2004h> print(repr(r.output), r.exit_code)
+[?2004l[?2004h> PY
+[?2004l[?2004hroot@864989b9492a:/app# python3 /tmp/t2.py
+[?2004lfinal KeyError('k') ValueError('v')
+[('hB', "ValueError('v')"), ('h1', "ValueError('v')"), 'c2', 'c1']
+"rolled back\nUsage: u [OPTIONS]\nTry 'u --help' for help.\n\nError: bad\n" 2
+[?2004hroot@864989b9492a:/app# python3 - <<'PY'
+[?2004l[?2004h> p='src/click/__init__.py'
+[?2004l[?2004h> s=open(p).read()
+[?2004l[?2004h> old='from .decorators import make_pass_decorator as make_pass_decorator\n'
+[?2004l[?2004h> assert s.count(old)==1
+[?2004l[?2004h> s=s.replace(old, old+'from .decorators import on_error as on_error\n')
+[?2004l[?2004h> open(p,'w').write(s)
+[?2004l[?2004h> print('exported')
+[?2004l[?2004h> PY
+[?2004lexported
+[?2004hroot@864989b9492a:/app# python3 -c 'import click; print(click.on_error)' && python3 -m pytest -q -p no:cacheprovider 2>&1 | tail -2
+[?2004l<function on_error at 0x7225a67887c0>
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 35.99s
+[?2004hroot@864989b9492a:/app# python3 - <<'PY'
+[?2004l[?2004h> p='src/click/core.py'
+[?2004l[?2004h> s=open(p).read()
+[?2004l[?2004h> def rep(old,new):
+[?2004l[?2004h>     global s
+[?2004l[?2004h>     assert s.count(old)==1, old[:70]
+[?2004l[?2004h>     s=s.replace(old,new)
+[?2004l[?2004h> rep('''        ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+[?2004l[?2004h> 
+[?2004l[?2004h>         with ctx.scope(cleanup=False):
+[?2004l[?2004h>             self.parse_args(ctx, args)
+[?2004l[?2004h> ''','''        ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+[?2004l[?2004h>         for handler in getattr(self.callback, '__click_on_error__', []):
+[?2004l[?2004h>             ctx.call_on_error(handler)
+[?2004l[?2004h>         ctx._on_error_registered = True
+[?2004l[?2004h> 
+[?2004l[?2004h>         with ctx.scope(cleanup=False):
+[?2004l[?2004h>             self.parse_args(ctx, args)
+[?2004l[?2004h> ''')
+[?2004l[?2004h> rep('''        if self.callback is not None:
+[?2004l[?2004h>             for handler in getattr(self.callback, '__click_on_error__', []):
+[?2004l[?2004h>                 ctx.call_on_error(handler)
+[?2004l[?2004h>             return ctx.invoke(self.callback, **ctx.params)
+[?2004l[?2004h> ''','''        if self.callback is not None:
+[?2004l[?2004h>             if not getattr(ctx, '_on_error_registered', False):
+[?2004l[?2004h>                 for handler in getattr(self.callback, '__click_on_error__', []):
+[?2004l[?2004h>                     ctx.call_on_error(handler)
+[?2004l[?2004h>                 ctx._on_error_registered = True
+[?2004l[?2004h>             return ctx.invoke(self.callback, **ctx.params)
+[?2004l[?2004h> ''')
+[?2004l[?2004h> open(p,'w').write(s)
+[?2004l[?2004h> print('patched')
+[?2004l[?2004h> PY
+[?2004lpatched
+[?2004hroot@864989b9492a:/app# cat > /tmp/t3.py <<'PY'
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.decorators import on_error
+[?2004l[?2004h> log = []
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.option('--count', type=int)
+[?2004l[?2004h> @on_error(lambda e: log.append(type(e).__name__))
+[?2004l[?2004h> def c(count):
+[?2004l[?2004h>     pass
+[?2004l[?2004h> 
+[?2004l[?2004h> try:
+[?2004l[?2004h>     c(['--count', 'abc'], standalone_mode=False)
+[?2004l[?2004h> except click.BadParameter:
+[?2004l[?2004h>     pass
+[?2004l[?2004h> print('parse', log)
+[?2004l[?2004h> log.clear()
+[?2004l[?2004h> c(['--help'], standalone_mode=False)
+[?2004l[?2004h> print('help', log)
+[?2004l[?2004h> log.clear()
+[?2004l[?2004h> c(['--count', '1'], standalone_mode=False)
+[?2004l[?2004h> print('ok', log)
+[?2004l[?2004h> log.clear()
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @on_error(lambda e: log.append('run'))
+[?2004l[?2004h> def d():
+[?2004l[?2004h>     raise RuntimeError('x')
+[?2004l[?2004h> for _ in range(2):
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         d([], standalone_mode=False)
+[?2004l[?2004h>     except RuntimeError:
+[?2004l[?2004h>         pass
+[?2004l[?2004h> print('twice', log)
+[?2004l[?2004h> PY
+[?2004l[?2004hroot@864989b9492a:/app# python3 /tmp/t3.py && python3 -m pytest -q -p no:cacheprovider 2>&1 | tail -2
+[?2004lparse ['BadParameter']
+Usage: t3.py [OPTIONS]
+
+Options:
+  --count INTEGER
+  --help           Show this message and exit.
+help []
+ok []
+twice ['run', 'run']
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 30.18s
+[?2004hroot@864989b9492a:/app# 

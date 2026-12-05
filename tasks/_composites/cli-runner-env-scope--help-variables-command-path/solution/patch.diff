@@ -1,0 +1,260 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..93926a5 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -5,6 +5,7 @@ import enum
+ import errno
+ import inspect
+ import os
++import re  # [rule Export]
+ import sys
+ import typing as t
+ from abc import ABC
+@@ -33,6 +34,7 @@ from .exceptions import NoSuchCommand
+ from .exceptions import UsageError
+ from .formatting import HelpFormatter
+ from .formatting import join_options
++from .formatting import substitute_help_vars  # [rule Export]
+ from .globals import pop_context
+ from .globals import push_context
+ from .parser import _OptionParser
+@@ -340,6 +342,7 @@ class Context:
+     _depth: int
+     _parameter_source: dict[str, ParameterSource]
+     _param_default_explicit: dict[str, bool]
++    _help_vars: dict[str, str] | None
+     _exit_stack: ExitStack
+ 
+     def __init__(
+@@ -360,6 +363,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        help_vars: cabc.Mapping[str, str] | None = None,  # [rule R11]
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -515,6 +519,11 @@ class Context:
+         # tie-break feature-switch groups where multiple options share a parameter name
+         # and both fall back to their default value.
+         self._param_default_explicit = {}
++        # [rule R11] [rule R16] Help variables are enabled per context. A child
++        # inherits a shallow snapshot of the parent's mapping when enabled.
++        if help_vars is None and parent is not None and parent._help_vars is not None:
++            help_vars = parent._help_vars
++        self._help_vars = dict(help_vars) if help_vars is not None else None
+         self._exit_stack = ExitStack()
+ 
+     @property
+@@ -956,6 +965,31 @@ class Context:
+         """
+         return self._parameter_source.get(name)
+ 
++    def set_help_var(self, name: str, value: str) -> None:  # [rule R14]
++        """Set a user-defined help variable for this context, enabling
++        help variable substitution if it is not yet enabled.
++
++        :param name: The variable name, matching ``^[a-z_][a-z0-9_]*$``.
++            ``command_path`` is reserved.
++        :param value: The value substituted for ``{name}``.
++        """
++        if not re.fullmatch(r"[a-z_][a-z0-9_]*", name) or name == "command_path":
++            raise ValueError(f"invalid help variable name '{name}'")
++
++        if self._help_vars is None:  # [rule R15]
++            self._help_vars = {}
++
++        if name not in self._help_vars and len(self._help_vars) >= 16:  # [rule R15]
++            raise RuntimeError("too many help variables (limit is 16)")
++
++        self._help_vars[name] = value
++
++    def reset_help_vars(self) -> None:  # [rule R17]
++        """Disable help variable substitution for this context and discard
++        all user-defined variables. The parent and children are unaffected.
++        """
++        self._help_vars = None
++
+ 
+ class Command:
+     """Commands are the basic building block of command line interfaces in
+@@ -1283,6 +1317,9 @@ class Command:
+         else:
+             text = ""
+ 
++        if ctx._help_vars is not None:  # [rule R12] [rule R18]
++            text = substitute_help_vars(text, ctx.command_path, ctx._help_vars)
++
+         if self.deprecated:
+             label = _format_deprecated_label(self.deprecated)
+             text = f"{text} {label}" if text else label
+@@ -1322,6 +1359,11 @@ class Command:
+         """Writes the epilog into the formatter if it exists."""
+         if self.epilog:
+             epilog = inspect.cleandoc(self.epilog)
++
++            if ctx._help_vars is not None:  # [rule R12] [rule R18]
++                epilog = substitute_help_vars(
++                    epilog, ctx.command_path, ctx._help_vars
++                )
+             formatter.write_paragraph()
+ 
+             with formatter.indentation():
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..2cf2d0f 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import collections.abc as cabc
++import re
+ from contextlib import contextmanager
+ from gettext import gettext as _
+ 
+@@ -299,6 +300,25 @@ class HelpFormatter:
+         return "".join(self.buffer)
+ 
+ 
++def substitute_help_vars(
++    text: str, command_path: str, variables: cabc.Mapping[str, str] | None
++) -> str:
++    """Replace ``{command_path}`` and ``{name}`` tokens for each name in
++    ``variables`` with their values in a single left-to-right pass.
++
++    Matching is case-sensitive, substituted values are never re-scanned,
++    and unknown tokens are left unchanged. If ``variables`` is ``None``,
++    ``text`` is returned unchanged.
++    """
++    if variables is None:  # [rule R13]
++        return text
++
++    values = {"command_path": command_path, **variables}
++    alternatives = "|".join(re.escape(name) for name in values)
++    pattern = re.compile(r"\{(" + alternatives + r")\}")
++    return pattern.sub(lambda m: values[m.group(1)], text)
++
++
+ def join_options(options: cabc.Iterable[str]) -> tuple[str, bool]:
+     """Given a list of option strings this joins them in the most appropriate
+     way and returns them in the form ``(formatted_string,
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..27e0401 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -314,6 +314,24 @@ class Result:
+         return f"<{type(self).__name__} {exc_str}>"
+ 
+ 
++def _merge_env_layers(
++    layers: cabc.Sequence[cabc.Mapping[str, str | None]],
++) -> dict[str, str | None]:  # [rule R10]
++    """Merge environment layers ordered lowest to highest priority.
++
++    Each key takes the value from the highest layer that defines it. ``None``
++    is kept as an explicit unset marker. The inputs are never mutated.
++    """
++    merged: dict[str, str | None] = {}
++    for layer in layers:
++        merged.update(layer)
++    return merged
++
++
++# Expose the helper as click.utils._merge_env_layers as well.
++utils._merge_env_layers = _merge_env_layers  # type: ignore[attr-defined]
++
++
+ class CliRunner:
+     """The CLI runner provides functionality to invoke a Click command line
+     script for unittesting purposes in a isolated environment.  This only
+@@ -377,6 +395,7 @@ class CliRunner:
+         self.echo_stdin = echo_stdin
+         self.catch_exceptions = catch_exceptions
+         self.capture = capture
++        self._env_scopes: list[cabc.Mapping[str, str | None]] = []  # [rule R6]
+ 
+     def get_default_prog_name(self, cli: Command) -> str:
+         """Given a command object it will return the default program name
+@@ -388,11 +407,48 @@ class CliRunner:
+     def make_env(
+         self, overrides: cabc.Mapping[str, str | None] | None = None
+     ) -> cabc.Mapping[str, str | None]:
+-        """Returns the environment overrides for invoking a script."""
+-        rv = dict(self.env)
+-        if overrides:
+-            rv.update(overrides)
+-        return rv
++        """Returns the environment overrides for invoking a script.
++
++        Layers are merged per variable, lowest priority first: the constructor
++        ``env``, active :meth:`env_scope` layers outermost to innermost, then
++        ``overrides``. A value of ``None`` marks the variable as unset.
++        """
++        layers: list[cabc.Mapping[str, str | None]] = [self.env, *self._env_scopes]  # [rule R2]
++        layers.append(overrides or {})  # [rule R5]
++        return _merge_env_layers(layers)  # [rule R4]
++
++    @contextlib.contextmanager
++    def env_scope(
++        self, env: cabc.Mapping[str, str | None]
++    ) -> cabc.Generator[None]:
++        """Push an environment layer for the duration of a ``with`` block.
++
++        Layers stack on top of the constructor ``env`` and below the ``env``
++        argument of :meth:`invoke` and :meth:`isolation`.
++        """
++        # [rule R7] Validate everything before pushing anything.
++        for key in env:
++            if not isinstance(key, str) or not key or "=" in key:
++                raise TypeError(
++                    "env_scope keys must be non-empty strings without '='; got"
++                    f" {key!r}"
++                )
++        for key, value in env.items():
++            if value is not None and not isinstance(value, str):
++                raise TypeError(
++                    f"env_scope value for {key!r} must be str or None, got"
++                    f" {type(value).__name__}"
++                )
++
++        layer: cabc.Mapping[str, str | None] = dict(env)  # [rule R1]
++        self._env_scopes.append(layer)
++        try:
++            yield
++        finally:
++            # [rule R8] Each exit must pop the layer this block pushed.
++            if not self._env_scopes or self._env_scopes[-1] is not layer:
++                raise RuntimeError("env_scope exited out of order")
++            self._env_scopes.pop()
+ 
+     @contextlib.contextmanager
+     def isolation(
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..a66f97a 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -33,6 +33,24 @@ def _posixify(name: str) -> str:
+     return "-".join(name.split()).lower()
+ 
+ 
++def _merge_env_layers(  # [rule R3]
++    layers: cabc.Sequence[cabc.Mapping[str, str | None]],
++) -> dict[str, str | None]:
++    """Merge environment layers ordered from lowest to highest priority.
++
++    Each key takes the value from the highest layer that defines it. A
++    value of ``None`` is kept as an explicit unset marker so it masks any
++    lower-priority value. The input mappings are never mutated.
++
++    :meta private:
++    """
++    merged: dict[str, str | None] = {}
++    for layer in layers:  # [rule R10]
++        for key, value in layer.items():
++            merged[key] = value
++    return merged
++
++
+ def _safecall(func: t.Callable[P, R]) -> t.Callable[P, R | None]:
+     """Wraps a function so that it swallows exceptions.
+ 

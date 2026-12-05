@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/cli-runner-env-scope"
+    },
+    "trial_name": "cli-runner-env-scope__BhuGBEF",
+    "trials_dir": "runs/nonroot-check-nop/2026-12-02__22-01-43",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "63cabcda-83d2-443f-b61b-b599b86d3a1c"
+}

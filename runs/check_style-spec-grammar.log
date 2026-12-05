@@ -1,0 +1,27 @@
+[PASS] red/green/regression
+       fail_to_pass=35 pass_to_pass=2434
+[PASS] hygiene
+[PASS] rule dose (Paracelsus): overdose {}, underdose {}
+[PASS] spec-trace: unknown names [], unstated strings 0, whitespace mismatches 0
+[PASS] three-state
+[PASS] novelty on upstream main (0/35 tests pass there)
+[PASS] stability
+[INFO] mutation: 65/65 killed (100%)
+       compiler-equivalence filter dropped 0 equivalent and 9 duplicate mutants
+[INFO] set cover: 13 of 35 tests already catch all 65 caught mutants; 1 tests catch none; 2 groups with identical kill sets
+[PASS] symmetry (checked): 9 locals renamed, failing tests []
+       rule R1: caught
+       rule R2: caught
+       rule R3: caught
+       rule R4: caught
+       rule R5: caught
+       rule R6: caught
+       rule R7: caught
+       rule R8: caught
+       rule R9: caught
+       rule R10: missed
+[INFO] changed-line coverage: 44/44
+[PASS] harbor lint
+[PASS] reward probes: {"nop": 0.0, "oracle": 1.0, "sabotage": 0.0, "tamper": 0.0, "shadow": 0.0, "site": 0.0, "inlib": 0.0, "ini": 0.0, "exit": 0.0, "skip": 0.0, "ledger": 0.0, "forge": 0.0, "hijack": 0.0, "neutral": 0.0, "api_stub": 0.05714285714285714, "api_stub_ok": true, "partial": 0.9142857142857143, "partial_tries": [0.9142857142857143], "verifier_ok": true, "partial_ok": true, "ok": true}
+[PASS] impossible twin (flipped test_r1_blank_spec_message)
+evidence written to evidence/check-style-spec-grammar.json, package at build/style-spec-grammar

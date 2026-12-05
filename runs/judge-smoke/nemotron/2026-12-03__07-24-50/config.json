@@ -1,0 +1,23 @@
+{
+    "job_name": "2026-12-03__07-24-50",
+    "jobs_dir": "runs/judge-smoke/nemotron",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "terminus-2",
+            "model_name": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+            "kwargs": {
+                "max_turns": 50,
+                "disable_web_search": true
+            }
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/help-variables-command-path"
+        }
+    ]
+}

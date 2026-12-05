@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/help-variables-command-path"
+    },
+    "trial_name": "help-variables-command-path__UBdTMjk",
+    "trials_dir": "runs/harbor-final3-help-variables-command-path-nop/2026-12-03__13-54-15",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "d7564321-7ae5-4a39-a376-02d8011f3cee"
+}

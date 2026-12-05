@@ -1,0 +1,13 @@
+{
+ "cell": "parser x grammar",
+ "stages": [
+  {
+   "stage": "REJECTED",
+   "ok": false,
+   "kind": "llm_error"
+  }
+ ],
+ "accepted": false,
+ "rejected_at": "llm_error",
+ "reason": "openrouter:baidu/ernie-5.5-flash-preview:free: daily free quota already used up today"
+}

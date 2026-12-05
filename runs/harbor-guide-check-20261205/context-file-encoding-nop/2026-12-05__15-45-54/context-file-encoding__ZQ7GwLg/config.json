@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/context-file-encoding"
+    },
+    "trial_name": "context-file-encoding__ZQ7GwLg",
+    "trials_dir": "runs/harbor-guide-check-20261205/context-file-encoding-nop/2026-12-05__15-45-54",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "b4e82d7b-2683-4cd3-b340-cfb30fe6a4ba"
+}

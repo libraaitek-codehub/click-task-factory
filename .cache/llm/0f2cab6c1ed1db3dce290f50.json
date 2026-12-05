@@ -1,0 +1,1 @@
+{"backend": "anthropic", "model": "claude-haiku-5-5", "purpose": "gold-file:color-env-policy:src/click/utils.py:1", "text": "{\"edits\": [{\"file\": \"src/click/utils.py\", \"search\": \"    elif should_strip_ansi(file, resolve_color_default(color)):\\n\", \"replace\": \"    elif should_strip_ansi(file, resolve_color_default(color)):  # [rule R7]\\n\"}]}"}

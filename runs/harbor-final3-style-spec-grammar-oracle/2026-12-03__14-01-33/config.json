@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-03__14-01-33",
+    "jobs_dir": "runs/harbor-final3-style-spec-grammar-oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/style-spec-grammar"
+        }
+    ]
+}

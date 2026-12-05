@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "out/humanize/runs/harbor-check/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "out/humanize/tasks/scoped-separators-context"
+        }
+    ]
+}

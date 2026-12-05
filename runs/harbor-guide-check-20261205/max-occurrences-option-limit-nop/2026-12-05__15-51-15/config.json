@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-05__15-51-15",
+    "jobs_dir": "runs/harbor-guide-check-20261205/max-occurrences-option-limit-nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/max-occurrences-option-limit"
+        }
+    ]
+}

@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/harbor-final3-max-occurrences-option-limit-oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/max-occurrences-option-limit"
+        }
+    ]
+}

@@ -1,0 +1,14 @@
+applied agent patch (155 lines)
+FAILED tests/test_feature_context_error_callbacks.py::test_r5_context_option_8bab36
+FAILED tests/test_feature_context_error_callbacks.py::test_r9_nested_context_33c053
+2 failed, 2469 passed, 24 skipped, 31000 deselected, 1 xfailed in 17.00s
+{
+  "reward": 1.0,
+  "feature_tests_passed": 35,
+  "feature_tests_total": 35,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2434,
+  "broken_examples": [],
+  "tripwires": 2,
+  "tripwires_tripped": 0
+}

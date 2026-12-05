@@ -1,0 +1,231 @@
+diff --git a/src/click/_compat.py b/src/click/_compat.py
+index 8507a50..41cb1dd 100644
+--- a/src/click/_compat.py
++++ b/src/click/_compat.py
+@@ -377,6 +377,7 @@ def open_stream(
+     encoding: str | None = None,
+     errors: str | None = "strict",
+     atomic: bool = False,
++    skip_unchanged: bool = False,
+ ) -> tuple[t.IO[t.Any], bool]:
+     binary = "b" in mode
+     filename = os.fspath(filename)
+@@ -392,6 +393,16 @@ def open_stream(
+             return get_binary_stdin(), False
+         return get_text_stdin(encoding=encoding, errors=errors), False
+ 
++    if skip_unchanged:
++        # Stage the output next to the target. The comparison and the
++        # commit happen in _SkipUnchangedFile.close().
++        staged, _ = open_stream(filename, mode, encoding, errors, atomic=True)
++        staged_file = t.cast(_AtomicFile, staged)
++        skip_file = _SkipUnchangedFile(
++            staged_file._f, staged_file._tmp_filename, staged_file._real_filename
++        )
++        return t.cast(t.IO[t.Any], skip_file), True
++
+     # Non-atomic writes directly go out through the regular open functions.
+     if not atomic:
+         return _wrap_io_open(filename, mode, encoding, errors), True
+@@ -452,6 +463,61 @@ def open_stream(
+     return t.cast(t.IO[t.Any], af), True
+ 
+ 
++class _SkipUnchangedFile:
++    """Stages writes in a temporary file and, on close, replaces the
++    target only if its bytes differ from the staged bytes.
++    """
++
++    def __init__(self, f: t.IO[t.Any], tmp_filename: str, real_filename: str) -> None:
++        self._f = f
++        self._tmp_filename = tmp_filename
++        self._real_filename = real_filename
++        self.closed = False
++
++    @property
++    def name(self) -> str:
++        return self._real_filename
++
++    def close(self, delete: bool = False) -> None:
++        if self.closed:
++            return
++        self.closed = True
++        self._f.close()
++        try:
++            with open(self._tmp_filename, "rb") as fh:
++                staged = fh.read()
++            existing: bytes | None
++            try:
++                with open(self._real_filename, "rb") as fh:
++                    existing = fh.read()
++            except FileNotFoundError:
++                existing = None
++            if existing == staged:
++                os.unlink(self._tmp_filename)
++            else:
++                os.replace(self._tmp_filename, self._real_filename)
++        except BaseException:
++            try:
++                os.unlink(self._tmp_filename)
++            except OSError:
++                pass
++            raise
++
++    def __getattr__(self, name: str) -> t.Any:
++        return getattr(self._f, name)
++
++    def __enter__(self) -> _SkipUnchangedFile:
++        return self
++
++    def __exit__(
++        self,
++        exc_type: type[BaseException] | None,
++        exc_value: BaseException | None,
++        tb: TracebackType | None,
++    ) -> None:
++        self.close(delete=exc_type is not None)
++
++
+ class _AtomicFile:
+     def __init__(self, f: t.IO[t.Any], tmp_filename: str, real_filename: str) -> None:
+         self._f = f
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..ccdc7ac 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -950,6 +950,7 @@ class File(ParamType[t.IO[t.Any]]):
+     errors: str | None
+     lazy: bool | None
+     atomic: bool
++    skip_unchanged: bool
+ 
+     def __init__(
+         self,
+@@ -958,12 +959,19 @@ class File(ParamType[t.IO[t.Any]]):
+         errors: str | None = "strict",
+         lazy: bool | None = None,
+         atomic: bool = False,
++        skip_unchanged: bool = False,
+     ) -> None:
+         self.mode = mode
+         self.encoding = encoding
+         self.errors = errors
+         self.lazy = lazy
+         self.atomic = atomic
++        self.skip_unchanged = skip_unchanged
++
++        if skip_unchanged and "w" not in mode:
++            raise ValueError(
++                f"skip_unchanged requires a mode containing 'w', got {mode!r}"
++            )
+ 
+     def to_info_dict(self) -> FileInfoDict:
+         return {
+@@ -995,7 +1003,12 @@ class File(ParamType[t.IO[t.Any]]):
+ 
+             if lazy:
+                 lf = _LazyFile(
+-                    value, self.mode, self.encoding, self.errors, atomic=self.atomic
++                    value,
++                    self.mode,
++                    self.encoding,
++                    self.errors,
++                    atomic=self.atomic,
++                    skip_unchanged=self.skip_unchanged,
+                 )
+ 
+                 if ctx is not None:
+@@ -1004,7 +1017,12 @@ class File(ParamType[t.IO[t.Any]]):
+                 return t.cast("t.IO[t.Any]", lf)
+ 
+             f, should_close = open_stream(
+-                value, self.mode, self.encoding, self.errors, atomic=self.atomic
++                value,
++                self.mode,
++                self.encoding,
++                self.errors,
++                atomic=self.atomic,
++                skip_unchanged=self.skip_unchanged,
+             )
+ 
+             # If a context is provided, we automatically close the file
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..79c4474 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -114,6 +114,7 @@ class _LazyFile:
+     encoding: str | None
+     errors: str | None
+     atomic: bool
++    skip_unchanged: bool
+     _f: t.IO[t.Any] | None
+     should_close: bool
+ 
+@@ -124,12 +125,19 @@ class _LazyFile:
+         encoding: str | None = None,
+         errors: str | None = "strict",
+         atomic: bool = False,
++        skip_unchanged: bool = False,
+     ) -> None:
+         self.name = os.fspath(filename)
+         self.mode = mode
+         self.encoding = encoding
+         self.errors = errors
+         self.atomic = atomic
++        self.skip_unchanged = skip_unchanged
++
++        if skip_unchanged and "w" not in mode:
++            raise ValueError(
++                f"skip_unchanged requires a mode containing 'w', got {mode!r}"
++            )
+ 
+         if self.name == "-":
+             self._f, self.should_close = open_stream(filename, mode, encoding, errors)
+@@ -159,7 +167,8 @@ class _LazyFile:
+             return self._f
+         try:
+             rv, self.should_close = open_stream(
+-                self.name, self.mode, self.encoding, self.errors, atomic=self.atomic
++                self.name, self.mode, self.encoding, self.errors, atomic=self.atomic,
++                skip_unchanged=self.skip_unchanged,
+             )
+         except OSError as e:
+             from .exceptions import FileError
+@@ -385,6 +394,7 @@ def open_file(
+     errors: str | None = "strict",
+     lazy: bool = False,
+     atomic: bool = False,
++    skip_unchanged: bool = False,
+ ) -> t.IO[t.Any]:
+     """Open a file, with extra behavior to handle ``'-'`` to indicate
+     a standard stream, lazy open on write, and atomic write. Similar to
+@@ -414,12 +424,27 @@ def open_file(
+ 
+     .. versionadded:: 3.0
+     """
++    if skip_unchanged and "w" not in mode:
++        raise ValueError(
++            f"skip_unchanged requires a mode containing 'w', got {mode!r}"
++        )
++
+     if lazy:
+         return t.cast(
+-            "t.IO[t.Any]", _LazyFile(filename, mode, encoding, errors, atomic=atomic)
++            "t.IO[t.Any]",
++            _LazyFile(
++                filename,
++                mode,
++                encoding,
++                errors,
++                atomic=atomic,
++                skip_unchanged=skip_unchanged,
++            ),
+         )
+ 
+-    f, should_close = open_stream(filename, mode, encoding, errors, atomic=atomic)
++    f, should_close = open_stream(
++        filename, mode, encoding, errors, atomic=atomic, skip_unchanged=skip_unchanged
++    )
+ 
+     if not should_close:
+         f = t.cast("t.IO[t.Any]", _KeepOpenFile(f))

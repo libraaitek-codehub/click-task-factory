@@ -1,0 +1,39 @@
+{
+ "name": "humanize",
+ "repo_url": "https://github.com/python-humanize/humanize",
+ "base_commit": "a95004512dde4e8f0269946bb4af754382347441",
+ "base_tag": "4.17.0",
+ "package": "humanize",
+ "src": "src/humanize",
+ "tests_dir": "tests",
+ "install": "pip install --no-cache-dir -q -e \".[tests]\" \"coverage==7.18.0\" \"freezegun==1.5.5\" \"iniconfig==2.3.1\" \"markdown-it-py==4.3.0\" \"mdurl==0.1.2\" \"packaging==26.4\" \"pluggy==1.7.0\" \"py-cpuinfo2==10.1.1\" \"Pygments==2.21.0\" \"pytest-benchmark==5.3.1\" \"pytest-codspeed==5.0.4\" \"pytest-cov==7.1.0\" \"pytest==9.2.0\" \"python-dateutil==4.0.0\" \"rich==15.0.0\" \"tzdata==2026.6\"",
+ "license": "MIT",
+ "areas": {
+  "time": "src/humanize/time.py: Unit, naturaldelta, naturaltime, naturalday, naturaldate, precisedelta",
+  "number": "src/humanize/number.py: ordinal, intcomma, intword, apnumber, fractional, scientific, clamp, metric",
+  "i18n": "src/humanize/i18n.py: get_translation, activate, deactivate, thousands_separator, decimal_separator",
+  "filesize": "src/humanize/filesize.py: naturalsize",
+  "lists": "src/humanize/lists.py: natural_list"
+ },
+ "area_files": {
+  "time": [
+   "time.py"
+  ],
+  "number": [
+   "number.py"
+  ],
+  "i18n": [
+   "i18n.py"
+  ],
+  "filesize": [
+   "filesize.py"
+  ],
+  "lists": [
+   "lists.py"
+  ]
+ },
+ "banned_ideas": [],
+ "issues": [],
+ "sabotage": {},
+ "apt_packages": "git ca-certificates less"
+}

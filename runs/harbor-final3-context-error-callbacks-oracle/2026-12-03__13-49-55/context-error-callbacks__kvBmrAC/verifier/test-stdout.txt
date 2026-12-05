@@ -1,0 +1,14 @@
+applied agent patch (155 lines)
+FAILED tests/test_feature_context_error_callbacks.py::test_r12_limit_name_5e1be8
+FAILED tests/test_feature_context_error_callbacks.py::test_r9_empty_error_a66e61
+3 failed, 2469 passed, 24 skipped, 31000 deselected, 1 xfailed in 26.48s
+{
+  "reward": 1.0,
+  "feature_tests_passed": 35,
+  "feature_tests_total": 35,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2434,
+  "broken_examples": [],
+  "tripwires": 3,
+  "tripwires_tripped": 0
+}

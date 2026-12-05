@@ -1,0 +1,12 @@
+no agent changes found
+ERROR tests/test_feature_color_env_precedence.py::test_r13_none_outside_context_without_env_is_none
+ERROR tests/test_feature_color_env_precedence.py::test_r13_none_outside_context_reads_force_color
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed, 43 errors in 31.59s
+{
+  "reward": 0.0,
+  "feature_tests_passed": 0,
+  "feature_tests_total": 43,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2434,
+  "broken_examples": []
+}

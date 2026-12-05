@@ -1,0 +1,25 @@
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:44 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 44s
+Results written to 
+runs/harbor-guide-check-20261205/completion-help-max-length-oracle/2026-12-05__1
+5-42-58/result.json
+Inspect results by running `harbor view 
+runs/harbor-guide-check-20261205/completion-help-max-length-oracle`
+Share results by running `harbor upload 
+runs/harbor-guide-check-20261205/completion-help-max-length-oracle/2026-12-05__1
+5-42-58`
+

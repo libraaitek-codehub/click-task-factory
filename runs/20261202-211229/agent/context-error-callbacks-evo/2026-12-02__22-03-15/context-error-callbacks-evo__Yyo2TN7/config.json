@@ -1,0 +1,20 @@
+{
+    "task": {
+        "path": "build/evolve/context-error-callbacks-evo"
+    },
+    "trial_name": "context-error-callbacks-evo__Yyo2TN7",
+    "trials_dir": "runs/20261202-211229/agent/context-error-callbacks-evo/2026-12-02__22-03-15",
+    "agent": {
+        "name": "terminus-2",
+        "model_name": "anthropic/claude-haiku-5-5",
+        "kwargs": {
+            "max_turns": 50,
+            "disable_web_search": true
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "0ec1367b-6987-4e09-b81c-be7a77ccf901"
+}

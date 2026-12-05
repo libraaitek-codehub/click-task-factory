@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/context-file-encoding"
+    },
+    "trial_name": "context-file-encoding__cFk4q46",
+    "trials_dir": "runs/harbor-final4-context-file-encoding-nop/2026-12-03__21-32-44",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "9c6f1862-7304-4aa5-91e6-90b0a93cf0e4"
+}

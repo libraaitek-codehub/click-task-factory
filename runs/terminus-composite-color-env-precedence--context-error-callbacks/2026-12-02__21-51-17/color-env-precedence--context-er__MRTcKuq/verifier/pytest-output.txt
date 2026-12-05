@@ -1,0 +1,216 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 22%]
+........................................................................ [ 25%]
+.....................F...............................FF....F.F......FF.. [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 36%]
+........................................................................ [ 39%]
+........................................................................ [ 42%]
+........................................................................ [ 45%]
+........................................................................ [ 48%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 56%]
+........................................................................ [ 59%]
+........................................................................ [ 62%]
+..........................................sssssssssssssssssssss......... [ 65%]
+.........ss............................................................. [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+.............s.......................................................... [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 82%]
+........................................................................ [ 85%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+.................                                                        [100%]
+=================================== FAILURES ===================================
+__________________ test_r6_runner_color_true_ignores_no_color __________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x795a0f5ccd70>
+
+    def test_r6_runner_color_true_ignores_no_color(monkeypatch):
+        monkeypatch.setenv("NO_COLOR", "1")
+    
+        @click.command()
+        def cli():
+            click.echo(click.style("a", fg="red"))
+    
+>       result = CliRunner(color=True).invoke(cli)
+                 ^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: CliRunner.__init__() got an unexpected keyword argument 'color'
+
+tests/test_feature_color_env_precedence__context_error_callbacks_a.py:190: TypeError
+________________ test_r16_nested_handlers_innermost_first_lifo _________________
+
+    def test_r16_nested_handlers_innermost_first_lifo():
+        events = []
+        seen = []
+    
+        def recorder(name):
+            def h(exc):
+                events.append(name)
+                seen.append(exc)
+    
+            return h
+    
+        def sub_body():
+            raise RuntimeError("x")
+    
+        click.on_error(recorder("S1"))(sub_body)
+        click.on_error(recorder("S2"))(sub_body)
+    
+        def app_body():
+            pass
+    
+        click.on_error(recorder("G1"))(app_body)
+        click.on_error(recorder("G2"))(app_body)
+    
+        app = click.group("app")(app_body)
+        app.add_command(click.command("sub")(sub_body))
+    
+        CliRunner().invoke(app, ["sub"])
+>       assert events == ["S2", "S1", "G2", "G1"]
+E       AssertionError: assert ['S1', 'S2', 'G1', 'G2'] == ['S2', 'S1', 'G2', 'G1']
+E         
+E         At index 0 diff: 'S1' != 'S2'
+E         Use -v to get more diff
+
+tests/test_feature_color_env_precedence__context_error_callbacks_b.py:207: AssertionError
+__________________ test_r16_single_context_handlers_run_lifo ___________________
+
+    def test_r16_single_context_handlers_run_lifo():
+        events = []
+    
+        def h1(exc):
+            events.append("h1")
+    
+        def h2(exc):
+            events.append("h2")
+    
+        def h3(exc):
+            events.append("h3")
+    
+        cmd = _make_cmd(lambda: (_ for _ in ()).throw(RuntimeError("x")), [h1, h2, h3])
+        CliRunner().invoke(cmd, [])
+>       assert events == ["h3", "h2", "h1"]
+E       AssertionError: assert ['h1', 'h2', 'h3'] == ['h3', 'h2', 'h1']
+E         
+E         At index 0 diff: 'h1' != 'h3'
+E         Use -v to get more diff
+
+tests/test_feature_color_env_precedence__context_error_callbacks_b.py:228: AssertionError
+________ test_r18_handler_raise_replaces_exception_and_others_still_run ________
+
+    def test_r18_handler_raise_replaces_exception_and_others_still_run():
+        seen = []
+    
+        def A(exc):
+            seen.append(("A", exc))
+    
+        def B(exc):
+            raise KeyError("k")
+    
+        def C(exc):
+            seen.append(("C", exc))
+    
+        def body():
+            raise ValueError("v")
+    
+        result = CliRunner().invoke(_make_cmd(body, [A, B, C]), [])
+>       assert [name for name, _ in seen] == ["C", "A"]
+E       AssertionError: assert ['A', 'C'] == ['C', 'A']
+E         
+E         At index 0 diff: 'A' != 'C'
+E         Use -v to get more diff
+
+tests/test_feature_color_env_precedence__context_error_callbacks_b.py:314: AssertionError
+______________________ test_r18_last_raising_handler_wins ______________________
+
+    def test_r18_last_raising_handler_wins():
+        seen_by_a = []
+    
+        def A(exc):
+            seen_by_a.append(exc)
+            raise KeyError("a")
+    
+        def B(exc):
+            raise IndexError("b")
+    
+        def body():
+            raise ValueError("v")
+    
+        result = CliRunner().invoke(_make_cmd(body, [A, B]), [])
+        # B runs first (LIFO) and raises IndexError; A runs last and raises KeyError.
+        assert len(seen_by_a) == 1
+        assert isinstance(seen_by_a[0], ValueError)
+>       assert isinstance(result.exception, KeyError)
+E       AssertionError: assert False
+E        +  where False = isinstance(IndexError('b'), KeyError)
+E        +    where IndexError('b') = <Result IndexError('b')>.exception
+
+tests/test_feature_color_env_precedence__context_error_callbacks_b.py:353: AssertionError
+__________________ test_r21_on_error_creates_and_appends_list __________________
+
+    def test_r21_on_error_creates_and_appends_list():
+        def a(exc):
+            pass
+    
+        def b(exc):
+            pass
+    
+        def f():
+            pass
+    
+        click.on_error(a)(f)
+        assert f.__click_on_error__ == [a]
+        click.on_error(b)(f)
+        assert len(f.__click_on_error__) == 2
+>       assert f.__click_on_error__[0] is a
+E       assert <function test_r21_on_error_creates_and_appends_list.<locals>.b at 0x795a09cce020> is <function test_r21_on_error_creates_and_appends_list.<locals>.a at 0x795a09cce0c0>
+
+tests/test_feature_color_env_precedence__context_error_callbacks_b.py:481: AssertionError
+_________ test_r21_stacked_handlers_registered_in_list_order_fail_lifo _________
+
+    def test_r21_stacked_handlers_registered_in_list_order_fail_lifo():
+        events = []
+    
+        def a(exc):
+            events.append("a")
+    
+        def b(exc):
+            events.append("b")
+    
+        def body():
+            raise RuntimeError("x")
+    
+        click.on_error(a)(body)
+        click.on_error(b)(body)
+        cmd = click.command("cmd")(body)
+        CliRunner().invoke(cmd, [])
+>       assert events == ["b", "a"]
+E       AssertionError: assert ['a', 'b'] == ['b', 'a']
+E         
+E         At index 0 diff: 'a' != 'b'
+E         Use -v to get more diff
+
+tests/test_feature_color_env_precedence__context_error_callbacks_b.py:501: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feature_color_env_precedence__context_error_callbacks_a.py::test_r6_runner_color_true_ignores_no_color
+FAILED tests/test_feature_color_env_precedence__context_error_callbacks_b.py::test_r16_nested_handlers_innermost_first_lifo
+FAILED tests/test_feature_color_env_precedence__context_error_callbacks_b.py::test_r16_single_context_handlers_run_lifo
+FAILED tests/test_feature_color_env_precedence__context_error_callbacks_b.py::test_r18_handler_raise_replaces_exception_and_others_still_run
+FAILED tests/test_feature_color_env_precedence__context_error_callbacks_b.py::test_r18_last_raising_handler_wins
+FAILED tests/test_feature_color_env_precedence__context_error_callbacks_b.py::test_r21_on_error_creates_and_appends_list
+FAILED tests/test_feature_color_env_precedence__context_error_callbacks_b.py::test_r21_stacked_handlers_registered_in_list_order_fail_lifo
+7 failed, 2505 passed, 24 skipped, 31000 deselected, 1 xfailed in 45.45s

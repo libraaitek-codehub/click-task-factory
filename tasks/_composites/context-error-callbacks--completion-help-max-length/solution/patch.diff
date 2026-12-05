@@ -1,0 +1,282 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..d8a3800 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -22,6 +22,7 @@ from .decorators import custom_version_option as custom_version_option
+ from .decorators import group as group
+ from .decorators import help_option as help_option
+ from .decorators import make_pass_decorator as make_pass_decorator
++from .decorators import on_error as on_error  # [rule R2/R9]
+ from .decorators import option as option
+ from .decorators import pass_context as pass_context
+ from .decorators import pass_obj as pass_obj
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..0e5f5d3 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -337,6 +337,7 @@ class Context:
+     color: bool | None
+     show_default: bool | None
+     _close_callbacks: list[t.Callable[[], t.Any]]
++    _error_handlers: list[t.Callable[[BaseException], t.Any]]
+     _depth: int
+     _parameter_source: dict[str, ParameterSource]
+     _param_default_explicit: dict[str, bool]
+@@ -508,6 +509,8 @@ class Context:
+         self.show_default = show_default
+ 
+         self._close_callbacks = []
++        # [rule R1] Error handlers registered with call_on_error, run LIFO on failure.
++        self._error_handlers = []
+         self._depth = 0
+         self._parameter_source = {}
+         # Tracks whether the option that currently owns each parameter slot in
+@@ -563,9 +566,22 @@ class Context:
+     ) -> bool | None:
+         self._depth -= 1
+         exit_result: bool | None = None
+-        if self._depth == 0:
+-            exit_result = self._close_with_exception_info(exc_type, exc_value, tb)
+-        pop_context()
++        propagating: BaseException | None = exc_value
++        # [rule R2] Exit is never treated as a failure. Error handlers run here, before
++        # close(), while this context is still the current one (R3, R4, R6).
++        if exc_value is not None and not isinstance(exc_value, Exit):
++            propagating = self._run_error_handlers(exc_value)
++        try:
++            if self._depth == 0:
++                exit_result = self._close_with_exception_info(
++                    exc_type, exc_value, tb
++                )
++        finally:
++            pop_context()
++
++        # [rule R5] A handler raised a different exception, so it replaces the original.
++        if propagating is not exc_value and not exit_result:
++            raise propagating
+ 
+         return exit_result
+ 
+@@ -690,6 +706,44 @@ class Context:
+         """
+         return self._exit_stack.callback(f)
+ 
++    def call_on_error(
++        self, f: t.Callable[[BaseException], t.Any]
++    ) -> t.Callable[[BaseException], t.Any]:
++        """Register a function to be called with the propagating exception
++        when an invocation using this context fails. Handlers run LIFO,
++        before the close callbacks. They are not called for :exc:`Exit`
++        or for successful invocations.
++
++        :param f: The function to call with the exception.
++
++        .. versionadded:: 8.5
++        """
++        # [rule R1]
++        self._error_handlers.append(f)
++        return f
++
++    def _run_error_handlers(self, exc: BaseException) -> BaseException:
++        """Call the error handlers in reverse registration order.
++
++        If a handler raises, the remaining handlers still receive the
++        original exception. The last raised exception is returned so it
++        can replace the original one.
++        """
++        # [rule R3] [rule R10] Handlers run once, then are cleared.
++        handlers = self._error_handlers
++        self._error_handlers = []
++        propagating: BaseException = exc
++
++        for handler in reversed(handlers):
++            try:
++                handler(exc)  # [rule R4] Context is still pushed here.
++            except BaseException as e2:  # [rule R5]
++                if e2 is not exc and e2.__context__ is None:
++                    e2.__context__ = exc
++                propagating = e2
++
++        return propagating
++
+     def close(self) -> None:
+         """Invoke all close callbacks registered with
+         :meth:`call_on_close`, and exit all context managers entered
+@@ -709,6 +763,8 @@ class Context:
+ 
+         :return: Whatever ``exit_stack.__exit__()`` returns.
+         """
++        # [rule R10] Error handlers registered on this context are discarded on close.
++        self._error_handlers = []
+         exit_result = self._exit_stack.__exit__(exc_type, exc_value, tb)
+         # In case the context is reused, create a new exit stack.
+         self._exit_stack = ExitStack()
+@@ -1411,6 +1467,10 @@ class Command:
+             echo(style(message, fg="red"), err=True)
+ 
+         if self.callback is not None:
++            # [rule R8] Register on_error handlers fresh for this invocation, in stored order.
++            for handler in getattr(self.callback, "__click_on_error__", []):
++                ctx.call_on_error(handler)
++
+             return ctx.invoke(self.callback, **ctx.params)
+ 
+     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..7b5aa48 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -25,6 +25,26 @@ _AnyCallable = t.Callable[..., t.Any]
+ FC = t.TypeVar("FC", bound="_AnyCallable | Command")
+ 
+ 
++def on_error(handler: t.Callable[[BaseException], t.Any]) -> t.Callable[[FC], FC]:
++    """Decorator that registers ``handler`` to be called with the propagating
++    exception when an invocation of the decorated command fails. Handlers are
++    registered on the command's context before its callback runs, so they run
++    in reverse (LIFO) order when an error escapes, before the context is closed.
++
++    .. versionadded:: 8.6.0
++    """
++
++    def decorator(f: FC) -> FC:  # [rule R8]
++        handlers = getattr(f, "__click_on_error__", None)
++        if handlers is None:
++            handlers = []
++            f.__click_on_error__ = handlers  # type: ignore[attr-defined]
++        handlers.append(handler)
++        return f
++
++    return decorator
++
++
+ def pass_context(f: t.Callable[te.Concatenate[Context, P], R]) -> t.Callable[P, R]:
+     """Marks a callback as wanting to receive the current context
+     object as first argument.
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..1fb3cf0 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -107,6 +107,29 @@ def wrap_text(
+     return "\n\n".join(rv)
+ 
+ 
++def truncate_text(text: str, limit: int) -> str:
++    """Truncate ``text`` to at most ``limit`` characters.
++
++    If ``text`` already fits, it is returned unchanged. Otherwise the first
++    ``limit - 3`` characters are kept and ``'...'`` is appended, so the result
++    is exactly ``limit`` characters long. Newlines are counted like any other
++    character and are not altered.
++
++    :param text: the text to truncate.
++    :param limit: the maximum length of the result. Must be at least 4 when
++        truncation is needed.
++
++    .. versionadded:: 8.5.2
++    """
++    if len(text) <= limit:  # [rule R13]
++        return text
++
++    if limit < 4:
++        raise ValueError("limit must be at least 4")
++
++    return text[: limit - 3] + "..."  # [rule R18]
++
++
+ class HelpFormatter:
+     """This class helps with formatting text-based help pages.  It's
+     usually just needed for very special internal cases, but it's also
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 9cf2314..ff1822d 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -64,6 +64,18 @@ else:
+     _ValueT_co = t.TypeVar("_ValueT_co", covariant=True)
+ 
+ 
++def _truncate_help(text: str, limit: int) -> str:  # [rule R14]
++    """Return ``text`` unchanged if it fits in ``limit`` characters,
++    otherwise keep the first ``limit - 3`` characters and append ``...``.
++    """
++    if len(text) <= limit:
++        return text
++
++    if limit < 4:
++        raise ValueError("limit must be at least 4")
++
++    return text[: limit - 3] + "..."
++
+ class CompletionItem(t.Generic[_ValueT_co]):
+     """Represents a completion value and metadata about the value. The
+     default metadata is ``type`` to indicate special shell handling,
+@@ -303,6 +315,8 @@ class ShellComplete:
+     prog_name: str
+     complete_var: str
+ 
++    help_max_length: int | None = None  # [rule R12]
++
+     def __init__(
+         self,
+         cli: Command,
+@@ -372,6 +386,27 @@ class ShellComplete:
+         """
+         raise NotImplementedError
+ 
++    def _help_text(self, item: CompletionItem[t.Any]) -> str | None:
++        """Return the help text to format for ``item``, validating and
++        applying :attr:`help_max_length` first.
++        """
++        limit = self.help_max_length
++
++        if limit is not None:  # [rule R15]
++            if isinstance(limit, bool):
++                raise TypeError("help_max_length must be an int or None")
++
++            if not isinstance(limit, int):
++                raise TypeError("help_max_length must be an int or None")
++
++            if limit < 4:
++                raise ValueError("help_max_length must be at least 4")
++
++        if limit is None or not item.help:  # [rule R17]
++            return item.help
++
++        return _truncate_help(item.help, limit)  # [rule R14]
++
+     def complete(self) -> str:
+         """Produce the completion data to send back to the shell.
+ 
+@@ -463,7 +498,7 @@ class ZshComplete(ShellComplete):
+         return args, incomplete
+ 
+     def format_completion(self, item: CompletionItem[str]) -> str:
+-        help_ = item.help or "_"
++        help_ = self._help_text(item) or "_"  # [rule R14]
+         # The zsh completion script uses `_describe` on items with help texts (which
+         # splits the item help from the item value at the first unescaped colon) and
+         # `compadd` on items without help text (which uses the item value as-is and does
+@@ -506,8 +541,9 @@ class FishComplete(ShellComplete):
+         # Command substitutions found in ARGUMENTS should return a newline-
+         # separated list of arguments, and each argument may optionally have a tab
+         # character followed by the argument description.
+-        if item.help:
+-            help_ = item.help.replace("\n", "\\n").replace("\t", " ")
++        help_text = self._help_text(item)  # [rule R14]
++        if help_text:
++            help_ = help_text.replace("\n", "\\n").replace("\t", " ")
+             return f"{item.type},{item.value}\t{help_}"
+ 
+         return f"{item.type},{item.value}"
+@@ -540,8 +576,9 @@ class PowerShellComplete(ShellComplete):
+         # Multi-line help text would break that framing, so collapse
+         # newlines and carriage returns to spaces. The literal "_"
+         # sentinel matches what ZshComplete uses for "no help text".
+-        if item.help:
+-            help_ = item.help.replace("\r", " ").replace("\n", " ")
++        help_text = self._help_text(item)  # [rule R14]
++        if help_text:
++            help_ = help_text.replace("\r", " ").replace("\n", " ")
+         else:
+             help_ = "_"
+         return f"{item.type}\n{item.value}\n{help_}"

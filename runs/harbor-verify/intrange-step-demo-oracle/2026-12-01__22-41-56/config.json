@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-01__22-41-56",
+    "jobs_dir": "runs/harbor-verify/intrange-step-demo-oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/intrange-step-demo"
+        }
+    ]
+}

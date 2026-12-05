@@ -1,0 +1,1 @@
+{"backend": "anthropic", "model": "claude-haiku-5-5", "purpose": "gold-file:max-occurrences-option-limit:src/click/__init__.py:1", "text": "{\"edits\": []}"}

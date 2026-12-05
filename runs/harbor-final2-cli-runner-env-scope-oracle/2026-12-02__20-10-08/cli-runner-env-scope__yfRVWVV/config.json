@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/cli-runner-env-scope"
+    },
+    "trial_name": "cli-runner-env-scope__yfRVWVV",
+    "trials_dir": "runs/harbor-final2-cli-runner-env-scope-oracle/2026-12-02__20-10-08",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "32c10da1-abd1-4f5f-a5da-73c126295173"
+}

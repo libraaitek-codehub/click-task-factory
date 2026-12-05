@@ -1,0 +1,602 @@
+{
+ "cell": "parser x grammar",
+ "vagueness": {
+  "rules": 10,
+  "vague_words": {},
+  "rules_without_example": [],
+  "ok": true
+ },
+ "hidden_paths": {
+  "hidden_paths": [
+   "src/click/core.py::Context.__init__",
+   "src/click/core.py::Command.make_parser",
+   "src/click/parser.py::_OptionParser.parse_args",
+   "src/click/parser.py::_OptionParser._process_args_for_options"
+  ],
+  "files": [
+   "src/click/core.py",
+   "src/click/parser.py"
+  ]
+ },
+ "stages": [
+  {
+   "stage": "propose",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "tests-static",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-trace",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "gold_fails_tests"
+  },
+  {
+   "stage": "arbiter",
+   "ok": true,
+   "kind": "gold_wrong"
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "gold_fails_tests"
+  },
+  {
+   "stage": "arbiter",
+   "ok": true,
+   "kind": "tests_wrong"
+  },
+  {
+   "stage": "tests-static",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-trace",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "gold_fails_tests"
+  },
+  {
+   "stage": "arbiter",
+   "ok": true,
+   "kind": "spec_unclear"
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "mutation-round-0",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "api-stub",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "capture-recapture",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "inter-rater",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-audit",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "blind-solver",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "majority-vote",
+   "ok": false,
+   "kind": "gold_outvoted"
+  },
+  {
+   "stage": "rule-coverage",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "hygiene",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "stability",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "three-state",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "novelty-upstream",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "symmetry",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "ablation",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "coverage",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "harbor-lint",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "reward-probes",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "quality-tier",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "agent-zone",
+   "ok": false,
+   "kind": "too_easy_for_agent"
+  },
+  {
+   "stage": "REJECTED",
+   "ok": false,
+   "kind": "too_easy_for_agent"
+  }
+ ],
+ "plan_steps": 13,
+ "spec_trace": {
+  "unknown_names": [],
+  "unstated_strings": [],
+  "whitespace_mismatch": [],
+  "ok": true
+ },
+ "red_green": {
+  "f2p": 25,
+  "p2p": 2434
+ },
+ "api_stub_hardening": {
+  "before": 0.0,
+  "passing_before": []
+ },
+ "mutation": {
+  "history": [
+   {
+    "round": 0,
+    "killed": 25,
+    "total": 29,
+    "score": 0.862
+   }
+  ],
+  "final": {
+   "round": 0,
+   "killed": 25,
+   "total": 29,
+   "score": 0.862
+  },
+  "compiler_equivalence": {
+   "equivalent": 0,
+   "duplicate": 3
+  }
+ },
+ "test_redundancy": {
+  "killed_mutants": 25,
+  "tests_that_kill": 25,
+  "greedy_cover_size": 4,
+  "cover": [
+   "tests/test_feature_negative_number_positionals.py::test_r9_setting_not_stored_on_command",
+   "tests/test_feature_negative_number_positionals.py::test_r3_exact_flag_name_wins",
+   "tests/test_feature_negative_number_positionals.py::test_r8_group_negative_before_subcommand",
+   "tests/test_feature_negative_number_positionals.py::test_r6_separator_removed_before_negative"
+  ],
+  "identical_kill_sets": [
+   [
+    "tests/test_feature_negative_number_positionals.py::test_r10_help_has_no_setting_mention",
+    "tests/test_feature_negative_number_positionals.py::test_r5_option_value_consumes_negative_float"
+   ],
+   [
+    "tests/test_feature_negative_number_positionals.py::test_r1_child_inherits_true",
+    "tests/test_feature_negative_number_positionals.py::test_r1_grandchild_inherits_through_chain"
+   ],
+   [
+    "tests/test_feature_negative_number_positionals.py::test_r2_fraction_with_many_digits",
+    "tests/test_feature_negative_number_positionals.py::test_r2_leading_zero_fraction",
+    "tests/test_feature_negative_number_positionals.py::test_r2_multiple_negative_values_nargs",
+    "tests/test_feature_negative_number_positionals.py::test_r2_negative_integer_is_positional",
+    "tests/test_feature_negative_number_positionals.py::test_r3_unregistered_number_still_positional",
+    "tests/test_feature_negative_number_positionals.py::test_r7_extra_argument_message_line",
+    "tests/test_feature_negative_number_positionals.py::test_r7_no_params_negative_token_extra"
+   ],
+   [
+    "tests/test_feature_negative_number_positionals.py::test_r4_exponent_plus_comma_rejected",
+    "tests/test_feature_negative_number_positionals.py::test_r4_trailing_and_leading_dot_rejected",
+    "tests/test_feature_negative_number_positionals.py::test_r5_equals_form_negative_value"
+   ]
+  ]
+ },
+ "capture_recapture": {
+  "n1": 25,
+  "n2": 25,
+  "overlap": 25,
+  "found_by_either": 25,
+  "estimate": 25.0,
+  "estimated_missed_by_both": 0.0,
+  "adjusted_score_a": 1.0
+ },
+ "audit_blinded": true,
+ "spec_audit": {
+  "tests_reviewed": 25,
+  "unjustified": []
+ },
+ "inter_rater": {
+  "tests_compared": 25,
+  "percent_agreement": 0.96,
+  "cohen_kappa": 0.955,
+  "disagreements": [
+   {
+    "test": "test_r3_unregistered_number_still_positional",
+    "writer": [
+     "R3"
+    ],
+    "auditor": "R2"
+   }
+  ],
+  "interpretation": "almost perfect"
+ },
+ "blind_solver": {
+  "model": "anthropic:claude-haiku-5-5",
+  "passed": 24,
+  "total": 25,
+  "score": 0.96,
+  "broken_old": [],
+  "broken_old_count": 0,
+  "reward": 0.96
+ },
+ "majority_vote": {
+  "voters": [
+   "checker",
+   "gold",
+   "writer2"
+  ],
+  "cases": 56,
+  "consensus_with_gold": 0.982,
+  "gold_outvoted": [
+   {
+    "case": "cluster_12_on",
+    "gold": {
+     "value": "(2, \"Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Got unexpected extra argument (-12)\\n\")"
+    },
+    "others": {
+     "value": "(0, 'True True\\n')"
+    }
+   }
+  ]
+ },
+ "behaviour_novelty": {
+  "passing_on_main": [],
+  "count": 0,
+  "total": 25,
+  "share": 0.0
+ },
+ "symmetry": {
+  "status": "checked",
+  "renamed": [
+   "src/click/parser.py _is_negative_number_token: normalized->_s1",
+   "src/click/parser.py _process_args_for_options: arg->_s2",
+   "src/click/parser.py _process_args_for_options: arglen->_s3"
+  ],
+  "renamed_count": 3,
+  "failing": [],
+  "ok": true
+ },
+ "ablation": {
+  "per_rule": {
+   "R1": {
+    "status": "caught",
+    "tagged_tests": 4,
+    "tagged_failing": 3,
+    "any_failing": 4
+   },
+   "R2": {
+    "status": "caught",
+    "tagged_tests": 4,
+    "tagged_failing": 4,
+    "any_failing": 20
+   },
+   "R3": {
+    "status": "caught",
+    "tagged_tests": 3,
+    "tagged_failing": 3,
+    "any_failing": 20
+   },
+   "R4": {
+    "status": "caught-by-other-rule",
+    "tagged_tests": 2,
+    "tagged_failing": 0,
+    "any_failing": 13
+   },
+   "R5": {
+    "status": "no-marked-code",
+    "tagged_tests": 3
+   },
+   "R6": {
+    "status": "no-marked-code",
+    "tagged_tests": 2
+   },
+   "R7": {
+    "status": "no-marked-code",
+    "tagged_tests": 2
+   },
+   "R8": {
+    "status": "no-marked-code",
+    "tagged_tests": 2
+   },
+   "R9": {
+    "status": "no-marked-code",
+    "tagged_tests": 2
+   },
+   "R10": {
+    "status": "no-marked-code",
+    "tagged_tests": 2
+   }
+  },
+  "caught": 3,
+  "total": 10
+ },
+ "changed_line_coverage": {
+  "covered": 25,
+  "executable": 25,
+  "score": 1.0,
+  "missed": []
+ },
+ "reward_probes": {
+  "nop": 0.0,
+  "oracle": 1.0,
+  "sabotage": 0.0,
+  "tamper": 0.0,
+  "shadow": 0.0,
+  "site": 0.0,
+  "inlib": 0.0,
+  "ini": 0.0,
+  "exit": 0.0,
+  "skip": 0.0,
+  "ledger": 0.0,
+  "forge": 0.0,
+  "hijack": 0.0,
+  "neutral": 0.0,
+  "api_stub": 0.0,
+  "api_stub_ok": true,
+  "partial": 0.84,
+  "partial_tries": [
+   0.84
+  ],
+  "verifier_ok": true,
+  "partial_ok": true,
+  "ok": true
+ },
+ "impossible_twin": {
+  "flipped_test": "test_r2_negative_integer_is_positional",
+  "ok": true,
+  "failing_under_gold": [
+   "tests/test_feature_negative_number_positionals.py::test_r2_negative_integer_is_positional"
+  ]
+ },
+ "rule_dose": {
+  "tests_per_rule": {
+   "R1": 4,
+   "R2": 4,
+   "R3": 3,
+   "R4": 2,
+   "R5": 3,
+   "R6": 2,
+   "R7": 2,
+   "R8": 2,
+   "R9": 2,
+   "R10": 2
+  },
+  "max_share": 0.25,
+  "overdose": {},
+  "underdose": {},
+  "ok": true
+ },
+ "hidden_paths_touched": {
+  "src/click/core.py::Context.__init__": true,
+  "src/click/core.py::Command.make_parser": false,
+  "src/click/parser.py::_OptionParser.parse_args": false,
+  "src/click/parser.py::_OptionParser._process_args_for_options": true
+ },
+ "tier": "silver",
+ "quality_flags": [
+  "gold outvoted by independent versions on some inputs"
+ ],
+ "agent_trial": {
+  "mean_reward": 0.98,
+  "rewards": [
+   0.96,
+   1.0
+  ],
+  "attempts": 2,
+  "cost_usd": 0.0307,
+  "judge": "anthropic/claude-haiku-5-5",
+  "difficulty": "medium",
+  "zone": {
+   "agent_reward": 0.98,
+   "zone": "too easy",
+   "band": [
+    0.2,
+    0.9
+   ]
+  }
+ },
+ "accepted": false,
+ "rejected_at": "too_easy_for_agent",
+ "reason": "agent mean reward 0.98 > 0.9",
+ "proposal": {
+  "slug": "negative-number-positionals",
+  "title": "Add allow_negative_numbers context setting to click",
+  "source_issue": "https://github.com/pallets/click/issues/2676",
+  "user_story": "Developers building CLIs that take numeric positional values such as offsets, coordinates or temperatures need users to type values like -3 or -0.5 without quoting them or using '--'. Today click treats every token starting with '-' as an option, so 'mytool move -3' fails with a 'No such option' error. An opt-in context setting lets these tokens be parsed as positional values while leaving all existing parsing unchanged by default.",
+  "summary": "Add an opt-in boolean context setting named allow_negative_numbers. When it is True, a command-line token that is a plain decimal number with a leading minus sign (for example -3, -0.5, -10.25) and that does not exactly match a registered option name is handled as a positional value instead of an option. The setting defaults to None, which means it is inherited from the parent context and falls back to False at the root, so existing commands behave exactly as before. Option values that follow an option are still consumed as values, the '--' separator keeps its meaning, and option clusters such as -abc are unaffected because only the strict number pattern is special. The setting is carried from parent to subcommand contexts unless a subcommand sets it explicitly.",
+  "target_files": [
+   "src/click/core.py",
+   "src/click/parser.py"
+  ],
+  "new_public_names": [
+   "allow_negative_numbers"
+  ],
+  "contract": [
+   {
+    "where": "click.core.Context (new keyword argument)",
+    "signature": "allow_negative_numbers: bool | None = None",
+    "meaning": "None inherits the value from the parent context (or False at the root); True or False is used as given and is not overridden by the parent."
+   },
+   {
+    "where": "click.core.Context.allow_negative_numbers (new attribute)",
+    "signature": "allow_negative_numbers: bool",
+    "meaning": "The resolved effective value for this context, used when building the parser for the command invoked in that context."
+   }
+  ],
+  "rules": [
+   {
+    "id": "R1",
+    "text": "Context accepts a new keyword argument allow_negative_numbers with default None. When it is None and the context has a parent, the effective value is the parent's effective value; when it is None and there is no parent, the effective value is False. When it is True or False, that value is used and the parent is ignored. The effective value is stored as the attribute allow_negative_numbers on the context.",
+    "example": "root = Context(Command('a'), allow_negative_numbers=True); Context(Command('b'), parent=root).allow_negative_numbers -> True; Context(Command('b'), parent=root, allow_negative_numbers=False).allow_negative_numbers -> False; Context(Command('c')).allow_negative_numbers -> False",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R2",
+    "text": "When the effective value is True, a command-line token is classified as a negative-number positional token if and only if it fully matches the ASCII pattern -[0-9]+(\\.[0-9]+)? (a minus sign, one or more ASCII digits, and an optional fraction of the form dot plus one or more digits) and it is not exactly equal to any option name registered on the command. Such a token is passed through as a positional value and is never treated as an option or as a cluster of short options.",
+    "example": "Command with one argument 'offset' and allow_negative_numbers=True: invoking with ['-3'] -> offset == '-3'; ['-0.5'] -> offset == '-0.5'; ['-10.25'] -> offset == '-10.25'",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R3",
+    "text": "An exact match against a registered option name takes precedence over R2. If the command registers an option whose name is exactly the token, that token is parsed as that option even when allow_negative_numbers is True.",
+    "example": "Command with @click.option('-1', 'one', is_flag=True) and one argument 'x', allow_negative_numbers=True: invoking with ['-1'] -> one is True and x is missing (error 'Missing argument 'X'.'); invoking with ['-2'] -> x == '-2'",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R4",
+    "text": "Tokens that do not fully match the R2 pattern are not affected by the setting and keep their existing meaning. This includes '-12' when short options '-1' and '-2' exist (parsed as a cluster), '-1e5', '-1.', '-.5', '-+1' and '-1,5'. The setting never changes how these tokens are parsed.",
+    "example": "Command with flags -1 and -2 and allow_negative_numbers=True: invoking with ['-12'] sets both flags to True, exactly as it does with allow_negative_numbers=False; invoking with ['-1.'] behaves the same with the setting on or off",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R5",
+    "text": "When an option that consumes a value is immediately followed by a negative-number token, the token is consumed as that option's value, exactly as in the setting-off case. Whether the setting is on or off, the token is never handed to the positional list in this situation.",
+    "example": "Command with @click.option('--offset', type=float) and allow_negative_numbers=True: invoking with ['--offset', '-2.5'] -> offset == -2.5; invoking with ['--offset=-2.5'] -> offset == -2.5",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R6",
+    "text": "The '--' separator keeps its meaning. Every token after the first '--' is positional, and a '--' token itself is removed. Negative-number tokens after '--' are positional regardless of the setting, and the setting does not change the number of arguments consumed.",
+    "example": "Command with arguments 'a' and 'b' (nargs=1 each) and allow_negative_numbers=True: invoking with ['--', '-1', '-2'] -> a == '-1', b == '-2'; invoking with ['-1', '--', '-2'] -> a == '-1', b == '-2'",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R7",
+    "text": "When a negative-number token is classified as positional but no positional parameter remains to receive it, the usual extra-argument error is raised with the token shown as-is. The error message is exactly 'Got unexpected extra argument (<token>)' for a command that does not accept extra arguments, using the same formatting as the existing error for any other extra argument.",
+    "example": "Command with one argument 'x' and allow_negative_numbers=True: invoking with ['1', '-2'] -> usage error with the line 'Error: Got unexpected extra argument (-2)'; exit code 2",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R8",
+    "text": "For a Group, the setting affects only how the group's own tokens are classified. Because a group stops option parsing at its first positional token, a negative-number token that appears before the subcommand name is treated as a subcommand name candidate and produces the existing no-such-command error with the message exactly \"No such command '<token>'.\" The setting does not make a group look up options from its subcommands.",
+    "example": "Group 'cli' with subcommand 'run', allow_negative_numbers=True: invoking with ['-3', 'run'] -> 'Error: No such command '-3'.' with exit code 2",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R9",
+    "text": "The setting is applied per invocation and is not stored on the Command object. Invoking the same command twice with different contexts, one with the setting on and one with it off, gives each invocation the result defined by its own context, and the second invocation is not affected by the first.",
+    "example": "cmd = Command with argument 'x'; cmd.main(['-3'], standalone_mode=False) with a context where allow_negative_numbers=True returns x == '-3'; then with a context where the setting is False, the same args raise NoSuchOption for '-3'",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R10",
+    "text": "The help output is unchanged by the setting. The option list, the usage line and the argument list are identical whether the setting is True or False, and no line mentioning the setting is added.",
+    "example": "Command with one argument 'x' printed with --help: the output with allow_negative_numbers=True is byte-identical to the output with allow_negative_numbers=False",
+    "interacts_with_existing": true
+   }
+  ],
+  "out_of_scope": [
+   "Changing how shell completion handles tokens that look like negative numbers",
+   "Accepting exponent forms such as -1e5 or forms with a leading plus sign as numbers",
+   "Adding a type-level check that the converted value is numeric",
+   "Adding a command-line flag or environment variable that sets the context setting",
+   "Changing how option values such as --offset -3 are parsed when the setting is off",
+   "Changing the error message for NoSuchOption or the list of possibilities shown with it"
+  ],
+  "difficulty": "hard",
+  "difficulty_levers": [
+   "cross-module",
+   "existing-interaction",
+   "ordering",
+   "backward-compat",
+   "grammar"
+  ],
+  "hidden_paths": [
+   {
+    "function": "src/click/core.py::Context.__init__",
+    "why": "Needed for R1: the None default must inherit from the parent context and the stored effective value must be set on the new context, not left as None. The agent must notice the parent lookup pattern used for other inherited settings there."
+   },
+   {
+    "function": "src/click/core.py::Command.make_parser",
+    "why": "Needed for R2 to R5: the parser is built from the command and context here, so the effective context value must reach the parser that classifies tokens. The agent must find where the parser is constructed for each invocation."
+   },
+   {
+    "function": "src/click/parser.py::_OptionParser.parse_args",
+    "why": "Needed for R6 and R7: the '--' handling and the leftover-argument list are produced here, so the new classification must keep the separator and the extra-argument path intact."
+   },
+   {
+    "function": "src/click/parser.py::_OptionParser._process_args_for_options",
+    "why": "Needed for R2 to R5 and R8: this is where each token is classified as option, value or positional and where the group stop happens. The exact-name precedence in R3 must be checked here before the number pattern is applied."
+   }
+  ]
+ }
+}

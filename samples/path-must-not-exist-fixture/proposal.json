@@ -1,0 +1,63 @@
+{
+ "proposal": {
+  "slug": "path-must-not-exist",
+  "title": "Add a `must_not_exist` option to `click.Path`",
+  "source_issue": "https://github.com/pallets/click/issues/1428",
+  "user_story": "CLI tools that write output files must often refuse to overwrite existing data.",
+  "summary": "Add a keyword argument `must_not_exist` to click.Path.",
+  "target_files": [
+   "src/click/types.py"
+  ],
+  "new_public_names": [
+   "must_not_exist"
+  ],
+  "contract": [
+   {
+    "where": "click.Path",
+    "signature": "Path(..., must_not_exist=False)",
+    "meaning": "new keyword"
+   }
+  ],
+  "rules": [
+   {
+    "id": "R1",
+    "text": "`must_not_exist` defaults to False, is stored as `Path.must_not_exist`; with False behaviour is unchanged.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R2",
+    "text": "With must_not_exist=True an existing path fails (exit code 2) with exactly `{Name} {filename!r} already exists.`",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R3",
+    "text": "A value that does not exist is accepted and returned like today, including path_type conversion.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R4",
+    "text": "exists=True together with must_not_exist=True raises ValueError(\"'exists' and 'must_not_exist' cannot both be true.\").",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R5",
+    "text": "With allow_dash=True, '-' is accepted unchanged.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R6",
+    "text": "With resolve_path=True the check uses the resolved path; the message shows the value as typed.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R7",
+    "text": "The 'already exists' check comes before the file/directory kind checks.",
+    "interacts_with_existing": true
+   }
+  ],
+  "out_of_scope": [
+   "click.File is unchanged.",
+   "Path.to_info_dict() is unchanged."
+  ]
+ }
+}

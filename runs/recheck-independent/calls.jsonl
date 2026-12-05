@@ -1,0 +1,3 @@
+{"time": "12:52:26", "model": "groq:openai/gpt-oss-120b", "purpose": "audit:style-spec-grammar", "cache_key": "650623f1e8162f7ebce68729", "replayed": false, "seconds": 5.9, "answer_chars": 5357, "tokens": {"input": 4751, "output": 2489, "thinking": 1005}}
+{"time": "12:59:43", "model": "groq:openai/gpt-oss-120b", "purpose": "audit:max-occurrences-option-limit", "cache_key": "ae16b19da9b7ec7da21cbe08", "replayed": false, "seconds": 6.9, "answer_chars": 5436, "tokens": {"input": 6783, "output": 3051, "thinking": 1519}}
+{"time": "13:04:37", "model": "groq:qwen/qwen3.8-27b", "purpose": "audit:context-file-encoding", "cache_key": "436c182c21476705554ecd5c", "replayed": false, "seconds": 4.0, "answer_chars": 4710, "tokens": {"input": 5554, "output": 1608, "thinking": 0}}

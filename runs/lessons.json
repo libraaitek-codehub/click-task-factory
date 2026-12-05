@@ -1,0 +1,37 @@
+{
+  "counts": {
+    "gold_fails_tests": 52,
+    "too_small": 35,
+    "mutants_survive": 16,
+    "not_novel": 13,
+    "not_harder": 12,
+    "too_easy_for_agent": 12,
+    "hidden_paths_leaked": 10,
+    "regression_broken": 8,
+    "red_green": 8,
+    "skipped": 8,
+    "edit_not_found": 7,
+    "proposal": 5,
+    "tests_broken": 4,
+    "narrow_test": 3,
+    "syntax_error": 2,
+    "too_few_tests": 2,
+    "low_coverage": 2,
+    "verifier": 2,
+    "gold_outvoted": 2,
+    "unmeasured": 2,
+    "stub_rewarded": 2,
+    "lint": 1,
+    "rule_not_covered": 1,
+    "leak": 1,
+    "hygiene": 1,
+    "unclear_spec": 1,
+    "tests_pass_at_base": 1
+  },
+  "advice": [
+    "Implement every numbered rule exactly as written, including exact error messages.",
+    "Design a feature that needs changes in at least two source files and real logic, not a thin wrapper.",
+    "Add tests for boundary values and for each branch of the new code. For exact messages, compare the whole line (e.g. `line in result.output.splitlines()` or `==`), not a substring: `'msg' in output` also accepts 'XXmsg'.",
+    "Pick a feature whose public names do not exist in click or its upstream main branch."
+  ]
+}

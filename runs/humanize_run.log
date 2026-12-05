@@ -1,0 +1,48 @@
+  UCB1 bandit order: lists x precedence
+  pre-registered run plan, sha256 9a49eca16b5f94d4...
+
+=== candidate 1: lists x precedence ===
+  [PASS] natural-list-style-precedence :: propose
+  [PASS] natural-list-style-precedence :: gold
+  [PASS] natural-list-style-precedence :: tests-static
+  [PASS] natural-list-style-precedence :: spec-trace
+  [FAIL] natural-list-style-precedence :: red-green-regression (gold_fails_tests) - 2 feature tests fail with gold (smoke run)
+  [PASS] natural-list-style-precedence :: arbiter (tests_wrong)
+  [FAIL] natural-list-style-precedence :: red-green-regression (regression_broken) - gold breaks 6 existing tests: ['tests/test_lists.py::test_natural_list[test_args0-1, 2 and 3]', 'tests/test_lists.py::test_natural_list[test_args1-one, two and 
+  [PASS] natural-list-style-precedence :: gold
+  [FAIL] natural-list-style-precedence :: red-green-regression (gold_fails_tests) - 4 feature tests fail with gold (smoke run)
+  [PASS] natural-list-style-precedence :: arbiter (gold_wrong)
+  [PASS] natural-list-style-precedence :: gold
+  [FAIL] natural-list-style-precedence :: red-green-regression (regression_broken) - gold breaks 6 existing tests: ['tests/test_lists.py::test_natural_list[test_args0-1, 2 and 3]', 'tests/test_lists.py::test_natural_list[test_args1-one, two and 
+  [FAIL] natural-list-style-precedence :: REJECTED (red_green) - could not reach a clean fail->pass with zero regressions
+
+=== candidate 2: i18n x api ===
+  [PASS] scoped-separators-context :: propose
+  [PASS] scoped-separators-context :: gold
+  [PASS] scoped-separators-context :: tests-static
+  [PASS] scoped-separators-context :: spec-trace
+  [FAIL] scoped-separators-context :: red-green-regression (gold_fails_tests) - 4 feature tests fail with gold (smoke run)
+  [PASS] scoped-separators-context :: arbiter (tests_wrong)
+  [PASS] scoped-separators-context :: red-green-regression
+  [FAIL] scoped-separators-context :: mutation-round-0 (mutants_survive) - 54/68 killed
+  [PASS] scoped-separators-context :: red-green-regression
+  [PASS] scoped-separators-context :: mutation-round-1
+  [PASS] scoped-separators-context :: api-stub
+  [PASS] scoped-separators-context :: capture-recapture
+  [PASS] scoped-separators-context :: inter-rater
+  [PASS] scoped-separators-context :: spec-audit
+  [PASS] scoped-separators-context :: blind-solver
+  [PASS] scoped-separators-context :: majority-vote
+  [PASS] scoped-separators-context :: hygiene
+  [PASS] scoped-separators-context :: stability
+  [PASS] scoped-separators-context :: three-state
+  [PASS] scoped-separators-context :: novelty-upstream
+  [PASS] scoped-separators-context :: symmetry
+  [PASS] scoped-separators-context :: ablation
+  [PASS] scoped-separators-context :: coverage
+  [FAIL] scoped-separators-context :: harbor-lint (lint) - out/humanize/tasks/scoped-separators-context/environment/Dockerfile:18 [unpinned-python-dependency] Pin Python dependencies to exact versions or install from a 
+  [PASS] scoped-separators-context :: reward-probes
+  [PASS] scoped-separators-context :: quality-tier
+
+run 20261202-225517: 1 task(s) accepted -> ['scoped-separators-context']
+report: out/humanize/evidence/REPORT.md

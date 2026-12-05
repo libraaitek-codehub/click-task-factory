@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-02__19-50-06",
+    "jobs_dir": "runs/harbor-final-context-error-callbacks-nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/context-error-callbacks"
+        }
+    ]
+}

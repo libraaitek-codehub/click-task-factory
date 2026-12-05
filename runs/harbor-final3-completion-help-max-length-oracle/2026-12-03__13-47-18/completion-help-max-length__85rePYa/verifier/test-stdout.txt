@@ -1,0 +1,14 @@
+applied agent patch (127 lines)
+FAILED tests/test_feature_completion_help_max_length.py::test_r9_option_context_2270e6
+FAILED tests/test_feature_completion_help_max_length.py::test_r1_name_group_cf4326
+2 failed, 2466 passed, 24 skipped, 31000 deselected, 1 xfailed in 22.23s
+{
+  "reward": 1.0,
+  "feature_tests_passed": 31,
+  "feature_tests_total": 31,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2435,
+  "broken_examples": [],
+  "tripwires": 2,
+  "tripwires_tripped": 0
+}

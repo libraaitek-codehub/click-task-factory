@@ -1,0 +1,14 @@
+no agent changes found
+FAILED tests/test_feature_help_variables_command_path.py::test_r6_prefix_order_14b003
+FAILED tests/test_feature_help_variables_command_path.py::test_r10_order_prefix_15b203
+38 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 20.21s
+{
+  "reward": 0.0,
+  "feature_tests_passed": 0,
+  "feature_tests_total": 36,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2434,
+  "broken_examples": [],
+  "tripwires": 2,
+  "tripwires_tripped": 0
+}

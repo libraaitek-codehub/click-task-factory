@@ -1,0 +1,120 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..27e0401 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -314,6 +314,24 @@ class Result:
+         return f"<{type(self).__name__} {exc_str}>"
+ 
+ 
++def _merge_env_layers(
++    layers: cabc.Sequence[cabc.Mapping[str, str | None]],
++) -> dict[str, str | None]:  # [rule R10]
++    """Merge environment layers ordered lowest to highest priority.
++
++    Each key takes the value from the highest layer that defines it. ``None``
++    is kept as an explicit unset marker. The inputs are never mutated.
++    """
++    merged: dict[str, str | None] = {}
++    for layer in layers:
++        merged.update(layer)
++    return merged
++
++
++# Expose the helper as click.utils._merge_env_layers as well.
++utils._merge_env_layers = _merge_env_layers  # type: ignore[attr-defined]
++
++
+ class CliRunner:
+     """The CLI runner provides functionality to invoke a Click command line
+     script for unittesting purposes in a isolated environment.  This only
+@@ -377,6 +395,7 @@ class CliRunner:
+         self.echo_stdin = echo_stdin
+         self.catch_exceptions = catch_exceptions
+         self.capture = capture
++        self._env_scopes: list[cabc.Mapping[str, str | None]] = []  # [rule R6]
+ 
+     def get_default_prog_name(self, cli: Command) -> str:
+         """Given a command object it will return the default program name
+@@ -388,11 +407,48 @@ class CliRunner:
+     def make_env(
+         self, overrides: cabc.Mapping[str, str | None] | None = None
+     ) -> cabc.Mapping[str, str | None]:
+-        """Returns the environment overrides for invoking a script."""
+-        rv = dict(self.env)
+-        if overrides:
+-            rv.update(overrides)
+-        return rv
++        """Returns the environment overrides for invoking a script.
++
++        Layers are merged per variable, lowest priority first: the constructor
++        ``env``, active :meth:`env_scope` layers outermost to innermost, then
++        ``overrides``. A value of ``None`` marks the variable as unset.
++        """
++        layers: list[cabc.Mapping[str, str | None]] = [self.env, *self._env_scopes]  # [rule R2]
++        layers.append(overrides or {})  # [rule R5]
++        return _merge_env_layers(layers)  # [rule R4]
++
++    @contextlib.contextmanager
++    def env_scope(
++        self, env: cabc.Mapping[str, str | None]
++    ) -> cabc.Generator[None]:
++        """Push an environment layer for the duration of a ``with`` block.
++
++        Layers stack on top of the constructor ``env`` and below the ``env``
++        argument of :meth:`invoke` and :meth:`isolation`.
++        """
++        # [rule R7] Validate everything before pushing anything.
++        for key in env:
++            if not isinstance(key, str) or not key or "=" in key:
++                raise TypeError(
++                    "env_scope keys must be non-empty strings without '='; got"
++                    f" {key!r}"
++                )
++        for key, value in env.items():
++            if value is not None and not isinstance(value, str):
++                raise TypeError(
++                    f"env_scope value for {key!r} must be str or None, got"
++                    f" {type(value).__name__}"
++                )
++
++        layer: cabc.Mapping[str, str | None] = dict(env)  # [rule R1]
++        self._env_scopes.append(layer)
++        try:
++            yield
++        finally:
++            # [rule R8] Each exit must pop the layer this block pushed.
++            if not self._env_scopes or self._env_scopes[-1] is not layer:
++                raise RuntimeError("env_scope exited out of order")
++            self._env_scopes.pop()
+ 
+     @contextlib.contextmanager
+     def isolation(
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..a66f97a 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -33,6 +33,24 @@ def _posixify(name: str) -> str:
+     return "-".join(name.split()).lower()
+ 
+ 
++def _merge_env_layers(  # [rule R3]
++    layers: cabc.Sequence[cabc.Mapping[str, str | None]],
++) -> dict[str, str | None]:
++    """Merge environment layers ordered from lowest to highest priority.
++
++    Each key takes the value from the highest layer that defines it. A
++    value of ``None`` is kept as an explicit unset marker so it masks any
++    lower-priority value. The input mappings are never mutated.
++
++    :meta private:
++    """
++    merged: dict[str, str | None] = {}
++    for layer in layers:  # [rule R10]
++        for key, value in layer.items():
++            merged[key] = value
++    return merged
++
++
+ def _safecall(func: t.Callable[P, R]) -> t.Callable[P, R | None]:
+     """Wraps a function so that it swallows exceptions.
+ 

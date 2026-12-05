@@ -1,0 +1,544 @@
+[?2004hroot@0bc151a3bb1a:/app# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@0bc151a3bb1a:/app# clear
+[?2004l[H[J[3J[?2004hroot@0bc151a3bb1a:/app# cd /app && git status | head -5 && ls && wc -l src/click/shell_completion.py src/click/formatting.py
+[?2004lHEAD detached at cf19179
+nothing to commit, working tree clean
+CHANGES.md  LICENSE.txt  README.md  docs  examples  pyproject.toml  src  tests	uv.lock
+  796 src/click/shell_completion.py
+  320 src/click/formatting.py
+ 1116 total
+[?2004hroot@0bc151a3bb1a:/app# grep -n 'class \|def format_completion\|help\|def _escape\|replace' src/click/shell_completion.py
+[?2004l67:class CompletionItem(t.Generic[_ValueT_co]):
+70:    and ``help`` if a shell supports showing a help string next to the
+80:    :param help: String shown next to the value if supported.
+86:    __slots__ = ("value", "type", "help", "_info")
+92:        help: str | None = None,
+97:        self.help: str | None = help
+271:class _SourceVarsDict(t.TypedDict):
+277:class ShellComplete:
+278:    """Base class for providing shell completion support. A subclass for
+323:        safe_name = re.sub(r"\W*", "", self.prog_name.replace("-", "_"), flags=re.ASCII)
+367:    def format_completion(self, item: CompletionItem[str]) -> str:
+388:class BashComplete(ShellComplete):
+443:    def format_completion(self, item: CompletionItem[t.Any]) -> str:
+447:class ZshComplete(ShellComplete):
+465:    def format_completion(self, item: CompletionItem[str]) -> str:
+466:        help_ = item.help or "_"
+467:        # The zsh completion script uses `_describe` on items with help texts (which
+468:        # splits the item help from the item value at the first unescaped colon) and
+469:        # `compadd` on items without help text (which uses the item value as-is and does
+471:        # the item help is not the sentinel "_" value, as used by the completion script.
+475:        value = item.value.replace(":", r"\:") if help_ != "_" else item.value
+476:        return f"{item.type}\n{value}\n{help_}"
+479:class FishComplete(ShellComplete):
+499:    def format_completion(self, item: CompletionItem[str]) -> str:
+502:            Escape newlines and replace tabs with spaces in the help text to
+503:            fix completion errors with multi-line help strings.
+509:        if item.help:
+510:            help_ = item.help.replace("\n", "\\n").replace("\t", " ")
+511:            return f"{item.type},{item.value}\t{help_}"
+516:class PowerShellComplete(ShellComplete):
+537:    def format_completion(self, item: CompletionItem[str]) -> str:
+539:        # consuming three lines per completion (type, value, help).
+540:        # Multi-line help text would break that framing, so collapse
+542:        # sentinel matches what ZshComplete uses for "no help text".
+543:        if item.help:
+544:            help_ = item.help.replace("\r", " ").replace("\n", " ")
+546:            help_ = "_"
+547:        return f"{item.type}\n{item.value}\n{help_}"
+563:    """Register a :class:`ShellComplete` subclass under the given name.
+567:    :param cls: The completion class that will handle completion for the
+569:    :param name: Name to register the class under. Defaults to the
+589:    """Look up a registered :class:`ShellComplete` subclass by the name
+593:    :param shell: Name the class is registered under.
+[?2004hroot@0bc151a3bb1a:/app# grep -n '^def \|^import\|^from\|__all__' src/click/formatting.py
+[?2004l1:from __future__ import annotations
+3:import collections.abc as cabc
+4:from contextlib import contextmanager
+5:from gettext import gettext as _
+7:from ._compat import term_len
+8:from .parser import _split_opt
+14:def measure_table(rows: cabc.Iterable[tuple[str, str]]) -> tuple[int, ...]:
+24:def iter_rows(
+31:def wrap_text(
+302:def join_options(options: cabc.Iterable[str]) -> tuple[str, bool]:
+[?2004hroot@0bc151a3bb1a:/app# sed -n 277,300p src/click/shell_completion.py && echo ---- && sed -n 440,550p src/click/shell_completion.py
+[?2004lclass ShellComplete:
+    """Base class for providing shell completion support. A subclass for
+    a given shell will override attributes and methods to implement the
+    completion instructions (``source`` and ``complete``).
+
+    :param cli: Command being called.
+    :param prog_name: Name of the executable in the shell.
+    :param complete_var: Name of the environment variable that holds
+        the completion instruction.
+
+    .. versionadded:: 8.0
+    """
+
+    name: t.ClassVar[str]
+    """Name to register the shell as with :func:`add_completion_class`.
+    This is used in completion instructions (``{name}_source`` and
+    ``{name}_complete``).
+    """
+
+    source_template: t.ClassVar[str]
+    """Completion script template formatted by :meth:`source`. This must
+    be provided by subclasses.
+    """
+
+----
+
+        return args, incomplete
+
+    def format_completion(self, item: CompletionItem[t.Any]) -> str:
+        return f"{item.type},{item.value}"
+
+
+class ZshComplete(ShellComplete):
+    """Shell completion for Zsh."""
+
+    name: t.ClassVar[str] = "zsh"
+    source_template: t.ClassVar[str] = _SOURCE_ZSH
+
+    def get_completion_args(self) -> tuple[list[str], str]:
+        cwords = split_arg_string(os.environ["COMP_WORDS"])
+        cword = int(os.environ["COMP_CWORD"])
+        args = cwords[1:cword]
+
+        try:
+            incomplete = cwords[cword]
+        except IndexError:
+            incomplete = ""
+
+        return args, incomplete
+
+    def format_completion(self, item: CompletionItem[str]) -> str:
+        help_ = item.help or "_"
+        # The zsh completion script uses `_describe` on items with help texts (which
+        # splits the item help from the item value at the first unescaped colon) and
+        # `compadd` on items without help text (which uses the item value as-is and does
+        # not support colon escaping). So escape colons in the item value if and only if
+        # the item help is not the sentinel "_" value, as used by the completion script.
+        #
+        # (The zsh completion script is potentially widely deployed, and thus harder to
+        # fix than this method.)
+        value = item.value.replace(":", r"\:") if help_ != "_" else item.value
+        return f"{item.type}\n{value}\n{help_}"
+
+
+class FishComplete(ShellComplete):
+    """Shell completion for Fish."""
+
+    name: t.ClassVar[str] = "fish"
+    source_template: t.ClassVar[str] = _SOURCE_FISH
+
+    def get_completion_args(self) -> tuple[list[str], str]:
+        cwords = split_arg_string(os.environ["COMP_WORDS"])
+        incomplete = os.environ["COMP_CWORD"]
+        if incomplete:
+            incomplete = split_arg_string(incomplete)[0]
+        args = cwords[1:]
+
+        # Fish stores the partial word in both COMP_WORDS and
+        # COMP_CWORD, remove it from complete args.
+        if incomplete and args and args[-1] == incomplete:
+            args.pop()
+
+        return args, incomplete
+
+    def format_completion(self, item: CompletionItem[str]) -> str:
+        """
+        .. versionchanged:: 8.4.2
+            Escape newlines and replace tabs with spaces in the help text to
+            fix completion errors with multi-line help strings.
+        """
+        # According to https://fishshell.com/docs/current/cmds/complete.html
+        # Command substitutions found in ARGUMENTS should return a newline-
+        # separated list of arguments, and each argument may optionally have a tab
+        # character followed by the argument description.
+        if item.help:
+            help_ = item.help.replace("\n", "\\n").replace("\t", " ")
+            return f"{item.type},{item.value}\t{help_}"
+
+        return f"{item.type},{item.value}"
+
+
+class PowerShellComplete(ShellComplete):
+    """Shell completion for PowerShell (Windows PowerShell 5.1+ and pwsh 7+).
+
+    .. versionadded:: 8.5.0
+    """
+
+    name: t.ClassVar[str] = "powershell"
+    source_template: t.ClassVar[str] = _SOURCE_POWERSHELL
+
+    def get_completion_args(self) -> tuple[list[str], str]:
+        cwords = split_arg_string(os.environ["COMP_WORDS"])
+        cword = int(os.environ["COMP_CWORD"])
+        args = cwords[1:cword]
+
+        try:
+            incomplete = cwords[cword]
+        except IndexError:
+            incomplete = ""
+
+        return args, incomplete
+
+    def format_completion(self, item: CompletionItem[str]) -> str:
+        # PowerShell parses the response by splitting on newlines and
+        # consuming three lines per completion (type, value, help).
+        # Multi-line help text would break that framing, so collapse
+        # newlines and carriage returns to spaces. The literal "_"
+        # sentinel matches what ZshComplete uses for "no help text".
+        if item.help:
+            help_ = item.help.replace("\r", " ").replace("\n", " ")
+        else:
+            help_ = "_"
+        return f"{item.type}\n{item.value}\n{help_}"
+
+
+_available_shells: t.Final[dict[str, type[ShellComplete]]] = {
+[?2004hroot@0bc151a3bb1a:/app# sed -n 1,30p src/click/formatting.py && echo ---- && sed -n 295,320p src/click/formatting.py
+[?2004lfrom __future__ import annotations
+
+import collections.abc as cabc
+from contextlib import contextmanager
+from gettext import gettext as _
+
+from ._compat import term_len
+from .parser import _split_opt
+
+# Can force a width.  This is used by the test system
+FORCED_WIDTH: int | None = None
+
+
+def measure_table(rows: cabc.Iterable[tuple[str, str]]) -> tuple[int, ...]:
+    widths: dict[int, int] = {}
+
+    for row in rows:
+        for idx, col in enumerate(row):
+            widths[idx] = max(widths.get(idx, 0), term_len(col))
+
+    return tuple(y for x, y in sorted(widths.items()))
+
+
+def iter_rows(
+    rows: cabc.Iterable[tuple[str, str]], col_count: int
+) -> cabc.Iterator[tuple[str, ...]]:
+    for row in rows:
+        yield row + ("",) * (col_count - len(row))
+
+
+----
+            self.dedent()
+
+    def getvalue(self) -> str:
+        """Returns the buffer contents."""
+        return "".join(self.buffer)
+
+
+def join_options(options: cabc.Iterable[str]) -> tuple[str, bool]:
+    """Given a list of option strings this joins them in the most appropriate
+    way and returns them in the form ``(formatted_string,
+    any_prefix_is_slash)`` where the second item in the tuple is a flag that
+    indicates if any of the option prefixes was a slash.
+    """
+    rv = []
+    any_prefix_is_slash = False
+
+    for opt in options:
+        prefix = _split_opt(opt)[0]
+
+        if prefix == "/":
+            any_prefix_is_slash = True
+
+        rv.append((len(prefix), opt))
+
+    rv.sort(key=lambda x: x[0])
+    return ", ".join(x[1] for x in rv), any_prefix_is_slash
+[?2004hroot@0bc151a3bb1a:/app# python3 - <<'PYEOF'
+[?2004l[?2004h> NL = chr(10)
+[?2004l[?2004h> p = 'src/click/formatting.py'
+[?2004l[?2004h> s = open(p).read()
+[?2004l[?2004h> s = s.rstrip() + NL * 3 + '''def truncate_text(text: str, limit: int) -> str:
+[?2004l[?2004h>     """Shorten ``text`` to exactly ``limit`` characters, ending with ``...``
+[?2004l[?2004h>     when it is longer than ``limit``. Shorter or equal text is returned
+[?2004l[?2004h>     unchanged.
+[?2004l[?2004h> 
+[?2004l[?2004h>     :param text: The text to truncate.
+[?2004l[?2004h>     :param limit: The maximum length. Must be at least 4 when truncation
+[?2004l[?2004h>         is needed.
+[?2004l[?2004h>     :raises ValueError: If ``limit`` is less than 4 and truncation is needed.
+[?2004l[?2004h>     """
+[?2004l[?2004h>     if len(text) <= limit:
+[?2004l[?2004h>         return text
+[?2004l[?2004h> 
+[?2004l[?2004h>     if limit < 4:
+[?2004l[?2004h>         raise ValueError("limit must be at least 4")
+[?2004l[?2004h> 
+[?2004l[?2004h>     return text[: limit - 3] + "..."
+[?2004l[?2004h> '''
+[?2004l[?2004h> open(p, 'w').write(s)
+[?2004l[?2004h> 
+[?2004l[?2004h> p = 'src/click/shell_completion.py'
+[?2004l[?2004h> s = open(p).read()
+[?2004l[?2004h> L = s.split(NL)
+[?2004l[?2004h> 
+[?2004l[?2004h> def idx(prefix):
+[?2004l[?2004h>     return next(i for i, l in enumerate(L) if l.startswith(prefix))
+[?2004l[?2004h> 
+[?2004l[?2004h> i = idx('from .')
+[?2004l[?2004h> L[i:i] = ['from .formatting import truncate_text']
+[?2004l[?2004h> 
+[?2004l[?2004h> i = idx('class ShellComplete:')
+[?2004l[?2004h> j = next(k for k in range(i, len(L)) if L[k] == '    name: t.ClassVar[str]')
+[?2004l[?2004h> L[j:j] = [
+[?2004l[?2004h>     '    help_max_length: int | None = None',
+[?2004l[?2004h>     '    """Maximum number of characters of each item help text shown by the',
+[?2004l[?2004h>     '    zsh, fish and PowerShell completion formats. ``None`` disables truncation.',
+[?2004l[?2004h>     '    Truncated help ends with ``...``. The value is validated only when a',
+[?2004l[?2004h>     '    formatter is called.',
+[?2004l[?2004h>     '    """',
+[?2004l[?2004h>     '',
+[?2004l[?2004h> ]
+[?2004l[?2004h> 
+[?2004l[?2004h> i = idx('class ZshComplete(')
+[?2004l[?2004h> helper = [
+[?2004l[?2004h>     'def _truncate_help(limit: int | None, help_: str | None) -> str | None:',
+[?2004l[?2004h>     '    """Validate ``help_max_length`` and truncate a completion help text.',
+[?2004l[?2004h>     '    Used by the zsh, fish and PowerShell formatters only.',
+[?2004l[?2004h>     '    """',
+[?2004l[?2004h>     '    if limit is None:',
+[?2004l[?2004h>     '        return help_',
+[?2004l[?2004h>     '',
+[?2004l[?2004h>     '    if not isinstance(limit, int) or isinstance(limit, bool):',
+[?2004l[?2004h>     '        raise TypeError("help_max_length must be an int or None")',
+[?2004l[?2004h>     '',
+[?2004l[?2004h>     '    if limit < 4:',
+[?2004l[?2004h>     '        raise ValueError("help_max_length must be at least 4")',
+[?2004l[?2004h>     '',
+[?2004l[?2004h>     '    if not help_:',
+[?2004l[?2004h>     '        return help_',
+[?2004l[?2004h>     '',
+[?2004l[?2004h>     '    return truncate_text(help_, limit)',
+[?2004l[?2004h>     '',
+[?2004l[?2004h>     '',
+[?2004l[?2004h> ]
+[?2004l[?2004h> L[i:i] = helper
+[?2004l[?2004h> 
+[?2004l[?2004h> i = idx('class ZshComplete(')
+[?2004l[?2004h> k = next(k for k in range(i, len(L)) if L[k].strip() == 'help_ = item.help or "_"')
+[?2004l[?2004h> L[k] = L[k].replace('item.help or', '_truncate_help(self.help_max_length, item.help) or')
+[?2004l[?2004h> 
+[?2004l[?2004h> for cls in ('class FishComplete(', 'class PowerShellComplete('):
+[?2004l[?2004h>     i = idx(cls)
+[?2004l[?2004h>     j = next(k for k in range(i, len(L)) if L[k].strip() == 'if item.help:')
+[?2004l[?2004h>     ind = L[j][:len(L[j]) - len(L[j].lstrip())]
+[?2004l[?2004h>     L[j:j + 2] = [
+[?2004l[?2004h>         ind + 'help_text = _truncate_help(self.help_max_length, item.help)',
+[?2004l[?2004h>         ind + 'if help_text:',
+[?2004l[?2004h>         L[j + 1].replace('item.help.replace(', 'help_text.replace('),
+[?2004l[?2004h>     ]
+[?2004l[?2004h> 
+[?2004l[?2004h> open(p, 'w').write(NL.join(L))
+[?2004l[?2004h> PYEOF
+[?2004l[?2004hroot@0bc151a3bb1a:/app# git diff --stat
+[?2004l[?1h= src/click/formatting.py       | 19 [32m+++++++++++++++++++[m[m
+ src/click/shell_completion.py | 39 [32m++++++++++++++++++++++++++++++++++[m[31m-----[m[m
+ 2 files changed, 53 insertions(+), 5 deletions(-)[m
+[K[?1l>[?2004hroot@0bc151a3bb1a:/app# cat > /tmp/check.py <<'EOF'
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.formatting import truncate_text
+[?2004l[?2004h> from click.shell_completion import CompletionItem, FishComplete, ZshComplete, PowerShellComplete, BashComplete
+[?2004l[?2004h> print(repr(truncate_text('Deploy the application to every configured environment', 30)))
+[?2004l[?2004h> print(repr(truncate_text('ab\ncd\nef', 6)), repr(truncate_text('ab\ncd\nef', 9)))
+[?2004l[?2004h> cli = click.Command('tool')
+[?2004l[?2004h> f = FishComplete(cli, {}, 'tool', '_TOOL_COMPLETE')
+[?2004l[?2004h> print(repr(f.format_completion(CompletionItem('deploy', help='Deploy the application to every configured environment'))))
+[?2004l[?2004h> f.help_max_length = 30
+[?2004l[?2004h> print(repr(f.format_completion(CompletionItem('deploy', help='Deploy the application to every configured environment'))))
+[?2004l[?2004h> print(repr(f.format_completion(CompletionItem('run'))))
+[?2004l[?2004h> for v in (3, True, 20.0):
+[?2004l[?2004h>     f.help_max_length = v
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         print(repr(f.format_completion(CompletionItem('x'))))
+[?2004l[?2004h>     except Exception as e:
+[?2004l[?2004h>         print(type(e).__name__, e)
+[?2004l[?2004h> f.help_max_length = 4
+[?2004l[?2004h> print(repr(f.format_completion(CompletionItem('x'))))
+[?2004l[?2004h> z = ZshComplete(cli, {}, 'tool', '_TOOL_COMPLETE')
+[?2004l[?2004h> z.help_max_length = 10
+[?2004l[?2004h> print(repr(z.format_completion(CompletionItem('a:b', help='0123456789abc'))))
+[?2004l[?2004h> p = PowerShellComplete(cli, {}, 'tool', '_TOOL_COMPLETE')
+[?2004l[?2004h> p.help_max_length = 12
+[?2004l[?2004h> print(repr(p.format_completion(CompletionItem('a', help='0123456789abcdef'))))
+[?2004l[?2004h> b = BashComplete(cli, {}, 'tool', '_TOOL_COMPLETE')
+[?2004l[?2004h> b.help_max_length = 3
+[?2004l[?2004h> print(repr(b.format_completion(CompletionItem('run', help='anything'))))
+[?2004l[?2004h> print('FishComplete.help_max_length =', FishComplete.help_max_length)
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@0bc151a3bb1a:/app# python3 /tmp/check.py
+[?2004l'Deploy the application to e...'
+'ab\n...' 'ab\ncd\nef'
+'plain,deploy\tDeploy the application to every configured environment'
+'plain,deploy\tDeploy the application to e...'
+'plain,run'
+ValueError help_max_length must be at least 4
+TypeError help_max_length must be an int or None
+TypeError help_max_length must be an int or None
+'plain,x'
+'plain\na\\:b\n0123456...'
+'plain\na\n012345678...'
+'plain,run'
+FishComplete.help_max_length = None
+[?2004hroot@0bc151a3bb1a:/app# python3 -m pytest -q tests/test_shell_completion.py 2>&1 | tail -3
+[?2004l..........................................................               [100%]
+58 passed in 1.29s
+[?2004hroot@0bc151a3bb1a:/app# python3 -m pytest -q 2>&1 | tail -3
+[?2004l........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 44.13s
+[?2004hroot@0bc151a3bb1a:/app# git diff src/click/shell_completion.py | head -120
+[?2004ldiff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 9cf2314..97b17f7 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -6,6 +6,7 @@ import re
+ import typing as t
+ from gettext import gettext as _
+ 
++from .formatting import truncate_text
+ from .core import Argument
+ from .core import Command
+ from .core import Context
+@@ -287,6 +288,13 @@ class ShellComplete:
+     .. versionadded:: 8.0
+     """
+ 
++    help_max_length: int | None = None
++    """Maximum number of characters of each item help text shown by the
++    zsh, fish and PowerShell completion formats. ``None`` disables truncation.
++    Truncated help ends with ``...``. The value is validated only when a
++    formatter is called.
++    """
++
+     name: t.ClassVar[str]
+     """Name to register the shell as with :func:`add_completion_class`.
+     This is used in completion instructions (``{name}_source`` and
+@@ -444,6 +452,25 @@ class BashComplete(ShellComplete):
+         return f"{item.type},{item.value}"
+ 
+ 
++def _truncate_help(limit: int | None, help_: str | None) -> str | None:
++    """Validate ``help_max_length`` and truncate a completion help text.
++    Used by the zsh, fish and PowerShell formatters only.
++    """
++    if limit is None:
++        return help_
++
++    if not isinstance(limit, int) or isinstance(limit, bool):
++        raise TypeError("help_max_length must be an int or None")
++
++    if limit < 4:
++        raise ValueError("help_max_length must be at least 4")
++
++    if not help_:
++        return help_
++
++    return truncate_text(help_, limit)
++
++
+ class ZshComplete(ShellComplete):
+     """Shell completion for Zsh."""
+ 
+@@ -463,7 +490,7 @@ class ZshComplete(ShellComplete):
+         return args, incomplete
+ 
+     def format_completion(self, item: CompletionItem[str]) -> str:
+-        help_ = item.help or "_"
++        help_ = _truncate_help(self.help_max_length, item.help) or "_"
+         # The zsh completion script uses `_describe` on items with help texts (which
+         # splits the item help from the item value at the first unescaped colon) and
+         # `compadd` on items without help text (which uses the item value as-is and does
+@@ -506,8 +533,9 @@ class FishComplete(ShellComplete):
+         # Command substitutions found in ARGUMENTS should return a newline-
+         # separated list of arguments, and each argument may optionally have a tab
+         # character followed by the argument description.
+-        if item.help:
+-            help_ = item.help.replace("\n", "\\n").replace("\t", " ")
++        help_text = _truncate_help(self.help_max_length, item.help)
++        if help_text:
++            help_ = help_text.replace("\n", "\\n").replace("\t", " ")
+             return f"{item.type},{item.value}\t{help_}"
+ 
+         return f"{item.type},{item.value}"
+@@ -540,8 +568,9 @@ class PowerShellComplete(ShellComplete):
+         # Multi-line help text would break that framing, so collapse
+         # newlines and carriage returns to spaces. The literal "_"
+         # sentinel matches what ZshComplete uses for "no help text".
+-        if item.help:
+-            help_ = item.help.replace("\r", " ").replace("\n", " ")
++        help_text = _truncate_help(self.help_max_length, item.help)
++        if help_text:
++            help_ = help_text.replace("\r", " ").replace("\n", " ")
+         else:
+             help_ = "_"
+         return f"{item.type}\n{item.value}\n{help_}"
+[?2004hroot@0bc151a3bb1a:/app# python3 - <<'PYEOF'
+[?2004l[?2004h> p = 'src/click/shell_completion.py'
+[?2004l[?2004h> s = open(p).read()
+[?2004l[?2004h> s = s.replace('from .formatting import truncate_text\n', '', 1)
+[?2004l[?2004h> s = s.replace('from .core import Group\n', 'from .core import Group\nfrom .formatting import truncate_text\n', 1)
+[?2004l[?2004h> open(p, 'w').write(s)
+[?2004l[?2004h> PYEOF
+[?2004l[?2004hroot@0bc151a3bb1a:/app# sed -n 1,20p src/click/shell_completion.py
+[?2004lfrom __future__ import annotations
+
+import collections.abc as cabc
+import os
+import re
+import typing as t
+from gettext import gettext as _
+
+from .core import Argument
+from .core import Command
+from .core import Context
+from .core import Group
+from .formatting import truncate_text
+from .core import Option
+from .core import Parameter
+from .core import ParameterSource
+from .utils import echo
+
+
+def shell_complete(
+[?2004hroot@0bc151a3bb1a:/app# (python3 -m ruff check src/click 2>&1 | tail -3; python3 -m mypy src/click/shell_completion.py src/click/formatting.py 2>&1 | tail -2; python3 -m pytest -q tests/test_shell_completion.py 2>&1 | tail -1)
+[?2004l/usr/local/bin/python3: No module named ruff
+/usr/local/bin/python3: No module named mypy
+58 passed in 0.66s
+[?2004hroot@0bc151a3bb1a:/app# python3 - <<'PYEOF'
+[?2004l[?2004h> p = 'src/click/shell_completion.py'
+[?2004l[?2004h> s = open(p).read()
+[?2004l[?2004h> s = s.replace('from .formatting import truncate_text\n', '', 1)
+[?2004l[?2004h> s = s.replace('from .utils import echo\n', 'from .formatting import truncate_text\nfrom .utils import echo\n', 1)
+[?2004l[?2004h> open(p, 'w').write(s)
+[?2004l[?2004h> PYEOF
+[?2004l[?2004hroot@0bc151a3bb1a:/app# sed -n 8,18p src/click/shell_completion.py
+[?2004l
+from .core import Argument
+from .core import Command
+from .core import Context
+from .core import Group
+from .core import Option
+from .core import Parameter
+from .core import ParameterSource
+from .formatting import truncate_text
+from .utils import echo
+
+[?2004hroot@0bc151a3bb1a:/app# python3 -m pytest -q 2>&1 | tail -2
+[?2004l...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 36.51s
+[?2004hroot@0bc151a3bb1a:/app# 

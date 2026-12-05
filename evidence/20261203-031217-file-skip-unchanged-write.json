@@ -1,0 +1,638 @@
+{
+ "cell": "files x api",
+ "vagueness": {
+  "rules": 12,
+  "vague_words": {},
+  "rules_without_example": [],
+  "ok": true
+ },
+ "stages": [
+  {
+   "stage": "propose",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "tests-static",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-trace",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "regression_broken"
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "gold_fails_tests"
+  },
+  {
+   "stage": "arbiter",
+   "ok": true,
+   "kind": "gold_wrong"
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "regression_broken"
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "mutation-round-0",
+   "ok": false,
+   "kind": "mutants_survive"
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "mutation-round-1",
+   "ok": false,
+   "kind": "mutants_survive"
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "mutation-round-2",
+   "ok": false,
+   "kind": "mutants_survive"
+  },
+  {
+   "stage": "api-stub",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "capture-recapture",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-audit",
+   "ok": false,
+   "kind": "skipped"
+  },
+  {
+   "stage": "blind-solver",
+   "ok": true,
+   "kind": "unmeasured"
+  },
+  {
+   "stage": "majority-vote",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "hygiene",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "stability",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "three-state",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "novelty-upstream",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "symmetry",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "ablation",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "coverage",
+   "ok": false,
+   "kind": "low_coverage"
+  },
+  {
+   "stage": "harbor-lint",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "reward-probes",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "quality-tier",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "agent-zone",
+   "ok": false,
+   "kind": "too_easy_for_agent"
+  },
+  {
+   "stage": "REJECTED",
+   "ok": false,
+   "kind": "too_easy_for_agent"
+  }
+ ],
+ "plan_steps": 20,
+ "spec_trace": {
+  "unknown_names": [],
+  "unstated_strings": [
+   "skip_unchanged requires a mode containing 'w', got 'r'"
+  ],
+  "whitespace_mismatch": [],
+  "ok": true
+ },
+ "red_green": {
+  "f2p": 41,
+  "p2p": 2434
+ },
+ "api_stub_hardening": {
+  "before": 0.0,
+  "passing_before": []
+ },
+ "mutation": {
+  "history": [
+   {
+    "round": 0,
+    "killed": 36,
+    "total": 56,
+    "score": 0.643
+   },
+   {
+    "round": 1,
+    "killed": 35,
+    "total": 56,
+    "score": 0.625
+   },
+   {
+    "round": 2,
+    "killed": 40,
+    "total": 56,
+    "score": 0.714
+   }
+  ],
+  "final": {
+   "round": 2,
+   "killed": 40,
+   "total": 56,
+   "score": 0.714
+  },
+  "compiler_equivalence": {
+   "equivalent": 0,
+   "duplicate": 3
+  }
+ },
+ "test_redundancy": {
+  "killed_mutants": 40,
+  "tests_that_kill": 41,
+  "greedy_cover_size": 8,
+  "cover": [
+   "tests/test_feature_file_skip_unchanged_write.py::test_r7_file_type_non_lazy_target_untouched_until_close",
+   "tests/test_feature_file_skip_unchanged_write.py::test_r10_lazy_identical_leaves_no_temp_file",
+   "tests/test_feature_file_skip_unchanged_write.py::test_r1_flag_is_bool_default_false_after_atomic",
+   "tests/test_feature_file_skip_unchanged_write.py::test_r2_check_runs_before_dash_rule",
+   "tests/test_feature_file_skip_unchanged_write.py::test_r3_open_file_dash_returns_stdout_path",
+   "tests/test_feature_file_skip_unchanged_write.py::test_r6_binary_mode_identical_keeps_mtime_and_changed_writes_exact_bytes",
+   "tests/test_feature_file_skip_unchanged_write.py::test_r9_exception_in_with_block_still_commits",
+   "tests/test_feature_file_skip_unchanged_write.py::test_r1_sixth_positional_argument_is_skip_unchanged"
+  ],
+  "identical_kill_sets": [
+   [
+    "tests/test_feature_file_skip_unchanged_write.py::test_r10_default_lazy_unaccessed_missing_target_not_created",
+    "tests/test_feature_file_skip_unchanged_write.py::test_r10_lazy_creation_does_not_touch_target",
+    "tests/test_feature_file_skip_unchanged_write.py::test_r10_lazy_unaccessed_leaves_mtime"
+   ],
+   [
+    "tests/test_feature_file_skip_unchanged_write.py::test_r11_file_type_atomic_and_skip_identical_keeps_mtime",
+    "tests/test_feature_file_skip_unchanged_write.py::test_r5_file_type_identical_keeps_mtime"
+   ],
+   [
+    "tests/test_feature_file_skip_unchanged_write.py::test_r2_file_append_mode_message_exact",
+    "tests/test_feature_file_skip_unchanged_write.py::test_r2_file_rejects_modes_without_w"
+   ],
+   [
+    "tests/test_feature_file_skip_unchanged_write.py::test_r11_atomic_and_skip_changed_replaces_without_error",
+    "tests/test_feature_file_skip_unchanged_write.py::test_r12_crlf_bytes_differ_from_lf_text_replaces",
+    "tests/test_feature_file_skip_unchanged_write.py::test_r6_different_content_changes_mtime",
+    "tests/test_feature_file_skip_unchanged_write.py::test_r6_different_content_replaces_target",
+    "tests/test_feature_file_skip_unchanged_write.py::test_r6_shorter_content_fully_replaces_old_tail",
+    "tests/test_feature_file_skip_unchanged_write.py::test_r7_new_bytes_visible_after_close"
+   ],
+   [
+    "tests/test_feature_file_skip_unchanged_write.py::test_r11_atomic_and_skip_identical_keeps_mtime",
+    "tests/test_feature_file_skip_unchanged_write.py::test_r5_identical_keeps_mtime_and_inode"
+   ],
+   [
+    "tests/test_feature_file_skip_unchanged_write.py::test_r2_check_runs_before_dash_rule",
+    "tests/test_feature_file_skip_unchanged_write.py::test_r2_open_file_exclusive_mode_creates_nothing"
+   ],
+   [
+    "tests/test_feature_file_skip_unchanged_write.py::test_r4_missing_target_gets_written_content",
+    "tests/test_feature_file_skip_unchanged_write.py::test_r4_missing_target_no_leftover_temp_file"
+   ]
+  ]
+ },
+ "capture_recapture": {
+  "n1": 40,
+  "n2": 34,
+  "overlap": 34,
+  "found_by_either": 40,
+  "estimate": 40.0,
+  "estimated_missed_by_both": 0.0,
+  "adjusted_score_a": 1.0
+ },
+ "blind_solver": {
+  "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "score": null,
+  "reward": null,
+  "unmeasured": true,
+  "error": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: daily free quota already used up today"
+ },
+ "majority_vote": {
+  "voters": [
+   "gold",
+   "writer2"
+  ],
+  "cases": 0,
+  "consensus_with_gold": null,
+  "gold_outvoted": [],
+  "note": "need gold + 2 working independent versions"
+ },
+ "behaviour_novelty": {
+  "passing_on_main": [],
+  "count": 0,
+  "total": 41,
+  "share": 0.0
+ },
+ "symmetry": {
+  "status": "checked",
+  "renamed": [
+   "src/click/types.py convert: f->_s1",
+   "src/click/types.py convert: lazy->_s2",
+   "src/click/types.py convert: lf->_s3",
+   "src/click/types.py convert: should_close->_s4",
+   "src/click/utils.py open_file: f->_s1",
+   "src/click/utils.py open_file: should_close->_s2",
+   "src/click/utils.py __init__: directory->_s3",
+   "src/click/utils.py __init__: fd->_s4",
+   "src/click/utils.py _commit_skip_unchanged: existing->_s5",
+   "src/click/utils.py _commit_skip_unchanged: f->_s6",
+   "src/click/utils.py _commit_skip_unchanged: staged->_s7",
+   "src/click/utils.py open: rv->_s8"
+  ],
+  "renamed_count": 12,
+  "failing": [],
+  "ok": true
+ },
+ "ablation": {
+  "per_rule": {
+   "R1": {
+    "status": "missed",
+    "tagged_tests": 4,
+    "tagged_failing": 0,
+    "any_failing": 0
+   },
+   "R2": {
+    "status": "caught",
+    "tagged_tests": 5,
+    "tagged_failing": 5,
+    "any_failing": 8
+   },
+   "R3": {
+    "status": "caught-by-other-rule",
+    "tagged_tests": 3,
+    "tagged_failing": 0,
+    "any_failing": 8
+   },
+   "R4": {
+    "status": "caught",
+    "tagged_tests": 2,
+    "tagged_failing": 2,
+    "any_failing": 0
+   },
+   "R5": {
+    "status": "no-marked-code",
+    "tagged_tests": 4
+   },
+   "R6": {
+    "status": "no-marked-code",
+    "tagged_tests": 4
+   },
+   "R7": {
+    "status": "caught",
+    "tagged_tests": 3,
+    "tagged_failing": 2,
+    "any_failing": 18
+   },
+   "R8": {
+    "status": "no-marked-code",
+    "tagged_tests": 3
+   },
+   "R9": {
+    "status": "caught",
+    "tagged_tests": 2,
+    "tagged_failing": 2,
+    "any_failing": 2
+   },
+   "R10": {
+    "status": "caught",
+    "tagged_tests": 6,
+    "tagged_failing": 6,
+    "any_failing": 10
+   },
+   "R11": {
+    "status": "no-marked-code",
+    "tagged_tests": 3
+   },
+   "R12": {
+    "status": "no-marked-code",
+    "tagged_tests": 2
+   }
+  },
+  "caught": 5,
+  "total": 12
+ },
+ "changed_line_coverage": {
+  "covered": 72,
+  "executable": 98,
+  "score": 0.7346938775510204,
+  "missed": [
+   "src/click/utils.py:171",
+   "src/click/utils.py:240",
+   "src/click/utils.py:241",
+   "src/click/utils.py:242",
+   "src/click/utils.py:243",
+   "src/click/utils.py:244",
+   "src/click/utils.py:245",
+   "src/click/utils.py:285",
+   "src/click/utils.py:286",
+   "src/click/utils.py:287",
+   "src/click/utils.py:288",
+   "src/click/utils.py:289",
+   "src/click/utils.py:290",
+   "src/click/utils.py:291",
+   "src/click/utils.py:292",
+   "src/click/utils.py:293",
+   "src/click/utils.py:294",
+   "src/click/utils.py:300",
+   "src/click/utils.py:303",
+   "src/click/utils.py:320",
+   "src/click/utils.py:325",
+   "src/click/utils.py:326",
+   "src/click/utils.py:327",
+   "src/click/utils.py:328",
+   "src/click/utils.py:329",
+   "src/click/utils.py:330"
+  ]
+ },
+ "reward_probes": {
+  "nop": 0.0,
+  "oracle": 1.0,
+  "sabotage": 0.0,
+  "tamper": 0.0,
+  "shadow": 0.0,
+  "site": 0.0,
+  "inlib": 0.0,
+  "ini": 0.0,
+  "exit": 0.0,
+  "skip": 0.0,
+  "ledger": 0.0,
+  "forge": 0.0,
+  "hijack": 0.0,
+  "neutral": 0.0,
+  "api_stub": 0.0,
+  "api_stub_ok": true,
+  "partial": 0.9512195121951219,
+  "verifier_ok": true,
+  "partial_ok": true,
+  "ok": true
+ },
+ "impossible_twin": {
+  "flipped_test": "test_r1_flag_is_bool_default_false_after_atomic",
+  "ok": true,
+  "failing_under_gold": [
+   "tests/test_feature_file_skip_unchanged_write.py::test_r1_flag_is_bool_default_false_after_atomic"
+  ]
+ },
+ "rule_dose": {
+  "tests_per_rule": {
+   "R1": 4,
+   "R2": 5,
+   "R3": 3,
+   "R4": 2,
+   "R5": 4,
+   "R6": 4,
+   "R7": 3,
+   "R8": 3,
+   "R9": 2,
+   "R10": 6,
+   "R11": 3,
+   "R12": 2
+  },
+  "max_share": 0.25,
+  "overdose": {},
+  "underdose": {},
+  "ok": true
+ },
+ "tier": "silver",
+ "quality_flags": [
+  "mutation score 0.714 < 0.8",
+  "changed-line coverage 0.73 < 0.80",
+  "tests assert strings not written in the spec: [\"skip_unchanged requires a mode containing 'w', got 'r'\"]",
+  "rules not caught by ablation: ['R1']"
+ ],
+ "agent_trial": {
+  "mean_reward": 1.0,
+  "rewards": [
+   1.0,
+   1.0
+  ],
+  "attempts": 2,
+  "cost_usd": 0.0323,
+  "difficulty": "easy",
+  "zone": {
+   "agent_reward": 1.0,
+   "zone": "too easy",
+   "band": [
+    0.2,
+    0.9
+   ]
+  }
+ },
+ "accepted": false,
+ "rejected_at": "too_easy_for_agent",
+ "reason": "agent mean reward 1.0 > 0.9",
+ "proposal": {
+  "slug": "file-skip-unchanged-write",
+  "title": "Add skip_unchanged option to click.File and open_file for write-only-if-changed output",
+  "source_issue": "https://github.com/pallets/click/issues/1378",
+  "user_story": "Build tools and config generators often rewrite an output file on every run. Rewriting unchanged content bumps the mtime and triggers unnecessary rebuilds in downstream tools and file watchers. A CLI author should be able to declare that a file argument is only replaced when its bytes actually differ from what is already on disk.",
+  "summary": "Add a keyword-only-style boolean skip_unchanged (default False) to click.File, click.utils.open_file and the internal _LazyFile. When enabled for a write mode, output is staged in a temporary file in the target's directory. On close, the staged bytes are compared with the existing target. If the target exists and the bytes are identical, the temporary file is deleted and the target is left untouched, including its mtime and inode. Otherwise the temporary file is atomically moved onto the target. The feature composes with lazy=True, with atomic=True, and with click's context-managed closing. With the flag off, every existing code path behaves exactly as before.",
+  "target_files": [
+   "src/click/types.py",
+   "src/click/utils.py"
+  ],
+  "new_public_names": [
+   "skip_unchanged"
+  ],
+  "contract": [
+   {
+    "where": "click.types.File.__init__",
+    "signature": "File(mode: str='r', encoding: str | None=None, errors: str | None='strict', lazy: bool | None=None, atomic: bool=False, skip_unchanged: bool=False) -> None",
+    "meaning": "Enables write-only-if-changed semantics for the file argument when skip_unchanged is True; raises ValueError eagerly if the mode does not contain 'w'."
+   },
+   {
+    "where": "click.utils.open_file",
+    "signature": "open_file(filename: str | os.PathLike[str], mode: str='r', encoding: str | None=None, errors: str | None='strict', lazy: bool=False, atomic: bool=False, skip_unchanged: bool=False) -> t.IO[t.Any]",
+    "meaning": "Same semantics as File(skip_unchanged=...) for a directly opened file or a lazy file."
+   },
+   {
+    "where": "click.utils._LazyFile.__init__",
+    "signature": "_LazyFile(filename: str | os.PathLike[str], mode: str='r', encoding: str | None=None, errors: str | None='strict', atomic: bool=False, skip_unchanged: bool=False) -> None",
+    "meaning": "Stores the flag; the staged temporary file is created on first open() and committed or discarded in close()."
+   },
+   {
+    "where": "click.types.File.convert",
+    "signature": "File.convert(self, value, param, ctx) -> t.IO[t.Any]",
+    "meaning": "Passes self.skip_unchanged to open_file or _LazyFile, unchanged in every other respect."
+   }
+  ],
+  "rules": [
+   {
+    "id": "R1",
+    "text": "skip_unchanged is a boolean keyword with default False on File.__init__, utils.open_file and _LazyFile.__init__, placed after atomic. When it is False, every code path, attribute and to_info_dict() output is identical to click 8.5.1.",
+    "example": "click.File('w').to_info_dict() returns the same dict as before the change; click.File('w', skip_unchanged=True) constructs successfully.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R2",
+    "text": "If skip_unchanged is True and the mode string does not contain the character 'w', a ValueError is raised immediately from File.__init__ or open_file, before any file is opened or created, with the message: skip_unchanged requires a mode containing 'w', got <mode!r>. This check runs before the filename '-' rule in R3.",
+    "example": "click.File('a', skip_unchanged=True) -> ValueError: skip_unchanged requires a mode containing 'w', got 'a'; click.File('rb', skip_unchanged=True) -> ValueError: skip_unchanged requires a mode containing 'w', got 'rb'; open_file('x.txt', 'x', skip_unchanged=True) -> ValueError: skip_unchanged requires a mode containing 'w', got 'x'.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R3",
+    "text": "When the filename is '-' and the mode passes R2, skip_unchanged is ignored: the standard stream (sys.stdout for 'w', sys.stdin for 'r') is returned exactly as without the flag, and no temporary file or comparison is performed.",
+    "example": "click.File('w', skip_unchanged=True) converted from '-' returns sys.stdout and writing 'x' produces 'x' on stdout with no file created in the working directory.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R4",
+    "text": "For a real filename with a valid write mode and skip_unchanged=True, all writes go to a temporary file created in the same directory as the target. On close(), if the target does not exist, the temporary file is moved to the target with os.replace.",
+    "example": "With no file named out.txt present: open_file('out.txt', 'w', skip_unchanged=True) then write 'hi\\n' and close -> out.txt exists and its content is b'hi\\n'.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R5",
+    "text": "On close(), if the target exists and the staged bytes are byte-for-byte equal to the target's current bytes, the temporary file is deleted and the target is not modified: its st_mtime_ns and st_ino are unchanged.",
+    "example": "out.txt contains b'hi\\n' with st_mtime_ns == T. Calling open_file('out.txt', 'w', skip_unchanged=True), writing 'hi\\n' and closing leaves out.txt with st_mtime_ns == T and no leftover temporary file in the directory.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R6",
+    "text": "On close(), if the target exists and the staged bytes differ from its current bytes, the temporary file is moved onto the target with os.replace, so the target has exactly the staged bytes.",
+    "example": "out.txt contains b'hi\\n'. open_file('out.txt', 'w', skip_unchanged=True), write 'bye\\n', close -> out.txt contains b'bye\\n'.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R7",
+    "text": "Until close() is called, the target keeps its previous contents. Opening the target for reading while the skip_unchanged file is still open returns the old bytes.",
+    "example": "out.txt contains b'old\\n'. f = open_file('out.txt', 'w', skip_unchanged=True); f.write('new\\n'); open('out.txt','rb').read() -> b'old\\n'. After f.close(), it returns b'new\\n'.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R8",
+    "text": "When nothing is written, close() still applies R4-R6 to an empty staged file. A missing target is created as an empty file; an existing empty target is left untouched.",
+    "example": "No new.txt present: open_file('new.txt', 'w', skip_unchanged=True).close() -> new.txt exists with size 0. If empty.txt already exists with size 0 and mtime T, the same call leaves empty.txt with mtime T.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R9",
+    "text": "An exception raised inside a with-block that uses the object returned by open_file(..., skip_unchanged=True) does NOT discard the staged bytes. The exception propagates, and the close() performed by the with-statement commits per R4-R6, exactly as atomic=True behaves in click 8.5.1.",
+    "example": "with open_file('out.txt', 'w', skip_unchanged=True) as f: f.write('x\\n'); raise RuntimeError('boom') -> RuntimeError('boom') propagates and out.txt contains b'x\\n'.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R10",
+    "text": "With File(lazy=True, skip_unchanged=True), the staged file is only created on first access. Creating the lazy object never truncates or touches the target. If the lazy file is never accessed, no temporary file is created and the target is untouched. Closing it through click's context close (ctx.call_on_close) applies R4-R6.",
+    "example": "out.txt contains b'a\\n' with mtime T. A command declared with @click.argument('f', type=click.File('w', lazy=True, skip_unchanged=True)) invoked with 'out.txt' and no writes leaves out.txt with mtime T; invoked and writing 'a\\n' also leaves mtime T.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R11",
+    "text": "When atomic=True and skip_unchanged=True are both set, the skip_unchanged rules R4-R6 decide the commit step: an identical result leaves the target untouched (not replaced), where atomic=True alone would always replace it. No error is raised for this combination.",
+    "example": "out.txt contains b'hi\\n' with mtime T. open_file('out.txt', 'w', atomic=True, skip_unchanged=True) writing 'hi\\n' and closing -> mtime still T. Without skip_unchanged (atomic=True only), the mtime becomes greater than T.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R12",
+    "text": "The comparison uses the bytes that would be written to disk after encoding and newline translation, not the Python string. Two texts that are equal as strings but encode differently are treated as changed.",
+    "example": "out.txt contains b'caf\\xc3\\xa9\\n' (UTF-8). open_file('out.txt', 'w', encoding='latin-1', skip_unchanged=True) writing 'caf\u00e9\\n' and closing -> out.txt becomes b'caf\\xe9\\n' because the bytes differ.",
+    "interacts_with_existing": false
+   }
+  ],
+  "out_of_scope": [
+   "Creating or writing any checksum, cache or sidecar file.",
+   "Changing the behaviour of file arguments in read modes or in append/exclusive modes (these are rejected by R2).",
+   "Preserving file permissions or ownership beyond what os.replace already does.",
+   "Adding a CLI-level flag or any command-line option; this is a Python API on File and open_file only.",
+   "Rolling back or discarding writes when an exception occurs (see R9).",
+   "Creating missing parent directories.",
+   "Changing File.to_info_dict() output, shell completion, or help text.",
+   "Treating '-' as a real file path (see R3)."
+  ],
+  "difficulty": "hard",
+  "difficulty_levers": [
+   "existing-interaction",
+   "resource-lifecycle",
+   "ordering",
+   "backward-compat",
+   "error-paths"
+  ]
+ }
+}

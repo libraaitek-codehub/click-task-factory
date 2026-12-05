@@ -1,0 +1,551 @@
+[?2004hroot@99151709456e:/app# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@99151709456e:/app# clear
+[?2004l[H[J[3J[?2004hroot@99151709456e:/app# cd /app && git status | head -5 && ls && cat src/click/globals.py && grep -n 'color' src/click/utils.py src/click/testing.py src/click/termui.py | head -80
+[?2004lHEAD detached at cf19179
+nothing to commit, working tree clean
+CHANGES.md  LICENSE.txt  README.md  docs  examples  pyproject.toml  src  tests	uv.lock
+from __future__ import annotations
+
+import typing as t
+from threading import local
+
+if t.TYPE_CHECKING:
+    from .core import Context
+
+_local = local()
+
+
+@t.overload
+def get_current_context(silent: t.Literal[False] = False) -> Context: ...
+
+
+@t.overload
+def get_current_context(silent: bool = ...) -> Context | None: ...
+
+
+def get_current_context(silent: bool = False) -> Context | None:
+    """Returns the current click context.  This can be used as a way to
+    access the current context object from anywhere.  This is a more implicit
+    alternative to the :func:`pass_context` decorator.  This function is
+    primarily useful for helpers such as :func:`echo` which might be
+    interested in changing its behavior based on the current context.
+
+    To push the current context, :meth:`Context.scope` can be used.
+
+    .. versionadded:: 5.0
+
+    :param silent: if set to `True` the return value is `None` if no context
+                   is available.  The default behavior is to raise a
+                   :exc:`RuntimeError`.
+    """
+    try:
+        return t.cast("Context", _local.stack[-1])
+    except (AttributeError, IndexError) as e:
+        if not silent:
+            raise RuntimeError("There is no active click context.") from e
+
+    return None
+
+
+def push_context(ctx: Context) -> None:
+    """Pushes a new context to the current stack."""
+    _local.__dict__.setdefault("stack", []).append(ctx)
+
+
+def pop_context() -> None:
+    """Removes the top level from the stack."""
+    _local.stack.pop()
+
+
+def resolve_color_default(color: bool | None = None) -> bool | None:
+    """Internal helper to get the default value of the color flag.  If a
+    value is passed it's returned unchanged, otherwise it's looked up from
+    the current context.
+    """
+    if color is not None:
+        return color
+
+    ctx = get_current_context(silent=True)
+
+    if ctx is not None:
+        return ctx.color
+
+    return None
+src/click/utils.py:22:from .globals import resolve_color_default
+src/click/utils.py:245:    color: bool | None = None,
+src/click/utils.py:257:    -   Removes ANSI color and style codes if the output does not look
+src/click/utils.py:266:    :param color: Force showing or hiding colors and other styles. By
+src/click/utils.py:267:        default Click will remove color if the output does not look like
+src/click/utils.py:271:        Colorama is no longer used for color on Windows.
+src/click/utils.py:279:        Added the ``color`` parameter.
+src/click/utils.py:285:        Support colors on Windows if colorama is installed.
+src/click/utils.py:330:    elif should_strip_ansi(file, resolve_color_default(color)):
+src/click/testing.py:402:        color: bool = False,
+src/click/testing.py:414:        :param color: whether the output should contain color codes. The
+src/click/testing.py:429:            Added the ``color`` parameter.
+src/click/testing.py:503:        default_color = color
+src/click/testing.py:506:            stream: t.IO[t.Any] | None = None, color: bool | None = None
+src/click/testing.py:508:            if color is None:
+src/click/testing.py:509:                return not default_color
+src/click/testing.py:510:            return not color
+src/click/testing.py:602:        color: bool = False,
+src/click/testing.py:623:        :param color: whether the output should contain color codes. The
+src/click/testing.py:639:            Added the ``color`` parameter.
+src/click/testing.py:665:        with self.isolation(input=input, env=env, color=color) as outstreams:
+src/click/termui.py:20:from .globals import resolve_color_default
+src/click/termui.py:36:_ansi_colors = {
+src/click/termui.py:90:    written through :func:`echo`, so it has to strip ANSI color and style
+src/click/termui.py:99:    if _compat.should_strip_ansi(stream, resolve_color_default()):
+src/click/termui.py:349:    color: bool | None = None,
+src/click/termui.py:357:    :param color: controls if the pager supports ANSI colors or not.  The
+src/click/termui.py:362:    color = resolve_color_default(color)
+src/click/termui.py:364:    return get_pager_file(color=color)
+src/click/termui.py:369:    color: bool | None = None,
+src/click/termui.py:375:       Added the `color` flag.
+src/click/termui.py:379:    :param color: controls if the pager supports ANSI colors or not.  The
+src/click/termui.py:393:    with get_pager_file(color=color) as pager:
+src/click/termui.py:417:    color: bool | None = None,
+src/click/termui.py:438:    color: bool | None = None,
+src/click/termui.py:458:    color: bool | None = None,
+src/click/termui.py:551:    :param color: controls if the terminal supports ANSI colors or not.  The
+src/click/termui.py:575:        The ``color`` parameter and ``update`` method.
+src/click/termui.py:581:    color = resolve_color_default(color)
+src/click/termui.py:597:        color=color,
+src/click/termui.py:616:def _interpret_color(color: int | tuple[int, int, int] | str, offset: int = 0) -> str:
+src/click/termui.py:617:    """Interprets a color value and returns the corresponding ANSI code."""
+src/click/termui.py:618:    if isinstance(color, str) and color in _ansi_colors:
+src/click/termui.py:619:        return str(_ansi_colors[color] + offset)
+src/click/termui.py:623:    elif isinstance(color, int) and not isinstance(color, bool):
+src/click/termui.py:624:        if 0 <= color <= 255:
+src/click/termui.py:625:            return f"{38 + offset};5;{color:d}"
+src/click/termui.py:628:        isinstance(color, (tuple, list))
+src/click/termui.py:629:        and len(color) == 3
+src/click/termui.py:632:            for c in color
+src/click/termui.py:635:        r, g, b = color
+src/click/termui.py:638:    raise ValueError(_("Unknown color {colour!r}").format(colour=color))
+src/click/termui.py:665:        click.echo(click.style('More colors', fg=(255, 12, 128), bg=117))
+src/click/termui.py:667:    Supported color names:
+src/click/termui.py:685:    * ``reset`` (reset the color code only)
+src/click/termui.py:687:    If the terminal supports it, color may also be specified as:
+src/click/termui.py:690:        8-bit/256-color mode.
+src/click/termui.py:692:        support 24-bit/true-color mode.
+src/click/termui.py:694:    See https://en.wikipedia.org/wiki/ANSI_color and
+src/click/termui.py:698:    :param fg: if provided this will become the foreground color.
+src/click/termui.py:699:    :param bg: if provided this will become the background color.
+src/click/termui.py:717:        All invalid color values raise :exc:`ValueError`. 256-color index
+src/click/termui.py:724:       Added support for 256 and RGB color codes.
+src/click/termui.py:731:        Added support for bright colors.
+src/click/termui.py:741:        bits.append(f"\033[{_interpret_color(fg)}m")
+src/click/termui.py:744:        bits.append(f"\033[{_interpret_color(bg, 10)}m")
+src/click/termui.py:785:    color: bool | None = None,
+src/click/termui.py:811:    return echo(message, file=file, nl=nl, err=err, color=color)
+[?2004hroot@99151709456e:/app# sed -n 320,340p src/click/utils.py && echo ---- && sed -n 85,105p src/click/termui.py && echo ---- && sed -n 345,400p src/click/termui.py && echo ---- && sed -n 495,520p src/click/testing.py
+[?2004l    if isinstance(out, (bytes, bytearray)):
+        binary_file = _find_binary_writer(file)
+        if binary_file is not None:
+            file.flush()
+            binary_file.write(out)
+            binary_file.flush()
+            return
+
+    # ANSI style code support. For no message or bytes, nothing happens.
+    # When outputting to a file instead of a terminal, strip codes.
+    elif should_strip_ansi(file, resolve_color_default(color)):
+        out = strip_ansi(out)
+
+    file.write(out)  # type: ignore
+    file.flush()
+
+
+def _get_binary_stream(name: t.Literal["stdin", "stdout", "stderr"]) -> t.BinaryIO:
+    """Returns a system stream for byte processing.
+
+    .. deprecated:: 8.5.0
+----
+def _readline_prompt(func: t.Callable[[str], str], text: str, err: bool) -> str:
+    """Call a prompt function, passing the full prompt so readline can
+    handle line editing and cursor positioning correctly.
+
+    The prompt is handed to *func* (such as :func:`input`) rather than
+    written through :func:`echo`, so it has to strip ANSI color and style
+    codes itself when the destination stream does not support them. Without
+    this the prompt would keep codes that :func:`echo` removes from the
+    rest of the output.
+    """
+    stream = sys.stderr if err else sys.stdout
+
+    # Look up ``should_strip_ansi`` on the module so that ``CliRunner``,
+    # which patches it there during test isolation, is honored.
+    if _compat.should_strip_ansi(stream, resolve_color_default()):
+        text = strip_ansi(text)
+
+    if err:
+        with redirect_stdout(sys.stderr):
+            return func(text)
+    return func(text)
+----
+    return rv
+
+
+def get_pager_file(
+    color: bool | None = None,
+) -> t.ContextManager[t.TextIO]:
+    """Context manager.
+
+    Yields a writable file-like object which can be used as an output pager.
+
+    .. versionadded:: 8.4.0
+
+    :param color: controls if the pager supports ANSI colors or not.  The
+                  default is autodetection.
+    """
+    from ._termui_impl import get_pager_file
+
+    color = resolve_color_default(color)
+
+    return get_pager_file(color=color)
+
+
+def echo_via_pager(
+    text_or_generator: cabc.Iterable[str] | t.Callable[[], cabc.Iterable[str]] | str,
+    color: bool | None = None,
+) -> None:
+    """This function takes a text and shows it via an environment specific
+    pager on stdout.
+
+    .. versionchanged:: 3.0
+       Added the `color` flag.
+
+    :param text_or_generator: the text to page, or alternatively, a
+                              generator emitting the text to page.
+    :param color: controls if the pager supports ANSI colors or not.  The
+                  default is autodetection.
+    """
+
+    if inspect.isgeneratorfunction(text_or_generator):
+        i = t.cast("t.Callable[[], cabc.Iterable[str]]", text_or_generator)()
+    elif isinstance(text_or_generator, str):
+        i = [text_or_generator]
+    else:
+        i = iter(t.cast("cabc.Iterable[str]", text_or_generator))
+
+    # convert every element of i to a text type if necessary
+    text_generator = (el if isinstance(el, str) else str(el) for el in i)
+
+    with get_pager_file(color=color) as pager:
+        for text in itertools.chain(text_generator, "\n"):
+            pager.write(text)
+            # Flush after each write so a slow generator streams to the pager
+            # incrementally rather than staying invisible until the pipe buffer
+            # fills (~8 KB).
+            pager.flush()
+
+----
+            char = sys.stdin.read(1)
+
+            if echo:
+                sys.stdout.write(char)
+
+            sys.stdout.flush()
+            return char
+
+        default_color = color
+
+        def should_strip_ansi(
+            stream: t.IO[t.Any] | None = None, color: bool | None = None
+        ) -> bool:
+            if color is None:
+                return not default_color
+            return not color
+
+        old_visible_prompt_func = termui.visible_prompt_func
+        old_hidden_prompt_func = termui.hidden_prompt_func
+        old__getchar_func = termui._getchar
+        old_should_strip_ansi = utils.should_strip_ansi  # type: ignore
+        old__compat_should_strip_ansi = _compat.should_strip_ansi
+        old_pdb_init = pdb.Pdb.__init__
+        termui.visible_prompt_func = visible_input
+        termui.hidden_prompt_func = hidden_input
+        termui._getchar = _getchar
+[?2004hroot@99151709456e:/app# python3 - <<'EOF'
+[?2004l[?2004h> p='src/click/globals.py'
+[?2004l[?2004h> s=open(p).read()
+[?2004l[?2004h> s=s.replace('import typing as t\nfrom threading import local\n','import os\nimport typing as t\nimport typing as _t\nfrom threading import local\n',1)
+[?2004l[?2004h> s=s.replace('import typing as _t\n','',1)
+[?2004l[?2004h> old=s[s.index('def resolve_color_default'):]
+[?2004l[?2004h> new='''def color_from_environment(
+[?2004l[?2004h>     environ: cabc.Mapping[str, str] | None = None,
+[?2004l[?2004h> ) -> bool | None:
+[?2004l[?2004h>     """Return the colour preference from the ``NO_COLOR`` and
+[?2004l[?2004h>     ``FORCE_COLOR`` environment variables.
+[?2004l[?2004h> 
+[?2004l[?2004h>     ``NO_COLOR`` set to a non-empty string returns ``False``. Otherwise
+[?2004l[?2004h>     ``FORCE_COLOR`` set to a non-empty string other than ``"0"`` returns
+[?2004l[?2004h>     ``True``. Otherwise ``None`` is returned.
+[?2004l[?2004h> 
+[?2004l[?2004h>     :param environ: mapping to read. Defaults to ``os.environ``, read at
+[?2004l[?2004h>         call time.
+[?2004l[?2004h>     :raises TypeError: if either variable is present with a non-str value.
+[?2004l[?2004h>     """
+[?2004l[?2004h>     if environ is None:
+[?2004l[?2004h>         environ = os.environ
+[?2004l[?2004h> 
+[?2004l[?2004h>     no_color = environ.get("NO_COLOR")
+[?2004l[?2004h>     force_color = environ.get("FORCE_COLOR")
+[?2004l[?2004h> 
+[?2004l[?2004h>     for key, value in (("NO_COLOR", no_color), ("FORCE_COLOR", force_color)):
+[?2004l[?2004h>         if key in environ and not isinstance(value, str):
+[?2004l[?2004h>             raise TypeError(
+[?2004l[?2004h>                 f"color_from_environment: environment value for '{key}' must be"
+[?2004l[?2004h>                 f" str, not {type(value).__name__}"
+[?2004l[?2004h>             )
+[?2004l[?2004h> 
+[?2004l[?2004h>     if no_color:
+[?2004l[?2004h>         return False
+[?2004l[?2004h> 
+[?2004l[?2004h>     if force_color and force_color != "0":
+[?2004l[?2004h>         return True
+[?2004l[?2004h> 
+[?2004l[?2004h>     return None
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def resolve_color_default(color: bool | None = None) -> bool | None:
+[?2004l[?2004h>     """Internal helper to get the default value of the color flag.  If a
+[?2004l[?2004h>     value is passed it's returned unchanged, otherwise it's looked up from
+[?2004l[?2004h>     the current context, then from the environment.
+[?2004l[?2004h>     """
+[?2004l[?2004h>     if color is not None:
+[?2004l[?2004h>         return color
+[?2004l[?2004h> 
+[?2004l[?2004h>     ctx = get_current_context(silent=True)
+[?2004l[?2004h> 
+[?2004l[?2004h>     if ctx is not None and ctx.color is not None:
+[?2004l[?2004h>         return ctx.color
+[?2004l[?2004h> 
+[?2004l[?2004h>     return color_from_environment()
+[?2004l[?2004h> '''
+[?2004l[?2004h> s=s.replace(old,new)
+[?2004l[?2004h> open(p,'w').write(s)
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@99151709456e:/app# head -8 src/click/globals.py; python3 -c "import sys; sys.path.insert(0,'src'); import click; from click.globals import color_from_environment as c; print(c({'NO_COLOR':'0','FORCE_COLOR':'1'}), c({'FORCE_COLOR':' '}), c({'FORCE_COLOR':'0'}), c({}))"
+[?2004lfrom __future__ import annotations
+
+import os
+import typing as t
+from threading import local
+
+if t.TYPE_CHECKING:
+    from .core import Context
+False True None None
+[?2004hroot@99151709456e:/app# grep -n '^import\|^from\|old__compat_should_strip_ansi\|old_should_strip_ansi\|old_pdb_init' src/click/testing.py
+[?2004l1:from __future__ import annotations
+3:import collections.abc as cabc
+4:import contextlib
+5:import io
+6:import os
+7:import pdb
+8:import shlex
+9:import sys
+10:import tempfile
+11:import typing as t
+12:from types import TracebackType
+14:from . import _compat
+15:from . import formatting
+16:from . import termui
+17:from . import utils
+18:from ._compat import _find_binary_reader
+515:        old_should_strip_ansi = utils.should_strip_ansi  # type: ignore
+516:        old__compat_should_strip_ansi = _compat.should_strip_ansi
+517:        old_pdb_init = pdb.Pdb.__init__
+557:            old_pdb_init(
+590:            utils.should_strip_ansi = old_should_strip_ansi  # type: ignore
+591:            _compat.should_strip_ansi = old__compat_should_strip_ansi
+593:            pdb.Pdb.__init__ = old_pdb_init  # type: ignore[method-assign]
+[?2004hroot@99151709456e:/app# python3 - <<'EOF'
+[?2004l[?2004h> p='src/click/globals.py'
+[?2004l[?2004h> s=open(p).read()
+[?2004l[?2004h> assert 'import os\n' in s
+[?2004l[?2004h> s=s.replace('import os\n','import collections.abc as cabc\nimport os\n',1)
+[?2004l[?2004h> open(p,'w').write(s)
+[?2004l[?2004h> p='src/click/testing.py'
+[?2004l[?2004h> s=open(p).read()
+[?2004l[?2004h> a='from . import formatting\n'
+[?2004l[?2004h> assert s.count(a)==1
+[?2004l[?2004h> s=s.replace(a,a+'from . import globals as click_globals\n',1)
+[?2004l[?2004h> b='        old__compat_should_strip_ansi = _compat.should_strip_ansi\n'
+[?2004l[?2004h> assert s.count(b)==1
+[?2004l[?2004h> s=s.replace(b,b+'        old_color_from_environment = click_globals.color_from_environment\n        click_globals.color_from_environment = lambda environ=None: None\n',1)
+[?2004l[?2004h> c='            _compat.should_strip_ansi = old__compat_should_strip_ansi\n'
+[?2004l[?2004h> assert s.count(c)==1
+[?2004l[?2004h> s=s.replace(c,c+'            click_globals.color_from_environment = old_color_from_environment\n',1)
+[?2004l[?2004h> open(p,'w').write(s)
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@99151709456e:/app# python3 -m pytest -q 2>&1 | tail -5
+[?2004l........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 28.57s
+[?2004hroot@99151709456e:/app# cd /app && FORCE_COLOR=1 python3 -c "import sys; sys.path.insert(0,'src'); import click; from click.testing import CliRunner; @click.command()
+[?2004l[?2004h> def cli(): click.echo(click.style('a', fg='red'))
+[?2004l[?2004h> print(repr(CliRunner().invoke(cli).output)); print(repr(CliRunner(color=True).invoke(cli).output))"
+[?2004l  File "<string>", line 1
+    import sys; sys.path.insert(0,'src'); import click; from click.testing import CliRunner; @click.command()
+                                                                                             ^
+SyntaxError: invalid syntax
+[?2004hroot@99151709456e:/app# cat > /tmp/check.py <<'EOF'
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> from click.globals import color_from_environment as c
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> def cli():
+[?2004l[?2004h>     click.echo(click.style('a', fg='red'))
+[?2004l[?2004h> 
+[?2004l[?2004h> print(repr(CliRunner().invoke(cli).output))
+[?2004l[?2004h> print(repr(CliRunner(color=True).invoke(cli).output))
+[?2004l[?2004h> for d in [{'NO_COLOR': 1}, {'FORCE_COLOR': None}]:
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         c(d)
+[?2004l[?2004h>     except TypeError as e:
+[?2004l[?2004h>         print(e)
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@99151709456e:/app# FORCE_COLOR=1 PYTHONPATH=src python3 /tmp/check.py
+[?2004l'a\n'
+Traceback (most recent call last):
+  File "/tmp/check.py", line 10, in <module>
+    print(repr(CliRunner(color=True).invoke(cli).output))
+               ^^^^^^^^^^^^^^^^^^^^^
+TypeError: CliRunner.__init__() got an unexpected keyword argument 'color'
+[?2004hroot@99151709456e:/app# NO_COLOR=1 PYTHONPATH=src python3 /tmp/check.py
+[?2004l'a\n'
+Traceback (most recent call last):
+  File "/tmp/check.py", line 10, in <module>
+    print(repr(CliRunner(color=True).invoke(cli).output))
+               ^^^^^^^^^^^^^^^^^^^^^
+TypeError: CliRunner.__init__() got an unexpected keyword argument 'color'
+[?2004hroot@99151709456e:/app# git diff --stat
+[?2004l[?1h= src/click/globals.py | 44 [32m+++++++++++++++++++++++++++++++++++++++++[m[31m---[m[m
+ src/click/testing.py |  4 [32m++++[m[m
+ 2 files changed, 45 insertions(+), 3 deletions(-)[m
+[K[?1l>[?2004hroot@99151709456e:/app# cat > /tmp/check.py <<'EOF'
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> from click.globals import color_from_environment as c
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> def cli():
+[?2004l[?2004h>     click.echo(click.style('a', fg='red'))
+[?2004l[?2004h>     click.echo(click.style('ok', fg='green'), color=True)
+[?2004l[?2004h> 
+[?2004l[?2004h> print(repr(CliRunner().invoke(cli).output))
+[?2004l[?2004h> print(repr(CliRunner().invoke(cli, color=True).output))
+[?2004l[?2004h> for d in [{'NO_COLOR': 1}, {'FORCE_COLOR': None}]:
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         c(d)
+[?2004l[?2004h>     except TypeError as e:
+[?2004l[?2004h>         print(e)
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@99151709456e:/app# FORCE_COLOR=1 PYTHONPATH=src python3 /tmp/check.py
+[?2004l'a\n\x1b[32mok\x1b[0m\n'
+'\x1b[31ma\x1b[0m\n\x1b[32mok\x1b[0m\n'
+color_from_environment: environment value for 'NO_COLOR' must be str, not int
+color_from_environment: environment value for 'FORCE_COLOR' must be str, not NoneType
+[?2004hroot@99151709456e:/app# echo ----
+[?2004l----
+[?2004hroot@99151709456e:/app# NO_COLOR=1 PYTHONPATH=src python3 /tmp/check.py
+[?2004l'a\n\x1b[32mok\x1b[0m\n'
+'\x1b[31ma\x1b[0m\n\x1b[32mok\x1b[0m\n'
+color_from_environment: environment value for 'NO_COLOR' must be str, not int
+color_from_environment: environment value for 'FORCE_COLOR' must be str, not NoneType
+[?2004hroot@99151709456e:/app# cat > /tmp/check2.py <<'EOF'
+[?2004l[?2004h> import os
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.globals import resolve_color_default
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> def cli():
+[?2004l[?2004h>     click.echo(click.style('x', fg='red'))
+[?2004l[?2004h> 
+[?2004l[?2004h> os.environ.pop('NO_COLOR', None); os.environ.pop('FORCE_COLOR', None)
+[?2004l[?2004h> print('none:', repr(resolve_color_default()))
+[?2004l[?2004h> os.environ['NO_COLOR'] = '1'
+[?2004l[?2004h> print('no ctx NO_COLOR:', resolve_color_default(), resolve_color_default(True))
+[?2004l[?2004h> cli.main(args=[], standalone_mode=False)
+[?2004l[?2004h> os.environ['FORCE_COLOR'] = '1'; del os.environ['NO_COLOR']
+[?2004l[?2004h> cli.main(args=[], standalone_mode=False)
+[?2004l[?2004h> with click.Context(cli, color=True) as parent:
+[?2004l[?2004h>     with click.Context(cli, color=False) as child:
+[?2004l[?2004h>         print('child False:', repr(resolve_color_default()))
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@99151709456e:/app# PYTHONPATH=src python3 /tmp/check2.py | cat -v
+[?2004lnone: None
+no ctx NO_COLOR: False True
+x
+^[[31mx^[[0m
+child False: False
+[?2004hroot@99151709456e:/app# echo ----
+[?2004l----
+[?2004hroot@99151709456e:/app# (ruff check src/click 2>&1 | tail -3; mypy src/click 2>&1 | tail -2) || true
+[?2004lbash: ruff: command not found
+bash: mypy: command not found
+[?2004hroot@99151709456e:/app# echo ----
+[?2004l----
+[?2004hroot@99151709456e:/app# python3 -m pytest -q 2>&1 | tail -2
+[?2004l...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 22.83s
+[?2004hroot@99151709456e:/app# python3 - <<'EOF'
+[?2004l[?2004h> p='src/click/globals.py'
+[?2004l[?2004h> s=open(p).read()
+[?2004l[?2004h> s=s.rstrip('\n')+'''
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def _resolve_context_color(color: bool | None = None) -> bool | None:
+[?2004l[?2004h>     """Like :func:`resolve_color_default` but never reads the environment.
+[?2004l[?2004h>     Used by prompts and progress bars, which are out of scope for NO_COLOR and
+[?2004l[?2004h>     FORCE_COLOR handling.
+[?2004l[?2004h>     """
+[?2004l[?2004h>     if color is not None:
+[?2004l[?2004h>         return color
+[?2004l[?2004h> 
+[?2004l[?2004h>     ctx = get_current_context(silent=True)
+[?2004l[?2004h> 
+[?2004l[?2004h>     if ctx is not None:
+[?2004l[?2004h>         return ctx.color
+[?2004l[?2004h> 
+[?2004l[?2004h>     return None
+[?2004l[?2004h> '''
+[?2004l[?2004h> open(p,'w').write(s)
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@99151709456e:/app# sed -i '99s/resolve_color_default()/_resolve_context_color()/; 581s/resolve_color_default(color)/_resolve_context_color(color)/' src/click/termui.py
+[?2004l[?2004hroot@99151709456e:/app# sed -i '20s/^from .globals import resolve_color_default$/from .globals import _resolve_context_color\nfrom .globals import resolve_color_default/' src/click/termui.py
+[?2004l[?2004hroot@99151709456e:/app# grep -n 'resolve_color_default\|_resolve_context_color' src/click/*.py
+[?2004lsrc/click/exceptions.py:9:from .globals import resolve_color_default
+src/click/exceptions.py:48:        self.show_color = resolve_color_default()
+src/click/globals.py:92:def resolve_color_default(color: bool | None = None) -> bool | None:
+src/click/globals.py:108:def _resolve_context_color(color: bool | None = None) -> bool | None:
+src/click/globals.py:109:    """Like :func:`resolve_color_default` but never reads the environment.
+src/click/termui.py:20:from .globals import _resolve_context_color
+src/click/termui.py:21:from .globals import resolve_color_default
+src/click/termui.py:100:    if _compat.should_strip_ansi(stream, _resolve_context_color()):
+src/click/termui.py:363:    color = resolve_color_default(color)
+src/click/termui.py:582:    color = _resolve_context_color(color)
+src/click/utils.py:22:from .globals import resolve_color_default
+src/click/utils.py:330:    elif should_strip_ansi(file, resolve_color_default(color)):
+[?2004hroot@99151709456e:/app# python3 -m pytest -q 2>&1 | tail -2
+[?2004l...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 23.02s
+[?2004hroot@99151709456e:/app# PYTHONPATH=src python3 /tmp/check2.py | cat -v
+[?2004lnone: None
+no ctx NO_COLOR: False True
+x
+^[[31mx^[[0m
+child False: False
+[?2004hroot@99151709456e:/app# FORCE_COLOR=1 PYTHONPATH=src python3 /tmp/check.py
+[?2004l'a\n\x1b[32mok\x1b[0m\n'
+'\x1b[31ma\x1b[0m\n\x1b[32mok\x1b[0m\n'
+color_from_environment: environment value for 'NO_COLOR' must be str, not int
+color_from_environment: environment value for 'FORCE_COLOR' must be str, not NoneType
+[?2004hroot@99151709456e:/app# 

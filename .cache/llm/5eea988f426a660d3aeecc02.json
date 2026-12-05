@@ -1,0 +1,1 @@
+{"backend": "anthropic", "model": "claude-haiku-5-5", "purpose": "gold-file:color-env-precedence:src/click/termui.py:1", "text": "{\"edits\": [{\"file\": \"src/click/termui.py\", \"search\": \"    with get_pager_file(color=color) as pager:\\n\", \"replace\": \"    color = resolve_color_default(color)  # [rule R9]\\n\\n    with get_pager_file(color=color) as pager:\\n\"}]}"}

@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-03__21-38-33",
+    "jobs_dir": "runs/harbor-final4-max-occurrences-option-limit-oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/max-occurrences-option-limit"
+        }
+    ]
+}

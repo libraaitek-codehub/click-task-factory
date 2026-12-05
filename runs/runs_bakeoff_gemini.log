@@ -1,0 +1,4 @@
+gemini:gemini-3.8-flash                                 reward=0.000 HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currentl

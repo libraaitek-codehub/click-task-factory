@@ -1,0 +1,10 @@
+[20:54] 1. unit tests: 84 passed in 3.66s
+[20:54] 1b. lint (pyflakes errors): All checks passed!
+[21:23] 2. verify_all: 99/99 checks passed, 0 quality labels (WARN)
+[21:41] 3. real Harbor nop/oracle: 8/8 nop 0.0, 8/8 oracle 1.0
+[22:31] 4. cheats through real Harbor: 152/152 as expected
+[22:31] 5. certificates: 8/8 verify OK
+[22:31] 6. hypothesis tests: 0 wins in 212 -> bound 0.014
+[22:38] 7. offline demo: task(s) accepted -> ['intrange-step-demo']
+[22:38] 8. report: evidence/REPORT.md
+[22:38] DONE

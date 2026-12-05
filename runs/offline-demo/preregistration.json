@@ -1,0 +1,32 @@
+{
+ "plan": {
+  "registered_at": "2026-12-03T22:31:36+0530",
+  "tasks_wanted": 1,
+  "seed": null,
+  "cells": [
+   "types x grammar"
+  ],
+  "writer_model": "scripted:writer",
+  "checker_model": "scripted:checker",
+  "thresholds": {
+   "min_rules": 8,
+   "min_interaction_rules": 2,
+   "min_target_files": 1,
+   "min_hidden_paths": 3,
+   "min_difficulty_levers": 3,
+   "min_gold_lines": 20,
+   "min_feature_tests": 10,
+   "min_tests_per_rule": 1,
+   "max_guard_share": 0.2,
+   "mutation_kill_target": 0.8,
+   "mutation_floor": 0.65,
+   "coverage_floor": 0.7,
+   "stability_runs": 2,
+   "max_repairs": 3,
+   "max_strengthen_rounds": 1,
+   "alpha": 0.05
+  },
+  "factory_code_sha256": "92c82ef6d74297e14f536928cfa7cfba3c61cb0efc925a9e79df323f36ce3143"
+ },
+ "sha256": "bde8e186f9606a67ce3b2e0f3de35c233e5a4ab858f7dfcedd14739c04e7659a"
+}

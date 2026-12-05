@@ -1,0 +1,129 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..dc5f194 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -31,6 +31,7 @@ from .exceptions import MissingParameter
+ from .exceptions import NoArgsIsHelpError
+ from .exceptions import NoSuchCommand
+ from .exceptions import UsageError
++from .formatting import HELP_VAR_LIMIT, substitute_help_vars, validate_help_var_name
+ from .formatting import HelpFormatter
+ from .formatting import join_options
+ from .globals import pop_context
+@@ -360,6 +361,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        help_vars: cabc.Mapping[str, str] | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -387,6 +389,20 @@ class Context:
+         self.obj = obj
+         self._meta = getattr(parent, "meta", {})
+ 
++        #: Help variables for {name} substitution in help text and epilog.
++        #: None means substitution is disabled for this context.
++        if help_vars is not None:
++            copied = dict(help_vars)
++            for key in copied:
++                validate_help_var_name(key)
++            if len(copied) > HELP_VAR_LIMIT:
++                raise RuntimeError(f"too many help variables (limit is {HELP_VAR_LIMIT})")
++            self._help_vars = copied
++        elif parent is not None and parent._help_vars is not None:
++            self._help_vars = dict(parent._help_vars)
++        else:
++            self._help_vars = None
++
+         #: A dictionary (-like object) with defaults for parameters.
+         if (
+             default_map is None
+@@ -715,6 +731,19 @@ class Context:
+ 
+         return exit_result
+ 
++    def set_help_var(self, name: str, value: str) -> None:
++        """Enable help variables if needed and set one user-defined variable."""
++        validate_help_var_name(name)
++        if self._help_vars is None:
++            self._help_vars = {}
++        if name not in self._help_vars and len(self._help_vars) >= HELP_VAR_LIMIT:
++            raise RuntimeError(f"too many help variables (limit is {HELP_VAR_LIMIT})")
++        self._help_vars[name] = value
++
++    def reset_help_vars(self) -> None:
++        """Disable help variable substitution and discard user variables."""
++        self._help_vars = None
++
+     @property
+     def command_path(self) -> str:
+         """The computed command path.  This is used for the ``usage``
+@@ -1283,6 +1312,9 @@ class Command:
+         else:
+             text = ""
+ 
++        if ctx._help_vars is not None:
++            text = substitute_help_vars(text, ctx.command_path, ctx._help_vars)
++
+         if self.deprecated:
+             label = _format_deprecated_label(self.deprecated)
+             text = f"{text} {label}" if text else label
+@@ -1322,6 +1354,8 @@ class Command:
+         """Writes the epilog into the formatter if it exists."""
+         if self.epilog:
+             epilog = inspect.cleandoc(self.epilog)
++            if ctx._help_vars is not None:
++                epilog = substitute_help_vars(epilog, ctx.command_path, ctx._help_vars)
+             formatter.write_paragraph()
+ 
+             with formatter.indentation():
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..634aab2 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import collections.abc as cabc
++import re
+ from contextlib import contextmanager
+ from gettext import gettext as _
+ 
+@@ -318,3 +319,36 @@ def join_options(options: cabc.Iterable[str]) -> tuple[str, bool]:
+ 
+     rv.sort(key=lambda x: x[0])
+     return ", ".join(x[1] for x in rv), any_prefix_is_slash
++
++
++HELP_VAR_LIMIT = 16
++_HELP_VAR_NAME_RE = re.compile(r'[a-z_][a-z0-9_]*')
++_HELP_VAR_TOKEN_RE = re.compile(r'[{]([a-z_][a-z0-9_]*)[}]')
++
++
++def validate_help_var_name(name: str) -> None:
++    """Raise ValueError if name is not a valid help variable name."""
++    if (
++        not isinstance(name, str)
++        or name == 'command_path'
++        or _HELP_VAR_NAME_RE.fullmatch(name) is None
++    ):
++        raise ValueError(f"invalid help variable name '{name}'")
++
++
++def substitute_help_vars(
++    text: str, command_path: str, variables: cabc.Mapping[str, str] | None
++) -> str:
++    """Replace {command_path} and {name} tokens in text in one pass."""
++    if variables is None:
++        return text
++
++    def _replace(match: re.Match[str]) -> str:
++        name = match.group(1)
++        if name == 'command_path':
++            return command_path
++        if name in variables:
++            return variables[name]
++        return match.group(0)
++
++    return _HELP_VAR_TOKEN_RE.sub(_replace, text)

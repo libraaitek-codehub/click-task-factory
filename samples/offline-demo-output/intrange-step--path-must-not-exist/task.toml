@@ -1,0 +1,51 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "click-task-factory/intrange-step--path-must-not-exist"
+version = "1.0.0"
+description = "Add a `step` option to `click.IntRange` and add a `must_not_exist` option to `click.Path`"
+keywords = ["python", "click", "feature", "composite", "composite"]
+
+[[task.authors]]
+name = "click-task-factory"
+
+[metadata]
+repository = "https://github.com/pallets/click"
+repository_name = "pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_tag = "8.5.1"
+language = "python"
+test_runner = "pytest"
+task_type = "feature"
+license = "BSD-3-Clause"
+repository_license = "BSD-3-Clause"
+difficulty = "hard"
+variation_area = "composite"
+variation_shape = "composite"
+generator_model = "assembled (no AI)"
+feature_tests = 41
+regression_tests = 2436
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+
+[[verifier.collect]]
+command = "mkdir -p /logs/artifacts && cd /app && git add -A && git diff --cached --binary $BASE_COMMIT -- . ':(exclude)tests' > /logs/artifacts/agent.patch"
+timeout_sec = 120.0
+
+[verifier.env]
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

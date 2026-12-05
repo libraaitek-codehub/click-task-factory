@@ -1,0 +1,103 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..69eacf0 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -261,6 +261,10 @@ class Context:
+     :param allow_interspersed_args: if this is set to `False` then options
+                                     and arguments cannot be mixed.  The
+                                     default is to inherit from the command.
++    :param allow_negative_numbers: if True, tokens such as ``-3`` or ``-0.5``
++        that do not match a registered option name are treated as
++        positional values. None inherits from the parent context and
++        falls back to False at the root.
+     :param ignore_unknown_options: instructs click to ignore options it does
+                                    not know and keeps them for later
+                                    processing.
+@@ -360,6 +364,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        allow_negative_numbers: bool | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -454,6 +459,16 @@ class Context:
+         #: .. versionadded:: 4.0
+         self.ignore_unknown_options = ignore_unknown_options
+ 
++        if allow_negative_numbers is None:
++            if parent is not None:
++                allow_negative_numbers = parent.allow_negative_numbers
++            else:
++                allow_negative_numbers = False
++
++        #: When True, tokens such as ``-3`` or ``-0.5`` that do not match
++        #: a registered option name are treated as positional values.
++        self.allow_negative_numbers: bool = allow_negative_numbers
++
+         if help_option_names is None:
+             if parent is not None:
+                 help_option_names = parent.help_option_names
+diff --git a/src/click/parser.py b/src/click/parser.py
+index 4fcbf7c..3cab3b4 100644
+--- a/src/click/parser.py
++++ b/src/click/parser.py
+@@ -25,6 +25,7 @@ Copyright 2002-2006 Python Software Foundation. All rights reserved.
+ from __future__ import annotations
+ 
+ import collections.abc as cabc
++import re
+ import typing as t
+ from collections import deque
+ from gettext import gettext as _
+@@ -253,8 +254,11 @@ class _OptionParser:
+         #: after shifting all the unknown options into the resulting args.
+         self.ignore_unknown_options: bool = False
+ 
++        self.allow_negative_numbers: bool = False
++
+         if ctx is not None:
+             self.allow_interspersed_args = ctx.allow_interspersed_args
++            self.allow_negative_numbers = ctx.allow_negative_numbers
+             self.ignore_unknown_options = ctx.ignore_unknown_options
+ 
+         self._short_opt: dict[str, _Option] = {}
+@@ -324,6 +328,25 @@ class _OptionParser:
+         state.largs = args
+         state.rargs = []
+ 
++    def _is_negative_number(self, arg: str) -> bool:
++        if not self.allow_negative_numbers:
++            return False
++        if re.fullmatch(r'-[0-9]+(?:\.[0-9]+)?', arg) is None:
++            return False
++        norm = _normalize_opt(arg, self.ctx)
++        if (
++            arg in self._short_opt
++            or arg in self._long_opt
++            or norm in self._short_opt
++            or norm in self._long_opt
++        ):
++            return False
++        if all(
++            _normalize_opt(f'-{ch}', self.ctx) in self._short_opt for ch in arg[1:]
++        ):
++            return False
++        return True
++
+     def _process_args_for_options(self, state: _ParsingState) -> None:
+         while state.rargs:
+             arg = state.rargs.pop(0)
+@@ -332,7 +355,11 @@ class _OptionParser:
+             # prefixes are valid.
+             if arg == "--":
+                 return
+-            elif arg[:1] in self._opt_prefixes and arglen > 1:
++            elif (
++                arg[:1] in self._opt_prefixes
++                and arglen > 1
++                and not self._is_negative_number(arg)
++            ):
+                 self._process_opts(arg, state)
+             elif self.allow_interspersed_args:
+                 state.largs.append(arg)

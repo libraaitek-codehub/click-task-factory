@@ -1,0 +1,1233 @@
+[?2004hroot@2a0e552d001f:/app# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@2a0e552d001f:/app# clear
+[?2004l[H[J[3J[?2004hroot@2a0e552d001f:/app# cd /app && git status | head -5; ls; cat src/click/globals.py
+[?2004lHEAD detached at cf19179
+nothing to commit, working tree clean
+CHANGES.md  LICENSE.txt  README.md  docs  examples  pyproject.toml  src  tests	uv.lock
+from __future__ import annotations
+
+import typing as t
+from threading import local
+
+if t.TYPE_CHECKING:
+    from .core import Context
+
+_local = local()
+
+
+@t.overload
+def get_current_context(silent: t.Literal[False] = False) -> Context: ...
+
+
+@t.overload
+def get_current_context(silent: bool = ...) -> Context | None: ...
+
+
+def get_current_context(silent: bool = False) -> Context | None:
+    """Returns the current click context.  This can be used as a way to
+    access the current context object from anywhere.  This is a more implicit
+    alternative to the :func:`pass_context` decorator.  This function is
+    primarily useful for helpers such as :func:`echo` which might be
+    interested in changing its behavior based on the current context.
+
+    To push the current context, :meth:`Context.scope` can be used.
+
+    .. versionadded:: 5.0
+
+    :param silent: if set to `True` the return value is `None` if no context
+                   is available.  The default behavior is to raise a
+                   :exc:`RuntimeError`.
+    """
+    try:
+        return t.cast("Context", _local.stack[-1])
+    except (AttributeError, IndexError) as e:
+        if not silent:
+            raise RuntimeError("There is no active click context.") from e
+
+    return None
+
+
+def push_context(ctx: Context) -> None:
+    """Pushes a new context to the current stack."""
+    _local.__dict__.setdefault("stack", []).append(ctx)
+
+
+def pop_context() -> None:
+    """Removes the top level from the stack."""
+    _local.stack.pop()
+
+
+def resolve_color_default(color: bool | None = None) -> bool | None:
+    """Internal helper to get the default value of the color flag.  If a
+    value is passed it's returned unchanged, otherwise it's looked up from
+    the current context.
+    """
+    if color is not None:
+        return color
+
+    ctx = get_current_context(silent=True)
+
+    if ctx is not None:
+        return ctx.color
+
+    return None
+[?2004hroot@2a0e552d001f:/app# grep -n 'color' src/click/utils.py src/click/termui.py src/click/core.py src/click/testing.py | head -80
+[?2004lsrc/click/utils.py:22:from .globals import resolve_color_default
+src/click/utils.py:245:    color: bool | None = None,
+src/click/utils.py:257:    -   Removes ANSI color and style codes if the output does not look
+src/click/utils.py:266:    :param color: Force showing or hiding colors and other styles. By
+src/click/utils.py:267:        default Click will remove color if the output does not look like
+src/click/utils.py:271:        Colorama is no longer used for color on Windows.
+src/click/utils.py:279:        Added the ``color`` parameter.
+src/click/utils.py:285:        Support colors on Windows if colorama is installed.
+src/click/utils.py:330:    elif should_strip_ansi(file, resolve_color_default(color)):
+src/click/termui.py:20:from .globals import resolve_color_default
+src/click/termui.py:36:_ansi_colors = {
+src/click/termui.py:90:    written through :func:`echo`, so it has to strip ANSI color and style
+src/click/termui.py:99:    if _compat.should_strip_ansi(stream, resolve_color_default()):
+src/click/termui.py:349:    color: bool | None = None,
+src/click/termui.py:357:    :param color: controls if the pager supports ANSI colors or not.  The
+src/click/termui.py:362:    color = resolve_color_default(color)
+src/click/termui.py:364:    return get_pager_file(color=color)
+src/click/termui.py:369:    color: bool | None = None,
+src/click/termui.py:375:       Added the `color` flag.
+src/click/termui.py:379:    :param color: controls if the pager supports ANSI colors or not.  The
+src/click/termui.py:393:    with get_pager_file(color=color) as pager:
+src/click/termui.py:417:    color: bool | None = None,
+src/click/termui.py:438:    color: bool | None = None,
+src/click/termui.py:458:    color: bool | None = None,
+src/click/termui.py:551:    :param color: controls if the terminal supports ANSI colors or not.  The
+src/click/termui.py:575:        The ``color`` parameter and ``update`` method.
+src/click/termui.py:581:    color = resolve_color_default(color)
+src/click/termui.py:597:        color=color,
+src/click/termui.py:616:def _interpret_color(color: int | tuple[int, int, int] | str, offset: int = 0) -> str:
+src/click/termui.py:617:    """Interprets a color value and returns the corresponding ANSI code."""
+src/click/termui.py:618:    if isinstance(color, str) and color in _ansi_colors:
+src/click/termui.py:619:        return str(_ansi_colors[color] + offset)
+src/click/termui.py:623:    elif isinstance(color, int) and not isinstance(color, bool):
+src/click/termui.py:624:        if 0 <= color <= 255:
+src/click/termui.py:625:            return f"{38 + offset};5;{color:d}"
+src/click/termui.py:628:        isinstance(color, (tuple, list))
+src/click/termui.py:629:        and len(color) == 3
+src/click/termui.py:632:            for c in color
+src/click/termui.py:635:        r, g, b = color
+src/click/termui.py:638:    raise ValueError(_("Unknown color {colour!r}").format(colour=color))
+src/click/termui.py:665:        click.echo(click.style('More colors', fg=(255, 12, 128), bg=117))
+src/click/termui.py:667:    Supported color names:
+src/click/termui.py:685:    * ``reset`` (reset the color code only)
+src/click/termui.py:687:    If the terminal supports it, color may also be specified as:
+src/click/termui.py:690:        8-bit/256-color mode.
+src/click/termui.py:692:        support 24-bit/true-color mode.
+src/click/termui.py:694:    See https://en.wikipedia.org/wiki/ANSI_color and
+src/click/termui.py:698:    :param fg: if provided this will become the foreground color.
+src/click/termui.py:699:    :param bg: if provided this will become the background color.
+src/click/termui.py:717:        All invalid color values raise :exc:`ValueError`. 256-color index
+src/click/termui.py:724:       Added support for 256 and RGB color codes.
+src/click/termui.py:731:        Added support for bright colors.
+src/click/termui.py:741:        bits.append(f"\033[{_interpret_color(fg)}m")
+src/click/termui.py:744:        bits.append(f"\033[{_interpret_color(bg, 10)}m")
+src/click/termui.py:785:    color: bool | None = None,
+src/click/termui.py:811:    return echo(message, file=file, nl=nl, err=err, color=color)
+src/click/core.py:274:    :param color: controls if the terminal supports ANSI colors or not.  The
+src/click/core.py:300:        Added the ``color``, ``ignore_unknown_options``, and
+src/click/core.py:337:    color: bool | None
+src/click/core.py:361:        color: bool | None = None,
+src/click/core.py:498:        if color is None and parent is not None:
+src/click/core.py:499:            color = parent.color
+src/click/core.py:502:        self.color = color
+src/click/testing.py:402:        color: bool = False,
+src/click/testing.py:414:        :param color: whether the output should contain color codes. The
+src/click/testing.py:429:            Added the ``color`` parameter.
+src/click/testing.py:503:        default_color = color
+src/click/testing.py:506:            stream: t.IO[t.Any] | None = None, color: bool | None = None
+src/click/testing.py:508:            if color is None:
+src/click/testing.py:509:                return not default_color
+src/click/testing.py:510:            return not color
+src/click/testing.py:602:        color: bool = False,
+src/click/testing.py:623:        :param color: whether the output should contain color codes. The
+src/click/testing.py:639:            Added the ``color`` parameter.
+src/click/testing.py:665:        with self.isolation(input=input, env=env, color=color) as outstreams:
+[?2004hroot@2a0e552d001f:/app# sed -n 320,335p src/click/utils.py; echo ----; sed -n 85,110p src/click/termui.py; echo ----; sed -n 355,368p src/click/termui.py; echo ----; sed -n 495,515p src/click/testing.py
+[?2004l    if isinstance(out, (bytes, bytearray)):
+        binary_file = _find_binary_writer(file)
+        if binary_file is not None:
+            file.flush()
+            binary_file.write(out)
+            binary_file.flush()
+            return
+
+    # ANSI style code support. For no message or bytes, nothing happens.
+    # When outputting to a file instead of a terminal, strip codes.
+    elif should_strip_ansi(file, resolve_color_default(color)):
+        out = strip_ansi(out)
+
+    file.write(out)  # type: ignore
+    file.flush()
+
+----
+def _readline_prompt(func: t.Callable[[str], str], text: str, err: bool) -> str:
+    """Call a prompt function, passing the full prompt so readline can
+    handle line editing and cursor positioning correctly.
+
+    The prompt is handed to *func* (such as :func:`input`) rather than
+    written through :func:`echo`, so it has to strip ANSI color and style
+    codes itself when the destination stream does not support them. Without
+    this the prompt would keep codes that :func:`echo` removes from the
+    rest of the output.
+    """
+    stream = sys.stderr if err else sys.stdout
+
+    # Look up ``should_strip_ansi`` on the module so that ``CliRunner``,
+    # which patches it there during test isolation, is honored.
+    if _compat.should_strip_ansi(stream, resolve_color_default()):
+        text = strip_ansi(text)
+
+    if err:
+        with redirect_stdout(sys.stderr):
+            return func(text)
+    return func(text)
+
+
+def _build_prompt(
+    text: str,
+    suffix: str,
+----
+    .. versionadded:: 8.4.0
+
+    :param color: controls if the pager supports ANSI colors or not.  The
+                  default is autodetection.
+    """
+    from ._termui_impl import get_pager_file
+
+    color = resolve_color_default(color)
+
+    return get_pager_file(color=color)
+
+
+def echo_via_pager(
+    text_or_generator: cabc.Iterable[str] | t.Callable[[], cabc.Iterable[str]] | str,
+----
+            char = sys.stdin.read(1)
+
+            if echo:
+                sys.stdout.write(char)
+
+            sys.stdout.flush()
+            return char
+
+        default_color = color
+
+        def should_strip_ansi(
+            stream: t.IO[t.Any] | None = None, color: bool | None = None
+        ) -> bool:
+            if color is None:
+                return not default_color
+            return not color
+
+        old_visible_prompt_func = termui.visible_prompt_func
+        old_hidden_prompt_func = termui.hidden_prompt_func
+        old__getchar_func = termui._getchar
+        old_should_strip_ansi = utils.should_strip_ansi  # type: ignore
+[?2004hroot@2a0e552d001f:/app# grep -n 'def \|call_on_close\|_close_callbacks\|self._exit_stack\|__click_on_error__\|parse_args' src/click/core.py | head -150
+[?2004l63:def _complete_visible_commands(
+82:def _check_nested_chain(
+102:def _echo_aborted() -> None:
+107:def _format_deprecated_label(deprecated: bool | str) -> str:
+115:def _format_deprecated_suffix(deprecated: bool | str) -> str:
+124:def batch(iterable: cabc.Iterable[V], batch_size: int) -> list[tuple[V, ...]]:
+129:def augment_usage_errors(
+147:def iter_params_for_processing(
+163:    def sort_key(item: Parameter) -> tuple[bool, float]:
+339:    _close_callbacks: list[t.Callable[[], t.Any]]
+345:    def __init__(
+510:        self._close_callbacks = []
+518:        self._exit_stack = ExitStack()
+521:    def protected_args(self) -> list[str]:
+532:    def to_info_dict(self) -> dict[str, t.Any]:
+553:    def __enter__(self) -> Self:
+558:    def __exit__(
+573:    def scope(self, cleanup: bool = True) -> cabc.Generator[Context]:
+611:    def meta(self) -> dict[str, t.Any]:
+627:            def set_language(value):
+631:            def get_language():
+638:    def make_formatter(self) -> HelpFormatter:
+652:    def with_resource(self, context_manager: AbstractContextManager[V]) -> V:
+663:        context manager, use :meth:`call_on_close`. Or use something
+671:            def cli(ctx):
+679:        return self._exit_stack.enter_context(context_manager)
+681:    def call_on_close(self, f: t.Callable[..., t.Any]) -> t.Callable[..., t.Any]:
+691:        return self._exit_stack.callback(f)
+693:    def close(self) -> None:
+695:        :meth:`call_on_close`, and exit all context managers entered
+700:    def _close_with_exception_info(
+712:        exit_result = self._exit_stack.__exit__(exc_type, exc_value, tb)
+714:        self._exit_stack = ExitStack()
+719:    def command_path(self) -> str:
+737:    def find_root(self) -> Context:
+744:    def find_object(self, object_type: type[V]) -> V | None:
+756:    def ensure_object(self, object_type: type[V]) -> V:
+765:    def _default_map_has(self, name: str | None) -> bool:
+780:    def lookup_default(
+785:    def lookup_default(
+789:    def lookup_default(self, name: str, call: bool = True) -> t.Any | None:
+811:    def fail(self, message: str) -> t.NoReturn:
+819:    def abort(self) -> t.NoReturn:
+823:    def exit(self, code: int = 0) -> t.NoReturn:
+827:            Callbacks and context managers registered with :meth:`call_on_close`
+833:    def get_usage(self) -> str:
+839:    def get_help(self) -> str:
+845:    def _make_sub_context(self, command: Command) -> Context:
+854:    def invoke(
+859:    def invoke(self, callback: Command, /, *args: t.Any, **kwargs: t.Any) -> t.Any: ...
+861:    def invoke(
+913:    def forward(self, cmd: Command, /, *args: t.Any, **kwargs: t.Any) -> t.Any:
+932:    def set_parameter_source(self, name: str, source: ParameterSource) -> None:
+941:    def get_parameter_source(self, name: str) -> ParameterSource | None:
+1036:    def __init__(
+1080:    def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+1091:    def __repr__(self) -> str:
+1094:    def get_usage(self, ctx: Context) -> str:
+1103:    def get_params(self, ctx: Context) -> list[Parameter]:
+1159:    def format_usage(self, ctx: Context, formatter: HelpFormatter) -> None:
+1167:    def collect_usage_pieces(self, ctx: Context) -> list[str]:
+1178:    def get_help_option_names(self, ctx: Context) -> list[str]:
+1193:    def get_help_option(self, ctx: Context) -> Option | None:
+1227:    def make_parser(self, ctx: Context) -> _OptionParser:
+1234:    def get_help(self, ctx: Context) -> str:
+1243:    def get_short_help_str(self, limit: int = 45) -> str:
+1259:    def format_help(self, ctx: Context, formatter: HelpFormatter) -> None:
+1278:    def format_help_text(self, ctx: Context, formatter: HelpFormatter) -> None:
+1296:    def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+1308:    def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+1321:    def format_epilog(self, ctx: Context, formatter: HelpFormatter) -> None:
+1330:    def make_context(
+1364:            self.parse_args(ctx, args)
+1367:    def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+1372:        opts, args, param_order = parser.parse_args(args=args)
+1400:    def invoke(self, ctx: Context) -> t.Any:
+1416:    def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:
+1464:    def main(
+1474:    def main(
+1483:    def main(
+1619:    def _main_shell_completion(
+1651:    def __call__(self, *args: t.Any, **kwargs: t.Any) -> t.Any:
+1657:    def __subclasscheck__(cls, subclass: type) -> bool:
+1660:    def __instancecheck__(cls, instance: t.Any) -> bool:
+1730:    def __init__(
+1785:    def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+1803:    def add_command(self, cmd: Command, name: str | None = None) -> None:
+1814:    def command(self, __func: t.Callable[..., t.Any]) -> Command: ...
+1817:    def command(
+1821:    def command(
+1852:        def decorator(f: t.Callable[..., t.Any]) -> Command:
+1863:    def group(self, __func: t.Callable[..., t.Any]) -> Group: ...
+1866:    def group(
+1870:    def group(
+1904:        def decorator(f: t.Callable[..., t.Any]) -> Group:
+1914:    def result_callback(self, replace: bool = False) -> t.Callable[[F], F]:
+1927:            def cli(input):
+1931:            def process_result(result, input):
+1943:        def decorator(f: F) -> F:
+1950:            def function(value: t.Any, /, *args: t.Any, **kwargs: t.Any) -> t.Any:
+1959:    def get_command(self, ctx: Context, cmd_name: str) -> Command | None:
+1965:    def list_commands(self, ctx: Context) -> list[str]:
+1969:    def collect_usage_pieces(self, ctx: Context) -> list[str]:
+1974:    def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+1978:    def format_commands(self, ctx: Context, formatter: HelpFormatter) -> None:
+2006:    def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+2010:        rest = super().parse_args(ctx, args)
+2020:    def invoke(self, ctx: Context) -> t.Any:
+2021:        def _process_result(value: t.Any) -> t.Any:
+2088:    def resolve_command(
+2110:                self.parse_args(ctx, args)
+2114:    def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:
+2159:    def __init__(
+2169:    def add_source(self, group: Group) -> None:
+2173:    def get_command(self, ctx: Context, cmd_name: str) -> Command | None:
+2190:    def list_commands(self, ctx: Context) -> list[str]:
+2199:def _check_iter(value: cabc.Iterable[V]) -> cabc.Iterator[V]:
+2328:    def __init__(
+2410:    def _hide_unset(value: t.Any) -> t.Any:
+2417:    def to_info_dict(self) -> dict[str, t.Any]:
+2443:    def __repr__(self) -> str:
+2447:    def _parse_decls(
+2452:    def human_readable_name(self) -> str:
+2458:    def make_metavar(self, ctx: Context) -> str:
+2473:    def get_default(
+2478:    def get_default(
+2482:    def get_default(
+2516:    def add_to_parser(self, parser: _OptionParser, ctx: Context) -> None: ...
+2518:    def consume_value(
+2566:    def type_cast_value(self, ctx: Context, value: t.Any) -> t.Any:
+2576:        def check_iter(value: t.Any) -> cabc.Iterator[t.Any]:
+2591:            def convert(value: t.Any) -> t.Any:
+2596:            def convert(value: t.Any) -> t.Any:  # tuple[t.Any, ...]
+2601:            def convert(value: t.Any) -> t.Any:  # tuple[t.Any, ...]
+2622:    def value_is_missing(self, value: t.Any) -> bool:
+2640:    def process_value(self, ctx: Context, value: t.Any) -> t.Any:
+2702:    def resolve_envvar_value(self, ctx: Context) -> str | None:
+2747:    def value_from_envvar(self, ctx: Context) -> str | cabc.Sequence[str] | None:
+2763:    def handle_parse_result(
+2851:    def get_help_record(self, ctx: Context) -> tuple[str, str] | None:
+2854:    def get_usage_pieces(self, ctx: Context) -> list[str]:
+2857:    def get_error_hint(self, ctx: Context | None) -> str:
+2867:    def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:
+2983:    def __init__(
+3061:    def is_bool_flag(self) -> bool:
+3070:    def flag_activation_value(self) -> t.Any:
+3082:    def _infer_flag_kind(
+3115:    def _pick_type(
+3154:    def _resolve_lazy_default(self, value: t.Any) -> t.Any:
+3178:    def _validate(self, prompt: bool | str, deprecated: bool | str) -> None:
+[?2004hroot@2a0e552d001f:/app# sed -n 573,610p src/click/core.py; echo ----; sed -n 681,720p src/click/core.py; echo ----; sed -n 1330,1416p src/click/core.py
+[?2004l    def scope(self, cleanup: bool = True) -> cabc.Generator[Context]:
+        """This helper method can be used with the context object to promote
+        it to the current thread local (see :func:`get_current_context`).
+        The default behavior of this is to invoke the cleanup functions which
+        can be disabled by setting `cleanup` to `False`.  The cleanup
+        functions are typically used for things such as closing file handles.
+
+        If the cleanup is intended the context object can also be directly
+        used as a context manager.
+
+        Example usage::
+
+            with ctx.scope():
+                assert get_current_context() is ctx
+
+        This is equivalent::
+
+            with ctx:
+                assert get_current_context() is ctx
+
+        .. versionadded:: 5.0
+
+        :param cleanup: controls if the cleanup functions should be run or
+                        not.  The default is to run these functions.  In
+                        some situations the context only wants to be
+                        temporarily pushed in which case this can be disabled.
+                        Nested pushes automatically defer the cleanup.
+        """
+        if not cleanup:
+            self._depth += 1
+        try:
+            with self as rv:
+                yield rv
+        finally:
+            if not cleanup:
+                self._depth -= 1
+
+    @property
+----
+    def call_on_close(self, f: t.Callable[..., t.Any]) -> t.Callable[..., t.Any]:
+        """Register a function to be called when the context tears down.
+
+        This can be used to close resources opened during the script
+        execution. Resources that support Python's context manager
+        protocol which would be used in a ``with`` statement should be
+        registered with :meth:`with_resource` instead.
+
+        :param f: The function to execute on teardown.
+        """
+        return self._exit_stack.callback(f)
+
+    def close(self) -> None:
+        """Invoke all close callbacks registered with
+        :meth:`call_on_close`, and exit all context managers entered
+        with :meth:`with_resource`.
+        """
+        self._close_with_exception_info(None, None, None)
+
+    def _close_with_exception_info(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        tb: TracebackType | None,
+    ) -> bool | None:
+        """Unwind the exit stack by calling its :meth:`__exit__` providing the exception
+        information to allow for exception handling by the various resources registered
+        using :meth;`with_resource`
+
+        :return: Whatever ``exit_stack.__exit__()`` returns.
+        """
+        exit_result = self._exit_stack.__exit__(exc_type, exc_value, tb)
+        # In case the context is reused, create a new exit stack.
+        self._exit_stack = ExitStack()
+
+        return exit_result
+
+    @property
+    def command_path(self) -> str:
+        """The computed command path.  This is used for the ``usage``
+----
+    def make_context(
+        self,
+        info_name: str | None,
+        args: list[str],
+        parent: Context | None = None,
+        **extra: t.Any,
+    ) -> Context:
+        """This function when given an info name and arguments will kick
+        off the parsing and create a new :class:`Context`.  It does not
+        invoke the actual command callback though.
+
+        To quickly customize the context class used without overriding
+        this method, set the :attr:`context_class` attribute.
+
+        :param info_name: the info name for this invocation.  Generally this
+                          is the most descriptive name for the script or
+                          command.  For the toplevel script it's usually
+                          the name of the script, for commands below it's
+                          the name of the command.
+        :param args: the arguments to parse as list of strings.
+        :param parent: the parent context if available.
+        :param extra: extra keyword arguments forwarded to the context
+                      constructor.
+
+        .. versionchanged:: 8.0
+            Added the :attr:`context_class` attribute.
+        """
+        for key, value in self.context_settings.items():
+            if key not in extra:
+                extra[key] = value
+
+        ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+
+        with ctx.scope(cleanup=False):
+            self.parse_args(ctx, args)
+        return ctx
+
+    def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+        if not args and self.no_args_is_help and not ctx.resilient_parsing:
+            raise NoArgsIsHelpError(ctx)
+
+        parser = self.make_parser(ctx)
+        opts, args, param_order = parser.parse_args(args=args)
+
+        for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+            _, args = param.handle_parse_result(ctx, opts, args)
+
+        # We now have all parameters' values into `ctx.params`, but the data may contain
+        # the `UNSET` sentinel.
+        # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+        #
+        # Waiting until after the initial parse to convert allows us to treat `UNSET`
+        # more like a missing value when multiple params use the same name.
+        for name, value in ctx.params.items():
+            if value is UNSET:
+                ctx.params[name] = None
+
+        if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+            ctx.fail(
+                ngettext(
+                    "Got unexpected extra argument ({args})",
+                    "Got unexpected extra arguments ({args})",
+                    len(args),
+                ).format(args=" ".join(map(str, args)))
+            )
+
+        ctx.args = args
+        ctx._opt_prefixes.update(parser._opt_prefixes)
+        return args
+
+    def invoke(self, ctx: Context) -> t.Any:
+        """Given a context, this invokes the attached callback (if it exists)
+        in the right way.
+        """
+        if self.deprecated:
+            message = _(
+                "DeprecationWarning: The command {name!r} is deprecated.{extra_message}"
+            ).format(
+                name=self.name,
+                extra_message=_format_deprecated_suffix(self.deprecated),
+            )
+            echo(style(message, fg="red"), err=True)
+
+        if self.callback is not None:
+            return ctx.invoke(self.callback, **ctx.params)
+
+    def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:
+[?2004hroot@2a0e552d001f:/app# sed -n 1560,1620p src/click/core.py; echo ----; grep -n 'def pass_context\|def pass_obj\|^def \|__click_params__' src/click/decorators.py | head -30
+[?2004l                    rv = self.invoke(ctx)
+                    if not standalone_mode:
+                        return rv
+                    # it's not safe to `ctx.exit(rv)` here!
+                    # note that `rv` may actually contain data like "1" which
+                    # has obvious effects
+                    # more subtle case: `rv=[None, None]` can come out of
+                    # chained commands which all returned `None` -- so it's not
+                    # even always obvious that `rv` indicates success/failure
+                    # by its truthiness/falsiness
+                    ctx.exit()
+            except Exit as e:
+                if not standalone_mode:
+                    # in non-standalone mode, return the exit code
+                    # note that this is only reached if `self.invoke` above raises
+                    # an Exit explicitly -- thus bypassing the check there which
+                    # would return its result
+                    # the results of non-standalone execution may therefore be
+                    # somewhat ambiguous: if there are codepaths which lead to
+                    # `ctx.exit(1)` and to `return 1`, the caller won't be able to
+                    # tell the difference between the two
+                    return e.exit_code
+
+                exit_code = e.exit_code
+            except Abort:
+                if not standalone_mode:
+                    raise
+
+                report = _echo_aborted
+            except (EOFError, KeyboardInterrupt) as e:
+                # The blank line closes the terminal's ``^C`` echo.
+                echo(file=sys.stderr)
+
+                if not standalone_mode:
+                    raise Abort() from e
+
+                report = _echo_aborted
+            except ClickException as e:
+                if not standalone_mode:
+                    raise
+
+                report, exit_code = e.show, e.exit_code
+            except OSError as e:
+                if e.errno != errno.EPIPE:
+                    raise
+
+                sys.stdout = t.cast(t.TextIO, _PacifyFlushWrapper(sys.stdout))
+                sys.stderr = t.cast(t.TextIO, _PacifyFlushWrapper(sys.stderr))
+
+            if report is not None:
+                report()
+
+            sys.exit(exit_code)
+        except (EOFError, KeyboardInterrupt):
+            if not standalone_mode:
+                raise
+
+            sys.exit(exit_code)
+
+    def _main_shell_completion(
+        self,
+----
+28:def pass_context(f: t.Callable[te.Concatenate[Context, P], R]) -> t.Callable[P, R]:
+39:def pass_obj(f: t.Callable[te.Concatenate[T, P], R]) -> t.Callable[P, R]:
+51:def make_pass_decorator(
+100:def pass_meta_key(
+138:def command(name: _AnyCallable) -> Command: ...
+144:def command(
+153:def command(
+163:def command(
+168:def command(
+225:            decorator_params = f.__click_params__  # type: ignore
+229:            del f.__click_params__  # type: ignore
+263:def group(name: _AnyCallable) -> Group: ...
+269:def group(
+278:def group(
+288:def group(
+293:def group(
+314:def _param_memo(f: t.Callable[..., t.Any], param: Parameter) -> None:
+318:        if not hasattr(f, "__click_params__"):
+319:            f.__click_params__ = []  # type: ignore
+321:        f.__click_params__.append(param)  # type: ignore
+324:def argument(
+352:def option(
+380:def confirmation_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]:
+404:def password_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]:
+421:def version_option(
+559:def custom_version_option(
+601:def help_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]:
+[?2004hroot@2a0e552d001f:/app# sed -n 505,520p src/click/core.py; echo ----; sed -n 553,572p src/click/core.py; echo ----; sed -n 1520,1560p src/click/core.py
+[?2004l            show_default = parent.show_default
+
+        #: Show option default values when formatting help text.
+        self.show_default = show_default
+
+        self._close_callbacks = []
+        self._depth = 0
+        self._parameter_source = {}
+        # Tracks whether the option that currently owns each parameter slot in
+        # :attr:`params` had its ``default`` set explicitly by the user. Used to
+        # tie-break feature-switch groups where multiple options share a parameter name
+        # and both fall back to their default value.
+        self._param_default_explicit = {}
+        self._exit_stack = ExitStack()
+
+    @property
+----
+    def __enter__(self) -> Self:
+        self._depth += 1
+        push_context(self)
+        return self
+
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        tb: TracebackType | None,
+    ) -> bool | None:
+        self._depth -= 1
+        exit_result: bool | None = None
+        if self._depth == 0:
+            exit_result = self._close_with_exception_info(exc_type, exc_value, tb)
+        pop_context()
+
+        return exit_result
+
+    @contextmanager
+----
+        :param extra: extra keyword arguments are forwarded to the context
+                      constructor.  See :class:`Context` for more information.
+
+        .. versionchanged:: 8.0.1
+            Added the ``windows_expand_args`` parameter to allow
+            disabling command line arg expansion on Windows.
+
+        .. versionchanged:: 8.0
+            When taking arguments from ``sys.argv`` on Windows, glob
+            patterns, user dir, and env vars are expanded.
+
+        .. versionchanged:: 3.0
+           Added the ``standalone_mode`` parameter.
+        """
+        if args is None:
+            args = sys.argv[1:]
+
+            if os.name == "nt" and windows_expand_args:
+                args = _expand_args(args)
+        else:
+            args = list(args)
+
+        if prog_name is None:
+            prog_name = _detect_program_name()
+
+        # Process shell completion requests and exit early.
+        self._main_shell_completion(extra, prog_name, complete_var)
+
+        # Every handler below takes the same two steps: propagate when
+        # standalone mode is disabled, otherwise collect the message and the
+        # exit code, and leave both to the teardown after the ``try``. The
+        # teardown writes the message and exits, and the outermost handler
+        # holds one policy for every interrupt arriving that late: the
+        # message may be lost, the intended exit code still wins.
+        report: cabc.Callable[[], None] | None = None
+        exit_code = 1
+
+        try:
+            try:
+                with self.make_context(prog_name, args, **extra) as ctx:
+                    rv = self.invoke(ctx)
+[?2004hroot@2a0e552d001f:/app# sed -n 440,500p src/click/testing.py; echo ----; sed -n 510,560p src/click/testing.py
+[?2004l        env = self.make_env(env)
+
+        stream_mixer = StreamMixer()
+
+        if self.echo_stdin:
+            bytes_input = echo_input = t.cast(
+                t.BinaryIO, EchoingStdin(bytes_input, stream_mixer.stdout)
+            )
+
+        sys.stdin = text_input = _NamedTextIOWrapper(
+            bytes_input, encoding=self.charset, name="<stdin>", mode="r"
+        )
+
+        if self.echo_stdin:
+            # Force unbuffered reads, otherwise TextIOWrapper reads a
+            # large chunk which is echoed early.
+            text_input._CHUNK_SIZE = 1  # type: ignore
+
+        sys.stdout = _NamedTextIOWrapper(
+            stream_mixer.stdout,
+            encoding=self.charset,
+            name="<stdout>",
+            mode="w",
+        )
+
+        sys.stderr = _NamedTextIOWrapper(
+            stream_mixer.stderr,
+            encoding=self.charset,
+            name="<stderr>",
+            mode="w",
+            errors="backslashreplace",
+        )
+
+        @_pause_echo(echo_input)  # type: ignore
+        def visible_input(prompt: str | None = None) -> str:
+            sys.stdout.write(prompt or "")
+            try:
+                val = next(text_input).rstrip("\r\n")
+            except StopIteration as e:
+                raise EOFError() from e
+            sys.stdout.write(f"{val}\n")
+            sys.stdout.flush()
+            return val
+
+        @_pause_echo(echo_input)  # type: ignore
+        def hidden_input(prompt: str | None = None) -> str:
+            sys.stdout.write(f"{prompt or ''}\n")
+            sys.stdout.flush()
+            try:
+                return next(text_input).rstrip("\r\n")
+            except StopIteration as e:
+                raise EOFError() from e
+
+        @_pause_echo(echo_input)  # type: ignore
+        def _getchar(echo: bool) -> str:
+            char = sys.stdin.read(1)
+
+            if echo:
+                sys.stdout.write(char)
+
+            sys.stdout.flush()
+----
+            return not color
+
+        old_visible_prompt_func = termui.visible_prompt_func
+        old_hidden_prompt_func = termui.hidden_prompt_func
+        old__getchar_func = termui._getchar
+        old_should_strip_ansi = utils.should_strip_ansi  # type: ignore
+        old__compat_should_strip_ansi = _compat.should_strip_ansi
+        old_pdb_init = pdb.Pdb.__init__
+        termui.visible_prompt_func = visible_input
+        termui.hidden_prompt_func = hidden_input
+        termui._getchar = _getchar
+        utils.should_strip_ansi = should_strip_ansi  # type: ignore
+        _compat.should_strip_ansi = should_strip_ansi
+
+        def _patched_pdb_init(
+            self: pdb.Pdb,
+            completekey: str = "tab",
+            stdin: t.IO[str] | None = None,
+            stdout: t.IO[str] | None = None,
+            **kwargs: t.Any,
+        ) -> None:
+            """Default ``pdb.Pdb`` to real terminal streams during
+            ``CliRunner`` isolation.
+
+            Without this patch, ``pdb.Pdb.__init__`` inherits from
+            ``cmd.Cmd`` which falls back to ``sys.stdin``/``sys.stdout``
+            when no explicit streams are provided. During isolation
+            those are ``BytesIO``-backed wrappers, so the debugger
+            reads from an empty buffer and writes to captured output,
+            making interactive debugging impossible.
+
+            By defaulting to ``sys.__stdin__``/``sys.__stdout__`` (the
+            original terminal streams Python preserves regardless of
+            redirection), debuggers can interact with the user while
+            ``click.echo`` output is still captured normally.
+
+            This covers ``pdb.set_trace()``, ``breakpoint()``,
+            ``pdb.post_mortem()``, and debuggers that subclass
+            ``pdb.Pdb`` (ipdb, pdbpp). Explicit ``stdin``/``stdout``
+            arguments are honored and not overridden. Debuggers that
+            do not subclass ``pdb.Pdb`` (pudb, debugpy) are not
+            covered.
+            """
+            if stdin is None:
+                stdin = sys.__stdin__
+            if stdout is None:
+                stdout = sys.__stdout__
+            old_pdb_init(
+                self, completekey=completekey, stdin=stdin, stdout=stdout, **kwargs
+            )
+
+[?2004hroot@2a0e552d001f:/app# cat > /tmp/patch.py <<'EOF'
+[?2004l[?2004h> def rep(path, old, new):
+[?2004l[?2004h>     s = open(path).read()
+[?2004l[?2004h>     assert s.count(old) == 1, (path, s.count(old), old[:70])
+[?2004l[?2004h>     open(path, 'w').write(s.replace(old, new))
+[?2004l[?2004h> 
+[?2004l[?2004h> G = 'src/click/globals.py'
+[?2004l[?2004h> rep(G, '''import typing as t
+[?2004l[?2004h> from threading import local
+[?2004l[?2004h> ''', '''import collections.abc as cabc
+[?2004l[?2004h> import os
+[?2004l[?2004h> import typing as t
+[?2004l[?2004h> from threading import local
+[?2004l[?2004h> ''')
+[?2004l[?2004h> head = open(G).read().split('def resolve_color_default')[0]
+[?2004l[?2004h> tail = '''def color_from_environment(environ: cabc.Mapping[str, str] | None = None) -> bool | None:
+[?2004l[?2004h>     # NO_COLOR wins over FORCE_COLOR; values are compared exactly as given.
+[?2004l[?2004h>     if environ is None:
+[?2004l[?2004h>         environ = os.environ
+[?2004l[?2004h>     for key in ('NO_COLOR', 'FORCE_COLOR'):
+[?2004l[?2004h>         if key in environ and not isinstance(environ[key], str):
+[?2004l[?2004h>             raise TypeError(
+[?2004l[?2004h>                 'color_from_environment: environment value for ' + repr(key)
+[?2004l[?2004h>                 + ' must be str, not ' + type(environ[key]).__name__
+[?2004l[?2004h>             )
+[?2004l[?2004h>     if environ.get('NO_COLOR'):
+[?2004l[?2004h>         return False
+[?2004l[?2004h>     force = environ.get('FORCE_COLOR')
+[?2004l[?2004h>     if force and force != '0':
+[?2004l[?2004h>         return True
+[?2004l[?2004h>     return None
+[?2004l[?2004h> 
+[?2004l[?2004h> 
+[?2004l[?2004h> def resolve_color_default(color: bool | None = None) -> bool | None:
+[?2004l[?2004h>     """Internal helper to get the default value of the color flag.  An explicit
+[?2004l[?2004h>     value is returned unchanged, otherwise the current context's colour is used,
+[?2004l[?2004h>     falling back to the NO_COLOR and FORCE_COLOR environment variables.
+[?2004l[?2004h>     """
+[?2004l[?2004h>     if color is not None:
+[?2004l[?2004h>         return color
+[?2004l[?2004h> 
+[?2004l[?2004h>     ctx = get_current_context(silent=True)
+[?2004l[?2004h> 
+[?2004l[?2004h>     if ctx is not None and ctx.color is not None:
+[?2004l[?2004h>         return ctx.color
+[?2004l[?2004h> 
+[?2004l[?2004h>     return color_from_environment()
+[?2004l[?2004h> '''
+[?2004l[?2004h> open(G, 'w').write(head + tail)
+[?2004l[?2004h> 
+[?2004l[?2004h> C = 'src/click/core.py'
+[?2004l[?2004h> rep(C, '''        self._close_callbacks = []
+[?2004l[?2004h>         self._depth = 0
+[?2004l[?2004h> ''', '''        self._close_callbacks = []
+[?2004l[?2004h>         self._error_handlers: list[t.Callable[[BaseException], t.Any]] = []
+[?2004l[?2004h>         self._handled_errors: list[BaseException] = []
+[?2004l[?2004h>         self._depth = 0
+[?2004l[?2004h> ''')
+[?2004l[?2004h> rep(C, '''        self._depth -= 1
+[?2004l[?2004h>         exit_result: bool | None = None
+[?2004l[?2004h>         if self._depth == 0:
+[?2004l[?2004h>             exit_result = self._close_with_exception_info(exc_type, exc_value, tb)
+[?2004l[?2004h>         pop_context()
+[?2004l[?2004h> 
+[?2004l[?2004h>         return exit_result
+[?2004l[?2004h> ''', '''        self._depth -= 1
+[?2004l[?2004h>         exit_result: bool | None = None
+[?2004l[?2004h>         propagating = exc_value
+[?2004l[?2004h>         if exc_value is not None and not isinstance(exc_value, Exit):
+[?2004l[?2004h>             propagating = self._run_error_handlers(exc_value)
+[?2004l[?2004h>         if self._depth == 0:
+[?2004l[?2004h>             if propagating is exc_value:
+[?2004l[?2004h>                 exit_result = self._close_with_exception_info(exc_type, exc_value, tb)
+[?2004l[?2004h>             else:
+[?2004l[?2004h>                 exit_result = self._close_with_exception_info(
+[?2004l[?2004h>                     type(propagating), propagating, propagating.__traceback__
+[?2004l[?2004h>                 )
+[?2004l[?2004h>             self._error_handlers = []
+[?2004l[?2004h>             self._handled_errors = []
+[?2004l[?2004h>         pop_context()
+[?2004l[?2004h> 
+[?2004l[?2004h>         if propagating is not None and propagating is not exc_value:
+[?2004l[?2004h>             if exit_result:
+[?2004l[?2004h>                 return exit_result
+[?2004l[?2004h>             raise propagating
+[?2004l[?2004h> 
+[?2004l[?2004h>         return exit_result
+[?2004l[?2004h> ''')
+[?2004l[?2004h> rep(C, '''    def close(self) -> None:
+[?2004l[?2004h> ''', '''    def call_on_error(self, f: t.Callable[[BaseException], t.Any]) -> t.Callable[[BaseException], t.Any]:
+[?2004l[?2004h>         # Register an error handler; it is called with the propagating exception.
+[?2004l[?2004h>         self._error_handlers.append(f)
+[?2004l[?2004h>         return f
+[?2004l[?2004h> 
+[?2004l[?2004h>     def _run_error_handlers(self, exc: BaseException) -> BaseException:
+[?2004l[?2004h>         # Run handlers LIFO with the original exception; return what propagates.
+[?2004l[?2004h>         if not self._error_handlers or any(seen is exc for seen in self._handled_errors):
+[?2004l[?2004h>             return exc
+[?2004l[?2004h>         self._handled_errors.append(exc)
+[?2004l[?2004h>         propagating = exc
+[?2004l[?2004h>         for handler in reversed(self._error_handlers):
+[?2004l[?2004h>             try:
+[?2004l[?2004h>                 handler(exc)
+[?2004l[?2004h>             except BaseException as e:
+[?2004l[?2004h>                 propagating = e
+[?2004l[?2004h>                 self._handled_errors.append(e)
+[?2004l[?2004h>         return propagating
+[?2004l[?2004h> 
+[?2004l[?2004h>     def close(self) -> None:
+[?2004l[?2004h> ''')
+[?2004l[?2004h> rep(C, '''        if self.callback is not None:
+[?2004l[?2004h>             return ctx.invoke(self.callback, **ctx.params)
+[?2004l[?2004h> ''', '''        if self.callback is not None:
+[?2004l[?2004h>             for handler in getattr(self.callback, '__click_on_error__', []):
+[?2004l[?2004h>                 ctx.call_on_error(handler)
+[?2004l[?2004h>             return ctx.invoke(self.callback, **ctx.params)
+[?2004l[?2004h> ''')
+[?2004l[?2004h> 
+[?2004l[?2004h> T = 'src/click/testing.py'
+[?2004l[?2004h> lines = open(T).read().split('\n')
+[?2004l[?2004h> rep(T, '''        env = self.make_env(env)\n''', '''        if not color:\n            env = {**(env or {}), 'NO_COLOR': None, 'FORCE_COLOR': None}\n        env = self.make_env(env)\n''')
+[?2004l[?2004h> rep(C, '''            except BaseException as e:\n                propagating = e\n''', '''            except BaseException as e:\n                if e is not exc and e.__context__ is None:\n                    e.__context__ = exc\n                propagating = e\n''')
+[?2004l[?2004h> open('src/click/decorators.py', 'a').write('''\n\ndef on_error(handler: t.Callable[[BaseException], t.Any]) -> t.Callable[[FC], FC]:\n    """Decorator that registers an error handler on the command's context.\n\n    Handlers are called with the propagating exception when an invocation fails.\n    """\n\n    def decorator(f: FC) -> FC:\n        if not hasattr(f, '__click_on_error__'):\n            f.__click_on_error__ = []  # type: ignore\n        f.__click_on_error__.append(handler)  # type: ignore\n        return f\n\n    return decorator\n''')
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@2a0e552d001f:/app# python3 /tmp/patch.py && echo PATCH_OK; grep -n 'decorators' src/click/__init__.py
+[?2004lPATCH_OK
+18:from .decorators import argument as argument
+19:from .decorators import command as command
+20:from .decorators import confirmation_option as confirmation_option
+21:from .decorators import custom_version_option as custom_version_option
+22:from .decorators import group as group
+23:from .decorators import help_option as help_option
+24:from .decorators import make_pass_decorator as make_pass_decorator
+25:from .decorators import option as option
+26:from .decorators import pass_context as pass_context
+27:from .decorators import pass_obj as pass_obj
+28:from .decorators import password_option as password_option
+29:from .decorators import version_option as version_option
+[?2004hroot@2a0e552d001f:/app# python3 -m pytest -q 2>&1 | tail -20
+[?2004l........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+....................................sssssssssssssssssssss............... [ 64%]
+...ss................................................................... [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+.......s................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 46.70s
+[?2004hroot@2a0e552d001f:/app# sed -i 's/^from .decorators import make_pass_decorator as make_pass_decorator$/from .decorators import make_pass_decorator as make_pass_decorator\nfrom .decorators import on_error as on_error/' src/click/__init__.py && grep -n on_error src/click/__init__.py
+[?2004l25:from .decorators import on_error as on_error
+[?2004hroot@2a0e552d001f:/app# python3 -m pytest -q 2>&1 | tail -20
+[?2004l........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+....................................sssssssssssssssssssss............... [ 64%]
+...ss................................................................... [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+.......s................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 31.08s
+[?2004hroot@2a0e552d001f:/app# cat > /tmp/check.py <<'EOF'
+[?2004l[?2004h> import os, click
+[?2004l[?2004h> from click.globals import color_from_environment
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> print(color_from_environment({'NO_COLOR': '0', 'FORCE_COLOR': '1'}))
+[?2004l[?2004h> print(color_from_environment({'FORCE_COLOR': ' '}), color_from_environment({'FORCE_COLOR': '0'}), color_from_environment({}))
+[?2004l[?2004h> try:
+[?2004l[?2004h>     color_from_environment({'NO_COLOR': 1})
+[?2004l[?2004h> except TypeError as e:
+[?2004l[?2004h>     print(e)
+[?2004l[?2004h> 
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.option('--count', type=int)
+[?2004l[?2004h> @click.pass_context
+[?2004l[?2004h> def cmd(ctx, count):
+[?2004l[?2004h>     ctx.call_on_close(lambda: print('close'))
+[?2004l[?2004h>     click.echo('run')
+[?2004l[?2004h> 
+[?2004l[?2004h> log = []
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.option('--n', type=int)
+[?2004l[?2004h> @click.pass_context
+[?2004l[?2004h> def tool(ctx, n):
+[?2004l[?2004h>     ctx.call_on_error(lambda e: log.append(('h1', type(e).__name__)))
+[?2004l[?2004h>     ctx.call_on_error(lambda e: log.append(('h2', type(e).__name__)))
+[?2004l[?2004h>     ctx.call_on_close(lambda: log.append('close'))
+[?2004l[?2004h>     raise RuntimeError('x')
+[?2004l[?2004h> 
+[?2004l[?2004h> tool = click.on_error(lambda e: print('deco', type(e).__name__, click.get_current_context().info_name))(tool)
+[?2004l[?2004h> r = CliRunner().invoke(tool, [])
+[?2004l[?2004h> print(r.exit_code, repr(r.exception), log)
+[?2004l[?2004h> r = CliRunner().invoke(tool, ['--n', 'abc'])
+[?2004l[?2004h> print('parse', r.exit_code, log[-1:])
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@2a0e552d001f:/app# python3 /tmp/check.py
+[?2004lFalse
+True None None
+color_from_environment: environment value for 'NO_COLOR' must be str, not int
+1 RuntimeError('x') [('h2', 'RuntimeError'), ('h1', 'RuntimeError'), 'close']
+parse 2 ['close']
+[?2004hroot@2a0e552d001f:/app# cat > /tmp/patch2.py <<'EOF'
+[?2004l[?2004h> def rep(path, old, new):
+[?2004l[?2004h>     s = open(path).read()
+[?2004l[?2004h>     assert s.count(old) == 1, (path, s.count(old))
+[?2004l[?2004h>     open(path, 'w').write(s.replace(old, new))
+[?2004l[?2004h> 
+[?2004l[?2004h> C = 'src/click/core.py'
+[?2004l[?2004h> rep(C, '''        with ctx.scope(cleanup=False):
+[?2004l[?2004h>             self.parse_args(ctx, args)
+[?2004l[?2004h>         return ctx
+[?2004l[?2004h> ''', '''        for handler in getattr(self.callback, '__click_on_error__', []):
+[?2004l[?2004h>             ctx.call_on_error(handler)
+[?2004l[?2004h> 
+[?2004l[?2004h>         with ctx.scope(cleanup=False):
+[?2004l[?2004h>             self.parse_args(ctx, args)
+[?2004l[?2004h>         return ctx
+[?2004l[?2004h> ''')
+[?2004l[?2004h> rep(C, '''            for handler in getattr(self.callback, '__click_on_error__', []):
+[?2004l[?2004h>                 ctx.call_on_error(handler)
+[?2004l[?2004h> ''', '''            for handler in getattr(self.callback, '__click_on_error__', []):
+[?2004l[?2004h>                 if handler not in ctx._error_handlers:
+[?2004l[?2004h>                     ctx.call_on_error(handler)
+[?2004l[?2004h> ''')
+[?2004l[?2004h> print('PATCH2_OK')
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@2a0e552d001f:/app# python3 /tmp/patch2.py
+[?2004lPATCH2_OK
+[?2004hroot@2a0e552d001f:/app# cat > /tmp/check2.py <<'EOF'
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> log = []
+[?2004l[?2004h> def deco(e):
+[?2004l[?2004h>     log.append(('deco', type(e).__name__))
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.option('--n', type=int)
+[?2004l[?2004h> @click.pass_context
+[?2004l[?2004h> @click.on_error(deco)
+[?2004l[?2004h> def tool(ctx, n):
+[?2004l[?2004h>     ctx.call_on_close(lambda: log.append('close'))
+[?2004l[?2004h>     if n is None:
+[?2004l[?2004h>         raise RuntimeError('x')
+[?2004l[?2004h>     click.echo('ok')
+[?2004l[?2004h> r = CliRunner().invoke(tool, []); print('A', r.exit_code, log)
+[?2004l[?2004h> r = CliRunner().invoke(tool, ['--n', 'abc']); print('B', r.exit_code, log)
+[?2004l[?2004h> r = CliRunner().invoke(tool, ['--n', '1']); print('C', r.exit_code, r.output, log)
+[?2004l[?2004h> r = CliRunner().invoke(tool, []); print('D', r.exit_code, log)
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@2a0e552d001f:/app# python3 /tmp/check2.py
+[?2004lA 1 [('deco', 'RuntimeError'), 'close']
+B 2 [('deco', 'RuntimeError'), 'close', ('deco', 'BadParameter')]
+C 0 ok
+ [('deco', 'RuntimeError'), 'close', ('deco', 'BadParameter'), 'close']
+D 1 [('deco', 'RuntimeError'), 'close', ('deco', 'BadParameter'), 'close', ('deco', 'RuntimeError'), 'close']
+[?2004hroot@2a0e552d001f:/app# python3 -m pytest -q 2>&1 | tail -3
+[?2004l........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 41.24s
+[?2004hroot@2a0e552d001f:/app# cat > /tmp/check3.py <<'EOF'
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> log = []
+[?2004l[?2004h> @click.group()
+[?2004l[?2004h> @click.pass_context
+[?2004l[?2004h> @click.on_error(lambda e: log.append('G1'))
+[?2004l[?2004h> @click.on_error(lambda e: log.append('G2'))
+[?2004l[?2004h> def app(ctx):
+[?2004l[?2004h>     pass
+[?2004l[?2004h> @app.command()
+[?2004l[?2004h> @click.pass_context
+[?2004l[?2004h> @click.on_error(lambda e: log.append('S1'))
+[?2004l[?2004h> @click.on_error(lambda e: log.append('S2'))
+[?2004l[?2004h> def sub(ctx):
+[?2004l[?2004h>     raise RuntimeError('x')
+[?2004l[?2004h> r = CliRunner().invoke(app, ['sub']); print('NEST', r.exit_code, log)
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.pass_context
+[?2004l[?2004h> @click.on_error(lambda e: print('rolled back'))
+[?2004l[?2004h> def bad(ctx):
+[?2004l[?2004h>     raise click.UsageError('bad')
+[?2004l[?2004h> r = CliRunner().invoke(bad, []); print('STD', r.exit_code, repr(r.output))
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@2a0e552d001f:/app# python3 /tmp/check3.py
+[?2004lNEST 1 ['S1', 'S2', 'G1', 'G2']
+STD 2 "Usage: bad [OPTIONS]\nTry 'bad --help' for help.\n\nError: bad\nrolled back\n"
+[?2004hroot@2a0e552d001f:/app# python3 -m pytest -q 2>&1 | tail -2
+[?2004l...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 37.33s
+[?2004hroot@2a0e552d001f:/app# python3 - <<'EOF'
+[?2004l[?2004h> p = 'src/click/decorators.py'
+[?2004l[?2004h> s = open(p).read()
+[?2004l[?2004h> old = 'f.__click_on_error__.append(handler)  # type: ignore'
+[?2004l[?2004h> assert s.count(old) == 1
+[?2004l[?2004h> open(p, 'w').write(s.replace(old, 'f.__click_on_error__.insert(0, handler)  # type: ignore'))
+[?2004l[?2004h> print('FIXED')
+[?2004l[?2004h> EOF
+[?2004lFIXED
+[?2004hroot@2a0e552d001f:/app# sed -i "s/lambda e: print('rolled back')/lambda e: click.echo('rolled back')/" /tmp/check3.py && python3 /tmp/check3.py
+[?2004lNEST 1 ['S2', 'S1', 'G2', 'G1']
+STD 2 "rolled back\nUsage: bad [OPTIONS]\nTry 'bad --help' for help.\n\nError: bad\n"
+[?2004hroot@2a0e552d001f:/app# python3 -m pytest -q 2>&1 | tail -2
+[?2004l...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 42.09s
+[?2004hroot@2a0e552d001f:/app# python3 - <<'EOF'
+[?2004l[?2004h> p = 'src/click/testing.py'
+[?2004l[?2004h> s = open(p).read()
+[?2004l[?2004h> old = "        if not color:\n            env = {**(env or {}), 'NO_COLOR': None, 'FORCE_COLOR': None}\n"
+[?2004l[?2004h> new = "        env = {**(env or {}), 'NO_COLOR': None, 'FORCE_COLOR': None}\n"
+[?2004l[?2004h> assert s.count(old) == 1
+[?2004l[?2004h> open(p, 'w').write(s.replace(old, new))
+[?2004l[?2004h> print('ENV_FIXED')
+[?2004l[?2004h> EOF
+[?2004lENV_FIXED
+[?2004hroot@2a0e552d001f:/app# cat > /tmp/check4.py <<'EOF'
+[?2004l[?2004h> import os, click
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> def cli():
+[?2004l[?2004h>     click.echo(click.style('a', fg='red'))
+[?2004l[?2004h> os.environ['FORCE_COLOR'] = '1'
+[?2004l[?2004h> print(repr(CliRunner().invoke(cli).output))
+[?2004l[?2004h> os.environ['NO_COLOR'] = '1'
+[?2004l[?2004h> print(repr(CliRunner(color=True).invoke(cli).output))
+[?2004l[?2004h> print(repr(CliRunner().invoke(cli).output))
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@2a0e552d001f:/app# python3 /tmp/check4.py
+[?2004l'a\n'
+Traceback (most recent call last):
+  File "/tmp/check4.py", line 9, in <module>
+    print(repr(CliRunner(color=True).invoke(cli).output))
+               ^^^^^^^^^^^^^^^^^^^^^
+TypeError: CliRunner.__init__() got an unexpected keyword argument 'color'
+[?2004hroot@2a0e552d001f:/app# python3 -m pytest -q 2>&1 | tail -2
+[?2004l...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 38.89s
+[?2004hroot@2a0e552d001f:/app# sed -i 's/CliRunner(color=True).invoke(cli)/CliRunner().invoke(cli, color=True)/' /tmp/check4.py && python3 /tmp/check4.py
+[?2004l'a\n'
+'\x1b[31ma\x1b[0m\n'
+'a\n'
+[?2004hroot@2a0e552d001f:/app# python3 -m pytest -q 2>&1 | tail -2
+[?2004l...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 44.41s
+[?2004hroot@2a0e552d001f:/app# cat > /tmp/check5.py <<'EOF'
+[?2004l[?2004h> import click
+[?2004l[?2004h> from click.testing import CliRunner
+[?2004l[?2004h> log = []
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.help_option()
+[?2004l[?2004h> @click.pass_context
+[?2004l[?2004h> @click.on_error(lambda e: log.append('exit-handler'))
+[?2004l[?2004h> def tool(ctx):
+[?2004l[?2004h>     ctx.exit(3)
+[?2004l[?2004h> r = CliRunner().invoke(tool, []); print('EXIT', r.exit_code, log)
+[?2004l[?2004h> r = CliRunner().invoke(tool, ['--help']); print('HELP', r.exit_code, log)
+[?2004l[?2004h> seen = []
+[?2004l[?2004h> def A(e): seen.append(('A', repr(e)))
+[?2004l[?2004h> def B(e):
+[?2004l[?2004h>     seen.append(('B', repr(e)))
+[?2004l[?2004h>     raise KeyError('k')
+[?2004l[?2004h> def C(e): seen.append(('C', repr(e)))
+[?2004l[?2004h> @click.command()
+[?2004l[?2004h> @click.pass_context
+[?2004l[?2004h> @click.on_error(A)
+[?2004l[?2004h> @click.on_error(B)
+[?2004l[?2004h> @click.on_error(C)
+[?2004l[?2004h> def chain(ctx):
+[?2004l[?2004h>     raise ValueError('v')
+[?2004l[?2004h> r = CliRunner().invoke(chain, []); print('CHAIN', seen, repr(r.exception), repr(r.exception.__context__))
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@2a0e552d001f:/app# python3 /tmp/check5.py
+[?2004lEXIT 3 []
+HELP 0 []
+CHAIN [('C', "ValueError('v')"), ('B', "ValueError('v')"), ('A', "ValueError('v')")] KeyError('k') ValueError('v')
+[?2004hroot@2a0e552d001f:/app# python3 -m pytest -q 2>&1 | tail -2
+[?2004l...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 48.22s
+[?2004hroot@2a0e552d001f:/app# 

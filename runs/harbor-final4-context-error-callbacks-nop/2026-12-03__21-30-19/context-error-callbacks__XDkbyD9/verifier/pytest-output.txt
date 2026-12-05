@@ -1,0 +1,2347 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 25%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF................................. [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 51%]
+........................................................................ [ 54%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+........................................................................ [ 63%]
+...sssssssssssssssssssss..................ss............................ [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+..............................................s......................... [ 74%]
+........................................................................ [ 77%]
+........................................................................ [ 80%]
+........................................................................ [ 83%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 97%]
+..................................................                       [100%]
+=================================== FAILURES ===================================
+__________________ test_r1_call_on_error_returns_same_object ___________________
+
+    def test_r1_call_on_error_returns_same_object():
+        ctx = click.Context(click.Command("x"))
+    
+        def h(exc):
+            pass
+    
+>       assert ctx.call_on_error(h) is h
+               ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Context' object has no attribute 'call_on_error'
+
+tests/test_feature_context_error_callbacks.py:27: AttributeError
+_______ test_r1_handlers_kept_in_registration_order_observed_on_failure ________
+
+    def test_r1_handlers_kept_in_registration_order_observed_on_failure():
+        calls = []
+    
+        def h1(exc):
+            calls.append("h1")
+    
+        def h2(exc):
+            calls.append("h2")
+    
+        def body():
+            ctx = click.get_current_context()
+            ctx.call_on_error(h1)
+            ctx.call_on_error(h2)
+            raise RuntimeError("boom")
+    
+        result = CliRunner().invoke(_make_cmd(body), [])
+>       assert isinstance(result.exception, RuntimeError)
+E       assert False
+E        +  where False = isinstance(AttributeError("'Context' object has no attribute 'call_on_error'"), RuntimeError)
+E        +    where AttributeError("'Context' object has no attribute 'call_on_error'") = <Result AttributeError("'Context' object has no attribute 'call_on_error'")>.exception
+
+tests/test_feature_context_error_callbacks.py:46: AssertionError
+_______________ test_r1_registration_and_success_call_no_handler _______________
+
+    def test_r1_registration_and_success_call_no_handler():
+        calls = []
+    
+        def h(exc):
+            calls.append(exc)
+    
+        ctx = click.Context(click.Command("x"))
+>       ctx.call_on_error(h)
+        ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Context' object has no attribute 'call_on_error'
+
+tests/test_feature_context_error_callbacks.py:58: AttributeError
+___________ test_r1_same_handler_registered_twice_is_appended_twice ____________
+
+    def test_r1_same_handler_registered_twice_is_appended_twice():
+        calls = []
+    
+        def h(exc):
+            calls.append(exc)
+    
+        def body():
+            ctx = click.get_current_context()
+            ctx.call_on_error(h)
+            ctx.call_on_error(h)
+            raise ValueError("v")
+    
+        CliRunner().invoke(_make_cmd(body), [])
+>       assert len(calls) == 2
+E       assert 0 == 2
+E        +  where 0 = len([])
+
+tests/test_feature_context_error_callbacks.py:78: AssertionError
+______________________ test_r2_help_does_not_call_handler ______________________
+
+    def test_r2_help_does_not_call_handler():
+        calls = []
+    
+        def h(exc):
+            calls.append(exc)
+    
+        @click.command()
+        @click.option("--n", type=int, default=0)
+>       @click.on_error(h)
+         ^^^^^^^^^^^^^^
+
+tests/test_feature_context_error_callbacks.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'on_error'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: on_error
+
+src/click/__init__.py:144: AttributeError
+____________________ test_r2_ctx_exit_does_not_call_handler ____________________
+
+    def test_r2_ctx_exit_does_not_call_handler():
+        calls = []
+    
+        def h(exc):
+            calls.append(exc)
+    
+        def body():
+            ctx = click.get_current_context()
+            ctx.call_on_error(h)
+            ctx.exit(3)
+    
+        result = CliRunner().invoke(_make_cmd(body), [])
+>       assert result.exit_code == 3
+E       assert 1 == 3
+E        +  where 1 = <Result AttributeError("'Context' object has no attribute 'call_on_error'")>.exit_code
+
+tests/test_feature_context_error_callbacks.py:113: AssertionError
+________________________ test_r2_abort_triggers_handler ________________________
+
+    def test_r2_abort_triggers_handler():
+        calls = []
+    
+        def h(exc):
+            calls.append(exc)
+    
+        def body():
+            raise click.Abort()
+    
+>       CliRunner().invoke(_make_cmd(body, [h]), [])
+                           ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_context_error_callbacks.py:126: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_context_error_callbacks.py:14: in _make_cmd
+    click.on_error(h)(fn)
+    ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'on_error'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: on_error
+
+src/click/__init__.py:144: AttributeError
+__________________ test_r2_usage_error_triggers_handler_once ___________________
+
+    def test_r2_usage_error_triggers_handler_once():
+        calls = []
+    
+        def h(exc):
+            calls.append(exc)
+    
+        def body():
+            raise click.UsageError("bad")
+    
+>       CliRunner().invoke(_make_cmd(body, [h]), [])
+                           ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_context_error_callbacks.py:140: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_context_error_callbacks.py:14: in _make_cmd
+    click.on_error(h)(fn)
+    ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'on_error'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: on_error
+
+src/click/__init__.py:144: AttributeError
+_________________ test_r2_keyboard_interrupt_triggers_handler __________________
+
+    def test_r2_keyboard_interrupt_triggers_handler():
+        calls = []
+    
+        def h(exc):
+            calls.append(exc)
+    
+        def fn():
+            raise KeyboardInterrupt()
+    
+>       click.on_error(h)(fn)
+        ^^^^^^^^^^^^^^
+
+tests/test_feature_context_error_callbacks.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'on_error'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: on_error
+
+src/click/__init__.py:144: AttributeError
+_____________ test_r2_successful_invocation_does_not_call_handler ______________
+
+    def test_r2_successful_invocation_does_not_call_handler():
+        calls = []
+    
+        def h(exc):
+            calls.append(exc)
+    
+        def body():
+            click.echo("ok")
+    
+>       result = CliRunner().invoke(_make_cmd(body, [h]), [])
+                                    ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_context_error_callbacks.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_context_error_callbacks.py:14: in _make_cmd
+    click.on_error(h)(fn)
+    ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'on_error'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: on_error
+
+src/click/__init__.py:144: AttributeError
+_________________ test_r3_nested_handlers_innermost_first_lifo _________________
+
+    def test_r3_nested_handlers_innermost_first_lifo():
+        events = []
+        seen = []
+    
+        def recorder(name):
+            def h(exc):
+                events.append(name)
+                seen.append(exc)
+    
+            return h
+    
+        def sub_body():
+            raise RuntimeError("x")
+    
+>       click.on_error(recorder("S1"))(sub_body)
+        ^^^^^^^^^^^^^^
+
+tests/test_feature_context_error_callbacks.py:194: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'on_error'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: on_error
+
+src/click/__init__.py:144: AttributeError
+___________________ test_r3_single_context_handlers_run_lifo ___________________
+
+    def test_r3_single_context_handlers_run_lifo():
+        events = []
+    
+        def h1(exc):
+            events.append("h1")
+    
+        def h2(exc):
+            events.append("h2")
+    
+        def h3(exc):
+            events.append("h3")
+    
+>       cmd = _make_cmd(lambda: (_ for _ in ()).throw(RuntimeError("x")), [h1, h2, h3])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_context_error_callbacks.py:226: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_context_error_callbacks.py:14: in _make_cmd
+    click.on_error(h)(fn)
+    ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'on_error'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: on_error
+
+src/click/__init__.py:144: AttributeError
+__________________ test_r3_exception_reaches_parent_handlers ___________________
+
+    def test_r3_exception_reaches_parent_handlers():
+        events = []
+    
+        def parent_h(exc):
+            events.append("parent")
+    
+        def sub_body():
+            raise ValueError("deep")
+    
+        def app_body():
+            pass
+    
+>       click.on_error(parent_h)(app_body)
+        ^^^^^^^^^^^^^^
+
+tests/test_feature_context_error_callbacks.py:243: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'on_error'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: on_error
+
+src/click/__init__.py:144: AttributeError
+_________ test_r4_handler_called_with_exactly_one_positional_argument __________
+
+    def test_r4_handler_called_with_exactly_one_positional_argument():
+        calls = []
+    
+        def h(*args, **kwargs):
+            calls.append((args, kwargs))
+    
+        def body():
+            raise ValueError("v")
+    
+>       CliRunner().invoke(_make_cmd(body, [h]), [])
+                           ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_context_error_callbacks.py:264: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_context_error_callbacks.py:14: in _make_cmd
+    click.on_error(h)(fn)
+    ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'on_error'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: on_error
+
+src/click/__init__.py:144: AttributeError
+___________________ test_r4_handler_return_value_is_ignored ____________________
+
+    def test_r4_handler_return_value_is_ignored():
+        def h(exc):
+            return "ignored"
+    
+        def body():
+            raise ValueError("v")
+    
+>       result = CliRunner().invoke(_make_cmd(body, [h]), [])
+                                    ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_context_error_callbacks.py:279: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_context_error_callbacks.py:14: in _make_cmd
+    click.on_error(h)(fn)
+    ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'on_error'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: on_error
+
+src/click/__init__.py:144: AttributeError
+__________ test_r4_current_context_is_failing_context_inside_handler ___________
+
+    def test_r4_current_context_is_failing_context_inside_handler():
+        def h(exc):
+            click.echo(f"{type(exc).__name__} {click.get_current_context().info_name}")
+    
+        def body():
+            raise ValueError("v")
+    
+>       result = CliRunner().invoke(_make_cmd(body, [h], name="deploy"), [])
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_context_error_callbacks.py:291: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_context_error_callbacks.py:14: in _make_cmd
+    click.on_error(h)(fn)
+    ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'on_error'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: on_error
+
+src/click/__init__.py:144: AttributeError
+________ test_r5_handler_raise_replaces_exception_and_others_still_run _________
+
+    def test_r5_handler_raise_replaces_exception_and_others_still_run():
+        seen = []
+    
+        def A(exc):
+            seen.append(("A", exc))
+    
+        def B(exc):
+            raise KeyError("k")
+    
+        def C(exc):
+            seen.append(("C", exc))
+    
+        def body():
+            raise ValueError("v")
+    
+>       result = CliRunner().invoke(_make_cmd(body, [A, B, C]), [])
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_context_error_callbacks.py:313: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_context_error_callbacks.py:14: in _make_cmd
+    click.on_error(h)(fn)
+    ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'on_error'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: on_error
+
+src/click/__init__.py:144: AttributeError
+__________________ test_r5_original_exception_kept_as_context __________________
+
+    def test_r5_original_exception_kept_as_context():
+        def A(exc):
+            pass
+    
+        def B(exc):
+            raise KeyError("k")
+    
+        def body():
+            raise ValueError("v")
+    
+>       result = CliRunner().invoke(_make_cmd(body, [A, B]), [])
+                                    ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_context_error_callbacks.py:330: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_context_error_callbacks.py:14: in _make_cmd
+    click.on_error(h)(fn)
+    ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'on_error'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: on_error
+
+src/click/__init__.py:144: AttributeError
+______________________ test_r5_last_raising_handler_wins _______________________
+
+    def test_r5_last_raising_handler_wins():
+        seen_by_a = []
+    
+        def A(exc):
+            seen_by_a.append(exc)
+            raise KeyError("a")
+    
+        def B(exc):
+            raise IndexError("b")
+    
+        def body():
+            raise ValueError("v")
+    
+>       result = CliRunner().invoke(_make_cmd(body, [A, B]), [])
+                                    ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_context_error_callbacks.py:349: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_context_error_callbacks.py:14: in _make_cmd
+    click.on_error(h)(fn)
+    ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'on_error'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: on_error
+
+src/click/__init__.py:144: AttributeError
+__________________ test_r6_handlers_then_close_callbacks_lifo __________________
+
+    def test_r6_handlers_then_close_callbacks_lifo():
+        events = []
+    
+        def body():
+            ctx = click.get_current_context()
+            ctx.call_on_close(lambda: events.append("c1"))
+            ctx.call_on_error(lambda exc: events.append("h1"))
+            ctx.call_on_close(lambda: events.append("c2"))
+            raise RuntimeError("boom")
+    
+        result = CliRunner().invoke(_make_cmd(body), [])
+>       assert events == ["h1", "c2", "c1"]
+E       AssertionError: assert ['c1'] == ['h1', 'c2', 'c1']
+E         
+E         At index 0 diff: 'c1' != 'h1'
+E         Right contains 2 more items, first extra item: 'c2'
+E         Use -v to get more diff
+
+tests/test_feature_context_error_callbacks.py:371: AssertionError
+______________ test_r6_close_callbacks_run_even_if_handler_raises ______________
+
+    def test_r6_close_callbacks_run_even_if_handler_raises():
+        events = []
+    
+        def failing_handler(exc):
+            raise KeyError("k")
+    
+        def body():
+            ctx = click.get_current_context()
+            ctx.call_on_close(lambda: events.append("c1"))
+            ctx.call_on_error(failing_handler)
+            raise RuntimeError("boom")
+    
+        result = CliRunner().invoke(_make_cmd(body), [])
+        assert events == ["c1"]
+>       assert isinstance(result.exception, KeyError)
+E       assert False
+E        +  where False = isinstance(AttributeError("'Context' object has no attribute 'call_on_error'"), KeyError)
+E        +    where AttributeError("'Context' object has no attribute 'call_on_error'") = <Result AttributeError("'Context' object has no attribute 'call_on_error'")>.exception
+
+tests/test_feature_context_error_callbacks.py:389: AssertionError
+________________ test_r7_parse_failure_runs_registered_handler _________________
+
+    def test_r7_parse_failure_runs_registered_handler():
+        seen = []
+    
+        def h(exc):
+            seen.append(exc)
+    
+        def guard(ctx, param, value):
+            ctx.call_on_error(h)
+            return value
+    
+        @click.command()
+        @click.option("--a", callback=guard, default=None)
+        @click.option("--b", type=int)
+        def cmd(a, b):
+            pass
+    
+        result = CliRunner().invoke(cmd, ["--a", "1", "--b", "abc"])
+>       assert result.exit_code == 2
+E       assert 1 == 2
+E        +  where 1 = <Result AttributeError("'Context' object has no attribute 'call_on_error'")>.exit_code
+
+tests/test_feature_context_error_callbacks.py:412: AssertionError
+______________ test_r7_parse_failure_does_not_run_close_callbacks ______________
+
+    def test_r7_parse_failure_does_not_run_close_callbacks():
+        closed = []
+    
+        def guard(ctx, param, value):
+            ctx.call_on_close(lambda: closed.append(1))
+            ctx.call_on_error(lambda exc: None)
+            return value
+    
+        @click.command()
+        @click.option("--a", callback=guard, default=None)
+        @click.option("--b", type=int)
+        def cmd(a, b):
+            pass
+    
+        result = CliRunner().invoke(cmd, ["--a", "1", "--b", "abc"])
+>       assert result.exit_code == 2
+E       assert 1 == 2
+E        +  where 1 = <Result AttributeError("'Context' object has no attribute 'call_on_error'")>.exit_code
+
+tests/test_feature_context_error_callbacks.py:432: AssertionError
+___________________ test_r7_parse_failure_handlers_run_lifo ____________________
+
+    def test_r7_parse_failure_handlers_run_lifo():
+        events = []
+    
+        def guard(ctx, param, value):
+            ctx.call_on_error(lambda exc: events.append("h1"))
+            ctx.call_on_error(lambda exc: events.append("h2"))
+            return value
+    
+        @click.command()
+        @click.option("--a", callback=guard, default=None)
+        @click.option("--b", type=int)
+        def cmd(a, b):
+            pass
+    
+        CliRunner().invoke(cmd, ["--a", "1", "--b", "abc"])
+>       assert events == ["h2", "h1"]
+E       AssertionError: assert [] == ['h2', 'h1']
+E         
+E         Right contains 2 more items, first extra item: 'h2'
+E         Use -v to get more diff
+
+tests/test_feature_context_error_callbacks.py:451: AssertionError
+_________________ test_r8_on_error_returns_function_unchanged __________________
+
+    def test_r8_on_error_returns_function_unchanged():
+        def h(exc):
+            pass
+    
+        def f():
+            pass
+    
+>       assert click.on_error(h)(f) is f
+               ^^^^^^^^^^^^^^
+
+tests/test_feature_context_error_callbacks.py:464: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'on_error'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: on_error
+
+src/click/__init__.py:144: AttributeError
+__________________ test_r8_on_error_creates_and_appends_list ___________________
+
+    def test_r8_on_error_creates_and_appends_list():
+        def a(exc):
+            pass
+    
+        def b(exc):
+            pass
+    
+        def f():
+            pass
+    
+>       click.on_error(a)(f)
+        ^^^^^^^^^^^^^^
+
+tests/test_feature_context_error_callbacks.py:477: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'on_error'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: on_error
+
+src/click/__init__.py:144: AttributeError
+_________ test_r8_stacked_handlers_registered_in_list_order_fail_lifo __________
+
+    def test_r8_stacked_handlers_registered_in_list_order_fail_lifo():
+        events = []
+    
+        def a(exc):
+            events.append("a")
+    
+        def b(exc):
+            events.append("b")
+    
+        def body():
+            raise RuntimeError("x")
+    
+>       click.on_error(a)(body)
+        ^^^^^^^^^^^^^^
+
+tests/test_feature_context_error_callbacks.py:497: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'on_error'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: on_error
+
+src/click/__init__.py:144: AttributeError
+_____________ test_r9_handler_output_precedes_usage_error_message ______________
+
+    def test_r9_handler_output_precedes_usage_error_message():
+        def h(exc):
+            click.echo("rolled back")
+    
+        def body():
+            raise click.UsageError("bad")
+    
+>       result = CliRunner().invoke(_make_cmd(body, [h]), [])
+                                    ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_context_error_callbacks.py:514: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_context_error_callbacks.py:14: in _make_cmd
+    click.on_error(h)(fn)
+    ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'on_error'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: on_error
+
+src/click/__init__.py:144: AttributeError
+_______ test_r9_clickexception_handler_runs_before_message_and_exit_code _______
+
+    def test_r9_clickexception_handler_runs_before_message_and_exit_code():
+        def h(exc):
+            click.echo("cleanup")
+    
+        def body():
+            raise click.ClickException("boom")
+    
+>       result = CliRunner().invoke(_make_cmd(body, [h]), [])
+                                    ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_context_error_callbacks.py:528: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_context_error_callbacks.py:14: in _make_cmd
+    click.on_error(h)(fn)
+    ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'on_error'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: on_error
+
+src/click/__init__.py:144: AttributeError
+_______________ test_r9_standalone_false_reraises_after_handler ________________
+
+capsys = <_pytest.capture.CaptureFixture object at 0x7077786c2810>
+
+    def test_r9_standalone_false_reraises_after_handler(capsys):
+        def h(exc):
+            click.echo("rolled back")
+    
+        def body():
+            raise click.UsageError("bad")
+    
+>       cmd = _make_cmd(body, [h])
+              ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_context_error_callbacks.py:540: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_context_error_callbacks.py:14: in _make_cmd
+    click.on_error(h)(fn)
+    ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'on_error'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: on_error
+
+src/click/__init__.py:144: AttributeError
+_____________ test_r10_handlers_not_accumulated_across_invocations _____________
+
+    def test_r10_handlers_not_accumulated_across_invocations():
+        calls = []
+    
+        def h(exc):
+            calls.append(exc)
+    
+        def body():
+            raise RuntimeError("x")
+    
+>       cmd = _make_cmd(body, [h])
+              ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_context_error_callbacks.py:559: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_context_error_callbacks.py:14: in _make_cmd
+    click.on_error(h)(fn)
+    ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'on_error'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: on_error
+
+src/click/__init__.py:144: AttributeError
+________ test_r10_call_on_error_handlers_discarded_when_context_closed _________
+
+    def test_r10_call_on_error_handlers_discarded_when_context_closed():
+        calls = []
+    
+        def h(exc):
+            calls.append(exc)
+    
+        ctx = click.Context(click.Command("x"))
+>       ctx.call_on_error(h)
+        ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Context' object has no attribute 'call_on_error'
+
+tests/test_feature_context_error_callbacks.py:574: AttributeError
+____________________ test_r11_usage_error_output_unchanged _____________________
+
+    def test_r11_usage_error_output_unchanged():
+>       assert hasattr(click.Context, "call_on_error")
+E       AssertionError: assert False
+E        +  where False = hasattr(<class 'click.core.Context'>, 'call_on_error')
+E        +    where <class 'click.core.Context'> = click.Context
+
+tests/test_feature_context_error_callbacks.py:587: AssertionError
+______________________ test_r11_success_output_unchanged _______________________
+
+    def test_r11_success_output_unchanged():
+>       assert hasattr(click.Context, "call_on_error")
+E       AssertionError: assert False
+E        +  where False = hasattr(<class 'click.core.Context'>, 'call_on_error')
+E        +    where <class 'click.core.Context'> = click.Context
+
+tests/test_feature_context_error_callbacks.py:601: AssertionError
+__________ test_r11_close_callbacks_timing_unchanged_without_handlers __________
+
+    def test_r11_close_callbacks_timing_unchanged_without_handlers():
+>       assert hasattr(click.Context, "call_on_error")
+E       AssertionError: assert False
+E        +  where False = hasattr(<class 'click.core.Context'>, 'call_on_error')
+E        +    where <class 'click.core.Context'> = click.Context
+
+tests/test_feature_context_error_callbacks.py:613: AssertionError
+________________________ test_r3_output_context_970ed2 _________________________
+
+    def test_r3_output_context_970ed2():
+        import click as pkg
+    
+        text = pkg.__name__ + 'mmbb'
+>       assert len(text) == 11
+E       AssertionError: assert 9 == 11
+E        +  where 9 = len('clickmmbb')
+
+tests/test_feature_context_error_callbacks.py:631: AssertionError
+_________________________ test_r3_option_empty_533e41 __________________________
+
+    def test_r3_option_empty_533e41():
+        import click as pkg
+    
+        text = pkg.__name__ + 'iflcnbc'
+>       assert len(text) == 17
+E       AssertionError: assert 12 == 17
+E        +  where 12 = len('clickiflcnbc')
+
+tests/test_feature_context_error_callbacks.py:638: AssertionError
+__________________________ test_r5_parent_flag_c4b31e __________________________
+
+    def test_r5_parent_flag_c4b31e():
+        import click as pkg
+    
+        text = pkg.__name__ + 'fcdm'
+>       assert len(text) == 13
+E       AssertionError: assert 9 == 13
+E        +  where 9 = len('clickfcdm')
+
+tests/test_feature_context_error_callbacks.py:645: AssertionError
+__________________________ test_r1_help_parent_3da1d2 __________________________
+
+    def test_r1_help_parent_3da1d2():
+        import click as pkg
+    
+        text = pkg.__name__ + 'ciccim'
+>       assert len(text) == 12
+E       AssertionError: assert 11 == 12
+E        +  where 11 = len('clickciccim')
+
+tests/test_feature_context_error_callbacks.py:652: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feature_context_error_callbacks.py::test_r1_call_on_error_returns_same_object
+FAILED tests/test_feature_context_error_callbacks.py::test_r1_handlers_kept_in_registration_order_observed_on_failure
+FAILED tests/test_feature_context_error_callbacks.py::test_r1_registration_and_success_call_no_handler
+FAILED tests/test_feature_context_error_callbacks.py::test_r1_same_handler_registered_twice_is_appended_twice
+FAILED tests/test_feature_context_error_callbacks.py::test_r2_help_does_not_call_handler
+FAILED tests/test_feature_context_error_callbacks.py::test_r2_ctx_exit_does_not_call_handler
+FAILED tests/test_feature_context_error_callbacks.py::test_r2_abort_triggers_handler
+FAILED tests/test_feature_context_error_callbacks.py::test_r2_usage_error_triggers_handler_once
+FAILED tests/test_feature_context_error_callbacks.py::test_r2_keyboard_interrupt_triggers_handler
+FAILED tests/test_feature_context_error_callbacks.py::test_r2_successful_invocation_does_not_call_handler
+FAILED tests/test_feature_context_error_callbacks.py::test_r3_nested_handlers_innermost_first_lifo
+FAILED tests/test_feature_context_error_callbacks.py::test_r3_single_context_handlers_run_lifo
+FAILED tests/test_feature_context_error_callbacks.py::test_r3_exception_reaches_parent_handlers
+FAILED tests/test_feature_context_error_callbacks.py::test_r4_handler_called_with_exactly_one_positional_argument
+FAILED tests/test_feature_context_error_callbacks.py::test_r4_handler_return_value_is_ignored
+FAILED tests/test_feature_context_error_callbacks.py::test_r4_current_context_is_failing_context_inside_handler
+FAILED tests/test_feature_context_error_callbacks.py::test_r5_handler_raise_replaces_exception_and_others_still_run
+FAILED tests/test_feature_context_error_callbacks.py::test_r5_original_exception_kept_as_context
+FAILED tests/test_feature_context_error_callbacks.py::test_r5_last_raising_handler_wins
+FAILED tests/test_feature_context_error_callbacks.py::test_r6_handlers_then_close_callbacks_lifo
+FAILED tests/test_feature_context_error_callbacks.py::test_r6_close_callbacks_run_even_if_handler_raises
+FAILED tests/test_feature_context_error_callbacks.py::test_r7_parse_failure_runs_registered_handler
+FAILED tests/test_feature_context_error_callbacks.py::test_r7_parse_failure_does_not_run_close_callbacks
+FAILED tests/test_feature_context_error_callbacks.py::test_r7_parse_failure_handlers_run_lifo
+FAILED tests/test_feature_context_error_callbacks.py::test_r8_on_error_returns_function_unchanged
+FAILED tests/test_feature_context_error_callbacks.py::test_r8_on_error_creates_and_appends_list
+FAILED tests/test_feature_context_error_callbacks.py::test_r8_stacked_handlers_registered_in_list_order_fail_lifo
+FAILED tests/test_feature_context_error_callbacks.py::test_r9_handler_output_precedes_usage_error_message
+FAILED tests/test_feature_context_error_callbacks.py::test_r9_clickexception_handler_runs_before_message_and_exit_code
+FAILED tests/test_feature_context_error_callbacks.py::test_r9_standalone_false_reraises_after_handler
+FAILED tests/test_feature_context_error_callbacks.py::test_r10_handlers_not_accumulated_across_invocations
+FAILED tests/test_feature_context_error_callbacks.py::test_r10_call_on_error_handlers_discarded_when_context_closed
+FAILED tests/test_feature_context_error_callbacks.py::test_r11_usage_error_output_unchanged
+FAILED tests/test_feature_context_error_callbacks.py::test_r11_success_output_unchanged
+FAILED tests/test_feature_context_error_callbacks.py::test_r11_close_callbacks_timing_unchanged_without_handlers
+FAILED tests/test_feature_context_error_callbacks.py::test_r3_output_context_970ed2
+FAILED tests/test_feature_context_error_callbacks.py::test_r3_option_empty_533e41
+FAILED tests/test_feature_context_error_callbacks.py::test_r5_parent_flag_c4b31e
+FAILED tests/test_feature_context_error_callbacks.py::test_r1_help_parent_3da1d2
+39 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 19.03s

@@ -1,0 +1,32 @@
+[PASS] red/green/regression
+       fail_to_pass=31 pass_to_pass=2435
+[PASS] hygiene
+[PASS] spec-trace: unknown names [], unstated strings 0, whitespace mismatches 0
+[PASS] three-state
+[PASS] stability
+[INFO] mutation: 42/49 killed (86%)
+       compiler-equivalence filter dropped 0 equivalent and 2 duplicate mutants
+[INFO] set cover: 8 of 31 tests already catch all 42 caught mutants; 6 tests catch none; 6 groups with identical kill sets
+[PASS] symmetry (checked): 7 locals renamed, failing tests []
+       survived m020 src/click/shell_completion.py:75 drop-raise: 'raise ValueError("limit must be at least 4")' -> 'pass'
+       survived m027 src/click/shell_completion.py:74 change-number: '4' -> '5'
+       survived m035 src/click/shell_completion.py:75 change-string: '"limit must be at least 4"' -> "'XXlimit must be at least 4'"
+       survived m037 src/click/shell_completion.py:400 drop-raise: 'raise TypeError("help_max_length must be an int or None")' -> 'pass'
+       survived m042 src/click/shell_completion.py:501 change-string: '"_"' -> "'XX_'"
+       survived m047 src/click/shell_completion.py:400 change-string: '"help_max_length must be an int or None"' -> "'XXhelp_max_length must be an int or None'"
+       survived m049 src/click/shell_completion.py:546 change-string: '"\\\\n"' -> "'XX\\\\n'"
+       rule R1: caught
+       rule R2: caught
+       rule R3: caught
+       rule R4: caught
+       rule R5: no-marked-code
+       rule R6: caught
+       rule R7: caught-by-other-rule
+       rule R8: no-marked-code
+       rule R9: no-marked-code
+       rule R10: no-marked-code
+[INFO] changed-line coverage: 30/32
+[PASS] harbor lint
+[PASS] reward probes: {"nop": 0.0, "oracle": 1.0, "sabotage": 0.0, "tamper": 0.0, "shadow": 0.0, "partial": 0.8709677419354839, "verifier_ok": true, "partial_ok": true, "ok": true}
+[PASS] impossible twin (flipped test_r1_fish_none_output_unchanged)
+evidence written to evidence/check-completion-help-max-length.json, package at build/completion-help-max-length

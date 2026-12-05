@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-03__21-39-35",
+    "jobs_dir": "runs/harbor-final4-style-spec-grammar-nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/style-spec-grammar"
+        }
+    ]
+}

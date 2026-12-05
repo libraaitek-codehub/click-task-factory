@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-02__20-13-21",
+    "jobs_dir": "runs/harbor-final2-help-variables-command-path-oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/help-variables-command-path"
+        }
+    ]
+}

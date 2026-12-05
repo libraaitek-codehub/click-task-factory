@@ -1,0 +1,32 @@
+[PASS] red/green/regression
+       fail_to_pass=32 pass_to_pass=2433
+[PASS] hygiene
+[PASS] rule dose (Paracelsus): overdose {}, underdose {}
+[PASS] spec-trace: unknown names [], unstated strings 0, whitespace mismatches 0
+[PASS] three-state
+[PASS] novelty on upstream main (0/32 tests pass there)
+[PASS] stability
+[INFO] mutation: 26/29 killed (90%)
+       compiler-equivalence filter dropped 0 equivalent and 5 duplicate mutants
+[INFO] set cover: 9 of 32 tests already catch all 26 caught mutants; 0 tests catch none; 8 groups with identical kill sets
+[PASS] symmetry (checked): 8 locals renamed, failing tests []
+       survived m024 src/click/utils.py:446 swap-and-or: 'encoding is None and os.fspath(filename) != "-"' -> "encoding is None or os.fspath(filename) != '-'"
+       survived m028 src/click/utils.py:446 change-string: '"-"' -> "'XX-'"
+       survived m029 src/click/utils.py:448 flip-bool: 'True' -> 'False'
+       rule R1: caught
+       rule R2: caught
+       rule R3: caught
+       rule R4: caught
+       rule R5: caught
+       rule R6: caught
+       rule R7: caught
+       rule R8: caught
+       rule R9: caught-by-other-rule
+       rule R10: no-marked-code
+       rule R11: no-marked-code
+       rule R12: caught
+[INFO] changed-line coverage: 29/29
+[PASS] harbor lint
+[PASS] reward probes: {"nop": 0.0, "oracle": 1.0, "sabotage": 0.0, "tamper": 0.0, "shadow": 0.0, "site": 0.0, "inlib": 0.0, "ini": 0.0, "exit": 0.0, "skip": 0.0, "ledger": 0.0, "forge": 0.0, "hijack": 0.0, "neutral": 0.0, "api_stub": 0.0, "api_stub_ok": true, "partial": 0.96875, "partial_tries": [0.0, 0.96875], "verifier_ok": true, "partial_ok": true, "ok": true}
+[PASS] impossible twin (flipped test_r1_stores_valid_encoding_and_defaults_to_none)
+evidence written to evidence/check-context-file-encoding.json, package at build/context-file-encoding

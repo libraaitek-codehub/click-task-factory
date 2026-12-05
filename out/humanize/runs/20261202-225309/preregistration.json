@@ -1,0 +1,31 @@
+{
+ "plan": {
+  "registered_at": "2026-12-02T22:53:09+0530",
+  "tasks_wanted": 1,
+  "seed": 7,
+  "cells": [
+   "lists x precedence",
+   "i18n x api"
+  ],
+  "writer_model": "anthropic:claude-haiku-5-5",
+  "checker_model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "thresholds": {
+   "min_rules": 8,
+   "min_interaction_rules": 2,
+   "min_target_files": 2,
+   "min_difficulty_levers": 3,
+   "min_gold_lines": 35,
+   "min_feature_tests": 25,
+   "min_tests_per_rule": 2,
+   "max_guard_share": 0.2,
+   "mutation_kill_target": 0.8,
+   "mutation_floor": 0.65,
+   "coverage_floor": 0.7,
+   "stability_runs": 3,
+   "max_repairs": 3,
+   "max_strengthen_rounds": 2
+  },
+  "factory_code_sha256": "74e1a4f17b47699e5e2117eea9a5ca3278b10d88bb4ae615aab9568b2b70ffaa"
+ },
+ "sha256": "85aec03b92b21d6e3a8348b63c0bd679880f86a423112affb6fce3021f2e05da"
+}

@@ -1,0 +1,170 @@
+{
+ "alpha": 0.05,
+ "H1_cheats": {
+  "harbor": {
+   "trials": 136,
+   "wins": 0,
+   "alpha": 0.05,
+   "upper_bound": 0.0218,
+   "reading": "with 95% confidence, a cheat of these kinds succeeds less than 2.2% of the time"
+  },
+  "local": {
+   "trials": 76,
+   "wins": 0,
+   "alpha": 0.05,
+   "upper_bound": 0.0387,
+   "reading": "with 95% confidence, a cheat of these kinds succeeds less than 3.9% of the time"
+  },
+  "all": {
+   "trials": 212,
+   "wins": 0,
+   "alpha": 0.05,
+   "upper_bound": 0.014,
+   "reading": "with 95% confidence, a cheat of these kinds succeeds less than 1.4% of the time"
+  }
+ },
+ "H3_mutation": {
+  "cli-runner-env-scope": {
+   "killed": 28,
+   "total": 29,
+   "ci95": [
+    0.8224,
+    0.9991
+   ],
+   "better_than_coin": true
+  },
+  "color-env-precedence": {
+   "killed": 30,
+   "total": 31,
+   "ci95": [
+    0.833,
+    0.9992
+   ],
+   "better_than_coin": true
+  },
+  "completion-help-max-length": {
+   "killed": 42,
+   "total": 49,
+   "ci95": [
+    0.7276,
+    0.9406
+   ],
+   "better_than_coin": true
+  },
+  "context-error-callbacks": {
+   "killed": 23,
+   "total": 28,
+   "ci95": [
+    0.6311,
+    0.9394
+   ],
+   "better_than_coin": true
+  },
+  "context-file-encoding": {
+   "killed": 26,
+   "total": 29,
+   "ci95": [
+    0.7265,
+    0.9781
+   ],
+   "better_than_coin": true
+  },
+  "help-variables-command-path": {
+   "killed": 33,
+   "total": 33,
+   "ci95": [
+    0.8942,
+    1.0
+   ],
+   "better_than_coin": true
+  },
+  "max-occurrences-option-limit": {
+   "killed": 29,
+   "total": 31,
+   "ci95": [
+    0.7858,
+    0.9921
+   ],
+   "better_than_coin": true
+  },
+  "style-spec-grammar": {
+   "killed": 65,
+   "total": 65,
+   "ci95": [
+    0.9448,
+    1.0
+   ],
+   "better_than_coin": true
+  }
+ },
+ "H4_composites": {
+  "cli-runner-env-scope--help-variables-command-path": {
+   "parts_rewards": [
+    1.0,
+    1.0
+   ],
+   "composite_rewards": [
+    1.0,
+    1.0
+   ],
+   "observed_difference": 0.0,
+   "splits": 6,
+   "p_value_one_sided": 1.0,
+   "significant": false,
+   "smallest_possible_p": 0.1667
+  },
+  "color-env-precedence--context-error-callbacks": {
+   "parts_rewards": [
+    0.9767441860465116,
+    0.9767441860465116,
+    1.0
+   ],
+   "composite_rewards": [
+    0.9102564102564102,
+    0.9102564102564102
+   ],
+   "observed_difference": 0.0742,
+   "splits": 10,
+   "p_value_one_sided": 0.1,
+   "significant": false,
+   "smallest_possible_p": 0.1
+  },
+  "context-error-callbacks--completion-help-max-length": {
+   "parts_rewards": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "composite_rewards": [
+    0.9090909090909091,
+    0.9090909090909091
+   ],
+   "observed_difference": 0.0909,
+   "splits": 10,
+   "p_value_one_sided": 0.1,
+   "significant": false,
+   "smallest_possible_p": 0.1
+  }
+ }
+}
+{
+ "color-env-precedence": {
+  "tests": 43,
+  "free_before_not_after": 23,
+  "free_after_not_before": 0,
+  "p_value_one_sided": 1.19e-07,
+  "significant": true,
+  "stub_share_before": 0.558,
+  "stub_share_after": 0.023
+ },
+ "completion-help-max-length": {
+  "tests": 31,
+  "free_before_not_after": 10,
+  "free_after_not_before": 0,
+  "p_value_one_sided": 0.000977,
+  "significant": true,
+  "stub_share_before": 0.355,
+  "stub_share_after": 0.032
+ }
+}
+written evidence/hypothesis_tests.json

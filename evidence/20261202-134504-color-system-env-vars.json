@@ -1,0 +1,16 @@
+{
+ "cell": "termui x api",
+ "stages": [
+  {
+   "stage": "propose",
+   "ok": false,
+   "kind": "not_novel"
+  },
+  {
+   "stage": "propose",
+   "ok": true,
+   "kind": ""
+  }
+ ],
+ "plan_steps": 11
+}

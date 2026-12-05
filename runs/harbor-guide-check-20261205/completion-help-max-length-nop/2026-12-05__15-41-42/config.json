@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "runs/harbor-guide-check-20261205/completion-help-max-length-nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/completion-help-max-length"
+        }
+    ]
+}

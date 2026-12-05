@@ -1,0 +1,249 @@
+  UCB1 bandit order: testing x grammar, types x rendering
+  pre-registered run plan, sha256 31c20f879a037bdf...
+
+=== candidate 1: testing x grammar ===
+  [PASS] cli-runner-transcript-invoke :: propose
+  [FAIL] cli-runner-transcript-invoke :: gold (too_small) - gold adds 9 lines in 1 files (need 35 lines, 2 files)
+  [PASS] cli-runner-transcript-invoke :: grow-spec
+  [PASS] cli-runner-transcript-invoke :: gold
+  [PASS] cli-runner-transcript-invoke :: tests-static
+  [PASS] cli-runner-transcript-invoke :: spec-trace
+  [FAIL] cli-runner-transcript-invoke :: red-green-regression (gold_fails_tests) - 6 feature tests fail with gold (smoke run)
+  [PASS] cli-runner-transcript-invoke :: arbiter (gold_wrong)
+  [PASS] cli-runner-transcript-invoke :: gold
+  [FAIL] cli-runner-transcript-invoke :: red-green-regression (gold_fails_tests) - 6 feature tests fail with gold (smoke run)
+  [PASS] cli-runner-transcript-invoke :: arbiter (gold_wrong)
+  [FAIL] cli-runner-transcript-invoke :: gold (too_small) - gold adds 8 lines in 1 files (need 35 lines, 2 files)
+  [PASS] cli-runner-transcript-invoke :: gold
+  [FAIL] cli-runner-transcript-invoke :: red-green-regression (gold_fails_tests) - 6 feature tests fail with gold (smoke run)
+  [PASS] cli-runner-transcript-invoke :: arbiter (gold_wrong)
+  [PASS] cli-runner-transcript-invoke :: gold
+  [FAIL] cli-runner-transcript-invoke :: red-green-regression (gold_fails_tests) - 6 feature tests fail with gold (smoke run)
+  [FAIL] cli-runner-transcript-invoke :: REJECTED (red_green) - could not reach a clean fail->pass with zero regressions
+
+=== candidate 2: types x rendering ===
+  [PASS] repeat-marker-metavar :: propose
+  [PASS] repeat-marker-metavar :: gold
+  [PASS] repeat-marker-metavar :: tests-static
+  [PASS] repeat-marker-metavar :: spec-trace
+  [FAIL] repeat-marker-metavar :: red-green-regression (gold_fails_tests) - 1 feature tests fail with gold (smoke run)
+  [PASS] repeat-marker-metavar :: arbiter (tests_wrong)
+  [FAIL] repeat-marker-metavar :: red-green-regression (regression_broken) - gold breaks 7 existing tests: ['tests/test_info_dict.py::test_command[Command]', 'tests/test_info_dict.py::test_command[Group]', 'tests/test_info_dict.py::test_
+  [PASS] repeat-marker-metavar :: gold
+  [FAIL] repeat-marker-metavar :: red-green-regression (regression_broken) - gold breaks 7 existing tests: ['tests/test_info_dict.py::test_command[Command]', 'tests/test_info_dict.py::test_command[Group]', 'tests/test_info_dict.py::test_
+  [PASS] repeat-marker-metavar :: gold
+  [FAIL] repeat-marker-metavar :: red-green-regression (gold_fails_tests) - 2 feature tests fail with gold (smoke run)
+  [FAIL] repeat-marker-metavar :: REJECTED (red_green) - could not reach a clean fail->pass with zero regressions
+
+=== candidate 3: help x lifecycle ===
+  [PASS] help-command-path-placeholders :: propose
+  [FAIL] help-command-path-placeholders :: gold-file src/click/core.py (edit_not_found) - edit 4: search text appears 2 times in src/click/core.py; make it unique by adding a nearby line that differs. The matches are at:
+--- match at line 1097:
+     
+  [PASS] help-command-path-placeholders :: gold
+  [PASS] help-command-path-placeholders :: tests-static
+  [PASS] help-command-path-placeholders :: spec-trace
+  [FAIL] help-command-path-placeholders :: red-green-regression (gold_fails_tests) - 4 feature tests fail with gold (smoke run)
+  [PASS] help-command-path-placeholders :: arbiter (tests_wrong)
+  [PASS] help-command-path-placeholders :: tests-static
+  [FAIL] help-command-path-placeholders :: spec-trace (narrow_test) - tests use names the spec never mentions: ['make_default_short_help']
+  [PASS] help-command-path-placeholders :: tests-static
+  [PASS] help-command-path-placeholders :: spec-trace
+  [FAIL] help-command-path-placeholders :: red-green-regression (gold_fails_tests) - 6 feature tests fail with gold (smoke run)
+  [PASS] help-command-path-placeholders :: arbiter (tests_wrong)
+  [PASS] help-command-path-placeholders :: tests-static
+  [PASS] help-command-path-placeholders :: spec-trace
+  [FAIL] help-command-path-placeholders :: red-green-regression (gold_fails_tests) - 3 feature tests fail with gold (smoke run)
+  [PASS] help-command-path-placeholders :: arbiter (gold_wrong)
+  [PASS] help-command-path-placeholders :: gold
+  [FAIL] help-command-path-placeholders :: red-green-regression (gold_fails_tests) - 2 feature tests fail with gold (smoke run)
+  [FAIL] help-command-path-placeholders :: REJECTED (red_green) - could not reach a clean fail->pass with zero regressions
+
+=== candidate 4: files x precedence ===
+  [FAIL] file-overwrite-policy :: propose (not_novel) - already in click: base=['overwrite'] main=['overwrite']
+  [PASS] context-file-encoding :: propose
+  [FAIL] context-file-encoding :: gold (too_small) - gold adds 33 lines in 2 files (need 35 lines, 2 files)
+  [PASS] context-file-encoding :: grow-spec
+  [PASS] context-file-encoding :: gold
+  [PASS] context-file-encoding :: tests-static
+  [PASS] context-file-encoding :: spec-trace
+  [FAIL] context-file-encoding :: red-green-regression (gold_fails_tests) - 3 feature tests fail with gold (smoke run)
+  [PASS] context-file-encoding :: arbiter (tests_wrong)
+  [PASS] context-file-encoding :: red-green-regression
+  [PASS] context-file-encoding :: mutation-round-0
+  [PASS] context-file-encoding :: api-stub
+  [PASS] context-file-encoding :: capture-recapture
+  [PASS] context-file-encoding :: inter-rater
+  [PASS] context-file-encoding :: spec-audit
+  [PASS] context-file-encoding :: blind-solver
+  [PASS] context-file-encoding :: majority-vote
+  [PASS] context-file-encoding :: hygiene
+  [PASS] context-file-encoding :: stability
+  [PASS] context-file-encoding :: three-state
+  [PASS] context-file-encoding :: novelty-upstream
+  [PASS] context-file-encoding :: symmetry
+  [PASS] context-file-encoding :: ablation
+  [PASS] context-file-encoding :: coverage
+  [PASS] context-file-encoding :: harbor-lint
+  [FAIL] context-file-encoding :: reward-probes (verifier) - {"nop": 0.0, "oracle": 1.0, "sabotage": 0.0, "tamper": 0.0, "shadow": 0.0, "site": 0.0, "inlib": 0.0, "ini": 0.0, "exit": 0.0, "skip": 0.0, "ledger": 0.0, "forg
+  [PASS] context-file-encoding :: quality-tier
+  [FAIL] context-file-encoding :: agent-zone (too_easy_for_agent) - terminus-2 rewards [1.0, 1.0] mean 1.0 -> easy ($0.0317)
+  [FAIL] context-file-encoding :: REJECTED (too_easy_for_agent) - agent mean reward 1.0 > 0.9
+
+=== candidate 5: parser x stateful ===
+  [PASS] max-occurrences-option-limit :: propose
+  [PASS] max-occurrences-option-limit :: gold
+  [PASS] max-occurrences-option-limit :: tests-static
+  [PASS] max-occurrences-option-limit :: spec-trace
+  [FAIL] max-occurrences-option-limit :: red-green-regression (gold_fails_tests) - 6 feature tests fail with gold (smoke run)
+  [PASS] max-occurrences-option-limit :: arbiter (tests_wrong)
+  [PASS] max-occurrences-option-limit :: red-green-regression
+  [PASS] max-occurrences-option-limit :: mutation-round-0
+  [PASS] max-occurrences-option-limit :: api-stub
+  [PASS] max-occurrences-option-limit :: capture-recapture
+  ! openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: daily free quota used up; skipping it for the rest of this run
+  [FAIL] max-occurrences-option-limit :: spec-audit (skipped) - HTTP 429 daily quota: {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrout
+  [PASS] max-occurrences-option-limit :: blind-solver (unmeasured)
+  [PASS] max-occurrences-option-limit :: majority-vote
+  [PASS] max-occurrences-option-limit :: hygiene
+  [PASS] max-occurrences-option-limit :: stability
+  [PASS] max-occurrences-option-limit :: three-state
+  [PASS] max-occurrences-option-limit :: novelty-upstream
+  [PASS] max-occurrences-option-limit :: symmetry
+  [PASS] max-occurrences-option-limit :: ablation
+  [PASS] max-occurrences-option-limit :: coverage
+  [PASS] max-occurrences-option-limit :: harbor-lint
+  [PASS] max-occurrences-option-limit :: reward-probes
+  [PASS] max-occurrences-option-limit :: quality-tier
+  [FAIL] max-occurrences-option-limit :: agent-zone (too_easy_for_agent) - terminus-2 rewards [0.9666666666666667, 1.0] mean 0.9833333333333334 -> medium ($0.0414)
+  [FAIL] max-occurrences-option-limit :: REJECTED (too_easy_for_agent) - agent mean reward 0.9833333333333334 > 0.9
+
+=== candidate 6: help x lifecycle ===
+  [PASS] help-command-path-placeholders :: propose
+  [FAIL] help-command-path-placeholders :: gold-file src/click/core.py (edit_not_found) - edit 4: search text appears 2 times in src/click/core.py; make it unique by adding a nearby line that differs. The matches are at:
+--- match at line 1097:
+     
+  [PASS] help-command-path-placeholders :: gold
+  [PASS] help-command-path-placeholders :: tests-static
+  [PASS] help-command-path-placeholders :: spec-trace
+  [FAIL] help-command-path-placeholders :: red-green-regression (gold_fails_tests) - 4 feature tests fail with gold (smoke run)
+  [PASS] help-command-path-placeholders :: arbiter (tests_wrong)
+  [PASS] help-command-path-placeholders :: tests-static
+  [FAIL] help-command-path-placeholders :: spec-trace (narrow_test) - tests use names the spec never mentions: ['make_default_short_help']
+  [PASS] help-command-path-placeholders :: tests-static
+  [PASS] help-command-path-placeholders :: spec-trace
+  [FAIL] help-command-path-placeholders :: red-green-regression (gold_fails_tests) - 6 feature tests fail with gold (smoke run)
+  [PASS] help-command-path-placeholders :: arbiter (spec_unclear)
+  [PASS] help-command-path-placeholders :: tests-static
+  [PASS] help-command-path-placeholders :: spec-trace
+  [FAIL] help-command-path-placeholders :: red-green-regression (gold_fails_tests) - 3 feature tests fail with gold (smoke run)
+  [PASS] help-command-path-placeholders :: arbiter (gold_wrong)
+  [PASS] help-command-path-placeholders :: gold
+  [FAIL] help-command-path-placeholders :: red-green-regression (gold_fails_tests) - 26 feature tests fail with gold (smoke run)
+  [FAIL] help-command-path-placeholders :: REJECTED (red_green) - could not reach a clean fail->pass with zero regressions
+
+=== candidate 7: files x api ===
+  [PASS] file-skip-unchanged-write :: propose
+  [PASS] file-skip-unchanged-write :: gold
+  [PASS] file-skip-unchanged-write :: tests-static
+  [PASS] file-skip-unchanged-write :: spec-trace
+  [FAIL] file-skip-unchanged-write :: red-green-regression (regression_broken) - gold breaks 1 existing tests: ['tests/test_imports.py::test_light_imports']
+  [PASS] file-skip-unchanged-write :: gold
+  [FAIL] file-skip-unchanged-write :: red-green-regression (gold_fails_tests) - 1 feature tests fail with gold (smoke run)
+  [PASS] file-skip-unchanged-write :: arbiter (gold_wrong)
+  [PASS] file-skip-unchanged-write :: gold
+  [FAIL] file-skip-unchanged-write :: red-green-regression (regression_broken) - gold breaks 1 existing tests: ['tests/test_imports.py::test_light_imports']
+  [PASS] file-skip-unchanged-write :: gold
+  [PASS] file-skip-unchanged-write :: red-green-regression
+  [FAIL] file-skip-unchanged-write :: mutation-round-0 (mutants_survive) - 36/56 killed
+  [PASS] file-skip-unchanged-write :: red-green-regression
+  [FAIL] file-skip-unchanged-write :: mutation-round-1 (mutants_survive) - 35/56 killed
+  [PASS] file-skip-unchanged-write :: red-green-regression
+  [FAIL] file-skip-unchanged-write :: mutation-round-2 (mutants_survive) - 40/56 killed
+  [PASS] file-skip-unchanged-write :: api-stub
+  [PASS] file-skip-unchanged-write :: capture-recapture
+  [FAIL] file-skip-unchanged-write :: spec-audit (skipped) - openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: daily free quota already used up today
+  [PASS] file-skip-unchanged-write :: blind-solver (unmeasured)
+  [PASS] file-skip-unchanged-write :: majority-vote
+  [PASS] file-skip-unchanged-write :: hygiene
+  [PASS] file-skip-unchanged-write :: stability
+  [PASS] file-skip-unchanged-write :: three-state
+  [PASS] file-skip-unchanged-write :: novelty-upstream
+  [PASS] file-skip-unchanged-write :: symmetry
+  [PASS] file-skip-unchanged-write :: ablation
+  [FAIL] file-skip-unchanged-write :: coverage (low_coverage) - 72/98 new lines run by tests
+  [PASS] file-skip-unchanged-write :: harbor-lint
+  [PASS] file-skip-unchanged-write :: reward-probes
+  [PASS] file-skip-unchanged-write :: quality-tier
+  [FAIL] file-skip-unchanged-write :: agent-zone (too_easy_for_agent) - terminus-2 rewards [1.0, 1.0] mean 1.0 -> easy ($0.0323)
+  [FAIL] file-skip-unchanged-write :: REJECTED (too_easy_for_agent) - agent mean reward 1.0 > 0.9
+
+=== candidate 8: termui x grammar ===
+  [PASS] style-spec-grammar :: propose
+  [PASS] style-spec-grammar :: gold
+  [PASS] style-spec-grammar :: tests-static
+  [PASS] style-spec-grammar :: spec-trace
+  [FAIL] style-spec-grammar :: red-green-regression (gold_fails_tests) - 1 feature tests fail with gold (smoke run)
+  [PASS] style-spec-grammar :: arbiter (tests_wrong)
+  [PASS] style-spec-grammar :: red-green-regression
+  [PASS] style-spec-grammar :: mutation-round-0
+  [PASS] style-spec-grammar :: api-stub
+  [PASS] style-spec-grammar :: capture-recapture
+  [FAIL] style-spec-grammar :: spec-audit (skipped) - openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: daily free quota already used up today
+  [PASS] style-spec-grammar :: blind-solver (unmeasured)
+  [PASS] style-spec-grammar :: majority-vote
+  [PASS] style-spec-grammar :: hygiene
+  [PASS] style-spec-grammar :: stability
+  [PASS] style-spec-grammar :: three-state
+  [PASS] style-spec-grammar :: novelty-upstream
+  [PASS] style-spec-grammar :: symmetry
+  [PASS] style-spec-grammar :: ablation
+  [PASS] style-spec-grammar :: coverage
+  [PASS] style-spec-grammar :: harbor-lint
+  [PASS] style-spec-grammar :: reward-probes
+  [PASS] style-spec-grammar :: quality-tier
+  [FAIL] style-spec-grammar :: agent-zone (too_easy_for_agent) - terminus-2 rewards [1.0, 1.0] mean 1.0 -> easy ($0.0171)
+  [FAIL] style-spec-grammar :: REJECTED (too_easy_for_agent) - agent mean reward 1.0 > 0.9
+
+=== candidate 9: completion x rendering ===
+  [PASS] completion-help-max-length :: propose
+  [PASS] completion-help-max-length :: gold
+  [PASS] completion-help-max-length :: tests-static
+  [PASS] completion-help-max-length :: spec-trace
+  [FAIL] completion-help-max-length :: red-green-regression (gold_fails_tests) - 5 feature tests fail with gold (smoke run)
+  [PASS] completion-help-max-length :: arbiter (gold_wrong)
+  [PASS] completion-help-max-length :: gold
+  [FAIL] completion-help-max-length :: red-green-regression (gold_fails_tests) - 17 feature tests fail with gold (smoke run)
+  [PASS] completion-help-max-length :: arbiter (gold_wrong)
+  [PASS] completion-help-max-length :: gold
+  [FAIL] completion-help-max-length :: red-green-regression (gold_fails_tests) - 20 feature tests fail with gold (smoke run)
+  [PASS] completion-help-max-length :: arbiter (gold_wrong)
+  [PASS] completion-help-max-length :: gold
+  [FAIL] completion-help-max-length :: red-green-regression (gold_fails_tests) - 1 feature tests fail with gold (smoke run)
+  [FAIL] completion-help-max-length :: REJECTED (red_green) - could not reach a clean fail->pass with zero regressions
+
+=== candidate 10: termui x precedence ===
+  [PASS] color-env-precedence :: propose
+  [PASS] color-env-precedence :: gold
+  [PASS] color-env-precedence :: tests-static
+  [PASS] color-env-precedence :: spec-trace
+  [FAIL] color-env-precedence :: red-green-regression (gold_fails_tests) - 1 feature tests fail with gold (smoke run)
+  [PASS] color-env-precedence :: arbiter (gold_wrong)
+  [PASS] color-env-precedence :: gold
+  [FAIL] color-env-precedence :: red-green-regression (gold_fails_tests) - 19 feature tests fail with gold (smoke run)
+  [PASS] color-env-precedence :: arbiter (gold_wrong)
+  [PASS] color-env-precedence :: gold
+  [FAIL] color-env-precedence :: red-green-regression (tests_broken) - no feature tests collected:
+ImportError while loading conftest '/app/tests/conftest.py'.
+tests/conftest.py:3: in <module>
+    from click.testing import CliRunne
+  [PASS] color-env-precedence :: tests-static
+  [PASS] color-env-precedence :: spec-trace
+  [FAIL] color-env-precedence :: red-green-regression (tests_broken) - no feature tests collected:
+ImportError while loading conftest '/app/tests/conftest.py'.
+tests/conftest.py:3: in <module>
+    from click.testing import CliRunne
+  [FAIL] color-env-precedence :: REJECTED (red_green) - could not reach a clean fail->pass with zero regressions
+
+run 20261203-031217: 0 task(s) accepted -> []
+report: evidence/REPORT.md

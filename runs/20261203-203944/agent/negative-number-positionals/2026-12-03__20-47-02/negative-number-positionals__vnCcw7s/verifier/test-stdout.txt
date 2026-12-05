@@ -1,0 +1,17 @@
+applied agent patch (1073 lines)
+removed agent-added =True))
+removed agent-added _flag=True, help='A flag.')
+removed agent-added ting import CliRunner
+FAILED tests/test_feature_negative_number_positionals.py::test_r12_flag_limit_f7562c
+FAILED tests/test_feature_negative_number_positionals.py::test_r6_output_flag_53e6b6
+5 failed, 2458 passed, 24 skipped, 31000 deselected, 1 xfailed in 12.41s
+{
+  "reward": 0.96,
+  "feature_tests_passed": 24,
+  "feature_tests_total": 25,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2434,
+  "broken_examples": [],
+  "tripwires": 4,
+  "tripwires_tripped": 0
+}

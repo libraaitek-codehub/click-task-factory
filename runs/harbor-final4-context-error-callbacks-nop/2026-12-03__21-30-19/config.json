@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "runs/harbor-final4-context-error-callbacks-nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/context-error-callbacks"
+        }
+    ]
+}

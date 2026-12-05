@@ -1,0 +1,79 @@
+
+=== evolving context-error-callbacks (parent solver score 1.0) ===
+  [PASS] context-error-callbacks-evo :: evolve-propose
+  [PASS] context-error-callbacks-evo :: evolve-propose
+  [PASS] context-error-callbacks-evo :: gold
+  [PASS] context-error-callbacks-evo :: tests-static
+  [PASS] context-error-callbacks-evo :: spec-trace
+  [PASS] context-error-callbacks-evo :: red-green-regression
+  [FAIL] context-error-callbacks-evo :: mutation-round-0 (mutants_survive) - 24/34 killed
+  [PASS] context-error-callbacks-evo :: red-green-regression
+  [FAIL] context-error-callbacks-evo :: mutation-round-1 (mutants_survive) - 26/34 killed
+  [PASS] context-error-callbacks-evo :: red-green-regression
+  [PASS] context-error-callbacks-evo :: mutation-round-2
+  [PASS] context-error-callbacks-evo :: capture-recapture
+  [PASS] context-error-callbacks-evo :: inter-rater
+  [PASS] context-error-callbacks-evo :: spec-audit
+  [PASS] context-error-callbacks-evo :: blind-solver
+  [PASS] context-error-callbacks-evo :: majority-vote
+  [PASS] context-error-callbacks-evo :: hygiene
+  [PASS] context-error-callbacks-evo :: stability
+  [PASS] context-error-callbacks-evo :: three-state
+  [PASS] context-error-callbacks-evo :: symmetry
+  [PASS] context-error-callbacks-evo :: ablation
+  [PASS] context-error-callbacks-evo :: coverage
+  [PASS] context-error-callbacks-evo :: harbor-lint
+  [PASS] context-error-callbacks-evo :: reward-probes
+  [PASS] context-error-callbacks-evo :: quality-tier
+  [PASS] context-error-callbacks-evo :: selection
+offspring: build/evolve/context-error-callbacks-evo
+
+=== evolving help-variables-command-path (parent solver score 1.0) ===
+  [PASS] help-variables-command-path-evo :: evolve-propose
+  [PASS] help-variables-command-path-evo :: evolve-propose
+  [PASS] help-variables-command-path-evo :: gold
+  [PASS] help-variables-command-path-evo :: tests-static
+  [PASS] help-variables-command-path-evo :: spec-trace
+  [FAIL] help-variables-command-path-evo :: red-green-regression (gold_fails_tests) - 18 feature tests fail with gold (smoke run)
+  [PASS] help-variables-command-path-evo :: arbiter (tests_wrong)
+  [PASS] help-variables-command-path-evo :: tests-static
+  [PASS] help-variables-command-path-evo :: spec-trace
+  [PASS] help-variables-command-path-evo :: red-green-regression
+  [PASS] help-variables-command-path-evo :: mutation-round-0
+  [PASS] help-variables-command-path-evo :: capture-recapture
+  [PASS] help-variables-command-path-evo :: inter-rater
+  [PASS] help-variables-command-path-evo :: spec-audit
+  [PASS] help-variables-command-path-evo :: blind-solver (unmeasured)
+  [PASS] help-variables-command-path-evo :: majority-vote
+  [PASS] help-variables-command-path-evo :: hygiene
+  [PASS] help-variables-command-path-evo :: stability
+  [PASS] help-variables-command-path-evo :: three-state
+  [PASS] help-variables-command-path-evo :: novelty-upstream
+  [PASS] help-variables-command-path-evo :: symmetry
+  [PASS] help-variables-command-path-evo :: ablation
+  [PASS] help-variables-command-path-evo :: coverage
+  [PASS] help-variables-command-path-evo :: harbor-lint
+  [PASS] help-variables-command-path-evo :: reward-probes
+  [PASS] help-variables-command-path-evo :: quality-tier
+  [FAIL] help-variables-command-path-evo :: selection (not_harder) - terminus-2 reward parent 1.0 -> offspring 1.0 ([1.0, 1.0], $0.0271)
+  [FAIL] help-variables-command-path-evo :: REJECTED (not_harder) - not_harder: agent reward 1.0 vs parent 1.0
+offspring: None
+
+=== evolving color-env-precedence (parent solver score 0.9767441860465116) ===
+  [PASS] color-env-precedence-evo :: evolve-propose
+  [PASS] color-env-precedence-evo :: evolve-propose
+  [PASS] color-env-precedence-evo :: gold
+  [PASS] color-env-precedence-evo :: tests-static
+  [PASS] color-env-precedence-evo :: spec-trace
+  [FAIL] color-env-precedence-evo :: red-green-regression (gold_fails_tests) - 2 feature tests fail with gold (smoke run)
+  [PASS] color-env-precedence-evo :: arbiter (gold_wrong)
+  [PASS] color-env-precedence-evo :: gold
+  [FAIL] color-env-precedence-evo :: red-green-regression (gold_fails_tests) - 8 feature tests fail with gold (smoke run)
+  [PASS] color-env-precedence-evo :: arbiter (gold_wrong)
+  [PASS] color-env-precedence-evo :: gold
+  [FAIL] color-env-precedence-evo :: red-green-regression (gold_fails_tests) - 3 feature tests fail with gold (smoke run)
+  [PASS] color-env-precedence-evo :: arbiter (gold_wrong)
+  [PASS] color-env-precedence-evo :: gold
+  [FAIL] color-env-precedence-evo :: red-green-regression (gold_fails_tests) - 3 feature tests fail with gold (smoke run)
+  [FAIL] color-env-precedence-evo :: REJECTED (red_green) - red_green: could not reach a clean fail->pass with zero regressions
+offspring: None

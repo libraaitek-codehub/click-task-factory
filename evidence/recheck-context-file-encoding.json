@@ -1,0 +1,32 @@
+{
+ "task": "context-file-encoding",
+ "checker": "groq:qwen/qwen3.8-27b",
+ "spec_audit": {
+  "tests_reviewed": 32,
+  "unjustified": []
+ },
+ "inter_rater": {
+  "tests_compared": 32,
+  "percent_agreement": 0.969,
+  "cohen_kappa": 0.966,
+  "disagreements": [
+   {
+    "test": "test_r3_explicit_none_inherits_parent_value",
+    "writer": [
+     "R3"
+    ],
+    "auditor": "R2"
+   }
+  ],
+  "interpretation": "almost perfect"
+ },
+ "blind_solver": {
+  "model": "groq:qwen/qwen3.8-27b",
+  "score": null,
+  "reward": null,
+  "unmeasured": true,
+  "error": "HTTP 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m8tw10p9ezttwsxmx1rfbwba` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Requested 53712, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier"
+ },
+ "tests_unchanged": true,
+ "complete": false
+}

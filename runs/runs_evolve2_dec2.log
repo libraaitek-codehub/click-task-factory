@@ -1,0 +1,39 @@
+
+=== evolving help-variables-command-path (parent solver score 1.0) ===
+  [PASS] help-variables-command-path-evo :: evolve-propose
+  [PASS] help-variables-command-path-evo :: gold
+  [PASS] help-variables-command-path-evo :: tests-static
+  [PASS] help-variables-command-path-evo :: spec-trace
+  [FAIL] help-variables-command-path-evo :: red-green-regression (gold_fails_tests) - 17 feature tests fail with gold (smoke run)
+  [PASS] help-variables-command-path-evo :: arbiter (tests_wrong)
+  [PASS] help-variables-command-path-evo :: red-green-regression
+  [FAIL] help-variables-command-path-evo :: mutation-round-0 (mutants_survive) - 35/63 killed
+  [PASS] help-variables-command-path-evo :: red-green-regression
+  [PASS] help-variables-command-path-evo :: mutation-round-1
+  [PASS] help-variables-command-path-evo :: capture-recapture
+  [PASS] help-variables-command-path-evo :: inter-rater
+  [PASS] help-variables-command-path-evo :: spec-audit
+  [PASS] help-variables-command-path-evo :: blind-solver (unmeasured)
+  [FAIL] help-variables-command-path-evo :: selection (unmeasured) - offspring difficulty could not be measured
+  [FAIL] help-variables-command-path-evo :: REJECTED (unmeasured) - unmeasured: offspring blind-solver run gave no usable patch; difficulty unknown
+offspring: None
+
+=== evolving completion-help-max-length (parent solver score 1.0) ===
+  [PASS] completion-help-max-length-evo :: evolve-propose
+  [PASS] completion-help-max-length-evo :: evolve-propose
+  [PASS] completion-help-max-length-evo :: gold
+  [PASS] completion-help-max-length-evo :: tests-static
+  [PASS] completion-help-max-length-evo :: spec-trace
+  [FAIL] completion-help-max-length-evo :: red-green-regression (gold_fails_tests) - 9 feature tests fail with gold (smoke run)
+  [PASS] completion-help-max-length-evo :: arbiter (tests_wrong)
+  [PASS] completion-help-max-length-evo :: red-green-regression
+  [FAIL] completion-help-max-length-evo :: mutation-round-0 (mutants_survive) - 43/57 killed
+  [PASS] completion-help-max-length-evo :: red-green-regression
+  [PASS] completion-help-max-length-evo :: mutation-round-1
+  [PASS] completion-help-max-length-evo :: capture-recapture
+  [PASS] completion-help-max-length-evo :: inter-rater
+  [PASS] completion-help-max-length-evo :: spec-audit
+  [PASS] completion-help-max-length-evo :: blind-solver
+  [FAIL] completion-help-max-length-evo :: selection (not_harder) - solver score parent 1.0 -> offspring 1.0
+  [FAIL] completion-help-max-length-evo :: REJECTED (not_harder) - not_harder: offspring solver score 1.0 >= parent 1.0
+offspring: None

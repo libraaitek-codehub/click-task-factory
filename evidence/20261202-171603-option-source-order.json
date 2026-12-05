@@ -1,0 +1,173 @@
+{
+ "cell": "parser x precedence",
+ "stages": [
+  {
+   "stage": "propose",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "gold",
+   "ok": false,
+   "kind": "too_small"
+  },
+  {
+   "stage": "grow-spec",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "gold",
+   "ok": false,
+   "kind": "too_small"
+  },
+  {
+   "stage": "REJECTED",
+   "ok": false,
+   "kind": "too_small"
+  }
+ ],
+ "plan_steps": 14,
+ "grown": {
+  "rules_before": 11,
+  "rules_after": 14,
+  "gold_lines_before": 70
+ },
+ "accepted": false,
+ "rejected_at": "too_small",
+ "reason": "gold adds 79 lines in 1 files (need 35 lines, 2 files) (even after growing the spec once)",
+ "proposal": {
+  "slug": "option-source-order",
+  "title": "Add source_order precedence control to Option values",
+  "source_issue": "",
+  "user_story": "Maintainers of CLIs that ship with an environment variable override often need the environment to beat a per-user default_map entry, or the reverse, without writing custom callbacks. Today click fixes the order as command line, environment, default_map, default, so a team that wants a project config file to override a shell-exported variable has to re-implement value resolution by hand. An explicit, validated per-option priority order lets them state the intended precedence in one place.",
+  "summary": "Option gains a keyword argument source_order that lists the four value sources (commandline, envvar, default_map, default) in the priority the option should use when resolving its value. When the keyword is omitted, click resolves values exactly as before. When it is given, Option.consume_value walks the sources in that order and uses the first one that yields a value, records the matching ParameterSource, and then passes the value through the unchanged process_value / callback / prompt pipeline. The keyword is validated when the Option is constructed, and the chosen order is exposed in Option.to_info_dict.",
+  "target_files": [
+   "src/click/core.py",
+   "src/click/decorators.py"
+  ],
+  "new_public_names": [
+   "source_order"
+  ],
+  "contract": [
+   {
+    "where": "click.core.Option.__init__ (keyword argument, also accepted by click.option via **attrs)",
+    "signature": "Option(..., source_order: tuple[str, ...] | list[str] | None = None)",
+    "meaning": "Ordered list of the four value-source tokens that defines the precedence used to resolve this option's value; None keeps the built-in order."
+   },
+   {
+    "where": "click.core.Option.consume_value",
+    "signature": "Option.consume_value(self, ctx: Context, opts: cabc.Mapping[str, Parameter]) -> tuple[t.Any, ParameterSource]",
+    "meaning": "Resolves the raw value by walking source_order when it is set, otherwise uses the existing commandline/envvar/default_map/default chain."
+   },
+   {
+    "where": "click.core.Option.to_info_dict",
+    "signature": "Option.to_info_dict(self) -> dict[str, t.Any]",
+    "meaning": "Adds the key 'source_order' (a list of tokens) only when source_order was given to the Option."
+   }
+  ],
+  "rules": [
+   {
+    "id": "R1",
+    "text": "Tokens are the exact strings 'commandline', 'envvar', 'default_map', 'default'. Each token maps to ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT, ParameterSource.DEFAULT_MAP and ParameterSource.DEFAULT respectively. When source_order is None (the default), behaviour is byte-for-byte identical to click 8.5.1: no new attribute affects parsing, help, or errors.",
+    "example": "Option('--n', type=int, default=1) with no source_order behaves exactly as before; Option('--n', type=int, default=1).to_info_dict() has no 'source_order' key.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R2",
+    "text": "source_order must be a tuple or list that contains each of the four tokens exactly once, in any order. Any other value raises ValueError at Option construction with the message: \"source_order must be a permutation of ('commandline', 'envvar', 'default_map', 'default').\" The check happens before the Option is attached to a command and is not affected by whether the option is required. A string value (even a valid-looking one) is also rejected with that message.",
+    "example": "Option('--n', source_order=('envvar', 'commandline', 'default_map')) -> ValueError: source_order must be a permutation of ('commandline', 'envvar', 'default_map', 'default').  Option('--n', source_order='commandline') -> same ValueError.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R3",
+    "text": "Resolution walks source_order from the first token to the last. For each token, the source is 'present' under these conditions: 'commandline' if the option's name is a key in opts; 'envvar' if resolve_envvar_value(ctx) is not None; 'default_map' if ctx.lookup_default(self.name, call=False) is not None; 'default' if self.get_default(ctx) is not None. The first present source supplies the raw value and its ParameterSource, and no later token is examined.",
+    "example": "Option('--n', type=int, envvar='N', default=5, source_order=('default', 'envvar', 'commandline', 'default_map')) with N=7 in the environment and no --n on the command line -> value 5 (source DEFAULT).",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R4",
+    "text": "If no token is present, the raw value is None and the source is ParameterSource.DEFAULT. Prompting, required checks and the missing-value error then run exactly as they do today, for example a required option with no present source still fails with the existing 'Missing option' message.",
+    "example": "Option('--name', required=True, source_order=('envvar','commandline','default_map','default')) with no sources -> Error: Missing option '--name'.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R5",
+    "text": "The winning raw value is passed to process_value exactly once, using the same pipeline as today (type conversion, required check, callback). The callback receives the processed value of the winning source only; values from lower-priority sources are never converted or passed to the callback.",
+    "example": "Option('--n', type=int, callback=cb, envvar='N', default='x', source_order=('envvar','default','commandline','default_map')) with N=3 -> cb receives 3 and is called once.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R6",
+    "text": "A conversion failure of the winning raw value is reported and is not retried with a lower-priority source. The error text is the normal BadParameter/UsageError text for that option.",
+    "example": "Option('--count', type=int, envvar='COUNT', default=2, source_order=('envvar','commandline','default_map','default')) with COUNT=abc -> Error: Invalid value for '--count': 'abc' is not a valid integer. (the default 2 is not used).",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R7",
+    "text": "For multiple=True options, a winning source supplies the whole sequence: a command-line occurrence list, an envvar split by type.split_envvar_value, or a default_map/default sequence. A lower-priority source is never merged with a higher-priority one. An empty list from 'commandline' is not possible, so a present commandline source always has at least one element.",
+    "example": "Option('-t', multiple=True, envvar='TAGS', source_order=('default','envvar','commandline','default_map')) with TAGS='a b', no -t, default=('z',) -> value ('z',) (source DEFAULT) because 'default' is first and present.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R8",
+    "text": "Context.get_parameter_source(name) returns the ParameterSource of the winning token from R3, or ParameterSource.DEFAULT in the R4 case. Prompted values still report ParameterSource.PROMPT as today.",
+    "example": "With source_order=('envvar','commandline','default_map','default') and ENV=1 set, after parsing ctx.get_parameter_source('n') -> ParameterSource.ENVIRONMENT.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R9",
+    "text": "source_order on a boolean flag option (Option whose is_flag is True, including count=True options) raises ValueError at construction with the exact message: \"source_order is not supported on flag options.\"",
+    "example": "Option('--verbose', is_flag=True, source_order=('commandline','envvar','default_map','default')) -> ValueError: source_order is not supported on flag options.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R10",
+    "text": "Option.to_info_dict includes the key 'source_order' whose value is a list of the tokens in the given order, only when source_order was supplied. Without it, the dictionary is identical to click 8.5.1's output.",
+    "example": "Option('--n', source_order=('envvar','commandline','default_map','default')).to_info_dict()['source_order'] == ['envvar', 'commandline', 'default_map', 'default'].",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R11",
+    "text": "Arguments (click.Argument) do not accept source_order; passing it to Argument raises TypeError with the message produced by Python for an unexpected keyword argument, because Argument.__init__ does not declare it.",
+    "example": "Argument(['x'], source_order=('commandline','envvar','default_map','default')) -> TypeError (unexpected keyword argument 'source_order').",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R12",
+    "text": "Construction-time checks run in a fixed order: first the permutation check from R2, then the flag check from R9. When an Option is both a flag and has an invalid source_order, the R2 message is raised. A valid source_order on a flag is rejected by R9 only.",
+    "example": "Option('--v', is_flag=True, source_order=('envvar','envvar')) -> ValueError: source_order must be a permutation of ('commandline', 'envvar', 'default_map', 'default').  Option('--v', is_flag=True, source_order=('envvar','commandline','default_map','default')) -> ValueError: source_order is not supported on flag options.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R13",
+    "text": "A callable default is invoked at most once per consume_value call. The 'default' presence check in R3 calls get_default(ctx) only when the walk reaches the 'default' token, and the value it returns is reused as the winning raw value if 'default' wins. If an earlier token is present, the callable is not invoked at all. Prompting, when it applies under R4, still happens only after the walk completes.",
+    "example": "Option('--id', default=make_id, source_order=('envvar','default','commandline','default_map')) with ID set in the environment -> make_id is never called and the value is the envvar value. With ID unset -> make_id is called exactly once and its result is the value.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R14",
+    "text": "When an option is prompted under R4, the prompt default is the value of the highest-priority source that carries a non-None default, computed by the existing prompt logic from get_default(ctx). source_order does not change whether a prompt is shown, only which value is offered as the initial prompt text when the Option's own default is the one consulted by the prompt.",
+    "example": "Option('--name', prompt=True, default='anon', envvar='NAME', source_order=('default','envvar','commandline','default_map')) with NAME unset -> the default 'anon' is taken as the winner from R3 and no prompt is shown; the prompt only appears when every token is absent.",
+    "interacts_with_existing": true
+   }
+  ],
+  "out_of_scope": [
+   "Adding source_order to Argument, Group, or Context",
+   "Disabling a source; every one of the four tokens must always appear",
+   "Changing how the parser tokenises command-line arguments or how '--' and option clustering behave",
+   "Changing the prompt trigger conditions or prompt text",
+   "Changing help text output or shell completion output to show the order",
+   "Adding new ParameterSource members",
+   "Config file loading or any new default_map loader",
+   "Per-invocation overrides of source_order at call time"
+  ],
+  "difficulty": "hard",
+  "difficulty_levers": [
+   "existing-interaction",
+   "ordering",
+   "error-paths",
+   "backward-compat"
+  ]
+ }
+}

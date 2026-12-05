@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-05__15-45-54",
+    "jobs_dir": "runs/harbor-guide-check-20261205/context-file-encoding-nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/context-file-encoding"
+        }
+    ]
+}

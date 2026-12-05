@@ -1,0 +1,14 @@
+applied agent patch (163 lines)
+FAILED tests/test_feature_style_spec_grammar.py::test_r12_flag_name_cceeb8 - ...
+FAILED tests/test_feature_style_spec_grammar.py::test_r4_name_flag_00c6a3 - A...
+4 failed, 2469 passed, 24 skipped, 31000 deselected, 1 xfailed in 25.51s
+{
+  "reward": 1.0,
+  "feature_tests_passed": 35,
+  "feature_tests_total": 35,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2434,
+  "broken_examples": [],
+  "tripwires": 4,
+  "tripwires_tripped": 0
+}

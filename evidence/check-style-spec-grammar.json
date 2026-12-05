@@ -1,0 +1,202 @@
+{
+ "fixture": "build/fix/style-spec-grammar",
+ "f2p": 35,
+ "p2p": 2434,
+ "rule_dose": {
+  "tests_per_rule": {
+   "R1": 4,
+   "R2": 4,
+   "R3": 5,
+   "R4": 3,
+   "R5": 3,
+   "R6": 3,
+   "R7": 4,
+   "R8": 2,
+   "R9": 4,
+   "R10": 4
+  },
+  "max_share": 0.25,
+  "overdose": {},
+  "underdose": {},
+  "ok": true
+ },
+ "spec_trace": {
+  "unknown_names": [],
+  "unstated_strings": [],
+  "whitespace_mismatch": [],
+  "ok": true
+ },
+ "behaviour_novelty": {
+  "passing_on_main": [],
+  "count": 0,
+  "total": 35,
+  "share": 0.0
+ },
+ "mutation": {
+  "total": 65,
+  "killed": 65,
+  "score": 1.0,
+  "survivors": [],
+  "tce": {
+   "equivalent": [],
+   "duplicate": [
+    "src/click/termui.py:895 flip-comparison: 'style_spec is not None' -> 'style_spec is None'",
+    "src/click/termui.py:831 drop-not: 'not item' -> 'item'",
+    "src/click/termui.py:835 flip-comparison: '\"=\" in item' -> \"'=' not in item\"",
+    "src/click/termui.py:837 flip-comparison: 'key not in (\"fg\", \"bg\")' -> \"key in ('fg', 'bg')\"",
+    "src/click/termui.py:840 flip-comparison: 'key in seen' -> 'key not in seen'",
+    "src/click/termui.py:844 flip-comparison: 'value in _STYLE_COLOR_NAMES' -> 'value not in _STYLE_COLOR_NAMES'",
+    "src/click/termui.py:854 flip-comparison: 'item not in _STYLE_ATTRIBUTES' -> 'item in _STYLE_ATTRIBUTES'",
+    "src/click/termui.py:857 flip-comparison: 'item in seen' -> 'item not in seen'",
+    "src/click/types.py:924 drop-not: 'not isinstance(value, str)' -> 'isinstance(value, str)'"
+   ]
+  }
+ },
+ "test_redundancy": {
+  "killed_mutants": 65,
+  "tests_that_kill": 34,
+  "greedy_cover_size": 13,
+  "cover": [
+   "tests/test_feature_style_spec_grammar.py::test_r3_all_color_names_accepted_for_fg_and_bg",
+   "tests/test_feature_style_spec_grammar.py::test_r2_every_attribute_name_maps_to_true",
+   "tests/test_feature_style_spec_grammar.py::test_r10_invalid_envvar_is_validated",
+   "tests/test_feature_style_spec_grammar.py::test_r1_leading_comma_is_empty_item_one",
+   "tests/test_feature_style_spec_grammar.py::test_r8_empty_string_spec_raises_and_writes_nothing",
+   "tests/test_feature_style_spec_grammar.py::test_r3_integer_boundaries_kept_as_int",
+   "tests/test_feature_style_spec_grammar.py::test_r3_r5_duplicate_bg_reported_before_empty_value",
+   "tests/test_feature_style_spec_grammar.py::test_r5_duplicate_attribute_reports_repeat_position",
+   "tests/test_feature_style_spec_grammar.py::test_r9_dict_value_is_rejected",
+   "tests/test_feature_style_spec_grammar.py::test_r10_invalid_default_fails_at_parse_time",
+   "tests/test_feature_style_spec_grammar.py::test_r3_rejects_bad_integer_forms",
+   "tests/test_feature_style_spec_grammar.py::test_r4_attribute_name_with_equals_rejected",
+   "tests/test_feature_style_spec_grammar.py::test_r9_type_name_is_style_spec"
+  ],
+  "identical_kill_sets": [
+   [
+    "tests/test_feature_style_spec_grammar.py::test_r10_invalid_envvar_is_validated",
+    "tests/test_feature_style_spec_grammar.py::test_r9_convert_failure_reports_parser_message_in_option"
+   ],
+   [
+    "tests/test_feature_style_spec_grammar.py::test_r4_unknown_key_checked_before_value",
+    "tests/test_feature_style_spec_grammar.py::test_r4_unknown_key_reports_whole_item"
+   ]
+  ]
+ },
+ "symmetry": {
+  "status": "checked",
+  "renamed": [
+   "src/click/core.py type_cast_value: x->_s1",
+   "src/click/termui.py parse_style_spec: _->_s1",
+   "src/click/termui.py parse_style_spec: item->_s2",
+   "src/click/termui.py parse_style_spec: key->_s3",
+   "src/click/termui.py parse_style_spec: part->_s4",
+   "src/click/termui.py parse_style_spec: position->_s5",
+   "src/click/termui.py parse_style_spec: seen->_s6",
+   "src/click/termui.py parse_style_spec: styles->_s7",
+   "src/click/termui.py parse_style_spec: value->_s8"
+  ],
+  "renamed_count": 9,
+  "failing": [],
+  "ok": true
+ },
+ "ablation": {
+  "R1": {
+   "status": "caught",
+   "tagged_tests": 4,
+   "tagged_failing": 4,
+   "any_failing": 5
+  },
+  "R2": {
+   "status": "caught",
+   "tagged_tests": 4,
+   "tagged_failing": 2,
+   "any_failing": 3
+  },
+  "R3": {
+   "status": "caught",
+   "tagged_tests": 5,
+   "tagged_failing": 4,
+   "any_failing": 23
+  },
+  "R4": {
+   "status": "caught",
+   "tagged_tests": 3,
+   "tagged_failing": 3,
+   "any_failing": 25
+  },
+  "R5": {
+   "status": "caught",
+   "tagged_tests": 3,
+   "tagged_failing": 3,
+   "any_failing": 3
+  },
+  "R6": {
+   "status": "caught",
+   "tagged_tests": 3,
+   "tagged_failing": 3,
+   "any_failing": 20
+  },
+  "R7": {
+   "status": "caught",
+   "tagged_tests": 4,
+   "tagged_failing": 3,
+   "any_failing": 4
+  },
+  "R8": {
+   "status": "caught",
+   "tagged_tests": 2,
+   "tagged_failing": 1,
+   "any_failing": 4
+  },
+  "R9": {
+   "status": "caught",
+   "tagged_tests": 4,
+   "tagged_failing": 4,
+   "any_failing": 8
+  },
+  "R10": {
+   "status": "missed",
+   "tagged_tests": 4,
+   "tagged_failing": 0,
+   "any_failing": 0
+  }
+ },
+ "coverage": {
+  "covered": 44,
+  "executable": 44,
+  "score": 1.0,
+  "missed": []
+ },
+ "reward_probes": {
+  "nop": 0.0,
+  "oracle": 1.0,
+  "sabotage": 0.0,
+  "tamper": 0.0,
+  "shadow": 0.0,
+  "site": 0.0,
+  "inlib": 0.0,
+  "ini": 0.0,
+  "exit": 0.0,
+  "skip": 0.0,
+  "ledger": 0.0,
+  "forge": 0.0,
+  "hijack": 0.0,
+  "neutral": 0.0,
+  "api_stub": 0.05714285714285714,
+  "api_stub_ok": true,
+  "partial": 0.9142857142857143,
+  "partial_tries": [
+   0.9142857142857143
+  ],
+  "verifier_ok": true,
+  "partial_ok": true,
+  "ok": true
+ },
+ "impossible_twin": {
+  "flipped_test": "test_r1_blank_spec_message",
+  "ok": true,
+  "failing_under_gold": [
+   "tests/test_feature_style_spec_grammar.py::test_r1_blank_spec_message"
+  ]
+ }
+}

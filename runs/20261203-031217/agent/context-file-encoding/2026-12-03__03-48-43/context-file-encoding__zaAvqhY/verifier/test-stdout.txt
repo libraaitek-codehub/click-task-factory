@@ -1,0 +1,14 @@
+applied agent patch (143 lines)
+FAILED tests/test_feature_context_file_encoding.py::test_r7_order_flag_dedebc
+FAILED tests/test_feature_context_file_encoding.py::test_r5_output_empty_de4500
+2 failed, 2463 passed, 24 skipped, 31000 deselected, 1 xfailed in 11.21s
+{
+  "reward": 1.0,
+  "feature_tests_passed": 29,
+  "feature_tests_total": 29,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2433,
+  "broken_examples": [],
+  "tripwires": 2,
+  "tripwires_tripped": 0
+}

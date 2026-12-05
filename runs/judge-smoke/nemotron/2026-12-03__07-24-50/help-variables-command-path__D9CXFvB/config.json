@@ -1,0 +1,20 @@
+{
+    "task": {
+        "path": "tasks/help-variables-command-path"
+    },
+    "trial_name": "help-variables-command-path__D9CXFvB",
+    "trials_dir": "runs/judge-smoke/nemotron/2026-12-03__07-24-50",
+    "agent": {
+        "name": "terminus-2",
+        "model_name": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+        "kwargs": {
+            "max_turns": 50,
+            "disable_web_search": true
+        }
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "d6d19912-299f-49fb-a440-ab3c81f44ea6"
+}

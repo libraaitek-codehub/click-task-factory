@@ -1,0 +1,1 @@
+{"backend": "anthropic", "model": "claude-haiku-5-5", "purpose": "gold-file:completion-skip-param:src/click/exceptions.py:1", "text": "{\"edits\": []}"}

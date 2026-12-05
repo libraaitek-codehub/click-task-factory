@@ -1,0 +1,38 @@
+{
+ "task": "click-intrange-step",
+ "results": [
+  {
+   "model": "gemini:gemini-3.7-flash",
+   "reward": 0.0,
+   "error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+   "unavailable": true
+  },
+  {
+   "model": "gemini:gemini-3.6-flash",
+   "reward": 0.0,
+   "feature_tests_passed": 28,
+   "feature_tests_total": 28,
+   "regression_tests_broken": 1,
+   "regression_tests_total": 2434,
+   "broken_examples": [
+    "tests/test_info_dict.py::test_parameter[IntRange ParamType]"
+   ]
+  },
+  {
+   "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+   "reward": 0.0,
+   "feature_tests_passed": 28,
+   "feature_tests_total": 28,
+   "regression_tests_broken": 1,
+   "regression_tests_total": 2434,
+   "broken_examples": [
+    "tests/test_info_dict.py::test_parameter[IntRange ParamType]"
+   ]
+  },
+  {
+   "model": "gemini:gemini-3.8-flash",
+   "reward": 0.0,
+   "error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  }
+ ]
+}

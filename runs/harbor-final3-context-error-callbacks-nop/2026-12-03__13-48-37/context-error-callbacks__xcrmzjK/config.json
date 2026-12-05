@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/context-error-callbacks"
+    },
+    "trial_name": "context-error-callbacks__xcrmzjK",
+    "trials_dir": "runs/harbor-final3-context-error-callbacks-nop/2026-12-03__13-48-37",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "4b5d0b6a-1d53-4081-a32b-9d3e739f81a0"
+}

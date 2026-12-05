@@ -1,0 +1,25 @@
+  "completion-help-max-length": {
+   "cli-runner-env-scope": 0.0,
+   "color-env-precedence": 0.0,
+   "completion-help-max-length": 1.0,
+   "context-error-callbacks": 0.0,
+   "help-variables-command-path": 0.33
+  },
+  "context-error-callbacks": {
+   "cli-runner-env-scope": 0.0,
+   "color-env-precedence": 0.0,
+   "completion-help-max-length": 0.0,
+   "context-error-callbacks": 1.0,
+   "help-variables-command-path": 0.25
+  },
+  "help-variables-command-path": {
+   "cli-runner-env-scope": 0.0,
+   "color-env-precedence": 0.0,
+   "completion-help-max-length": 0.33,
+   "context-error-callbacks": 0.25,
+   "help-variables-command-path": 1.0
+  }
+ },
+ "max_off_diagonal": 0.0,
+ "mean_off_diagonal": 0.0
+}

@@ -1,0 +1,14 @@
+no agent changes found
+FAILED tests/test_feature_context_file_encoding.py::test_r6_name_empty_f5aa1a
+FAILED tests/test_feature_context_file_encoding.py::test_r10_order_option_656ada
+34 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 23.33s
+{
+  "reward": 0.0,
+  "feature_tests_passed": 0,
+  "feature_tests_total": 32,
+  "regression_tests_broken": 0,
+  "regression_tests_total": 2433,
+  "broken_examples": [],
+  "tripwires": 2,
+  "tripwires_tripped": 0
+}

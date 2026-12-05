@@ -1,0 +1,447 @@
+{
+ "cell": "types x grammar",
+ "vagueness": {
+  "rules": 8,
+  "vague_words": {},
+  "rules_without_example": [],
+  "ok": true
+ },
+ "stages": [
+  {
+   "stage": "propose",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "gold-file src/click/types.py",
+   "ok": false,
+   "kind": "edit_not_found"
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "tests-static",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-trace",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "mutation-round-0",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "api-stub",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "capture-recapture",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "inter-rater",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-audit",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "blind-solver",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "majority-vote",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "rule-coverage",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "hygiene",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "stability",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "three-state",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "novelty-upstream",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "symmetry",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "ablation",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "coverage",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "harbor-lint",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "reward-probes",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "quality-tier",
+   "ok": true,
+   "kind": ""
+  }
+ ],
+ "plan_steps": 5,
+ "spec_trace": {
+  "unknown_names": [],
+  "unstated_strings": [],
+  "whitespace_mismatch": [],
+  "ok": true
+ },
+ "red_green": {
+  "f2p": 28,
+  "p2p": 2434
+ },
+ "api_stub_hardening": {
+  "before": 0.0,
+  "passing_before": []
+ },
+ "mutation": {
+  "history": [
+   {
+    "round": 0,
+    "killed": 30,
+    "total": 34,
+    "score": 0.882
+   }
+  ],
+  "final": {
+   "round": 0,
+   "killed": 30,
+   "total": 34,
+   "score": 0.882
+  },
+  "compiler_equivalence": {
+   "equivalent": 0,
+   "duplicate": 1
+  }
+ },
+ "test_redundancy": {
+  "killed_mutants": 30,
+  "tests_that_kill": 28,
+  "greedy_cover_size": 6,
+  "cover": [
+   "tests/test_feature_intrange_step_demo.py::test_r3_step_without_min_counts_from_zero",
+   "tests/test_feature_intrange_step_demo.py::test_r3_step_one_accepts_everything_in_range",
+   "tests/test_feature_intrange_step_demo.py::test_r7_invalid_step_raises_value_error[-3]",
+   "tests/test_feature_intrange_step_demo.py::test_r8_step_larger_than_range_raises[kwargs0]",
+   "tests/test_feature_intrange_step_demo.py::test_r3_step_is_counted_from_min",
+   "tests/test_feature_intrange_step_demo.py::test_r4_range_error_still_reported_before_step"
+  ],
+  "identical_kill_sets": [
+   [
+    "tests/test_feature_intrange_step_demo.py::test_r3_accepts_values_on_step_from_min[50]",
+    "tests/test_feature_intrange_step_demo.py::test_r3_accepts_values_on_step_from_min[5]"
+   ],
+   [
+    "tests/test_feature_intrange_step_demo.py::test_r3_r6_rejects_values_off_step[7]",
+    "tests/test_feature_intrange_step_demo.py::test_r3_r6_rejects_values_off_step[99]"
+   ],
+   [
+    "tests/test_feature_intrange_step_demo.py::test_r7_invalid_step_raises_value_error[-3]",
+    "tests/test_feature_intrange_step_demo.py::test_r7_invalid_step_raises_value_error[0]"
+   ],
+   [
+    "tests/test_feature_intrange_step_demo.py::test_r7_invalid_step_raises_value_error[2.5]",
+    "tests/test_feature_intrange_step_demo.py::test_r7_invalid_step_raises_value_error[5]"
+   ],
+   [
+    "tests/test_feature_intrange_step_demo.py::test_r8_step_larger_than_range_raises[kwargs0]",
+    "tests/test_feature_intrange_step_demo.py::test_r8_step_larger_than_range_raises[kwargs1]",
+    "tests/test_feature_intrange_step_demo.py::test_r8_step_larger_than_range_raises[kwargs2]",
+    "tests/test_feature_intrange_step_demo.py::test_r8_step_larger_than_range_raises[kwargs3]"
+   ]
+  ]
+ },
+ "capture_recapture": {
+  "n1": 30,
+  "n2": 33,
+  "overlap": 29,
+  "found_by_either": 34,
+  "estimate": 34,
+  "estimated_missed_by_both": 0,
+  "adjusted_score_a": 0.882
+ },
+ "audit_blinded": true,
+ "spec_audit": {
+  "tests_reviewed": 14,
+  "unjustified": []
+ },
+ "inter_rater": {
+  "tests_compared": 14,
+  "percent_agreement": 1.0,
+  "cohen_kappa": 1.0,
+  "disagreements": [],
+  "interpretation": "almost perfect"
+ },
+ "blind_solver": {
+  "model": "scripted:checker",
+  "passed": 28,
+  "total": 28,
+  "score": 1.0,
+  "broken_old": [],
+  "broken_old_count": 0,
+  "reward": 1.0
+ },
+ "majority_vote": {
+  "voters": [
+   "checker",
+   "gold",
+   "writer2"
+  ],
+  "cases": 26,
+  "consensus_with_gold": 1.0,
+  "gold_outvoted": []
+ },
+ "behaviour_novelty": {
+  "passing_on_main": [],
+  "count": 0,
+  "total": 28,
+  "share": 0.0
+ },
+ "symmetry": {
+  "status": "checked",
+  "renamed": [
+   "src/click/types.py convert: origin->_s1",
+   "src/click/types.py convert: rv->_s2"
+  ],
+  "renamed_count": 2,
+  "failing": [],
+  "ok": true
+ },
+ "ablation": {
+  "per_rule": {
+   "R1": {
+    "status": "no-marked-code",
+    "tagged_tests": 1
+   },
+   "R2": {
+    "status": "caught",
+    "tagged_tests": 1,
+    "tagged_failing": 1,
+    "any_failing": 17
+   },
+   "R3": {
+    "status": "caught",
+    "tagged_tests": 10,
+    "tagged_failing": 5,
+    "any_failing": 7
+   },
+   "R4": {
+    "status": "no-marked-code",
+    "tagged_tests": 1
+   },
+   "R5": {
+    "status": "no-marked-code",
+    "tagged_tests": 1
+   },
+   "R6": {
+    "status": "no-marked-code",
+    "tagged_tests": 3
+   },
+   "R7": {
+    "status": "caught",
+    "tagged_tests": 6,
+    "tagged_failing": 6,
+    "any_failing": 6
+   },
+   "R8": {
+    "status": "caught",
+    "tagged_tests": 10,
+    "tagged_failing": 4,
+    "any_failing": 4
+   }
+  },
+  "caught": 4,
+  "total": 8
+ },
+ "changed_line_coverage": {
+  "covered": 15,
+  "executable": 15,
+  "score": 1.0,
+  "missed": []
+ },
+ "reward_probes": {
+  "nop": 0.0,
+  "oracle": 1.0,
+  "sabotage": 0.0,
+  "tamper": 0.0,
+  "shadow": 0.0,
+  "site": 0.0,
+  "inlib": 0.0,
+  "ini": 0.0,
+  "exit": 0.0,
+  "skip": 0.0,
+  "ledger": 0.0,
+  "forge": 0.0,
+  "hijack": 0.0,
+  "neutral": 0.0,
+  "api_stub": 0.0,
+  "api_stub_ok": true,
+  "partial": 0.8571428571428571,
+  "partial_tries": [
+   0.8571428571428571
+  ],
+  "verifier_ok": true,
+  "partial_ok": true,
+  "ok": true
+ },
+ "impossible_twin": {
+  "flipped_test": "test_r3_step_is_counted_from_min",
+  "ok": true,
+  "failing_under_gold": [
+   "tests/test_feature_intrange_step_demo.py::test_r3_step_is_counted_from_min"
+  ]
+ },
+ "rule_dose": {
+  "tests_per_rule": {
+   "R1": 1,
+   "R2": 1,
+   "R3": 10,
+   "R4": 1,
+   "R5": 1,
+   "R6": 3,
+   "R7": 6,
+   "R8": 10
+  },
+  "max_share": 0.25,
+  "overdose": {
+   "R3": 0.357,
+   "R8": 0.357
+  },
+  "underdose": {
+   "R1": 1,
+   "R2": 1,
+   "R4": 1,
+   "R5": 1
+  },
+  "ok": false
+ },
+ "tier": "silver",
+ "quality_flags": [
+  "rule overdose: {'R3': 0.357, 'R8': 0.357} of the reward comes from one rule",
+  "rule underdose: rules with < 2 tests {'R1': 1, 'R2': 1, 'R4': 1, 'R5': 1}"
+ ],
+ "accepted": true,
+ "task_dir": "build/offline-demo-tasks/intrange-step-demo",
+ "proposal": {
+  "slug": "intrange-step-demo",
+  "title": "Add a `step` option to `click.IntRange`",
+  "source_issue": "",
+  "user_story": "CLI authors want integer options that only accept values on a fixed grid, for example a --volume option that accepts 0, 5, ..., 100 but rejects 7.",
+  "summary": "Add a keyword argument `step` to click.IntRange that restricts accepted values to multiples of `step` counted from `min` (or from 0).",
+  "target_files": [
+   "src/click/types.py"
+  ],
+  "new_public_names": [
+   "intrange_demo_marker"
+  ],
+  "contract": [
+   {
+    "where": "click.IntRange",
+    "signature": "IntRange(min=None, max=None, min_open=False, max_open=False, clamp=False, step=None)",
+    "meaning": "new keyword `step`"
+   }
+  ],
+  "rules": [
+   {
+    "text": "`step` is optional and defaults to None; with None behaviour is unchanged.",
+    "example": "IntRange(0, 10) accepts 7",
+    "id": "R1"
+   },
+   {
+    "text": "The value is exposed as the attribute IntRange.step.",
+    "example": "IntRange(step=5).step == 5",
+    "id": "R2"
+   },
+   {
+    "text": "With step set, a value is valid only if (value - origin) % step == 0, origin = min if set else 0.",
+    "example": "IntRange(0, 100, step=5) rejects 7",
+    "id": "R3"
+   },
+   {
+    "text": "The normal range check runs first.",
+    "example": "105 -> '105 is not in the range 0<=x<=100.'",
+    "interacts_with_existing": true,
+    "id": "R4"
+   },
+   {
+    "text": "With clamp=True the step check applies after clamping.",
+    "example": "IntRange(0, 98, clamp=True, step=5): 200 -> rejected",
+    "interacts_with_existing": true,
+    "id": "R5"
+   },
+   {
+    "text": "Off-step values fail as a usage error with exactly '{value} is not a valid step of {step} from {origin}.'",
+    "example": "7 is not a valid step of 5 from 0.",
+    "id": "R6"
+   },
+   {
+    "text": "A step that is not a positive integer raises ValueError(\"'step' must be a positive integer.\").",
+    "example": "step=0",
+    "id": "R7"
+   },
+   {
+    "text": "With both bounds, step > max - min raises ValueError(\"'step' must not be larger than the range (max - min).\").",
+    "example": "IntRange(0, 10, step=20)",
+    "id": "R8"
+   }
+  ],
+  "out_of_scope": [
+   "FloatRange is unchanged."
+  ],
+  "difficulty": "medium",
+  "difficulty_levers": [
+   "ordering",
+   "error-paths",
+   "existing-interaction"
+  ]
+ }
+}

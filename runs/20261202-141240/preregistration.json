@@ -1,0 +1,35 @@
+{
+ "plan": {
+  "registered_at": "2026-12-02T14:12:40+0530",
+  "tasks_wanted": 5,
+  "seed": 7,
+  "cells": [
+   "termui x api",
+   "core x lifecycle",
+   "help x stateful",
+   "completion x rendering",
+   "parser x precedence",
+   "files x grammar",
+   "completion x rendering",
+   "testing x grammar"
+  ],
+  "writer_model": "gemini:gemini-3-flash-preview",
+  "checker_model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "thresholds": {
+   "min_rules": 8,
+   "min_interaction_rules": 2,
+   "min_target_files": 2,
+   "min_difficulty_levers": 3,
+   "min_gold_lines": 60,
+   "min_feature_tests": 25,
+   "min_tests_per_rule": 2,
+   "max_guard_share": 0.2,
+   "mutation_kill_target": 0.8,
+   "stability_runs": 3,
+   "max_repairs": 3,
+   "max_strengthen_rounds": 2
+  },
+  "factory_code_sha256": "fe8e75cf055eb6caa2f524a35d27cffda5ebc867f343cd97dc38c48c5cf16dd2"
+ },
+ "sha256": "5830101070e3c017b0c778909b821f80dde3e3798302a40a29a81fa6647bfca9"
+}

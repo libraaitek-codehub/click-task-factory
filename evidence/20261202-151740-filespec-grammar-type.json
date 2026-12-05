@@ -1,0 +1,397 @@
+{
+ "cell": "files x grammar",
+ "stages": [
+  {
+   "stage": "propose",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "gold",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "tests-static",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-trace",
+   "ok": false,
+   "kind": "narrow_test"
+  },
+  {
+   "stage": "tests-static",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-trace",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": false,
+   "kind": "gold_fails_tests"
+  },
+  {
+   "stage": "arbiter",
+   "ok": true,
+   "kind": "tests_wrong"
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "mutation-round-0",
+   "ok": false,
+   "kind": "mutants_survive"
+  },
+  {
+   "stage": "red-green-regression",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "mutation-round-1",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "capture-recapture",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "inter-rater",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "spec-audit",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "blind-solver",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "majority-vote",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "hygiene",
+   "ok": false,
+   "kind": "leak"
+  },
+  {
+   "stage": "REJECTED",
+   "ok": false,
+   "kind": "hygiene"
+  }
+ ],
+ "plan_steps": 15,
+ "spec_trace": {
+  "unknown_names": [],
+  "unstated_strings": [
+   "No such file or directory",
+   "invalid file spec '-?lazy': '-' does not accept options",
+   "invalid file spec '-?mode=z': '-' does not accept options",
+   "invalid file spec '?': empty path",
+   "invalid file spec '?mode=z': empty path",
+   "invalid file spec 'out.txt?Mode=w': unknown option 'Mode'",
+   "invalid file spec 'out.txt?atomic,,lazy': empty option",
+   "invalid file spec 'out.txt?atomic,atomic': duplicate option 'atomic'",
+   "invalid file spec 'out.txt?atomic=1,bogus': option 'atomic' takes no value",
+   "invalid file spec 'out.txt?bogus': unknown option 'bogus'",
+   "invalid file spec 'out.txt?bogus,mode=z': unknown option 'bogus'",
+   "invalid file spec 'out.txt?encoding=': option 'encoding' requires a value",
+   "invalid file spec 'out.txt?encoding=utf\\,8': unknown encoding 'utf,8'",
+   "invalid file spec 'out.txt?lazy=yes': option 'lazy' takes no value",
+   "invalid file spec 'out.txt?mode': option 'mode' requires a value",
+   "invalid file spec 'out.txt?mode=r,atomic': option 'atomic' requires a write mode",
+   "invalid file spec 'out.txt?mode=w,': empty option",
+   "invalid file spec 'out.txt?mode=w,mode=z': invalid mode 'z'",
+   "invalid file spec 'out.txt?mode=z,bogus': invalid mode 'z'",
+   "invalid file spec 'x?atomic,mode=r': option 'atomic' requires a write mode"
+  ],
+  "whitespace_mismatch": [],
+  "ok": true
+ },
+ "red_green": {
+  "f2p": 60,
+  "p2p": 2434
+ },
+ "mutation": {
+  "history": [
+   {
+    "round": 0,
+    "killed": 131,
+    "total": 177,
+    "score": 0.74
+   },
+   {
+    "round": 1,
+    "killed": 151,
+    "total": 177,
+    "score": 0.853
+   }
+  ],
+  "final": {
+   "round": 1,
+   "killed": 151,
+   "total": 177,
+   "score": 0.853
+  },
+  "compiler_equivalence": {
+   "equivalent": 0,
+   "duplicate": 5
+  }
+ },
+ "test_redundancy": {
+  "killed_mutants": 151,
+  "tests_that_kill": 60,
+  "greedy_cover_size": 21,
+  "cover": [
+   "tests/test_feature_filespec_grammar_type.py::test_r10_atomic_write_mode_checked_last",
+   "tests/test_feature_filespec_grammar_type.py::test_r7_escaped_comma_kept_in_encoding_value",
+   "tests/test_feature_filespec_grammar_type.py::test_r1_escaped_question_mark_in_path",
+   "tests/test_feature_filespec_grammar_type.py::test_r8_atomic_with_write_mode_accepted[a]",
+   "tests/test_feature_filespec_grammar_type.py::test_r10_dash_checked_before_option_errors",
+   "tests/test_feature_filespec_grammar_type.py::test_r5_encoding_empty_value_rejected",
+   "tests/test_feature_filespec_grammar_type.py::test_r7_unknown_encoding",
+   "tests/test_feature_filespec_grammar_type.py::test_r4_doubled_comma",
+   "tests/test_feature_filespec_grammar_type.py::test_r6_duplicate_atomic",
+   "tests/test_feature_filespec_grammar_type.py::test_r9_empty_path_before_invalid_mode",
+   "tests/test_feature_filespec_grammar_type.py::test_r10_flag_value_before_unknown_option",
+   "tests/test_feature_filespec_grammar_type.py::test_r10_mode_checked_before_unknown_option",
+   "tests/test_feature_filespec_grammar_type.py::test_r10_unknown_option_before_bad_mode",
+   "tests/test_feature_filespec_grammar_type.py::test_r13_escaped_question_mark_does_not_stop_completion",
+   "tests/test_feature_filespec_grammar_type.py::test_r14_info_dict_param_type",
+   "tests/test_feature_filespec_grammar_type.py::test_r11_constructor_errors_default_is_strict",
+   "tests/test_feature_filespec_grammar_type.py::test_r13_never_raises[\\\\]",
+   "tests/test_feature_filespec_grammar_type.py::test_r13_only_question_mark_returns_empty",
+   "tests/test_feature_filespec_grammar_type.py::test_r14_file_atomic_behaviour_unchanged",
+   "tests/test_feature_filespec_grammar_type.py::test_r1_backslash_x_kept_literally",
+   "tests/test_feature_filespec_grammar_type.py::test_r8_atomic_with_write_mode_accepted[x]"
+  ],
+  "identical_kill_sets": [
+   [
+    "tests/test_feature_filespec_grammar_type.py::test_r12_cli_invalid_mode_message",
+    "tests/test_feature_filespec_grammar_type.py::test_r6_invalid_mode_value"
+   ],
+   [
+    "tests/test_feature_filespec_grammar_type.py::test_r10_dash_checked_before_option_errors",
+    "tests/test_feature_filespec_grammar_type.py::test_r2_dash_with_flag_rejected",
+    "tests/test_feature_filespec_grammar_type.py::test_r2_dash_with_mode_option_rejected"
+   ],
+   [
+    "tests/test_feature_filespec_grammar_type.py::test_r12_cli_failure_does_not_create_file",
+    "tests/test_feature_filespec_grammar_type.py::test_r12_convert_failure_does_not_create_file"
+   ],
+   [
+    "tests/test_feature_filespec_grammar_type.py::test_r14_file_atomic_behaviour_unchanged",
+    "tests/test_feature_filespec_grammar_type.py::test_r14_file_missing_error_unchanged",
+    "tests/test_feature_filespec_grammar_type.py::test_r14_name_attribute_and_export"
+   ]
+  ]
+ },
+ "capture_recapture": {
+  "n1": 151,
+  "n2": 144,
+  "overlap": 142,
+  "found_by_either": 153,
+  "estimate": 153.1,
+  "estimated_missed_by_both": 0.1,
+  "adjusted_score_a": 0.986
+ },
+ "spec_audit": {
+  "tests_reviewed": 56,
+  "unjustified": []
+ },
+ "inter_rater": {
+  "tests_compared": 56,
+  "percent_agreement": 1.0,
+  "cohen_kappa": 1.0,
+  "disagreements": [],
+  "interpretation": "almost perfect"
+ },
+ "blind_solver": {
+  "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "passed": 0,
+  "total": 60,
+  "score": 0.0,
+  "broken_old": [],
+  "broken_old_count": 0,
+  "reward": 0.0
+ },
+ "majority_vote": {
+  "voters": [
+   "gold",
+   "writer2"
+  ],
+  "cases": 0,
+  "consensus_with_gold": null,
+  "gold_outvoted": [],
+  "note": "need gold + 2 working independent versions"
+ },
+ "accepted": false,
+ "rejected_at": "hygiene",
+ "reason": "instruction contains 3+ consecutive lines of the gold code",
+ "proposal": {
+  "slug": "filespec-grammar-type",
+  "title": "Add FileSpec parameter type with a compact option grammar to click",
+  "source_issue": "https://github.com/pallets/click/issues/1378",
+  "user_story": "CLI authors who want one option to take a file path plus per-file settings (encoding, mode, atomic write, lazy open) currently need several sibling options. Issue 1378 asks for atomic output, and users also want to pass that choice inline with the path. A single FileSpec value such as 'out.txt?mode=w,atomic' lets a tool accept one argument for each output target while keeping the same stdin/stdout and error behaviour as click.File.",
+  "summary": "Add a click.types.FileSpec ParamType, exported as click.FileSpec. It converts a string written in a small grammar: a target path, optionally followed by '?' and a comma-separated list of options (mode=, encoding=, atomic, lazy). The grammar has escape sequences, and every rejected input fails through self.fail with an exact message. An accepted spec is turned into a click.types.File conversion using the parsed options, so the returned object, stdin/stdout handling, and lazy-resolution behaviour match File exactly. Options not written in the spec fall back to the FileSpec constructor defaults, and lazy falls back to File's own None-means-auto rule. Existing File, Path, and parser behaviour is unchanged.",
+  "target_files": [
+   "src/click/types.py",
+   "src/click/__init__.py"
+  ],
+  "new_public_names": [
+   "FileSpec"
+  ],
+  "contract": [
+   {
+    "where": "click.types.FileSpec",
+    "signature": "class FileSpec(ParamType[t.IO[t.Any]]):  # name = 'filespec'",
+    "meaning": "ParamType that parses a FileSpec string and returns an open file object."
+   },
+   {
+    "where": "click.types.FileSpec.__init__",
+    "signature": "def __init__(self, mode: str = 'r', encoding: str | None = None, errors: str | None = 'strict') -> None",
+    "meaning": "Defaults used when the spec string does not set mode, encoding, or errors; the spec's own options override them."
+   },
+   {
+    "where": "click.types.FileSpec.convert",
+    "signature": "def convert(self, value: str | os.PathLike[str] | t.IO[t.Any], param: Parameter | None, ctx: Context | None) -> t.IO[t.Any]",
+    "meaning": "Parses the spec per the grammar, validates it, then returns the same object File(...).convert(path, param, ctx) would return."
+   },
+   {
+    "where": "click.types.FileSpec.to_info_dict",
+    "signature": "def to_info_dict(self) -> ParamTypeInfoDict",
+    "meaning": "Returns the base ParamType info dict with param_type set to 'FileSpec'."
+   },
+   {
+    "where": "click.types.FileSpec.shell_complete",
+    "signature": "def shell_complete(self, ctx: Context, param: Parameter, incomplete: str) -> list[CompletionItem]",
+    "meaning": "Completes the target path only; returns [] once an unescaped '?' appears in incomplete."
+   },
+   {
+    "where": "click (package __init__)",
+    "signature": "from .types import FileSpec  (added to __all__)",
+    "meaning": "Makes click.FileSpec available at top level."
+   }
+  ],
+  "rules": [
+   {
+    "id": "R1",
+    "text": "A spec has the form TARGET or TARGET '?' OPTION (',' OPTION)*. TARGET is everything before the first unescaped '?'. Inside TARGET and inside option values, a backslash followed by '?', ',' or '\\' yields that literal character. A backslash followed by any other character, or a trailing backslash, is kept literally, so Windows-style paths work unchanged.",
+    "example": "'out\\\\?1.txt' -> path 'out?1.txt'; 'a\\\\b.txt' -> path 'a\\\\b.txt'; 'a\\\\\\\\b.txt' -> path 'a\\\\b.txt'",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R2",
+    "text": "The target '-' means standard input or output, as in File. '-' with any options is rejected with the message \"invalid file spec '<value>': '-' does not accept options\" (<value> is the raw input string, repr-quoted as shown).",
+    "example": "'-?mode=w' -> fail \"invalid file spec '-?mode=w': '-' does not accept options\"; '-' with FileSpec(mode='w') -> returns sys.stdout-equivalent stream exactly as File does for '-'",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R3",
+    "text": "Recognised option names are exactly 'mode' (takes a value), 'encoding' (takes a value), 'atomic' (flag) and 'lazy' (flag). Names are case-sensitive. Any other name is rejected with \"invalid file spec '<value>': unknown option '<name>'\".",
+    "example": "'out.txt?Atomic' -> fail \"invalid file spec 'out.txt?Atomic': unknown option 'Atomic'\"",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R4",
+    "text": "An empty option (a '?' with nothing after it, a doubled comma, or a trailing comma) is rejected with \"invalid file spec '<value>': empty option\". Checks run after the target checks and before validation of individual options.",
+    "example": "'out.txt?' -> fail \"invalid file spec 'out.txt?': empty option\"; 'out.txt?atomic,,lazy' -> fail \"... empty option\"",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R5",
+    "text": "Flags 'atomic' and 'lazy' must not have '='. A value-taking option ('mode', 'encoding') must have '=' followed by a non-empty value. Violations fail with \"invalid file spec '<value>': option 'atomic' takes no value\" or \"invalid file spec '<value>': option 'mode' requires a value\".",
+    "example": "'out.txt?atomic=1' -> fail \"invalid file spec 'out.txt?atomic=1': option 'atomic' takes no value\"; 'out.txt?mode=' -> fail \"invalid file spec 'out.txt?mode=': option 'mode' requires a value\"",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R6",
+    "text": "A 'mode' value must be one of: r w a x r+ w+ a+ x+ rb wb ab xb r+b w+b a+b x+b rb+ wb+ ab+ xb+. Any other value fails with \"invalid file spec '<value>': invalid mode '<m>'\". A repeated option name (for example two 'mode=' or two 'atomic') fails with \"invalid file spec '<value>': duplicate option '<name>'\".",
+    "example": "'out.txt?mode=z' -> fail \"invalid file spec 'out.txt?mode=z': invalid mode 'z'\"; 'out.txt?mode=w,mode=r' -> fail \"invalid file spec 'out.txt?mode=w,mode=r': duplicate option 'mode'\"",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R7",
+    "text": "An 'encoding' value must be accepted by codecs.lookup. Otherwise fail with \"invalid file spec '<value>': unknown encoding '<e>'\". The encoding is applied to the returned file exactly as File(encoding=...) would apply it.",
+    "example": "'out.txt?encoding=nope' -> fail \"invalid file spec 'out.txt?encoding=nope': unknown encoding 'nope'\"; 'out.txt?encoding=utf-8' -> a text file opened with encoding 'utf-8'",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R8",
+    "text": "The option 'atomic' is only valid when the effective mode contains one of the characters 'w', 'a' or 'x'. The effective mode is the spec's mode if given, otherwise the constructor's mode. This check runs after all options are parsed, so 'mode=r,atomic' and 'atomic' with a constructor mode 'r' both fail with \"invalid file spec '<value>': option 'atomic' requires a write mode\". The check is skipped for '-' because R2 rejects options there.",
+    "example": "FileSpec(mode='r').convert('out.txt?atomic') -> fail \"invalid file spec 'out.txt?atomic': option 'atomic' requires a write mode\"; 'out.txt?mode=w,atomic' -> File(mode='w', atomic=True) result",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R9",
+    "text": "An empty target fails with \"invalid file spec '<value>': empty path\". This includes the empty string, and any input starting with '?'. The empty path check runs before every other check, so '?bogus' reports \"empty path\", not \"unknown option 'bogus'\".",
+    "example": "'' -> fail \"invalid file spec '': empty path\"; '?bogus' -> fail \"invalid file spec '?bogus': empty path\"",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R10",
+    "text": "Error precedence is fixed: (1) empty path, (2) '-' with options, (3) then each option left to right, checking in this order per option: empty option, unknown name, '=' presence, value validity (mode, encoding), duplicate name. The first failing check wins and is the only message emitted. The atomic/write-mode check (R8) runs last, after all options.",
+    "example": "'out.txt?mode=z,bogus' -> \"invalid mode 'z'\" (mode is checked before bogus); 'out.txt?bogus,mode=z' -> \"unknown option 'bogus'\"; 'x?atomic,mode=r' -> \"option 'atomic' requires a write mode\"",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R11",
+    "text": "When the spec sets no 'lazy' option, the File it builds is created with lazy=None so File's own rule applies (lazy when the effective mode is a write mode, otherwise eager). 'lazy' sets lazy=True. A FileSpec used as an Option default or an envvar value goes through this same convert path, so the result is identical to the command-line value.",
+    "example": "FileSpec(mode='w').convert('out.txt') -> lazy file object; FileSpec(mode='r').convert('in.txt?lazy') -> lazy file object for reading",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R12",
+    "text": "Failures are reported via self.fail, so inside a command they surface as a usage error with the parameter hint, for example \"Error: Invalid value for '--out': invalid file spec 'out.txt?mode=z': invalid mode 'z'\", exit code 2. No file is opened or created when parsing fails.",
+    "example": "Option '--out' of type FileSpec given 'a.txt?mode=z' -> stderr 'Error: Invalid value for '--out': invalid file spec 'a.txt?mode=z': invalid mode 'z'' and exit code 2; a.txt is not created",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R13",
+    "text": "shell_complete returns [] when incomplete contains an unescaped '?'. Otherwise it returns the result of File's path completion for incomplete. Completion never raises for any string.",
+    "example": "shell_complete(ctx, param, 'out.txt?mo') -> []; shell_complete(ctx, param, 'ou') -> the same items File(...).shell_complete would return for 'ou'",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R14",
+    "text": "Backward compatibility: File, Path, open_file, get_text_stream, and parser behaviour are unchanged. Existing code that does not use FileSpec must behave identically, and no existing error message changes.",
+    "example": "click.File('w', atomic=True).convert('out.txt') behaves exactly as before the change",
+    "interacts_with_existing": true
+   }
+  ],
+  "out_of_scope": [
+   "Changing File, Path, open_file, or any existing error message.",
+   "Multi-target syntax, such as separating several specs with ';'.",
+   "Environment-variable expansion, glob expansion, or ~ expansion in paths.",
+   "Only-replace-if-changed semantics for atomic writes (issue 1378's full request).",
+   "Option-value parsing for '-' beyond rejecting all options.",
+   "Changes to help output or metavar text."
+  ],
+  "difficulty": "hard",
+  "difficulty_levers": [
+   "grammar",
+   "ordering",
+   "error-paths",
+   "existing-interaction",
+   "exact-output",
+   "backward-compat"
+  ]
+ }
+}

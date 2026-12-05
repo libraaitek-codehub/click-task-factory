@@ -1,0 +1,6 @@
+gemini:gemini-3.8-flash                                 reward=0.000 HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currentl
+openrouter:nvidia/nemotron-3-ultra-550b-a55b:free       reward=0.000 
+openrouter:google/gemma-4-31b-it:free                   reward=0.000 HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"

@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/harbor-final4-help-variables-command-path-oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/help-variables-command-path"
+        }
+    ]
+}

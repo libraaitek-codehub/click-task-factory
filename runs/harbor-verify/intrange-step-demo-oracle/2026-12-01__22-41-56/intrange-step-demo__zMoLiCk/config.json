@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/intrange-step-demo"
+    },
+    "trial_name": "intrange-step-demo__zMoLiCk",
+    "trials_dir": "runs/harbor-verify/intrange-step-demo-oracle/2026-12-01__22-41-56",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "332495f6-c3bd-46d9-9c33-be89e3a7c09a"
+}

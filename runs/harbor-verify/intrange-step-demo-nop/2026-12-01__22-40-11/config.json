@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "runs/harbor-verify/intrange-step-demo-nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/intrange-step-demo"
+        }
+    ]
+}

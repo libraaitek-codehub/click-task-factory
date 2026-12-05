@@ -1,0 +1,175 @@
+{
+ "cell": "termui x api",
+ "stages": [
+  {
+   "stage": "propose",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "gold",
+   "ok": false,
+   "kind": "too_small"
+  },
+  {
+   "stage": "grow-spec",
+   "ok": true,
+   "kind": ""
+  },
+  {
+   "stage": "gold",
+   "ok": false,
+   "kind": "too_small"
+  },
+  {
+   "stage": "REJECTED",
+   "ok": false,
+   "kind": "too_small"
+  }
+ ],
+ "plan_steps": 15,
+ "grown": {
+  "rules_before": 10,
+  "rules_after": 13,
+  "gold_lines_before": 23
+ },
+ "accepted": false,
+ "rejected_at": "too_small",
+ "reason": "gold adds 39 lines in 4 files (need 60 lines, 2 files) (even after growing the spec once)",
+ "proposal": {
+  "slug": "color-env-policy",
+  "title": "Add opt-in NO_COLOR / FORCE_COLOR environment policy to click contexts",
+  "source_issue": "https://github.com/pallets/click/issues/3022",
+  "user_story": "A CLI author who ships a tool to users on many terminals wants the NO_COLOR and FORCE_COLOR conventions honored without writing wrapper code around every echo call. Today click ignores these variables, so users who set NO_COLOR still get ANSI codes when stdout is a TTY, and users who set FORCE_COLOR in CI logs still get plain text. The author needs one opt-in switch per command tree that makes click follow these conventions, while leaving the default behaviour unchanged for everyone else.",
+  "summary": "Add a color_env context setting (a new Context keyword, also settable through context_settings) that, when true, makes click consult the NO_COLOR and FORCE_COLOR environment variables whenever the context's resolved color value is None. NO_COLOR, when set to a non-empty value, disables color; otherwise FORCE_COLOR, when set to a non-empty value, enables color; if neither applies, the existing auto-detection continues unchanged. An explicit color value on the context (True or False) always takes precedence over the environment. The value is inherited by child contexts unless they set it themselves. The resolution lives in globals.resolve_color_default, and echo() and secho() use that resolution when their color argument is None.",
+  "target_files": [
+   "src/click/core.py",
+   "src/click/globals.py",
+   "src/click/utils.py"
+  ],
+  "new_public_names": [
+   "color_env"
+  ],
+  "contract": [
+   {
+    "where": "click.core.Context.__init__ keyword argument",
+    "signature": "color_env: bool | None = None",
+    "meaning": "When True, NO_COLOR and FORCE_COLOR are consulted whenever the resolved context color is None; when False, environment variables are ignored; when None, the value is inherited from the parent context, or False if there is no parent. Any value other than bool or None is rejected (see R13)."
+   },
+   {
+    "where": "click.core.Command context_settings mapping (keyword on existing call, e.g. @click.command(context_settings={...}))",
+    "signature": "context_settings={\"color_env\": True}",
+    "meaning": "Passes the color_env keyword to the Context created for that command through the existing context_settings mechanism."
+   },
+   {
+    "where": "click.globals.resolve_color_default",
+    "signature": "def resolve_color_default(color: bool | None=None) -> bool | None",
+    "meaning": "Returns the explicit color if not None, otherwise the current context's color, otherwise, when the current context has color_env enabled, the value dictated by NO_COLOR and FORCE_COLOR; otherwise None."
+   },
+   {
+    "where": "click.utils.echo and click.utils.secho behaviour (existing functions)",
+    "signature": "def echo(message: object=None, file: t.IO[t.Any] | None=None, nl: bool=True, err: bool=False, color: bool | None=None) -> None",
+    "meaning": "When color is None, the color decision is taken from resolve_color_default() before the existing stripping logic runs; signatures are unchanged."
+   }
+  ],
+  "rules": [
+   {
+    "id": "R1",
+    "text": "Context accepts a keyword color_env with default None. If it is None and the context has a parent, the value is copied from parent.color_env; if it is None and there is no parent, it becomes False. Any explicit True or False is stored as given. Passing color_env through Command context_settings must reach the Context constructor exactly as a direct keyword would.",
+    "example": "parent = Context(Command('a'), color_env=True); child = Context(Command('b'), parent=parent); child.color_env -> True. Context(Command('c')).color_env -> False. Context(Command('d'), parent=parent, color_env=False).color_env -> False.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R2",
+    "text": "Environment policy is evaluated only when color_env is True and the context's resolved color is None. Both variables count as set only if their value is a non-empty string; an empty string is treated as unset. Precedence: if NO_COLOR is set, the result is False; otherwise if FORCE_COLOR is set, the result is True; otherwise the result is None. The environment is read at each call to resolve_color_default, not cached at Context creation.",
+    "example": "With color_env=True and color unset: NO_COLOR=1 -> False; FORCE_COLOR=1 -> True; NO_COLOR= and FORCE_COLOR=1 -> True; neither set -> None.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R3",
+    "text": "An explicit color value on the context always wins over the environment, including values inherited from a parent. Because Context already copies a parent's color when its own color is None, the environment is consulted only after that inheritance has happened. Resolution order is: explicit argument to resolve_color_default, then context.color, then the environment (R2), then None.",
+    "example": "Context(Command('x'), color=False, color_env=True) with FORCE_COLOR=1 -> resolve_color_default() returns False. Context(Command('x'), color=True, color_env=True) with NO_COLOR=1 -> returns True.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R4",
+    "text": "When color_env is False (the default), NO_COLOR and FORCE_COLOR are ignored entirely, so behaviour is identical to click 8.5.1.",
+    "example": "No context setting, FORCE_COLOR=1 and NO_COLOR=1 set, ctx.color is None -> resolve_color_default() returns None, and echo('\\x1b[31mx\\x1b[0m', file=<non-tty StringIO>) strips the ANSI codes exactly as before.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R5",
+    "text": "NO_COLOR takes precedence over FORCE_COLOR when both are set and non-empty. This is the only conflict rule; no warning is emitted.",
+    "example": "color_env=True, NO_COLOR=1, FORCE_COLOR=1 -> resolve_color_default() returns False.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R6",
+    "text": "When resolve_color_default is called with an explicit non-None color argument, it returns that argument unchanged and never consults the context or environment.",
+    "example": "With color_env=True and NO_COLOR=1 in a context: resolve_color_default(True) -> True; resolve_color_default(False) -> False.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R7",
+    "text": "echo() and secho() with color=None use resolve_color_default() to decide whether to strip ANSI sequences. When the resolved value is True, the message is written unchanged even if the stream is not a TTY; when it is False, ANSI sequences are stripped even if the stream is a TTY; when it is None, the existing TTY-based decision applies. The resolved decision is final for that call: the file's isatty() result is not consulted again.",
+    "example": "Inside a context with color_env=True, FORCE_COLOR=1, and a non-TTY StringIO as file: echo('\\x1b[31mhi\\x1b[0m', file=buf) writes the string with its escape sequences intact. With NO_COLOR=1 instead: buf receives 'hi\\n'.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R8",
+    "text": "Outside any active context, resolve_color_default() ignores the environment and returns None, so the function behaves as in click 8.5.1 when no context is pushed.",
+    "example": "No context pushed, FORCE_COLOR=1 -> resolve_color_default() returns None; get_current_context(silent=True) returns None.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R9",
+    "text": "Child contexts that set color_env explicitly override the inherited value in both directions. A child with color_env=False ignores the environment even when its parent has color_env=True. The environment is always read from the current (innermost) context, never from the parent.",
+    "example": "Group context_settings={'color_env': True}; subcommand context_settings={'color_env': False}; with FORCE_COLOR=1 and no explicit color, the subcommand's resolve_color_default() returns None while the group's returns True.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R10",
+    "text": "The feature adds no output of its own: no new warnings, no new help text, no change to usage or error messages, and no change to the signature or default of Context.color.",
+    "example": "With color_env=True, NO_COLOR=1 and an invalid option, the usage error text is exactly 'Usage: prog [OPTIONS]\\nTry \\'prog --help\\' for help.\\n\\nError: No such option: --bogus' as in click 8.5.1.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R11",
+    "text": "CliRunner.isolation patches the ANSI-stripping check so that, when color is not given, output is stripped. The environment policy runs before that check: when resolve_color_default returns a non-None value, the patched check is not consulted for that call. Therefore FORCE_COLOR=1 under a color_env command keeps escape codes in runner output even though the runner's default is to strip them, while the runner's explicit color argument is unchanged and still applies when the environment yields None.",
+    "example": "Command with context_settings={'color_env': True}, runner.invoke(cmd) with FORCE_COLOR=1 and the command calls echo('\\x1b[31mhi\\x1b[0m') -> result.output contains '\\x1b[31mhi\\x1b[0m'. Same command without color_env -> result.output is 'hi\\n'.",
+    "interacts_with_existing": true
+   },
+   {
+    "id": "R12",
+    "text": "The err flag of echo() and secho() does not affect the policy. Whether output goes to stdout or stderr, the same resolution from R2 and R3 applies, and the file's TTY status is only used when the resolved value is None.",
+    "example": "Inside a color_env context with NO_COLOR=1: echo('\\x1b[31mwarn\\x1b[0m', err=True) writes 'warn\\n' to stderr; with FORCE_COLOR=1 and err=False to a non-TTY stdout, the escape codes are kept.",
+    "interacts_with_existing": false
+   },
+   {
+    "id": "R13",
+    "text": "Context rejects a color_env value that is neither a bool nor None by raising TypeError with the exact message \"color_env must be a bool or None, not '<typename>'.\" where <typename> is type(value).__name__. The check happens in Context.__init__ before the parent copy in R1, so the error is raised even when a parent exists.",
+    "example": "Context(Command('e'), color_env='yes') -> TypeError: color_env must be a bool or None, not 'str'. Context(Command('f'), color_env=0) -> TypeError: color_env must be a bool or None, not 'int'.",
+    "interacts_with_existing": false
+   }
+  ],
+  "out_of_scope": [
+   "Changing the default value of color_env to True or changing behaviour of any command that does not opt in.",
+   "Giving FORCE_COLOR special numeric meanings such as '0' disabling color; any non-empty value counts as set.",
+   "Reading TERM, CLICOLOR, CLICOLOR_FORCE, or any other environment variable.",
+   "Changing the color argument of CliRunner.invoke or CliRunner.isolation, or the pager, prompt, progressbar, or style() functions.",
+   "Adding a command-line flag or a new Option type for color.",
+   "Caching the environment value at Context creation time.",
+   "Emitting warnings when both variables are set."
+  ],
+  "difficulty": "medium",
+  "difficulty_levers": [
+   "existing-interaction",
+   "state",
+   "ordering",
+   "backward-compat",
+   "cross-module",
+   "test-runner-patching",
+   "input-validation"
+  ]
+ }
+}
